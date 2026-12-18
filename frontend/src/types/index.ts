@@ -6,6 +6,7 @@ export * from "./documents";
 export * from "./eligibility";
 export * from "./enums";
 export * from "./health";
+export * from "./planner";
 export * from "./rules";
 export * from "./schemeDetails";
 export * from "./session";
