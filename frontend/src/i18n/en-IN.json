@@ -220,5 +220,41 @@
     "disclaimerTitle": "INFORMATIONAL CIVIC GUIDANCE ONLY",
     "disclaimerBody": "JANSETU AI is an informational eligibility & application preparation copilot. It is not an official government portal, never guarantees approval, and never collects bank PINs or OTPs.",
     "architectureTag": "TACTILE BRUTALIST SHELL // FIRESTORE SESSION SCOPING"
+  },
+  "speech": {
+    "voiceInputHeading": "Voice Input (Sarvam STT)",
+    "startRecording": "Speak (Record)",
+    "stopAndTranscribe": "Stop & Transcribe",
+    "cancelRecording": "Cancel Recording",
+    "retryTranscribe": "Retry Transcription",
+    "transcribing": "Transcribing speech in active language...",
+    "recordingLive": "Recording · {{seconds}}s / {{max}}s max",
+    "editTranscriptLabel": "Editable Speech Transcript",
+    "editTranscriptHint": "Verify or edit the recognized text before using it below (raw audio is never stored permanently).",
+    "useTranscript": "Use Transcript",
+    "discardTranscript": "Discard",
+    "ephemeralNotice": "Audio is processed ephemerally in memory and never saved permanently.",
+    "sessionRequiredHint": "Start a guest session on Screen 0 (or above) to use server-authenticated Sarvam voice features; text input remains available.",
+    "textSubmit": "Preview Turn",
+    "textComposerLabel": "Type your message or use voice",
+    "turnRecordedNote": "Local UI turn recorded cleanly. Deterministic eligibility evaluation and scheme retrieval activate in upcoming prompts.",
+    "audioPlayerLabel": "Spoken audio summary",
+    "playAudio": "Listen",
+    "pauseAudio": "Pause",
+    "resumeAudio": "Resume",
+    "replayAudio": "Replay",
+    "stopAudio": "Stop",
+    "synthesizing": "Generating speech...",
+    "retryAudio": "Retry Audio",
+    "speedLabel": "Speed",
+    "errors": {
+      "permissionDenied": "Microphone access was denied. Please allow microphone permissions in your browser or continue typing below.",
+      "unsupportedBrowser": "Voice recording is not supported in this browser. Please type your response below.",
+      "emptyOrTooLarge": "Recorded audio is empty or exceeds the 5 MiB limit. Keep clips under 25 seconds or use text input.",
+      "unsupportedFormat": "Unsupported audio format returned by browser recorder. Continue using text input.",
+      "rateLimited": "Too many speech requests right now. Please wait a moment or type instead.",
+      "notConfigured": "Speech provider credentials are unavailable on the server. Continuing in text mode.",
+      "networkOrTimeout": "Speech service timed out or encountered a network error. Please retry or continue using text."
+    }
   }
 }

@@ -31,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "Content-Type",
             "Authorization",
             "X-Session-Token",
+            "X-Session-Id",
             "X-Request-ID",
             "Idempotency-Key",
         ],
@@ -53,7 +54,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             request_id=request_id,
             retryable=exc.status_code >= 500,
         )
-        return JSONResponse(status_code=exc.status_code, content=payload.model_dump())
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=payload.model_dump(),
+            headers=exc.headers,
+        )
 
     app.state.firestore_manager = FirestoreClientManager(resolved_settings)
     app.include_router(api_v1_router)
