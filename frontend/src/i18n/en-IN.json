@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "JANSETU AI",
+    "tagline": "From Voice to Entitlements",
+    "scaffoldTitle": "Foundation Shell Ready",
+    "scaffoldNote": "This baseline verifies frontend build, i18n locale switching, routing, and FastAPI health connectivity. Domain workflows will be added in subsequent prompts."
+  },
+  "health": {
+    "heading": "Backend Health Check",
+    "checking": "Checking backend connection...",
+    "connected": "Connected",
+    "unreachable": "Backend unreachable",
+    "retry": "Retry",
+    "service": "Service",
+    "environment": "Environment",
+    "defaultLocale": "Default Locale"
+  },
+  "locales": {
+    "label": "Language",
+    "mr-IN": "मराठी",
+    "hi-IN": "हिन्दी",
+    "en-IN": "English"
+  }
+}

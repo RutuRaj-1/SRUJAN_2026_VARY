@@ -1,0 +1,10 @@
+[project]
+name = "jansetu-backend"
+version = "0.1.0"
+description = "JANSETU AI FastAPI backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

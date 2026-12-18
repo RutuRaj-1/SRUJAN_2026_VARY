@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "project": "jansetu-ai",
+  "description": "Authoritative source manifest for controlled scheme ingestion (populated in Prompt 04+).",
+  "sources": []
+}

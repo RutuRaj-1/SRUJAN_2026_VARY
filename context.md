@@ -1,6 +1,6 @@
 # JANSETU AI — Master Implementation Context
 
-**Version:** 2.0 (revised product and engineering baseline)  
+**Version:** 2.1 (Firebase NoSQL architecture and 25-prompt build sequence)  
 **Date:** 18 December 2026  
 **Problem statement:** PS28 — AI-Based Multilingual Voice Assistant for Government Services  
 **Product:** JANSETU AI — Citizen-to-Entitlement Intelligence Platform  
@@ -182,20 +182,20 @@ FastAPI gateway + Pydantic + auth/session scopes
                +-- service dependency graph / plan generator
                +-- source-grounded answer renderer and response validation
          |
-PostgreSQL (Supabase) : reviewed catalogue, facts, rules, plans, sources, audit
+Firebase Cloud Firestore : reviewed catalogue, facts, rules, plans, sources, audit
          |
 Versioned JSON seed files / controlled ingestion / reviewer workflow
 ```
 
-Do not build microservices, an autonomous multi-agent swarm, LangGraph, a graph database, or a separate vector database unless proven necessary. A modular FastAPI monolith is adequate for 100 schemes. Graph relations can be stored in PostgreSQL and traversed in Python. Implement the same source-grounded logic for both voice and text. AI is not the policy engine and does not execute arbitrary browser or database actions.
+Do not build microservices, an autonomous multi-agent swarm, LangGraph, a graph database, or a separate vector database unless proven necessary. A modular FastAPI monolith is adequate for 100 schemes. Graph edges are Firestore documents and are traversed in Python. Implement the same source-grounded logic for both voice and text. AI is not the policy engine and does not execute arbitrary browser or database actions.
 
 | Layer | Recommended technology |
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind, i18next, React Router, TanStack Query or controlled fetch |
 | Audio | Browser MediaRecorder / getUserMedia with permission, short recording, Blob/FormData; HTML audio player |
 | Backend | Python, FastAPI, Pydantic, HTTPX (async), Uvicorn |
-| Persistent DB | Supabase PostgreSQL, migrations, indexes, row-level security, Supabase Auth optional for saved plans |
-| Retrieval | PostgreSQL filters + aliases/keywords/full-text; multilingual embeddings/pgvector optional after evaluation |
+| Persistent DB | Firebase Cloud Firestore (NoSQL), Firebase Admin SDK in FastAPI, Firestore indexes and deny-by-default client rules, Firebase Auth optional for saved plans |
+| Retrieval | Firestore indexed filters + normalized aliases and keywords ranked in Python; optional semantic retrieval only after evaluation |
 | Conversation | Sarvam 105B chat through v2 API, validated structured output; Gemini structured-output adapter alternative |
 | STT | Sarvam Saaras v4; set locale and transcription mode, confirm critical values |
 | TTS | Sarvam Bulbul v4 Flash; pin model and tested locale-compatible speaker |
@@ -203,7 +203,7 @@ Do not build microservices, an autonomous multi-agent swarm, LangGraph, a graph 
 | OCR | Local Tesseract/PaddleOCR for synthetic images and PDFs; confirmation and typed validation; do not assume robust accent/handwriting support |
 | Ingestion | Python requests/httpx, BeautifulSoup, PDF text extraction, manual review; Playwright only where permitted and necessary |
 | Testing | Pytest, Vitest, Playwright E2E, accessibility checks |
-| Deployment | Vercel for frontend, approved Python hosting (e.g. container-compatible host), Supabase; separate demo credentials |
+| Deployment | Vercel for frontend, approved Python hosting (e.g. container-compatible host), Firebase Cloud Firestore; separate demo credentials |
 | Observability | Request IDs, redacted error logs, provider health, latency, aggregate funnel events |
 
 ## 6. APIs and multilingual audio: exact implementation baseline
@@ -337,9 +337,9 @@ A real source record stores source_id, version, URL, issuing authority, document
 
 ## 8. Database design
 
-Use relational PostgreSQL; optionally pgvector for multilingual retrieval. Keep repository JSON as seed/source fixtures; database is runtime source of truth. Do not build a DB by copying arbitrary scraped HTML.
+Use Firebase Cloud Firestore (NoSQL), not Firebase Realtime Database. Keep validated repository JSON as seed/source fixtures; Firestore is the runtime source of truth. Access Firestore through a lazy-initialized Firebase Admin SDK repository in FastAPI. Design stable document IDs and explicit reference IDs; use compound indexes only for supported queries. For the 100-record catalogue, rank normalized aliases/tags/keywords in Python after filtering or loading the vetted catalogue into a bounded cache; do not assume Firestore provides native general-purpose full-text search. Do not build a DB by copying arbitrary scraped HTML.
 
-| Table | Key fields / relationship |
+| Firestore collection or subcollection | Document fields / references |
 |---|---|
 | domains | id, slug, name; five primary categories |
 | schemes | id, canonical_slug, primary_domain_id, beneficiary_type, active_version_id |
@@ -363,7 +363,7 @@ Use relational PostgreSQL; optionally pgvector for multilingual retrieval. Keep 
 | feedback / audit | privacy-safe error/feedback, source version, event/time, actor where needed |
 | aggregate_events | coarse scheme/domain, stage, locale, duration, result; no personal data |
 
-SQL constraints: FK referential integrity; unique canonical IDs/slug; published versions immutable; version validity checked; no pending rules used; unknown != false; owner/session scope for all user records; no cross-session leakage; write revisions and audit events atomically. RLS and server-side authorization are both required. Public catalogue permissions are read-only; editorial changes are role-gated.
+Firestore integrity: use deterministic document IDs; validate every reference with Pydantic and repository checks; enforce uniqueness using canonical document IDs/transactional uniqueness guards; published versions immutable; version validity checked; no pending rules used; unknown != false. Scope every session, plan and fact to its authenticated owner or opaque guest session. Use Firestore transactions/batched writes and expected revision for atomic changes and audit events. Route catalogue and citizen reads/writes through FastAPI. Deny direct client database access by default with Firestore Security Rules. The Admin SDK bypasses these rules, so FastAPI must explicitly enforce authorization on every operation. Restrict service account privileges and role-gate editorial changes.
 
 ## 9. Algorithms and intelligence modules
 
@@ -372,7 +372,7 @@ SQL constraints: FK referential integrity; unique canonical IDs/slug; published 
 - Extract typed query intent using a small validated schema; e.g. `intent`, `domain_candidates`, `keywords`, `known_facts`, `missing_context`, `requested_action`.
 - Filter by published current catalogue state, intended applicant type and known jurisdiction constraints. Do not filter out unknown user facts as failure.
 - Combine aliases/keywords and optional cross-lingual embeddings; rank by relevant need and scope. Retrieve top K = 5–10. Store evidence/source IDs and relevance explanations.
-- For 100 records, deterministic tags and full-text search can be very effective. Add semantic retrieval only if measured relevance improves. Do not treat a vector similarity score as eligibility.
+- For 100 records, deterministic tags, normalized aliases and Python keyword scoring can be very effective. Add semantic retrieval only if measured relevance improves. Do not treat a vector similarity score as eligibility.
 
 ### 9.2 Adaptive questionnaire
 
@@ -407,7 +407,7 @@ The orchestration engine only receives explicitly scoped session context, confir
 
 Allowlisted internal functions: `extract_intent`, `search_schemes`, `get_scheme_details`, `propose_next_question`, `evaluate_rules`, `check_documents`, `resolve_dependencies`, `get_application_steps`, `update_user_confirmed_task`, `explain_status`.
 
-LLM output is parsed and validated before execution. No arbitrary SQL, URL fetching, shell/browser actions, unofficial status checks or tool commands from prompts. Any mutation requires explicit citizen confirmation and server authorization. If an answer references no reviewed material evidence, decline to guess and show official assistance. Use deterministic templates for amounts, dates, eligibility labels and workflow instructions; ensure spoken and displayed content agree.
+LLM output is parsed and validated before execution. No arbitrary database queries, URL fetching, shell/browser actions, unofficial status checks or tool commands from prompts. Any mutation requires explicit citizen confirmation and server authorization. If an answer references no reviewed material evidence, decline to guess and show official assistance. Use deterministic templates for amounts, dates, eligibility labels and workflow instructions; ensure spoken and displayed content agree.
 
 ### Agent response contract (illustrative)
 
@@ -494,7 +494,7 @@ P0: working core journey. P1: optional enhancements that cannot block P0. P2: fu
 
 ### Revised SRS/PRD deltas
 
-Earlier baseline specified 10–15 schemes/services; this revision targets 100 distinct catalogue records while retaining 10–15 deeply supported first workflows. Earlier speech baseline proposed BHASHINI and Gemini; this revision prioritizes Sarvam STT/TTS and a configurable Sarvam/Gemini conversation adapter. Earlier documents remain useful for safety, RBAC, versioning, API/state-machine requirements, test discipline and deployment gates. This file adds five-domain target, eight screens, two-way voice with text output, adaptive MCQs, optional OCR at eligibility and the new-tab assistance loop.
+Earlier baseline specified 10–15 schemes/services; this revision targets 100 distinct catalogue records while retaining 10–15 deeply supported first workflows. Earlier speech baseline proposed BHASHINI and Gemini; this revision prioritizes Sarvam STT/TTS and a configurable Sarvam/Gemini conversation adapter. Earlier documents remain useful for safety, RBAC, versioning, API/state-machine requirements, test discipline and deployment gates. Version 2.1 explicitly replaces all Supabase/PostgreSQL architecture choices in those earlier documents with Firebase Cloud Firestore. The product scope is otherwise unchanged. This file adds five-domain target, eight screens, two-way voice with text output, adaptive MCQs, optional OCR at eligibility and the new-tab assistance loop.
 
 ## 12. Non-functional requirements and quality gates
 
@@ -510,7 +510,7 @@ All numerical targets are proposed, not measured results.
 | N06 | All material claims in audited responses cite reviewed applicable source version; uncertain if otherwise | manual claim audit |
 | N07 | Text alternative to all voice features, readable local scripts, keyboard and labelled controls, AA contrast target, 200% zoom, 360px viewport | cross-device/manual accessibility smoke test |
 | N08 | Graceful STT/TTS/LLM error, quota and network fallback; never lose last committed plan | fault-injection and reload |
-| N09 | HTTPS, server-only secrets, explicit allowed origins, scoped access/RLS, role-gated admin, abuse limits | IDOR, request validation, secret scan |
+| N09 | HTTPS, server-only secrets, explicit allowed origins, scoped access/Firestore Security Rules, role-gated admin, abuse limits | IDOR, request validation, secret scan |
 | N10 | Minimise personal data, avoid full IDs/credentials, use synthetic docs only; transient audio deleted by application after use, disclose vendor retention separately | logs, DB, upload storage and deletion test |
 | N11 | Review source version integrity and transactional/idempotent plan updates | mutation race, duplicate request, rollback |
 | N12 | No execution of prompt-injected instructions or untrusted URLs; only reviewed official destinations | adversarial prompts, allowlist, malformed JSON tests |
@@ -523,7 +523,7 @@ All numerical targets are proposed, not measured results.
 - Discovery must not require Aadhaar, PAN, bank account number, passwords, OTPs, health documents or identifiable raw files. Collect only facts necessary for the rule, with explicit purpose and consent.
 - Demo use synthetic user profiles/sample docs only. Optional OCR can process a cropped relevant field in memory; validate file type, magic bytes, size, page count, malware and temporary storage. Never treat OCR as document authentication.
 - Treat uploads as untrusted files and text as untrusted model context. No prompt injection can change system rules, official URLs or authorizations.
-- Use secure transport, encryption at rest, role-based controls, RLS, secret management, redacted logs and expiration. No personal data in semantic vector store or anonymous analytics.
+- Use secure transport, encryption at rest, role-based controls, Firestore Security Rules, explicit FastAPI authorization, secret management, redacted logs and expiration. No personal data in semantic vector store or anonymous analytics.
 - Separate guest short-lived sessions from saved accounts; clear session/cached personal facts on logout/delete. Disclose retention and backup deletion lag; vendor retention independent of local deletion.
 - No financial transaction or investment advice; finance/banking scheme informational eligibility and official channels only. Do not recommend loans, insurance or investment products as best for an individual based solely on eligibility.
 - For users in distress or requiring human assistance, direct to appropriate verified official/local service and do not infer their situation or force disclosure.
@@ -574,13 +574,15 @@ jansetu/
     document_services/
     fixtures/synthetic/
     locales/
-  supabase/migrations/
+  firebase.json
+  firestore.rules
+  firestore.indexes.json
   e2e/
   scripts/import_catalogue.py
   scripts/validate_catalogue.py
 ```
 
-Configuration only (names are proposed): `SARVAM_API_KEY`, `SARVAM_STT_MODEL=saaras:v4`, `SARVAM_TTS_MODEL=bulbul:v4-flash`, `SARVAM_CHAT_MODEL=sarvam-105b`, `GEMINI_API_KEY` optional, `LLM_PROVIDER=sarvam`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` server only, `DATABASE_URL` server only, `FRONTEND_ORIGINS`, `DEFAULT_LOCALE`, `VOICE_ENABLED`, `OCR_ENABLED`, `DEMO_MODE`, `LOG_LEVEL`. No actual keys in repository or context.md. Client receives only explicitly public config. Keep server privileges isolated.
+Configuration only (names are proposed): `SARVAM_API_KEY`, `SARVAM_STT_MODEL=saaras:v4`, `SARVAM_TTS_MODEL=bulbul:v4-flash`, `SARVAM_CHAT_MODEL=sarvam-105b`, `GEMINI_API_KEY` optional, `LLM_PROVIDER=sarvam`, `FIREBASE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS` server only (or deployed Application Default Credentials), `FIRESTORE_EMULATOR_HOST` optional for local tests, `FRONTEND_ORIGINS`, `DEFAULT_LOCALE`, `VOICE_ENABLED`, `OCR_ENABLED`, `DEMO_MODE`, `LOG_LEVEL`. No actual keys in repository or context.md. Client receives only explicitly public config. Keep server privileges isolated.
 
 ## 15. Feasibility, impact and measurement design
 
@@ -701,7 +703,7 @@ P0 is done only if:
 - Published catalogue contains only verified reviewed records. Target 100 / 20 per domain; report actual count and partially supported records honestly. Full 100 coverage requires all unique records passing review.
 - All priority acceptance tests pass, no unresolved critical security, privacy or hallucination issue, no unsupported status claims.
 - Source references, exact versions, rule explanations and measured test results available to judges.
-- README contains setup, migrations, seed command, provider credentials instructions, fallback and demo scenarios.
+- README contains setup, Firestore rules/indexes, seed command, provider credentials instructions, fallback and demo scenarios.
 
 Open decisions: team duration and staffing; exact 20 per sector list; which two workflows are reviewed; provider account limits and latency; selection of speech-compatible locales/voices; source acquisition permissions; production retention and privacy requirements; future official API authorization. These are not assumed solved.
 
@@ -734,4 +736,39 @@ Research and official sources (reviewed 18 December 2026, dates vary by original
 
 ## 21. Instructions for AI coding assistants
 
-Read this file before generating or changing code. Implement a functional vertical slice rather than static mocked cards. Preserve the three-locale workflow, seven stage IDs, canonical data model and verified-source boundary. Use typed adapters so provider changes do not rewrite domain logic. Do not hallucinate policy, source URLs, credentials, catalogue counts, eligible users, real-world status or benchmark results. Synthetic fixtures must be clearly marked and excluded from public reviewed catalogue. Begin with database migrations and validation, two deep real reviewed journeys, and end-to-end text; add speech once the core is reliable. Run actual tests and report results. Do not claim a government partnership or integration unless independently established.
+Read this file before generating or changing code. Implement a functional vertical slice rather than static mocked cards. Preserve the three-locale workflow, seven stage IDs, canonical data model and verified-source boundary. Use typed adapters so provider changes do not rewrite domain logic. Do not hallucinate policy, source URLs, credentials, catalogue counts, eligible users, real-world status or benchmark results. Synthetic fixtures must be clearly marked and excluded from public reviewed catalogue. Begin with project scaffolding, Firestore configuration and validation, then build two deep real reviewed journeys and end-to-end text. Add speech once the core is reliable. Run actual tests and report results. Do not claim a government partnership or integration unless independently established.
+
+
+## 22. Locked 25-prompt implementation sequence
+
+Deliver one concise, focused implementation prompt at a time. Each prompt must read this master context and the existing repository, preserve working code from prior prompts, implement only the named increment, and run the smallest relevant tests. No unrelated refactors, extra features, repeated architecture explanations or unrequested dependencies. Maintain a short BUILD_STATUS.md with completed prompt numbers, tests/results and remaining blockers. If credentials or reviewed data are unavailable, report that honestly and use clearly marked local test fixtures only; never claim real integration.
+
+| Prompt | Single implementation increment |
+|---|---|
+| 01 | Initialize monorepo structure, React/Vite/TypeScript/Tailwind/i18next shell, FastAPI health endpoint, frontend-backend smoke integration, environment examples, Firestore config/deny-by-default rules, README and build status. No domain features yet. |
+| 02 | Firebase Admin SDK lazy connection, local emulator configuration, repository interface, secure access boundary and connection test with verified config or explicit missing-credentials status. |
+| 03 | Pydantic and TypeScript models, Firestore collection/document design, reviewed version/source relationships, typed rule/doc/task schemas, indexes and validation fixtures. |
+| 04 | Controlled data ingestion pipeline, source manifest, JSON extraction/validation, draft normalization, deduplication, coverage levels and CLI import dry run. |
+| 05 | Reviewer publishing workflow, transactional Firestore import, immutable versions, stale/conflict checks and catalogue coverage counters. |
+| 06 | Curate up to 20 verified social-welfare schemes with senior-citizen focus; prepare at least one real priority workflow. |
+| 07 | Curate up to 20 verified energy/EV schemes; distinguish citizen vs business eligibility and valid application methods. |
+| 08 | Curate up to 20 verified finance/banking government programmes; maintain informational guidance only. |
+| 09 | Curate up to 20 verified education schemes; enrich a Maharashtra scholarship and prerequisite-certificate journey. |
+| 10 | Curate up to 20 verified women-empowerment schemes; verify unique catalogue totals and coverage, never pad or invent entries. |
+| 11 | Implement app locale selection and i18n, guest/saved session contracts, eight-screen route layout and persistent locale/stage. |
+| 12 | Implement configurable Sarvam STT/TTS backend adapters and frontend microphone/audio playback, tested text fallback and provider error states. |
+| 13 | Implement source-grounded structured intent extraction (Sarvam/Gemini adapter) and Firestore-backed multilingual candidate retrieval with relevance scoring. |
+| 14 | Build need intake and candidate discovery experience with shared conversation panel, source links and real catalogue results. |
+| 15 | Implement deterministic typed tri-state eligibility evaluator, evidence references, boundary and unknown/conflict tests. |
+| 16 | Build adaptive question selector and eligibility MCQ/voice interface, confirmed fact handling and reuse across candidates. |
+| 17 | Build eligible/uncertain/unmet shortlist, reason explanations and selected scheme persistence. |
+| 18 | Build detailed scheme information and official source/version view with benefits, requirements, application channels and unknown states. |
+| 19 | Implement conditional document checklist, official alternative groups, optional synthetic OCR/manual confirmation and document-gap detection. |
+| 20 | Implement prerequisite service graph traversal, cycle detection and document obstacle resolution screen. |
+| 21 | Implement personalised application task planner, new-tab official portal links, persisted progress, resume and contextual visual/step guidance. |
+| 22 | Integrate shared conversational orchestration, grounded step-specific Q&A and consistent voice/text outputs across the existing workflow. |
+| 23 | Implement pre-submission readiness review and submission/follow-up guidance with self-reported status provenance and correction loop. |
+| 24 | Complete security/privacy/authorization checks, accessibility, multilingual and two-journey end-to-end tests; fix defects without expanding scope. |
+| 25 | Final integration, deployment readiness, catalogue and real test coverage audit, demo walkthrough, concise README and release gate. |
+
+Prompt 01 begins only with structural setup. Use Firebase Cloud Firestore, not Supabase/PostgreSQL or Firebase Realtime Database. No live credentials or real personal information are required for scaffolding. Keep the entire ideation intact and use these increments to build it, not to re-ideate the product.

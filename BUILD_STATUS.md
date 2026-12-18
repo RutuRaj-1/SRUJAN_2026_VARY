@@ -1,0 +1,39 @@
+# JANSETU AI — Build Status
+
+Tracks the locked 25-prompt implementation sequence defined in `context.md` (Section 22).
+
+## Summary
+
+- **Current Phase:** Prompt 01 Complete (Ready for Prompt 02)
+- **Completed Prompts:** 1 / 25
+- **Active Blockers:** None
+
+## Prompt Tracker
+
+| Prompt | Increment | Status | Verification / Notes |
+|---|---|---|---|
+| 01 | Monorepo structure, React/Vite/TS/Tailwind/i18next shell, FastAPI `/api/v1/health`, smoke integration, env examples, Firestore deny-by-default rules, README & BUILD_STATUS | `COMPLETED` | Backend `pytest` (2/2 passed), frontend `tsc -b --noEmit`, `vitest run` (2/2 passed), `vite build` passed, live `/api/v1/health` CORS + Vite proxy connectivity verified (HTTP 200) |
+| 02 | Firebase Admin SDK lazy connection, emulator config, repository interface, access boundary & connection test | `PENDING` | — |
+| 03 | Pydantic & TypeScript models, Firestore collection/document design, typed rule/doc/task schemas, indexes & validation fixtures | `PENDING` | — |
+| 04 | Controlled data ingestion pipeline, source manifest, JSON extraction/validation, dedup, coverage levels & CLI import dry run | `PENDING` | — |
+| 05 | Reviewer publishing workflow, transactional Firestore import, immutable versions, stale/conflict checks & coverage counters | `PENDING` | — |
+| 06 | Curate up to 20 verified social-welfare schemes (senior-citizen focus) & priority workflow | `PENDING` | — |
+| 07 | Curate up to 20 verified energy/EV schemes (citizen vs business distinction) | `PENDING` | — |
+| 08 | Curate up to 20 verified finance/banking government programmes (informational only) | `PENDING` | — |
+| 09 | Curate up to 20 verified education schemes & Maharashtra scholarship + prerequisite journey | `PENDING` | — |
+| 10 | Curate up to 20 verified women-empowerment schemes & verify unique catalogue totals | `PENDING` | — |
+| 11 | App locale selection, i18n, guest/saved session contracts, 8-screen route layout & state persistence | `PENDING` | — |
+| 12 | Configurable Sarvam STT/TTS backend adapters, mic/audio playback, text fallback & error states | `PENDING` | — |
+| 13 | Source-grounded intent extraction (Sarvam/Gemini) & Firestore-backed multilingual retrieval | `PENDING` | — |
+| 14 | Need intake & candidate discovery experience with shared conversation panel & real catalogue results | `PENDING` | — |
+| 15 | Deterministic typed tri-state eligibility evaluator, evidence refs, boundary & conflict tests | `PENDING` | — |
+| 16 | Adaptive question selector & eligibility MCQ/voice interface with confirmed fact reuse | `PENDING` | — |
+| 17 | Eligible/uncertain/unmet shortlist, reason explanations & selected scheme persistence | `PENDING` | — |
+| 18 | Detailed scheme information & official source/version view | `PENDING` | — |
+| 19 | Conditional document checklist, official alternatives, optional synthetic OCR & gap detection | `PENDING` | — |
+| 20 | Prerequisite service graph traversal, cycle detection & document obstacle resolution screen | `PENDING` | — |
+| 21 | Personalized application task planner, new-tab official links, persisted progress & resume | `PENDING` | — |
+| 22 | Shared conversational orchestration, grounded step-specific Q&A & consistent voice/text outputs | `PENDING` | — |
+| 23 | Pre-submission readiness review & submission/follow-up guidance with self-reported provenance | `PENDING` | — |
+| 24 | Security/privacy/auth checks, accessibility, multilingual & two-journey E2E tests | `PENDING` | — |
+| 25 | Final integration, deployment readiness, catalogue/test coverage audit & release gate | `PENDING` | — |
