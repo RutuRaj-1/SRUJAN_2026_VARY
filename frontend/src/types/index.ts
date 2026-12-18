@@ -1,4 +1,5 @@
 export * from "./catalogue";
+export * from "./conversation";
 export * from "./dependencyGraph";
 export * from "./discovery";
 export * from "./documentChecks";

@@ -138,6 +138,25 @@ def test_discovery_endpoint_against_firestore_emulator_respects_review_gate() ->
         payload = found_res.json()
         assert payload["catalogue_empty"] is False
         assert any(c["scheme_id"] == "emu_solar_test" for c in payload["candidates"])
+
+        # Prompt 22 live orchestrator verification across Sarvam + Gemini over grounded Firestore state
+        conv_res = client.post(
+            "/api/v1/conversation/message",
+            headers=headers,
+            json={
+                "message": "मला रूफटॉप सोलर सबसिडी योजनेबद्दल माहिती सांगा",
+                "stage": "need_intake",
+                "locale": "mr-IN",
+            },
+        )
+        assert conv_res.status_code == 200
+        conv_body = conv_res.json()
+        assert conv_body["grounded"] is True
+        assert conv_body["provider_used"] in ("sarvam", "gemini")
+        if conv_body["provider_used"] == "sarvam":
+            assert conv_body["fallback_used"] is False
+        assert conv_body["reply_text"].strip()
+        assert len(conv_body["source_references"]) >= 1
     finally:
         for col, did, _ in created_docs:
             repo.delete(col, did, sys_ctx)

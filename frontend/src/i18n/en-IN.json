@@ -651,5 +651,29 @@
     "backToSchemes": "← Back to Scheme Details",
     "proceedReviewBtn": "Proceed to Readiness Review (/review) →",
     "reviewLockedHint": "Complete all mandatory preparation tasks and resolve document prerequisites to unlock Stage 6 Readiness Review."
+  },
+  "copilot": {
+    "toggleOpen": "Open Stage Copilot (Text / Voice)",
+    "toggleClose": "Hide Stage Copilot",
+    "badge": "GROUNDED STAGE COPILOT",
+    "title": "Ask JANSETU Copilot Across Any Stage",
+    "subtitle": "Grounded strictly in reviewed schemes, official sources, and your confirmed session state. Text-to-Text, Text-to-Voice, Voice-to-Text, and Voice-to-Voice ready.",
+    "composerPlaceholder": "Ask about schemes, eligibility, missing documents, or current step...",
+    "modeIndicator": "Stage: {{stage}} · Grounded",
+    "greeting": "Ask me in Marathi, Hindi, or English about this stage. Proposed updates always wait for your confirmation.",
+    "proposedActionsHeading": "Proposed Actions (Requires Your Explicit Confirmation)",
+    "confirmActionBtn": "Confirm & Apply",
+    "actionConfirmedNote": "Action confirmed and applied:",
+    "clarificationsHeading": "Helpful Clarifications",
+    "navSuggestionHeading": "Recommended Stage Navigation",
+    "goStageBtn": "Open {{label}} →",
+    "quickPromptsLabel": "Stage Quick Questions",
+    "quickPrompts": {
+      "need_intake": "Which Maharashtra scholarship or pension schemes match me?",
+      "eligibility": "Why is a rule marked UNKNOWN or FAIL for me?",
+      "scheme_detail": "Compare documents and timelines for my shortlisted schemes.",
+      "application_guide": "Explain my active step and what portal I should open.",
+      "document_resolution": "How do I obtain my missing prerequisite certificates?"
+    }
   }
 }

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "../../i18n";
 import { getStageByPath, JOURNEY_STAGES } from "../../state/routes";
 import { useSession } from "../../state/SessionContext";
+import { StageAssistantPanel } from "../ConversationPanel/StageAssistantPanel";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { DisclaimerBanner } from "../ui/DisclaimerBanner";
@@ -340,6 +341,8 @@ export function AppLayout({ children }: AppLayoutProps) {
           ) : null}
 
           {children}
+
+          <StageAssistantPanel stage={activeRoute.stage} />
         </main>
 
         {/* Global Footer */}

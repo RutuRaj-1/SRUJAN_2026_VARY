@@ -2,7 +2,7 @@
 
 import json
 import re
-from typing import Any
+from typing import Any, Callable
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -407,6 +407,55 @@ class LLMReasoningService:
         )
         return deterministic, True
 
+    async def complete_grounded_json(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        validator: Callable[[dict[str, Any]], bool] | None = None,
+    ) -> tuple[dict[str, Any] | None, str, str | None, bool]:
+        """Execute strict JSON-mode completion across Sarvam/Gemini order without throwing on failure."""
+        provider_order = (
+            ("gemini", "sarvam")
+            if self._settings.llm_provider.strip().lower() == "gemini"
+            else ("sarvam", "gemini")
+        )
+        primary_attempted_failed = False
+
+        for idx, provider in enumerate(provider_order):
+            if provider == "sarvam" and not self._settings.sarvam_configured:
+                if idx == 0:
+                    primary_attempted_failed = True
+                continue
+            if provider == "gemini" and not self._settings.gemini_configured:
+                if idx == 0:
+                    primary_attempted_failed = True
+                continue
+
+            try:
+                raw_text, model_used = (
+                    await self._call_sarvam_prompts(
+                        system_prompt=system_prompt, user_prompt=user_prompt
+                    )
+                    if provider == "sarvam"
+                    else await self._call_gemini_prompts(
+                        system_prompt=system_prompt, user_prompt=user_prompt
+                    )
+                )
+                cleaned = _FENCE_RE.sub("", raw_text.strip()).strip()
+                parsed = json.loads(cleaned)
+                if not isinstance(parsed, dict):
+                    raise ValueError("LLM JSON completion did not return a JSON object.")
+                if validator is not None and not validator(parsed):
+                    raise ValueError("LLM completion failed grounding or schema validation.")
+                return parsed, provider, model_used, (primary_attempted_failed or idx > 0)
+            except Exception:
+                if idx == 0:
+                    primary_attempted_failed = True
+                continue
+
+        return None, "grounded_fallback", None, True
+
     async def _post_json(
         self,
         url: str,
@@ -435,6 +484,14 @@ class LLMReasoningService:
         raise RuntimeError("Unreachable HTTP retry loop")
 
     async def _call_sarvam(self, *, query: str, locale: SupportedLocale) -> tuple[str, str]:
+        return await self._call_sarvam_prompts(
+            system_prompt=_build_system_prompt(),
+            user_prompt=f"Locale={locale}\nCitizen Query={query}",
+        )
+
+    async def _call_sarvam_prompts(
+        self, *, system_prompt: str, user_prompt: str
+    ) -> tuple[str, str]:
         assert self._settings.sarvam_api_key is not None
         api_key = self._settings.sarvam_api_key.get_secret_value().strip()
         model = self._settings.sarvam_chat_model
@@ -448,8 +505,8 @@ class LLMReasoningService:
             payload={
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": _build_system_prompt()},
-                    {"role": "user", "content": f"Locale={locale}\nCitizen Query={query}"},
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
                 ],
                 "temperature": 0.0,
                 "response_format": {"type": "json_object"},
@@ -465,6 +522,14 @@ class LLMReasoningService:
         return content, model
 
     async def _call_gemini(self, *, query: str, locale: SupportedLocale) -> tuple[str, str]:
+        return await self._call_gemini_prompts(
+            system_prompt=_build_system_prompt(),
+            user_prompt=f"Locale={locale}\nCitizen Query={query}",
+        )
+
+    async def _call_gemini_prompts(
+        self, *, system_prompt: str, user_prompt: str
+    ) -> tuple[str, str]:
         assert self._settings.gemini_api_key is not None
         api_key = self._settings.gemini_api_key.get_secret_value().strip()
         model = self._settings.gemini_chat_model
@@ -477,10 +542,8 @@ class LLMReasoningService:
                 "Content-Type": "application/json",
             },
             payload={
-                "systemInstruction": {"parts": [{"text": _build_system_prompt()}]},
-                "contents": [
-                    {"parts": [{"text": f"Locale={locale}\nCitizen Query={query}"}]}
-                ],
+                "systemInstruction": {"parts": [{"text": system_prompt}]},
+                "contents": [{"parts": [{"text": user_prompt}]}],
                 "generationConfig": {
                     "temperature": 0.0,
                     "responseMimeType": "application/json",
