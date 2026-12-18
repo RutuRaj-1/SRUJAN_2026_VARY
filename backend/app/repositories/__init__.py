@@ -23,6 +23,7 @@ from app.repositories.firebase_client import (
     FirestoreHealthStatus,
 )
 from app.repositories.firestore import FirestoreRepository
+from app.repositories.validated_store import ValidatedFirestoreStore
 
 __all__ = [
     "BatchOperation",
@@ -42,4 +43,5 @@ __all__ = [
     "QueryOptions",
     "RepositoryAccessError",
     "RepositoryValidationError",
+    "ValidatedFirestoreStore",
 ]

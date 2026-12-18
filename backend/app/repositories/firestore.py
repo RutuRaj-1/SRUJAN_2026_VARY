@@ -50,6 +50,12 @@ class FirestoreRepository(DocumentRepository):
             return data["session_id"]
         return None
 
+    @staticmethod
+    def _extract_record_owner_id(data: dict[str, Any] | None) -> str | None:
+        if data and isinstance(data.get("owner_id"), str):
+            return data["owner_id"]
+        return None
+
     def _enforce_citizen_record_scope(
         self,
         collection: str,
@@ -64,11 +70,13 @@ class FirestoreRepository(DocumentRepository):
         if record_session_id is None and collection != "sessions":
             # Citizen writes must carry matching session_id; reads on records missing session_id are denied.
             record_session_id = "__missing_session_scope__"
+        record_owner_id = self._extract_record_owner_id(data)
         authorize_collection_access(
             context=context,
             collection=collection,
             operation="read" if operation == "read" else "write",
             record_session_id=record_session_id,
+            record_owner_id=record_owner_id,
         )
 
     def create(
@@ -253,6 +261,13 @@ class FirestoreRepository(DocumentRepository):
             if collection == "sessions" and context.actor_role == "citizen":
                 if snap.id != context.session_id:
                     continue
+            if (
+                collection in CITIZEN_SCOPED_COLLECTIONS
+                and context.actor_role == "citizen"
+                and isinstance(data.get("owner_id"), str)
+                and data["owner_id"] != context.owner_id
+            ):
+                continue
             results.append({"id": snap.id, **data})
         return results
 

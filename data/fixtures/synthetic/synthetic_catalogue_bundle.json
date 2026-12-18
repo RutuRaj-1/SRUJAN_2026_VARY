@@ -1,0 +1,446 @@
+{
+  "_synthetic_notice": "SYNTHETIC TEST FIXTURE ONLY — Fictional data for schema and validation testing. Must never enter the published catalogue.",
+  "is_synthetic": true,
+  "bundle": {
+    "domains": [
+      {
+        "id": "social_welfare",
+        "slug": "social_welfare",
+        "name": {
+          "mr-IN": "सामाजिक कल्याण आणि ज्येष्ठ नागरिक",
+          "hi-IN": "सामाजिक कल्याण और वरिष्ठ नागरिक",
+          "en-IN": "Social Welfare and Senior Citizens"
+        },
+        "display_order": 1
+      },
+      {
+        "id": "energy_ev",
+        "slug": "energy_ev",
+        "name": {
+          "mr-IN": "ऊर्जा आणि इलेक्ट्रिक वाहने",
+          "hi-IN": "ऊर्जा और इलेक्ट्रिक वाहन",
+          "en-IN": "Energy and Electric Mobility"
+        },
+        "display_order": 2
+      },
+      {
+        "id": "finance_banking",
+        "slug": "finance_banking",
+        "name": {
+          "mr-IN": "वित्त आणि बँकिंग योजना",
+          "hi-IN": "वित्त और बैंकिंग योजनाएं",
+          "en-IN": "Finance and Banking Programmes"
+        },
+        "display_order": 3
+      },
+      {
+        "id": "education",
+        "slug": "education",
+        "name": {
+          "mr-IN": "शिक्षण आणि शिष्यवृत्ती",
+          "hi-IN": "शिक्षा और छात्रवृत्ति",
+          "en-IN": "Student Education and Scholarships"
+        },
+        "display_order": 4
+      },
+      {
+        "id": "women_empowerment",
+        "slug": "women_empowerment",
+        "name": {
+          "mr-IN": "महिला सक्षमीकरण",
+          "hi-IN": "महिला सशक्तिकरण",
+          "en-IN": "Women Empowerment"
+        },
+        "display_order": 5
+      }
+    ],
+    "source_versions": [
+      {
+        "id": "syn_src_edu__v1",
+        "source_id": "syn_src_edu",
+        "version": 1,
+        "url": "https://example.invalid/synthetic-education-notice",
+        "publisher": "Synthetic Test Authority (Not Official)",
+        "document_title": "Synthetic Education Fee Support Fixture",
+        "evidence_locator": "Section 1 (Synthetic)",
+        "checksum": "sha256_synthetic_0001",
+        "retrieved_at": "2026-12-18T00:00:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": true
+      }
+    ],
+    "schemes": [
+      {
+        "id": "syn_edu_fee_001",
+        "canonical_slug": "syn-edu-fee-001",
+        "primary_domain_id": "education",
+        "secondary_tags": ["synthetic", "scholarship"],
+        "beneficiary_type": "student",
+        "active_version_id": "syn_edu_fee_001__v1",
+        "is_synthetic": true
+      }
+    ],
+    "scheme_versions": [
+      {
+        "id": "syn_edu_fee_001__v1",
+        "scheme_id": "syn_edu_fee_001",
+        "revision": 1,
+        "official_name": "Synthetic Education Fee Support Fixture (Not a Real Scheme)",
+        "aliases": {
+          "en-IN": ["synthetic college fee help"],
+          "hi-IN": ["नकली कॉलेज शुल्क सहायता"],
+          "mr-IN": ["कृत्रिम कॉलेज फी मदत"]
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": ["MH"],
+          "district_codes": []
+        },
+        "beneficiary_type": "student",
+        "coverage_status": "DRAFT",
+        "coverage_level": "incomplete",
+        "application_channel": "official_portal",
+        "official_url": "https://example.invalid/synthetic-portal",
+        "benefit": {
+          "benefit_type": "fee_reimbursement",
+          "amount_inr": 25000,
+          "amount_description": {
+            "mr-IN": "प्रतीकात्मक ₹25,000 (कृत्रिम उदाहरण)",
+            "hi-IN": "प्रतीकात्मक ₹25,000 (नकली उदाहरण)",
+            "en-IN": "Illustrative INR 25,000 (synthetic fixture)"
+          },
+          "recurring": false
+        },
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "application_deadline": null,
+        "processing_time_text": {
+          "mr-IN": "कृत्रिम नमुना — लागू नाही",
+          "hi-IN": "नकली नमूना — लागू नहीं",
+          "en-IN": "Synthetic fixture — not applicable"
+        },
+        "issuing_authority": "Synthetic Directorate (Test Only)",
+        "source_version_ids": ["syn_src_edu__v1"],
+        "published_at": null,
+        "is_immutable": false,
+        "is_synthetic": true
+      }
+    ],
+    "scheme_localizations": [
+      {
+        "id": "syn_edu_fee_001__v1__mr_IN",
+        "scheme_version_id": "syn_edu_fee_001__v1",
+        "locale": "mr-IN",
+        "title": "कृत्रिम शिक्षण शुल्क सहाय्य नमुना",
+        "summary": "फक्त चाचणीसाठी असलेला कृत्रिम नमुना.",
+        "eligibility_overview": "उत्पन्न आणि रहिवास अटी तपासण्यासाठी कृत्रिम नियम.",
+        "important_notes": ["हा अधिकृत शासकीय लाभ नाही."],
+        "source_version_ids": ["syn_src_edu__v1"],
+        "reviewed_at": null,
+        "is_synthetic": true
+      },
+      {
+        "id": "syn_edu_fee_001__v1__hi_IN",
+        "scheme_version_id": "syn_edu_fee_001__v1",
+        "locale": "hi-IN",
+        "title": "कृत्रिम शिक्षा शुल्क सहायता नमूना",
+        "summary": "केवल परीक्षण के लिए नकली नमूना।",
+        "eligibility_overview": "आय और निवास नियमों की जांच के लिए नकली नियम।",
+        "important_notes": ["यह वास्तविक सरकारी योजना नहीं है।"],
+        "source_version_ids": ["syn_src_edu__v1"],
+        "reviewed_at": null,
+        "is_synthetic": true
+      },
+      {
+        "id": "syn_edu_fee_001__v1__en_IN",
+        "scheme_version_id": "syn_edu_fee_001__v1",
+        "locale": "en-IN",
+        "title": "Synthetic Education Fee Support Sample",
+        "summary": "Synthetic test fixture only; not a real government scheme.",
+        "eligibility_overview": "Sample AST rules for income and residence verification.",
+        "important_notes": ["Not a real government benefit."],
+        "source_version_ids": ["syn_src_edu__v1"],
+        "reviewed_at": null,
+        "is_synthetic": true
+      }
+    ],
+    "fields": [
+      {
+        "id": "state_of_residence",
+        "fact_key": "state_of_residence",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुमचे सध्याचे राज्य कोणते आहे?",
+          "hi-IN": "आपका वर्तमान निवास राज्य कौन सा है?",
+          "en-IN": "What is your current state of residence?"
+        },
+        "help_text": {
+          "en-IN": "Residence state may differ from birthplace."
+        },
+        "options": [
+          {
+            "value": "MH",
+            "labels": {
+              "mr-IN": "महाराष्ट्र",
+              "hi-IN": "महाराष्ट्र",
+              "en-IN": "Maharashtra"
+            }
+          },
+          {
+            "value": "OTHER",
+            "labels": {
+              "mr-IN": "इतर राज्य",
+              "hi-IN": "अन्य राज्य",
+              "en-IN": "Other state"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": ["syn_src_edu__v1"],
+        "is_synthetic": true
+      },
+      {
+        "id": "family_income_inr",
+        "fact_key": "family_income_inr",
+        "value_type": "integer",
+        "units": "INR",
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "वार्षिक कौटुंबिक उत्पन्न किती आहे?",
+          "hi-IN": "वार्षिक पारिवारिक आय कितनी है?",
+          "en-IN": "What is your annual family income in INR?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": 0,
+        "max_value": 100000000,
+        "source_version_ids": ["syn_src_edu__v1"],
+        "is_synthetic": true
+      },
+      {
+        "id": "has_other_fee_waiver",
+        "fact_key": "has_other_fee_waiver",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुम्हाला इतर कोणतीही शुल्क सवलत मिळत आहे का?",
+          "hi-IN": "क्या आपको कोई अन्य शुल्क छूट मिल रही है?",
+          "en-IN": "Are you receiving another fee waiver?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": ["syn_src_edu__v1"],
+        "is_synthetic": true
+      }
+    ],
+    "eligibility_rules": [
+      {
+        "id": "syn_rule_edu_001",
+        "scheme_version_id": "syn_edu_fee_001__v1",
+        "coverage_level": "incomplete",
+        "source_version_id": "syn_src_edu__v1",
+        "reason_code": "SYNTHETIC_EDU_ELIGIBILITY",
+        "is_synthetic": true,
+        "expression": {
+          "node_type": "logical",
+          "op": "AND",
+          "children": [
+            {
+              "node_type": "comparison",
+              "rule_id": "syn_r_state",
+              "field_key": "state_of_residence",
+              "op": "EQ",
+              "value": "MH",
+              "source_version_id": "syn_src_edu__v1",
+              "reason_code": "STATE_MH"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "syn_r_income",
+              "field_key": "family_income_inr",
+              "op": "LTE",
+              "value": 800000,
+              "units": "INR",
+              "source_version_id": "syn_src_edu__v1",
+              "reason_code": "INCOME_CAP"
+            },
+            {
+              "node_type": "logical",
+              "op": "NOT",
+              "children": [
+                {
+                  "node_type": "comparison",
+                  "rule_id": "syn_r_no_waiver",
+                  "field_key": "has_other_fee_waiver",
+                  "op": "EQ",
+                  "value": true,
+                  "source_version_id": "syn_src_edu__v1",
+                  "reason_code": "NO_DOUBLE_WAIVER"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "document_types": [
+      {
+        "id": "syn_doc_income_cert",
+        "code": "syn_income_cert",
+        "labels": {
+          "mr-IN": "उत्पन्न दाखला (कृत्रिम)",
+          "hi-IN": "आय प्रमाण पत्र (नकली)",
+          "en-IN": "Income Certificate (Synthetic)"
+        },
+        "issuer": "Synthetic Revenue Office",
+        "validity_days": 365,
+        "metadata_fields": ["annual_income_inr", "issue_date"],
+        "source_version_ids": ["syn_src_edu__v1"],
+        "is_synthetic": true
+      },
+      {
+        "id": "syn_doc_ration_card",
+        "code": "syn_ration_card",
+        "labels": {
+          "mr-IN": "रेशन कार्ड (कृत्रिम पर्याय)",
+          "hi-IN": "राशन कार्ड (नकली विकल्प)",
+          "en-IN": "Ration Card (Synthetic Alternative)"
+        },
+        "issuer": "Synthetic Civil Supplies",
+        "validity_days": null,
+        "metadata_fields": ["holder_name"],
+        "source_version_ids": ["syn_src_edu__v1"],
+        "is_synthetic": true
+      }
+    ],
+    "document_groups": [
+      {
+        "id": "syn_grp_income_proof",
+        "scheme_version_id": "syn_edu_fee_001__v1",
+        "title": {
+          "mr-IN": "उत्पन्नाचा पुरावा (कृत्रिम)",
+          "hi-IN": "आय का प्रमाण (नकली)",
+          "en-IN": "Proof of Family Income (Synthetic)"
+        },
+        "min_required": 1,
+        "condition_expression": {
+          "node_type": "comparison",
+          "rule_id": "syn_grp_cond_1",
+          "field_key": "family_income_inr",
+          "op": "LTE",
+          "value": 800000,
+          "units": "INR",
+          "source_version_id": "syn_src_edu__v1",
+          "reason_code": "INCOME_DOC_REQUIRED"
+        },
+        "source_version_id": "syn_src_edu__v1",
+        "is_mandatory": true,
+        "is_synthetic": true
+      }
+    ],
+    "document_group_members": [
+      {
+        "id": "syn_grp_income_proof__syn_doc_income_cert",
+        "group_id": "syn_grp_income_proof",
+        "document_type_id": "syn_doc_income_cert",
+        "is_preferred": true,
+        "notes": {
+          "en-IN": "Preferred synthetic option."
+        },
+        "is_synthetic": true
+      },
+      {
+        "id": "syn_grp_income_proof__syn_doc_ration_card",
+        "group_id": "syn_grp_income_proof",
+        "document_type_id": "syn_doc_ration_card",
+        "is_preferred": false,
+        "notes": {
+          "en-IN": "Synthetic alternative option."
+        },
+        "is_synthetic": true
+      }
+    ],
+    "prerequisite_services": [
+      {
+        "id": "syn_prereq_income_cert",
+        "title": {
+          "mr-IN": "कृत्रिम उत्पन्न दाखला सेवा",
+          "hi-IN": "नकली आय प्रमाण पत्र सेवा",
+          "en-IN": "Synthetic Income Certificate Issuance Service"
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": ["MH"],
+          "district_codes": []
+        },
+        "issuer": "Synthetic Citizen Service Portal",
+        "official_url": "https://example.invalid/synthetic-income-service",
+        "offline_channel": {
+          "mr-IN": "कृत्रिम सेवा केंद्र",
+          "hi-IN": "नकली सेवा केंद्र",
+          "en-IN": "Synthetic Citizen Centre"
+        },
+        "known_fee_inr": 0,
+        "known_timeline_text": {
+          "en-IN": "Synthetic unknown timeline"
+        },
+        "active_version": 1,
+        "source_version_ids": ["syn_src_edu__v1"],
+        "is_synthetic": true
+      }
+    ],
+    "dependency_edges": [
+      {
+        "id": "syn_edge_doc_to_service",
+        "from_node_type": "document_type",
+        "from_node_id": "syn_doc_income_cert",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "syn_prereq_income_cert",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "syn_src_edu__v1",
+        "is_synthetic": true
+      }
+    ],
+    "application_steps": [
+      {
+        "id": "syn_step_1",
+        "parent_type": "scheme_version",
+        "parent_id": "syn_edu_fee_001__v1",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "कागदपत्रे तपासा (कृत्रिम)",
+          "hi-IN": "दस्तावेज़ जांचें (नकली)",
+          "en-IN": "Verify Document Readiness (Synthetic)"
+        },
+        "description": {
+          "mr-IN": "कृत्रिम नमुना पायरी.",
+          "hi-IN": "नकली नमूना चरण।",
+          "en-IN": "Synthetic sample step description."
+        },
+        "completion_criteria": {
+          "mr-IN": "वापरकर्त्याने पुष्टी केली.",
+          "hi-IN": "उपयोगकर्ता द्वारा पुष्टि की गई।",
+          "en-IN": "Confirmed by citizen."
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "document_check",
+        "official_deep_link": "https://example.invalid/synthetic-portal/apply",
+        "illustration_ref": null,
+        "source_version_id": "syn_src_edu__v1",
+        "is_synthetic": true
+      }
+    ]
+  }
+}

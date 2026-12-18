@@ -1,4 +1,118 @@
 {
-  "indexes": [],
+  "indexes": [
+    {
+      "collectionGroup": "schemes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "primary_domain_id", "order": "ASCENDING" },
+        { "fieldPath": "beneficiary_type", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "scheme_versions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scheme_id", "order": "ASCENDING" },
+        { "fieldPath": "revision", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "scheme_versions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "coverage_status", "order": "ASCENDING" },
+        { "fieldPath": "jurisdiction.level", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "eligibility_rules",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scheme_version_id", "order": "ASCENDING" },
+        { "fieldPath": "coverage_level", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "document_groups",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scheme_version_id", "order": "ASCENDING" },
+        { "fieldPath": "is_mandatory", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "dependency_edges",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "from_node_type", "order": "ASCENDING" },
+        { "fieldPath": "from_node_id", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "application_steps",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "parent_type", "order": "ASCENDING" },
+        { "fieldPath": "parent_id", "order": "ASCENDING" },
+        { "fieldPath": "step_number", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "facts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "confirmed", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "evaluations",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "evaluated_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "plans",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "updated_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "plans",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "owner_id", "order": "ASCENDING" },
+        { "fieldPath": "updated_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "plan_tasks",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "plan_id", "order": "ASCENDING" },
+        { "fieldPath": "order", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "plan_tasks",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "status_events",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "plan_id", "order": "ASCENDING" },
+        { "fieldPath": "recorded_at", "order": "DESCENDING" }
+      ]
+    }
+  ],
   "fieldOverrides": []
 }

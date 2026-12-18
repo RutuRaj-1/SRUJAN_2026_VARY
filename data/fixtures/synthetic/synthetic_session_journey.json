@@ -1,0 +1,146 @@
+{
+  "_synthetic_notice": "SYNTHETIC TEST FIXTURE ONLY — Fictional citizen session and progress records.",
+  "is_synthetic": true,
+  "session": {
+    "id": "syn_sess_001",
+    "owner_id": "syn_user_001",
+    "guest_token_hash": null,
+    "locale": "mr-IN",
+    "voice_output_enabled": true,
+    "consent_accepted": true,
+    "active_stage": "document_resolution",
+    "selected_scheme_id": "syn_edu_fee_001",
+    "selected_scheme_version_id": "syn_edu_fee_001__v1",
+    "active_plan_id": "syn_plan_001",
+    "created_at": "2026-12-18T07:00:00Z",
+    "updated_at": "2026-12-18T07:05:00Z",
+    "expires_at": "2026-12-19T07:00:00Z"
+  },
+  "facts": [
+    {
+      "id": "syn_sess_001__state_of_residence",
+      "session_id": "syn_sess_001",
+      "owner_id": "syn_user_001",
+      "fact_key": "state_of_residence",
+      "value": "MH",
+      "value_type": "enum",
+      "units": null,
+      "provenance": "user_mcq",
+      "confirmed": true,
+      "confirmed_at": "2026-12-18T07:01:00Z",
+      "updated_at": "2026-12-18T07:01:00Z"
+    },
+    {
+      "id": "syn_sess_001__family_income_inr",
+      "session_id": "syn_sess_001",
+      "owner_id": "syn_user_001",
+      "fact_key": "family_income_inr",
+      "value": 240000,
+      "value_type": "integer",
+      "units": "INR",
+      "provenance": "user_voice_confirmed",
+      "confirmed": true,
+      "confirmed_at": "2026-12-18T07:02:00Z",
+      "updated_at": "2026-12-18T07:02:00Z"
+    }
+  ],
+  "document_checks": [
+    {
+      "id": "syn_sess_001__syn_doc_income_cert",
+      "session_id": "syn_sess_001",
+      "owner_id": "syn_user_001",
+      "document_type_id": "syn_doc_income_cert",
+      "status": "NOT_PROVIDED",
+      "reported_available": false,
+      "extracted_fields": {},
+      "confirmed_fields": {},
+      "ocr_confidence": null,
+      "expiry_date": null,
+      "mismatch_notes": [],
+      "is_synthetic_sample": true,
+      "updated_at": "2026-12-18T07:03:00Z"
+    }
+  ],
+  "evaluation": {
+    "id": "syn_eval_001",
+    "session_id": "syn_sess_001",
+    "owner_id": "syn_user_001",
+    "scheme_id": "syn_edu_fee_001",
+    "scheme_version_id": "syn_edu_fee_001__v1",
+    "overall_result": "UNKNOWN",
+    "coverage_level": "incomplete",
+    "rule_details": [
+      {
+        "rule_id": "syn_r_state",
+        "result": "PASS",
+        "reason_code": "STATE_MH",
+        "source_version_id": "syn_src_edu__v1",
+        "satisfied_fields": ["state_of_residence"],
+        "unmet_fields": [],
+        "unknown_fields": []
+      },
+      {
+        "rule_id": "syn_r_no_waiver",
+        "result": "UNKNOWN",
+        "reason_code": "NO_DOUBLE_WAIVER",
+        "source_version_id": "syn_src_edu__v1",
+        "satisfied_fields": [],
+        "unmet_fields": [],
+        "unknown_fields": ["has_other_fee_waiver"]
+      }
+    ],
+    "fact_ids_used": ["syn_sess_001__state_of_residence", "syn_sess_001__family_income_inr"],
+    "evaluated_at": "2026-12-18T07:03:30Z"
+  },
+  "plan": {
+    "id": "syn_plan_001",
+    "session_id": "syn_sess_001",
+    "owner_id": "syn_user_001",
+    "scheme_id": "syn_edu_fee_001",
+    "scheme_version_id": "syn_edu_fee_001__v1",
+    "evaluation_id": "syn_eval_001",
+    "revision": 1,
+    "stage": "document_resolution",
+    "status": "BLOCKED",
+    "blocked_by_task_ids": ["syn_task_1"],
+    "current_task_id": "syn_task_1",
+    "readiness_percent": 0.0,
+    "created_at": "2026-12-18T07:04:00Z",
+    "updated_at": "2026-12-18T07:04:00Z"
+  },
+  "plan_tasks": [
+    {
+      "id": "syn_task_1",
+      "plan_id": "syn_plan_001",
+      "session_id": "syn_sess_001",
+      "owner_id": "syn_user_001",
+      "order": 1,
+      "task_type": "prerequisite_service",
+      "source_ref_id": "syn_prereq_income_cert",
+      "source_version_id": "syn_src_edu__v1",
+      "title": {
+        "mr-IN": "कृत्रिम उत्पन्न दाखला सेवा",
+        "hi-IN": "नकली आय प्रमाण पत्र सेवा",
+        "en-IN": "Synthetic Income Certificate Issuance Service"
+      },
+      "status": "PENDING",
+      "depends_on_task_ids": [],
+      "blocker_reason": "Missing proof of family income",
+      "completion_provenance": null,
+      "completed_at": null
+    }
+  ],
+  "status_events": [
+    {
+      "id": "syn_evt_001",
+      "plan_id": "syn_plan_001",
+      "session_id": "syn_sess_001",
+      "owner_id": "syn_user_001",
+      "event_type": "PLAN_STATUS_CHANGED",
+      "status": "BLOCKED",
+      "provenance": "system_derived",
+      "masked_reference": "REF-****-001",
+      "recorded_at": "2026-12-18T07:04:00Z"
+    }
+  ]
+}

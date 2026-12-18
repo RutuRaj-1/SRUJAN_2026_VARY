@@ -66,6 +66,7 @@ def authorize_collection_access(
     collection: str,
     operation: OperationType,
     record_session_id: str | None = None,
+    record_owner_id: str | None = None,
 ) -> None:
     """Enforce server-side access rules since Firebase Admin SDK bypasses client rules."""
     validate_identifier(collection, "collection")
@@ -88,6 +89,8 @@ def authorize_collection_access(
                 raise RepositoryAccessError("Citizen operations require an active session scope.")
             if record_session_id is not None and record_session_id != context.session_id:
                 raise RepositoryAccessError("Cross-session access is forbidden.")
+            if record_owner_id is not None and record_owner_id != context.owner_id:
+                raise RepositoryAccessError("Cross-owner access is forbidden.")
             return
         raise RepositoryAccessError("Role is not permitted on citizen-scoped collections.")
 
