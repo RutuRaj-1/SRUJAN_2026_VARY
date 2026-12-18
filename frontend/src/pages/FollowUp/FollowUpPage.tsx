@@ -20,6 +20,7 @@ import type {
   ApplicationStatusResponse,
   StatusEventCreateRequest,
 } from "../../types/application";
+import { safeExternalHttpUrl } from "../../utils/safeUrl";
 
 export function FollowUpPage() {
   const { t } = useTranslation();
@@ -53,13 +54,15 @@ export function FollowUpPage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+
   const loadStatus = useCallback(async () => {
-    if (!session || !guestToken) return;
+    if (!sessionId || !guestToken) return;
     setLoading(true);
     setErrorMsg(null);
     try {
       const res = await fetchApplicationStatus({
-        sessionId: session.id,
+        sessionId,
         guestToken,
         locale,
       });
@@ -75,16 +78,16 @@ export function FollowUpPage() {
     } finally {
       setLoading(false);
     }
-  }, [guestToken, locale, session, t]);
+  }, [guestToken, locale, sessionId, t]);
 
   useEffect(() => {
     if (initializing) return;
-    if (!session || !guestToken) {
+    if (!sessionId || !guestToken) {
       setStatusData(null);
       return;
     }
     void loadStatus();
-  }, [guestToken, initializing, loadStatus, locale, session?.id]);
+  }, [guestToken, initializing, loadStatus, sessionId]);
 
   const handleReportStatusEvent = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -325,18 +328,21 @@ export function FollowUpPage() {
                 <p className="font-bold uppercase text-[#555555]">
                   {t("followUpScreen.trackingLinksLabel")}
                 </p>
-                {statusData.official_tracking_links.length > 0 ? (
-                  statusData.official_tracking_links.map((url) => (
-                    <a
-                      key={url}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block underline font-bold text-[#0D6862] break-all"
-                    >
-                      {url} ↗
-                    </a>
-                  ))
+                {statusData.official_tracking_links.map(safeExternalHttpUrl).filter(Boolean).length > 0 ? (
+                  statusData.official_tracking_links
+                    .map(safeExternalHttpUrl)
+                    .filter((u): u is string => Boolean(u))
+                    .map((url) => (
+                      <a
+                        key={url}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block underline font-bold text-[#0D6862] break-all"
+                      >
+                        {url} ↗
+                      </a>
+                    ))
                 ) : (
                   <p className="text-[#555555]">{t("schemeDetails.unavailable")}</p>
                 )}

@@ -278,6 +278,9 @@ describe("Stage 4 /apply Personalized Application Planner UI", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     // Verify roadmap generated, Step 1 visual guide & Step 2 blocked, /review disabled
     expect(container.textContent).toContain("0 of 2 mandatory tasks confirmed (0%)");

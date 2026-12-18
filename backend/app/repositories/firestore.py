@@ -403,6 +403,7 @@ class _FirestoreTransactionSession(TransactionSession):
         self._client = client
         self._txn = txn
         self._context = context
+        self._verified_reads: dict[tuple[str, str], dict[str, Any] | None] = {}
 
     def get(self, collection: str, doc_id: str) -> dict[str, Any] | None:
         validate_identifier(collection, "collection")
@@ -415,12 +416,15 @@ class _FirestoreTransactionSession(TransactionSession):
         doc_ref = self._client.collection(collection).document(doc_id)
         snapshot = doc_ref.get(transaction=self._txn)
         if not snapshot.exists:
+            self._verified_reads[(collection, doc_id)] = None
             return None
         data = snapshot.to_dict() or {}
         self._repo._enforce_citizen_record_scope(
             collection, doc_id, data, self._context, "read"
         )
-        return {"id": snapshot.id, **data}
+        record = {"id": snapshot.id, **data}
+        self._verified_reads[(collection, doc_id)] = record
+        return record
 
     def create(self, collection: str, doc_id: str, data: dict[str, Any]) -> dict[str, Any]:
         validate_identifier(collection, "collection")
@@ -485,14 +489,24 @@ class _FirestoreTransactionSession(TransactionSession):
         )
         doc_ref = self._client.collection(collection).document(doc_id)
         if collection in CITIZEN_SCOPED_COLLECTIONS and self._context.actor_role == "citizen":
-            existing = doc_ref.get(transaction=self._txn)
-            if not existing.exists:
-                raise DocumentNotFoundError(
-                    f"Document '{doc_id}' was not found in '{collection}'."
+            key = (collection, doc_id)
+            if key in self._verified_reads:
+                cached = self._verified_reads[key]
+                if cached is None:
+                    raise DocumentNotFoundError(
+                        f"Document '{doc_id}' was not found in '{collection}'."
+                    )
+            else:
+                existing = doc_ref.get(transaction=self._txn)
+                if not existing.exists:
+                    raise DocumentNotFoundError(
+                        f"Document '{doc_id}' was not found in '{collection}'."
+                    )
+                data = existing.to_dict() or {}
+                self._repo._enforce_citizen_record_scope(
+                    collection, doc_id, data, self._context, "write"
                 )
-            self._repo._enforce_citizen_record_scope(
-                collection, doc_id, existing.to_dict() or {}, self._context, "write"
-            )
+                self._verified_reads[key] = {"id": doc_id, **data}
         self._txn.update(doc_ref, dict(updates))
 
     def delete(self, collection: str, doc_id: str) -> None:
@@ -505,9 +519,11 @@ class _FirestoreTransactionSession(TransactionSession):
         )
         doc_ref = self._client.collection(collection).document(doc_id)
         if collection in CITIZEN_SCOPED_COLLECTIONS and self._context.actor_role == "citizen":
-            existing = doc_ref.get(transaction=self._txn)
-            if existing.exists:
-                self._repo._enforce_citizen_record_scope(
-                    collection, doc_id, existing.to_dict() or {}, self._context, "write"
-                )
+            key = (collection, doc_id)
+            if key not in self._verified_reads:
+                existing = doc_ref.get(transaction=self._txn)
+                if existing.exists:
+                    self._repo._enforce_citizen_record_scope(
+                        collection, doc_id, existing.to_dict() or {}, self._context, "write"
+                    )
         self._txn.delete(doc_ref)

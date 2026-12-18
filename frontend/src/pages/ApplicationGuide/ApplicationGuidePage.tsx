@@ -19,6 +19,7 @@ import { StatusBadge } from "../../components/ui/StatusBadge";
 import { useSession } from "../../state/SessionContext";
 import type { TaskStatus } from "../../types/enums";
 import type { PlanResponse } from "../../types/planner";
+import { safeExternalHttpUrl } from "../../utils/safeUrl";
 
 export function ApplicationGuidePage() {
   const { t } = useTranslation();
@@ -51,9 +52,13 @@ export function ApplicationGuidePage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+  const selectedSchemeId = session?.selected_scheme_id ?? null;
+  const activePlanId = session?.active_plan_id ?? null;
+
   const loadOrGeneratePlan = useCallback(async () => {
-    if (!session || !guestToken) return;
-    if (!session.selected_scheme_id && !session.active_plan_id) {
+    if (!sessionId || !guestToken) return;
+    if (!selectedSchemeId && !activePlanId) {
       setPlanData(null);
       return;
     }
@@ -62,20 +67,20 @@ export function ApplicationGuidePage() {
     setErrorMsg(null);
     try {
       const current = await fetchCurrentApplicationPlan({
-        sessionId: session.id,
+        sessionId,
         guestToken,
         locale,
       });
       setPlanData(current);
     } catch (err) {
-      if (err instanceof PlansApiError && err.status === 404 && session.selected_scheme_id) {
+      if (err instanceof PlansApiError && err.status === 404 && selectedSchemeId) {
         try {
           const generated = await generateApplicationPlan({
-            sessionId: session.id,
+            sessionId,
             guestToken,
-            schemeId: session.selected_scheme_id,
+            schemeId: selectedSchemeId,
             locale,
-            idempotencyKey: `init_${session.id}_${session.selected_scheme_id}`,
+            idempotencyKey: `init_${sessionId}_${selectedSchemeId}`,
           });
           setPlanData(generated);
         } catch (genErr) {
@@ -97,16 +102,16 @@ export function ApplicationGuidePage() {
     } finally {
       setLoading(false);
     }
-  }, [guestToken, locale, session, t]);
+  }, [activePlanId, guestToken, locale, selectedSchemeId, sessionId, t]);
 
   useEffect(() => {
     if (initializing) return;
-    if (!session || !guestToken) {
+    if (!sessionId || !guestToken) {
       setPlanData(null);
       return;
     }
     void loadOrGeneratePlan();
-  }, [guestToken, initializing, loadOrGeneratePlan, locale, session?.id, session?.selected_scheme_id]);
+  }, [guestToken, initializing, loadOrGeneratePlan, sessionId]);
 
   const handleUpdateTask = async (taskId: string, nextStatus: TaskStatus) => {
     if (!session || !guestToken || !planData) return;
@@ -409,13 +414,13 @@ export function ApplicationGuidePage() {
               locale={locale}
               autoPlay={Boolean(session.voice_output_enabled)}
             />
-            {planData.application_portal_url ? (
+            {safeExternalHttpUrl(planData.application_portal_url) ? (
               <div className="pt-2 border-t border-black flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs text-[#555555]">
                   {t("applyPlanner.portalReturnNote")}
                 </span>
                 <a
-                  href={planData.application_portal_url}
+                  href={safeExternalHttpUrl(planData.application_portal_url)!}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"

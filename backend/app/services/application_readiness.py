@@ -672,7 +672,7 @@ class ApplicationReadinessService:
                 }
             )
             tx.set("plans", next_plan.id, next_plan.model_dump(mode="json"), merge=False)
-            tx.update(
+            tx.set(
                 "sessions",
                 session_doc.id,
                 {
@@ -680,6 +680,7 @@ class ApplicationReadinessService:
                     "active_plan_id": next_plan.id,
                     "updated_at": now.isoformat(),
                 },
+                merge=True,
             )
             evt = StatusEventDoc(
                 id=evt_id,

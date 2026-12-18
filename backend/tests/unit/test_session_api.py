@@ -105,7 +105,21 @@ class _InMemoryRepo(DocumentRepository):
         return out
 
     def batch_write(self, operations: list[BatchOperation], context: AccessContext) -> int:
-        return 0
+        count = 0
+        for op in operations:
+            if op.op == "delete":
+                if self.delete(op.collection, op.doc_id, context):
+                    count += 1
+            elif op.op == "create" and op.data is not None:
+                self.create(op.collection, op.doc_id, op.data, context)
+                count += 1
+            elif op.op == "set" and op.data is not None:
+                self.docs.setdefault(op.collection, {})[op.doc_id] = dict(op.data)
+                count += 1
+            elif op.op == "update" and op.data is not None:
+                self.update(op.collection, op.doc_id, op.data, context)
+                count += 1
+        return count
 
     def run_transaction(self, fn: Any) -> Any:  # type: ignore[override]
         return fn(TransactionSession())

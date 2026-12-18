@@ -230,6 +230,9 @@ describe("Stage 6 /review & Stage 7 /follow-up UI", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     expect(container.textContent).toContain("READY TO SUBMIT");
     expect(container.textContent).toContain("Submit MahaDBT");
@@ -250,6 +253,9 @@ describe("Stage 6 /review & Stage 7 /follow-up UI", () => {
       submitConfirmBtn?.closest("form")?.dispatchEvent(
         new Event("submit", { bubbles: true, cancelable: true })
       );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
 
     // Arrives at Stage 7 /follow-up timeline

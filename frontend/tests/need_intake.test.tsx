@@ -225,6 +225,9 @@ describe("Stage 1 /need Need Identification Page", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     // Verify localized prompt & all 5 domain cards appear
     expect(container.textContent).toContain("What is your problem today?");
@@ -294,6 +297,9 @@ describe("Stage 1 /need Need Identification Page", () => {
 
     await act(async () => {
       proceedBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
     expect(container.textContent).toContain("Stage 2");
     expect(sessionState.active_stage).toBe("eligibility");
@@ -432,6 +438,9 @@ describe("Stage 1 /need Need Identification Page", () => {
           <App />
         </MemoryRouter>
       );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
 
     // Resumed Marathi session banner displays restored confirmed query & candidate count

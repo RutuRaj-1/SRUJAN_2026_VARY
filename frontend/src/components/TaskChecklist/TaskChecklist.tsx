@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { SupportedLocale, TaskStatus } from "../../types/enums";
 import type { PlanTaskView } from "../../types/planner";
+import { safeExternalHttpUrl } from "../../utils/safeUrl";
 import { AudioPlayer } from "../AudioPlayer/AudioPlayer";
 import { EvidenceLink } from "../EvidenceLink/EvidenceLink";
 import { Button } from "../ui/Button";
@@ -275,9 +276,9 @@ export function TaskChecklist({
 
                 {/* Portal New-Tab Deep Link + Citizen Confirmation Buttons */}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {task.step_detail.official_deep_link ? (
+                  {safeExternalHttpUrl(task.step_detail.official_deep_link) ? (
                     <a
-                      href={task.step_detail.official_deep_link}
+                      href={safeExternalHttpUrl(task.step_detail.official_deep_link)!}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"

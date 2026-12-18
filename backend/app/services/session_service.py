@@ -7,7 +7,13 @@ import secrets
 from typing import Any
 
 from app.exceptions import DocumentNotFoundError, RepositoryAccessError
-from app.repositories.base import DocumentRepository, QueryFilter, QueryOptions
+from app.repositories.base import (
+    BatchOperation,
+    DocumentRepository,
+    QueryFilter,
+    QueryOptions,
+)
+from app.repositories.firestore import MAX_FIRESTORE_BATCH_SIZE
 from app.repositories.validated_store import ValidatedFirestoreStore
 from app.schemas.session import SessionDoc
 from app.schemas.session_api import (
@@ -185,7 +191,30 @@ class GuestSessionService:
         session_id: str,
         guest_token: str,
     ) -> SessionDeleteResponse:
-        """Verify ownership and delete the citizen session record."""
+        """Verify ownership and purge session plus all child facts/checks/evaluations/plans/events."""
         _, context, _ = self._load_and_verify(session_id, guest_token)
-        deleted = self._repo.delete("sessions", session_id, context)
-        return SessionDeleteResponse(deleted=deleted, session_id=session_id)
+        child_collections = (
+            "facts",
+            "document_checks",
+            "evaluations",
+            "plans",
+            "plan_tasks",
+            "status_events",
+        )
+        ops: list[BatchOperation] = []
+        for col in child_collections:
+            rows = self._repo.query(
+                col,
+                context,
+                QueryOptions(filters=[QueryFilter(field="session_id", op="==", value=session_id)]),
+            )
+            for row in rows:
+                doc_id = row.get("id")
+                if isinstance(doc_id, str) and doc_id:
+                    ops.append(BatchOperation(op="delete", collection=col, doc_id=doc_id))
+        ops.append(BatchOperation(op="delete", collection="sessions", doc_id=session_id))
+
+        for idx in range(0, len(ops), MAX_FIRESTORE_BATCH_SIZE):
+            self._repo.batch_write(ops[idx : idx + MAX_FIRESTORE_BATCH_SIZE], context)
+
+        return SessionDeleteResponse(deleted=True, session_id=session_id)

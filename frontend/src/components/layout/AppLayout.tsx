@@ -1,11 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { SUPPORTED_LOCALES, type SupportedLocale } from "../../i18n";
 import { getStageByPath, JOURNEY_STAGES } from "../../state/routes";
 import { useSession } from "../../state/SessionContext";
-import { StageAssistantPanel } from "../ConversationPanel/StageAssistantPanel";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { DisclaimerBanner } from "../ui/DisclaimerBanner";
@@ -13,6 +12,12 @@ import { ErrorBanner } from "../ui/ErrorBanner";
 import { HealthBadge } from "../ui/HealthBadge";
 import { ProgressIndicator } from "../ui/ProgressIndicator";
 import { StatusBadge } from "../ui/StatusBadge";
+
+const LazyStageAssistantPanel = lazy(() =>
+  import("../ConversationPanel/StageAssistantPanel").then((m) => ({
+    default: m.StageAssistantPanel,
+  }))
+);
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -342,7 +347,9 @@ export function AppLayout({ children }: AppLayoutProps) {
 
           {children}
 
-          <StageAssistantPanel stage={activeRoute.stage} />
+          <Suspense fallback={null}>
+            <LazyStageAssistantPanel stage={activeRoute.stage} />
+          </Suspense>
         </main>
 
         {/* Global Footer */}

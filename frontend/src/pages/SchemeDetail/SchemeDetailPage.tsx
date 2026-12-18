@@ -69,13 +69,15 @@ export function SchemeDetailPage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+
   const loadShortlist = useCallback(async () => {
-    if (!session || !guestToken) return;
+    if (!sessionId || !guestToken) return;
     setLoading(true);
     setErrorMsg(null);
     try {
       const data = await fetchSchemeShortlist({
-        sessionId: session.id,
+        sessionId,
         guestToken,
         locale,
       });
@@ -89,51 +91,58 @@ export function SchemeDetailPage() {
     } finally {
       setLoading(false);
     }
-  }, [guestToken, locale, session, t]);
+  }, [guestToken, locale, sessionId, t]);
 
   useEffect(() => {
     if (initializing) return;
-    if (!session || !guestToken) {
+    if (!sessionId || !guestToken) {
       setShortlist(null);
       setSchemeDetails(null);
       return;
     }
     void loadShortlist();
-  }, [guestToken, initializing, loadShortlist, session?.id, locale]);
+  }, [guestToken, initializing, loadShortlist, sessionId]);
 
-  const handleOpenDetails = useCallback(
-    async (schemeId: string) => {
-      if (!session || !guestToken) return;
-      setInspectedSchemeId(schemeId);
-      setLoadingDetails(true);
-      setErrorMsg(null);
-      try {
-        const detail = await fetchSchemeDetails({
-          sessionId: session.id,
-          guestToken,
-          schemeId,
-          locale,
-        });
-        setSchemeDetails(detail);
-      } catch (err) {
+  const handleOpenDetails = useCallback((schemeId: string) => {
+    setInspectedSchemeId(schemeId);
+  }, []);
+
+  // Fetch & re-localize details panel with cancellation so closing never resurrects stale responses
+  useEffect(() => {
+    if (!inspectedSchemeId || !sessionId || !guestToken) {
+      return;
+    }
+    let active = true;
+    setLoadingDetails(true);
+    setErrorMsg(null);
+    void fetchSchemeDetails({
+      sessionId,
+      guestToken,
+      schemeId: inspectedSchemeId,
+      locale,
+    })
+      .then((detail) => {
+        if (active) {
+          setSchemeDetails(detail);
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
         if (err instanceof ShortlistApiError) {
           setErrorMsg(err.message);
         } else {
           setErrorMsg(t("session.errors.unavailable"));
         }
-      } finally {
-        setLoadingDetails(false);
-      }
-    },
-    [guestToken, locale, session, t]
-  );
-
-  // Re-localize details panel automatically if user switches language while inspecting a scheme
-  useEffect(() => {
-    if (inspectedSchemeId && session && guestToken) {
-      void handleOpenDetails(inspectedSchemeId);
-    }
-  }, [locale, inspectedSchemeId, session?.id, guestToken]);
+      })
+      .finally(() => {
+        if (active) {
+          setLoadingDetails(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [guestToken, inspectedSchemeId, locale, sessionId, t]);
 
   const allItems = useMemo<ShortlistedSchemeItem[]>(() => {
     if (!shortlist) return [];

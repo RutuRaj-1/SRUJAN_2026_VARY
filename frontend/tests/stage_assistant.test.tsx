@@ -151,6 +151,9 @@ describe("Prompt 22 Stage-Aware Grounded Copilot across Journey Routes", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     // 1. Open Stage Copilot drawer
     const openBtn = Array.from(container.querySelectorAll("button")).find((b) =>

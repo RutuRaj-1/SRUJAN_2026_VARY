@@ -114,6 +114,9 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     // Switch language to English via Screen 0 card
     const englishCard = Array.from(container.querySelectorAll("button")).find(
@@ -207,6 +210,9 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     expect(container.textContent).toContain("Welcome Back");
     expect(container.textContent).toContain("sess_resumed_999");
@@ -237,6 +243,9 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     expect(window.localStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("403");
@@ -265,6 +274,9 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
           </MemoryRouter>
         );
       });
+      await act(async () => {
+        await vi.dynamicImportSettled();
+      });
       expect(container.textContent).toContain(r.expected);
       expect(container.querySelector('[role="progressbar"]')).toBeTruthy();
 
@@ -281,6 +293,9 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
           <App />
         </MemoryRouter>
       );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
     const menuBtn = container.querySelector('button[aria-controls="mobile-nav-drawer"]');
     expect(menuBtn?.getAttribute("aria-expanded")).toBe("false");

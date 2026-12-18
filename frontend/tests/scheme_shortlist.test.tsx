@@ -268,6 +268,9 @@ describe("Stage 3 /schemes Personalized Shortlist UI", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     // Stale refresh banner + categorized scheme cards rendered
     expect(container.textContent).toContain("automatically refreshed");
@@ -328,6 +331,9 @@ describe("Stage 3 /schemes Personalized Shortlist UI", () => {
     );
     await act(async () => {
       marathiApplyBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
     expect(activeStage).toBe("application_guide");
   });

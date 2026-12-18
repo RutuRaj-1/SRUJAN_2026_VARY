@@ -101,6 +101,9 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     const recordBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
       btn.textContent?.includes("Speak (Record)")
@@ -211,6 +214,9 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
           <App />
         </MemoryRouter>
       );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
 
     // 1. Start and Cancel recording -> tracks stop cleanly, NO /transcribe call

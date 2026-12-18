@@ -78,13 +78,15 @@ export function EligibilityPage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+
   const loadQuestionnaire = useCallback(async () => {
-    if (!session || !guestToken) return;
+    if (!sessionId || !guestToken) return;
     setLoading(true);
     setErrorMsg(null);
     try {
       const data = await fetchEligibilityQuestions({
-        sessionId: session.id,
+        sessionId,
         guestToken,
         locale,
       });
@@ -101,16 +103,16 @@ export function EligibilityPage() {
     } finally {
       setLoading(false);
     }
-  }, [guestToken, locale, session, t]);
+  }, [guestToken, locale, sessionId, t]);
 
   useEffect(() => {
     if (initializing) return;
-    if (!session || !guestToken) {
+    if (!sessionId || !guestToken) {
       setQState(null);
       return;
     }
     void loadQuestionnaire();
-  }, [guestToken, initializing, loadQuestionnaire, session?.id, locale]);
+  }, [guestToken, initializing, loadQuestionnaire, sessionId]);
 
   const handleQuickStartGuest = async () => {
     await startSession({

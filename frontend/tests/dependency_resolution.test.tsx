@@ -307,6 +307,9 @@ describe("Stage 5 /documents Dependency Graph & Prioritized Resolution UI", () =
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     // Graph nodes, edges, shortest path & topological ordered steps rendered
     expect(container.textContent).toContain("Interactive Document & Service Dependency Graph");

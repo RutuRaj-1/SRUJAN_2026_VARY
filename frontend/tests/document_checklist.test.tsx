@@ -235,6 +235,9 @@ describe("Stage 5 /documents Document Readiness Checklist & Local OCR UI", () =>
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     expect(container.textContent).toContain("0 of 1 applicable document groups satisfied (0%)");
 

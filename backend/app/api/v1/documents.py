@@ -72,6 +72,14 @@ async def get_document_requirements(
     rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
 ) -> DocumentRequirementsResponse:
     """Verify session & scheme version, evaluate conditional docs, and compute group readiness."""
+    if scheme_id is not None:
+        try:
+            scheme_id = validate_identifier(scheme_id, "scheme_id")
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            ) from exc
+
     verified_session, scoped_context = _verify_session_and_rate_limit(
         x_session_id, guest_token, session_service, rate_limiter
     )
@@ -201,6 +209,14 @@ async def get_document_dependency_resolution(
     rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
 ) -> DependencyResolutionResponse:
     """Verify session/scheme gates and compute topological acquisition plan for unmet docs."""
+    if scheme_id is not None:
+        try:
+            scheme_id = validate_identifier(scheme_id, "scheme_id")
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            ) from exc
+
     verified_session, scoped_context = _verify_session_and_rate_limit(
         x_session_id, guest_token, session_service, rate_limiter
     )

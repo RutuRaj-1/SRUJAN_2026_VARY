@@ -1041,13 +1041,22 @@ class ApplicationPlannerService:
                     raise PlanRevisionConflictError(
                         f"Plan revision conflict: expected {existing_plan.revision}, found {cur.revision}."
                     )
+            needs_session_update = (
+                session_doc.active_plan_id != next_plan.id
+                or session_doc.selected_scheme_id != next_plan.scheme_id
+            )
+            if needs_session_update:
+                tx.get("sessions", session_doc.id)
+            for sid in stale_ids:
+                tx.get("plan_tasks", sid)
+
             tx.set("plans", next_plan.id, next_plan.model_dump(mode="json"), merge=False)
             for t in next_tasks:
                 tx.set("plan_tasks", t.id, t.model_dump(mode="json"), merge=False)
             for sid in stale_ids:
                 tx.delete("plan_tasks", sid)
-            if session_doc.active_plan_id != next_plan.id or session_doc.selected_scheme_id != next_plan.scheme_id:
-                tx.update(
+            if needs_session_update:
+                tx.set(
                     "sessions",
                     session_doc.id,
                     {
@@ -1056,6 +1065,7 @@ class ApplicationPlannerService:
                         "selected_scheme_version_id": next_plan.scheme_version_id,
                         "updated_at": now_iso,
                     },
+                    merge=True,
                 )
             if record_event:
                 evt = StatusEventDoc(

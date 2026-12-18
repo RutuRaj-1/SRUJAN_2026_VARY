@@ -362,6 +362,9 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     expect(container.textContent).toContain("What is your annual family income?");
     // Sarvam TTS synthesized spoken question automatically when voice_output_enabled=true
@@ -462,6 +465,9 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
     expect(proceedSchemesBtn?.disabled).toBe(false);
     await act(async () => {
       proceedSchemesBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
     });
     expect(stage).toBe("scheme_detail");
   });

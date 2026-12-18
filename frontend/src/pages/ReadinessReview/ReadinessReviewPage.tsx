@@ -20,6 +20,7 @@ import type {
   ApplicationReadinessResponse,
   ReadinessCategory,
 } from "../../types/application";
+import { safeExternalHttpUrl } from "../../utils/safeUrl";
 
 function categoryTone(cat: ReadinessCategory): StatusTone {
   if (cat === "ready") return "active";
@@ -60,15 +61,18 @@ export function ReadinessReviewPage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+  const selectedSchemeId = session?.selected_scheme_id ?? null;
+
   const loadReadiness = useCallback(async () => {
-    if (!session || !guestToken) return;
+    if (!sessionId || !guestToken) return;
     setLoading(true);
     setErrorMsg(null);
     try {
       const res = await fetchApplicationReadiness({
-        sessionId: session.id,
+        sessionId,
         guestToken,
-        schemeId: session.selected_scheme_id ?? undefined,
+        schemeId: selectedSchemeId ?? undefined,
         locale,
       });
       setReadiness(res);
@@ -81,16 +85,16 @@ export function ReadinessReviewPage() {
     } finally {
       setLoading(false);
     }
-  }, [guestToken, locale, session, t]);
+  }, [guestToken, locale, selectedSchemeId, sessionId, t]);
 
   useEffect(() => {
     if (initializing) return;
-    if (!session || !guestToken) {
+    if (!sessionId || !guestToken) {
       setReadiness(null);
       return;
     }
     void loadReadiness();
-  }, [guestToken, initializing, loadReadiness, locale, session?.id, session?.selected_scheme_id]);
+  }, [guestToken, initializing, loadReadiness, sessionId]);
 
   const handleConfirmSubmission = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -387,9 +391,9 @@ export function ReadinessReviewPage() {
                     {readiness.submission_instructions.processing_timeline_text}
                   </p>
                 ) : null}
-                {readiness.submission_instructions.official_url ? (
+                {safeExternalHttpUrl(readiness.submission_instructions.official_url) ? (
                   <a
-                    href={readiness.submission_instructions.official_url}
+                    href={safeExternalHttpUrl(readiness.submission_instructions.official_url)!}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"

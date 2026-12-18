@@ -57,22 +57,25 @@ export function DocumentResolutionPage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+  const selectedSchemeId = session?.selected_scheme_id ?? null;
+
   const loadRequirementsAndResolution = useCallback(async () => {
-    if (!session || !guestToken) return;
+    if (!sessionId || !guestToken) return;
     setLoading(true);
     setErrorMsg(null);
     try {
       const [reqResult, resResult] = await Promise.allSettled([
         fetchDocumentRequirements({
-          sessionId: session.id,
+          sessionId,
           guestToken,
-          schemeId: session.selected_scheme_id ?? undefined,
+          schemeId: selectedSchemeId ?? undefined,
           locale,
         }),
         fetchDocumentDependencyResolution({
-          sessionId: session.id,
+          sessionId,
           guestToken,
-          schemeId: session.selected_scheme_id ?? undefined,
+          schemeId: selectedSchemeId ?? undefined,
           locale,
         }),
       ]);
@@ -100,17 +103,17 @@ export function DocumentResolutionPage() {
     } finally {
       setLoading(false);
     }
-  }, [guestToken, locale, session, t]);
+  }, [guestToken, locale, selectedSchemeId, sessionId, t]);
 
   useEffect(() => {
     if (initializing) return;
-    if (!session || !guestToken) {
+    if (!sessionId || !guestToken) {
       setReqs(null);
       setResolution(null);
       return;
     }
     void loadRequirementsAndResolution();
-  }, [guestToken, initializing, loadRequirementsAndResolution, session?.id, locale]);
+  }, [guestToken, initializing, loadRequirementsAndResolution, sessionId]);
 
   const handleSubmitCheck = async (payload: DocumentCheckSubmitRequest) => {
     if (!session || !guestToken) return;

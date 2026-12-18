@@ -19,6 +19,7 @@ from app.schemas.shortlist import (
     SelectSchemeRequest,
     SelectSchemeResponse,
 )
+from app.security.boundary import validate_identifier
 from app.services.rate_limit import SessionRateLimiter
 from app.services.scheme_details import SchemeDetailsService
 from app.services.session_service import GuestSessionService
@@ -121,6 +122,13 @@ async def get_verified_scheme_details(
     rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
 ) -> SchemeDetailsResponse:
     """Verify session ownership, candidate membership, and publication/freshness gates."""
+    try:
+        scheme_id = validate_identifier(scheme_id, "scheme_id")
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+
     verified_session, scoped_context = _verify_session_and_rate_limit(
         x_session_id, guest_token, session_service, rate_limiter
     )

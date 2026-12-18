@@ -304,6 +304,9 @@ describe("Stage 3 /schemes Expandable Verified Scheme Details UI", () => {
         </MemoryRouter>
       );
     });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
 
     const viewDetailsBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("View Complete Details")
