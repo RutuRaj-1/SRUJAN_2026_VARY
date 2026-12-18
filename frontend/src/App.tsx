@@ -5,11 +5,6 @@ import { AppLayout } from "./components/layout/AppLayout";
 import { LoadingState } from "./components/ui/LoadingState";
 import { SessionProvider } from "./state/SessionContext";
 
-const LanguageSelectPage = lazy(() =>
-  import("./pages/LanguageSelect/LanguageSelectPage").then((m) => ({
-    default: m.LanguageSelectPage,
-  }))
-);
 const NeedIntakePage = lazy(() =>
   import("./pages/NeedIntake/NeedIntakePage").then((m) => ({
     default: m.NeedIntakePage,
@@ -51,7 +46,7 @@ export function AppRoutes() {
     <AppLayout>
       <Suspense fallback={<LoadingState label="Loading stage..." />}>
         <Routes>
-          <Route path="/" element={<LanguageSelectPage />} />
+          <Route path="/" element={<NeedIntakePage />} />
           <Route path="/need" element={<NeedIntakePage />} />
           <Route path="/eligibility" element={<EligibilityPage />} />
           <Route path="/schemes" element={<SchemeDetailPage />} />

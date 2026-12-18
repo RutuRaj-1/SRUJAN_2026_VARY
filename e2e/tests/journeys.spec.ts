@@ -27,31 +27,31 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     ).toBe(false);
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    // Pick Marathi in welcome modal -> Continue reveals Screen 0 without creating a session yet
+    // Pick Marathi in welcome modal -> Continue reveals unified voice-first home (/) without creating a session yet
     await welcomeDialog.locator('button[lang="mr-IN"]').click();
     await welcomeDialog.getByRole("button", { name: /पुढे जा/ }).click();
     await expect(welcomeDialog).toBeHidden();
 
+    // Permanent sidebar removed; unified header + horizontal 7-step nav + 5 explanatory sections visible
     await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("aside")).toHaveCount(0);
+    await expect(page.locator("header")).toContainText("मराठी");
+    await expect(page.locator("nav")).toBeVisible();
+    await expect(page.locator('nav button[aria-disabled="true"]')).toHaveCount(6);
     for (const langLabel of ["मराठी", "हिन्दी", "English", "বাংলা", "తెలుగు", "தமிழ்", "ગુજરાતી"]) {
-      await expect(page.locator("main")).toContainText(langLabel);
+      await expect(page.locator("header")).toContainText(langLabel);
     }
 
-    // Accessibility & keyboard sanity checks on Screen 0
+    // Accessibility & keyboard sanity checks on unified /
     await expect(page.locator("main#main-content")).toBeVisible();
     await expect(page.locator('[role="progressbar"]').first()).toBeVisible();
 
-    // Check mobile (375x812), tablet (768x1024) & desktop (1280x800) zero-overflow responsiveness on Screen 0
+    // Check mobile (375x812), tablet (768x1024) & desktop (1280x800) zero-overflow responsiveness on unified /
     await page.setViewportSize({ width: 375, height: 812 });
     const mobileOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth
     );
     expect(mobileOverflow).toBe(false);
-    const mobileMenu = page.locator('button[aria-controls="mobile-nav-drawer"]');
-    await expect(mobileMenu).toBeVisible();
-    await mobileMenu.click();
-    await expect(page.locator("#mobile-nav-drawer")).toBeVisible();
-    await mobileMenu.click();
 
     await page.setViewportSize({ width: 768, height: 1024 });
     const tabletOverflow = await page.evaluate(
@@ -65,27 +65,41 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     );
     expect(desktopOverflow).toBe(false);
 
-    // Start session in Marathi
-    await page.getByRole("button", { name: /मराठी/ }).first().click();
-    const checkboxes = page.locator('input[type="checkbox"]');
-    await checkboxes.nth(0).check();
-    await checkboxes.nth(1).check();
-    await page.locator('button[type="submit"]').click();
+    // Toggle between Voice Dictation and Voice Conversation modes cleanly
+    const modeRadios = page.locator('[role="radiogroup"] [role="radio"]');
+    await expect(modeRadios).toHaveCount(2);
+    await modeRadios.nth(1).click();
+    await expect(modeRadios.nth(1)).toHaveAttribute("aria-checked", "true");
+    await modeRadios.nth(0).click();
+    await expect(modeRadios.nth(0)).toHaveAttribute("aria-checked", "true");
 
-    // Stage 1: /need -> search senior citizen pension; DRAFT must remain hidden
-    await expect(page).toHaveURL(/\/need$/);
+    // Accept inline privacy consent on / & submit Marathi pension need directly inside conversation
+    await page.locator('main input[type="checkbox"]').nth(0).check();
     const needBox = page.locator("textarea").first();
     await needBox.fill("मला ज्येष्ठ नागरिक पेन्शन योजना हवी आहे");
+    const convResp = page.waitForResponse(
+      (res) => res.url().includes("/api/v1/conversation/message") && res.status() === 200
+    );
     await page.locator('button[type="submit"]').first().click();
+    await convResp;
 
-    await expect(page.locator("body")).toContainText("ई२ई श्रावण बाळ ज्येष्ठ नागरिक पेन्शन");
-    await expect(page.locator("body")).not.toContainText("E2E HIDDEN UNREVIEWED DRAFT PENSION");
+    await expect(page.locator("main")).toContainText("ई२ई श्रावण बाळ ज्येष्ठ नागरिक पेन्शन");
+    await expect(page.locator("main")).not.toContainText("E2E HIDDEN UNREVIEWED DRAFT PENSION");
+
+    // Reload / to verify Firestore conversation_turns persistence restores cards & turns cleanly
+    const histWait = page.waitForResponse(
+      (res) => res.url().includes("/api/v1/conversation/history") && res.status() === 200
+    );
+    await page.reload();
+    await histWait;
+    await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+    await expect(page.locator("main")).toContainText("ई२ई श्रावण बाळ ज्येष्ठ नागरिक पेन्शन");
 
     // Proceed to /eligibility and wait for initial adaptive questions
     const qInitResp = page.waitForResponse(
       (res) => res.url().includes("/api/v1/eligibility/questions") && res.status() === 200
     );
-    await page.getByRole("button", { name: /पात्रता|Eligibility/i }).last().click();
+    await page.locator("main").getByRole("button", { name: /पात्रता तपासणीकडे पुढे जा|Proceed to Eligibility Assessment/i }).first().click();
     await expect(page).toHaveURL(/\/eligibility$/);
     await qInitResp;
     await expect(page.locator("main")).toContainText(/e2e_age|e2e_income/);
@@ -211,26 +225,33 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     await j2Dialog.getByRole("button", { name: /Continue/i }).click();
     await expect(j2Dialog).toBeHidden();
 
-    // Start in English
-    await page.getByRole("button", { name: "English" }).first().click();
-    const checkboxes = page.locator('input[type="checkbox"]');
-    await checkboxes.nth(0).check();
-    await checkboxes.nth(1).check();
-    await page.locator('button[type="submit"]').click();
-    await expect(page).toHaveURL(/\/need$/);
-
-    // Search student scholarship
+    // Verify /need route compatibility + inline consent in English + student scholarship search
+    await page.goto("/need");
+    await page.locator('main input[type="checkbox"]').nth(0).check();
     await page.locator("textarea").first().fill("tuition fee scholarship Maharashtra student");
+    const j2Conv = page.waitForResponse(
+      (res) => res.url().includes("/api/v1/conversation/message") && res.status() === 200
+    );
     await page.locator('button[type="submit"]').first().click();
+    await j2Conv;
     await expect(page.locator("main")).toContainText("E2E Rajarshi Shahu Tuition Scholarship");
 
-    await page.getByRole("button", { name: /Proceed to Eligibility/i }).click();
+    await page.getByRole("button", { name: /Proceed to Eligibility/i }).first().click();
     await expect(page).toHaveURL(/\/eligibility$/);
 
-    // Answer e2e_income = 950000 -> short-circuits scholarship AND pension to FAIL; then correct to 450000 to unlock e2e_stream
+    // Answer e2e_stream if it appears first, then enter e2e_income = 950000 -> short-circuits scholarship to FAIL -> correct to 450000
     await expect(page.locator("main")).toContainText(/e2e_income|e2e_stream/);
     const firstText = (await page.locator("main").textContent()) ?? "";
-    if (firstText.includes("e2e_income") && (await page.locator('main input[type="number"]').count()) > 0) {
+    if (firstText.includes("e2e_stream")) {
+      await page.locator("main label", { hasText: /Technical \/ Professional/i }).click();
+      const sResp = page.waitForResponse(
+        (res) => res.url().includes("/api/v1/eligibility/answers") && res.status() === 200
+      );
+      await page.getByRole("button", { name: /Confirm & Save Answer/i }).click();
+      await sResp;
+    }
+
+    if ((await page.locator('main input[type="number"]').count()) > 0) {
       await page.locator('main input[type="number"]').first().fill("950000");
       const r1 = page.waitForResponse((res) => res.url().includes("/api/v1/eligibility/answers") && res.status() === 200);
       await page.getByRole("button", { name: /Confirm & Save Answer/i }).click();
@@ -249,7 +270,7 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     // Now answer e2e_stream -> Technical (and skip e2e_age if surfaced)
     for (let i = 0; i < 2; i += 1) {
       const text = (await page.locator("main").textContent()) ?? "";
-      if (text.includes("e2e_stream")) {
+      if (text.includes("e2e_stream") && (await page.locator('main [role="radio"]').count()) > 0) {
         await page.getByRole("radio", { name: /Technical/i }).first().click();
         const r = page.waitForResponse((res) => res.url().includes("/api/v1/eligibility/answers") && res.status() === 200);
         await page.getByRole("button", { name: /Confirm & Save Answer/i }).click();
@@ -315,9 +336,10 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     await page.getByRole("button", { name: /Record Self-Reported Status Event/i }).click();
     await expect(page.locator("main")).toContainText("COR***6655");
 
-    // Finally verify Clear & Start New Session purges session cleanly back to /
+    // Finally verify Clear & Start New Session purges session + conversation turns cleanly back to /
     await page.getByRole("button", { name: /Clear & Start New Session/i }).first().click();
     await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("header")).toContainText("No Active Session");
     expect(consoleErrors).toEqual([]);
   });
 });

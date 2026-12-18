@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -8,6 +8,11 @@ import {
 } from "../../api/speech";
 import { useSession } from "../../state/SessionContext";
 import type { SupportedLocale } from "../../types/enums";
+import {
+  notifySpeechPlaybackStarting,
+  notifySpeechPlaybackStopped,
+  subscribeSpeechEvents,
+} from "../../utils/speechCoordination";
 import { Button } from "../ui/Button";
 
 interface AudioPlayerProps {
@@ -25,6 +30,7 @@ export function AudioPlayer({
 }: AudioPlayerProps) {
   const { t } = useTranslation();
   const { session, guestToken } = useSession();
+  const playerId = useId();
 
   const [state, setState] = useState<PlaybackState>("idle");
   const [speed, setSpeed] = useState<1 | 1.25>(1);
@@ -45,7 +51,28 @@ export function AudioPlayer({
       objectUrlRef.current = null;
     }
     cachedKeyRef.current = null;
-  }, []);
+    notifySpeechPlaybackStopped(playerId);
+  }, [playerId]);
+
+  useEffect(() => {
+    return subscribeSpeechEvents({
+      onMicStart: () => {
+        if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.currentTime = 0;
+        }
+        setState((prev) => (prev === "playing" || prev === "loading" ? "idle" : prev));
+        notifySpeechPlaybackStopped(playerId);
+      },
+      onTtsStart: (sourceId) => {
+        if (sourceId && sourceId !== playerId && audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.currentTime = 0;
+          setState((prev) => (prev === "playing" || prev === "loading" ? "idle" : prev));
+        }
+      },
+    });
+  }, [playerId]);
 
   useEffect(() => {
     revokeUrl();
@@ -60,10 +87,15 @@ export function AudioPlayer({
       if (audioRef.current) {
         audioRef.current.pause();
       }
+      notifySpeechPlaybackStarting(playerId);
       const audio = new Audio(url);
       audio.playbackRate = playbackRate;
-      audio.onended = () => setState("ended");
+      audio.onended = () => {
+        notifySpeechPlaybackStopped(playerId);
+        setState("ended");
+      };
       audio.onerror = () => {
+        notifySpeechPlaybackStopped(playerId);
         setErrorText(t("speech.errors.networkOrTimeout"));
         setState("error");
       };
@@ -71,7 +103,7 @@ export function AudioPlayer({
       await audio.play();
       setState("playing");
     },
-    [t]
+    [playerId, t]
   );
 
   const synthesizeAndPlay = useCallback(async () => {
@@ -93,6 +125,7 @@ export function AudioPlayer({
 
     setState("loading");
     setErrorText(null);
+    notifySpeechPlaybackStarting(playerId);
     try {
       const result = await synthesizeSpeechAudio({
         sessionId: session.id,
@@ -106,6 +139,7 @@ export function AudioPlayer({
       cachedKeyRef.current = cacheKey;
       await playFromUrl(url, speed);
     } catch (err) {
+      notifySpeechPlaybackStopped(playerId);
       if (err instanceof SpeechApiError) {
         if (err.status === 429 || err.status === 402) {
           setErrorText(t("speech.errors.rateLimited"));
@@ -134,13 +168,21 @@ export function AudioPlayer({
   const handlePause = () => {
     if (audioRef.current) {
       audioRef.current.pause();
+      notifySpeechPlaybackStopped(playerId);
       setState("paused");
     }
   };
 
   const handleResume = () => {
     if (audioRef.current) {
-      void audioRef.current.play().then(() => setState("playing")).catch(() => setState("error"));
+      notifySpeechPlaybackStarting(playerId);
+      void audioRef.current
+        .play()
+        .then(() => setState("playing"))
+        .catch(() => {
+          notifySpeechPlaybackStopped(playerId);
+          setState("error");
+        });
     }
   };
 
@@ -149,6 +191,7 @@ export function AudioPlayer({
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
+    notifySpeechPlaybackStopped(playerId);
     setState("idle");
   };
 

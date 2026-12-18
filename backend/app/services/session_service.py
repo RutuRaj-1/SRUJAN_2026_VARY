@@ -200,6 +200,7 @@ class GuestSessionService:
             "plans",
             "plan_tasks",
             "status_events",
+            "conversation_turns",
         )
         ops: list[BatchOperation] = []
         for col in child_collections:

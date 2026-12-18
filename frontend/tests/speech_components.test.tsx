@@ -288,5 +288,54 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
       pauseBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     expect(pauseSpy).toHaveBeenCalled();
+
+    // 4. Test Voice Conversation mode -> stops active TTS playback on mic start -> auto-submits STT -> plays TTS reply
+    const listenAgain = Array.from(container.querySelectorAll("button")).find((btn) =>
+      btn.textContent?.includes("Resume") || btn.textContent?.includes("Listen")
+    );
+    await act(async () => {
+      listenAgain?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    const convRadio = container.querySelector<HTMLButtonElement>(
+      '[role="radio"]:nth-of-type(2)'
+    );
+    expect(convRadio?.textContent).toContain("Voice Conversation");
+    await act(async () => {
+      convRadio?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    // Mock /api/v1/conversation/message for Voice Conversation auto-submit
+    fetchSpy.mockImplementationOnce(async () =>
+      jsonResp({
+        session_id: "sess_speech_001",
+        stage: "need_intake",
+        locale: "en-IN",
+        reply_text: "Spoken scholarship guidance ready.",
+        source_references: [],
+        suggested_actions: [],
+        clarifying_questions: [],
+        navigation_recommendation: null,
+        refusal_reason: null,
+        provider_used: "sarvam",
+        fallback_used: false,
+        grounded: true,
+        disclaimer: "Informational only.",
+        discovery_candidates: [],
+        discovery_ambiguous: false,
+        discovery_no_match: false,
+        discovery_catalogue_empty: false,
+        inferred_facts: [],
+      })
+    );
+
+    const recordConvBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
+      btn.textContent?.includes("Speak (Record)")
+    );
+    await act(async () => {
+      recordConvBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    // Starting microphone stops active playback immediately (zero overlap)
+    expect(pauseSpy).toHaveBeenCalledTimes(2);
   });
 });

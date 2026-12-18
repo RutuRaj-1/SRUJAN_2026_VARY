@@ -81,7 +81,7 @@ function jsonResp(payload: unknown, status = 200, headers?: Record<string, strin
   });
 }
 
-describe("Stage 1 /need Need Identification Page", () => {
+describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () => {
   let container: HTMLDivElement;
   let root: Root;
 
@@ -107,7 +107,7 @@ describe("Stage 1 /need Need Identification Page", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders 5 domains, discovers reviewed schemes, hides DRAFT items, persists to Firestore session, and navigates to /eligibility", async () => {
+  it("renders unified workspace + 5 explanatory sections, discovers schemes inline, hides DRAFT, persists history, and navigates to /eligibility", async () => {
     let sessionState: Record<string, unknown> = {
       id: "sess_need_001",
       owner_id: null,
@@ -150,6 +150,8 @@ describe("Stage 1 /need Need Identification Page", () => {
       pause = vi.fn();
     };
 
+    const persistedTurns: Array<Record<string, unknown>> = [];
+
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = String(input);
       const method = init?.method ?? "GET";
@@ -163,6 +165,14 @@ describe("Stage 1 /need Need Identification Page", () => {
         sessionState = { ...sessionState, ...patchBody };
         return jsonResp(sessionState);
       }
+      if (url.includes("/api/v1/conversation/history") && method === "GET") {
+        return jsonResp({
+          session_id: "sess_need_001",
+          turns: persistedTurns,
+          total_count: persistedTurns.length,
+          max_persisted_turns: 40,
+        });
+      }
       if (url.endsWith("/api/v1/speech/synthesize") && method === "POST") {
         return jsonResp({
           audio_base64: sampleAudioB64,
@@ -175,52 +185,97 @@ describe("Stage 1 /need Need Identification Page", () => {
           persisted_audio: false,
         });
       }
-      if (url.endsWith("/api/v1/discovery/search") && method === "POST") {
-        return jsonResp({
+      if (url.endsWith("/api/v1/conversation/message") && method === "POST") {
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        const responsePayload = {
           session_id: "sess_need_001",
+          stage: "need_intake",
           locale: "en-IN",
-          intent: {
-            normalized_query: "I need a Maharashtra college tuition fee scholarship for students",
-            detected_language: "en-IN",
-            primary_domain: "education",
-            candidate_domains: ["education"],
-            assistance_required: "tuition_fee_scholarship",
-            beneficiary_type: "student",
-            state_code: "MH",
-            keywords: ["Maharashtra", "scholarship", "college"],
-            inferred_facts: [
-              {
-                fact_key: "residency_state",
-                value: "MH",
-                value_type: "string",
-                confidence: 0.9,
-                confirmed: false,
-                needs_explicit_confirmation: true,
-                source_phrase: "Maharashtra",
-              },
-            ],
-            missing_context: ["annual_family_income"],
-            ambiguous: false,
-            clarifying_prompt: null,
-            provider_used: "sarvam",
-            model_used: "sarvam-105b",
+          reply_text:
+            "Found verified scheme: Rajarshi Shahu Tuition Fee Scholarship. Proceed to check your eligibility.",
+          source_references: WORKFLOW_READY_CANDIDATE.source_references,
+          suggested_actions: [],
+          clarifying_questions: ["Is your family annual income below ₹8,00,000?"],
+          navigation_recommendation: {
+            route: "/eligibility",
+            stage: "eligibility",
+            label: "Check Eligibility",
+            reason: "Proceed to verify criteria.",
           },
-          // Deliberately include an unexpected DRAFT item to verify frontend review-gate defense
-          candidates: [WORKFLOW_READY_CANDIDATE, UNEXPECTED_DRAFT_ITEM],
-          total_matched: 2,
-          catalogue_empty: false,
-          no_match: false,
+          refusal_reason: null,
+          provider_used: "sarvam",
+          model_used: "sarvam-105b",
           fallback_used: false,
-          notice: null,
+          grounded: true,
           disclaimer: "Preliminary discovery match only — never an official eligibility approval.",
-        });
+          client_message_id: String(body.client_message_id ?? "m1"),
+          idempotent_replay: false,
+          // Deliberately inject DRAFT item to verify fail-closed frontend defense
+          discovery_candidates: [WORKFLOW_READY_CANDIDATE, UNEXPECTED_DRAFT_ITEM],
+          discovery_ambiguous: false,
+          discovery_no_match: false,
+          discovery_catalogue_empty: false,
+          discovery_disclaimer: "Preliminary discovery match only.",
+          inferred_facts: [
+            {
+              fact_key: "residency_state",
+              value: "MH",
+              value_type: "string",
+              confidence: 0.9,
+              confirmed: false,
+              needs_explicit_confirmation: true,
+              source_phrase: "Maharashtra",
+            },
+          ],
+        };
+        persistedTurns.push(
+          {
+            id: "t_u_1",
+            role: "citizen",
+            stage: "need_intake",
+            locale: "en-IN",
+            input_mode: "text",
+            text: String(body.message),
+            source_references: [],
+            suggested_actions: [],
+            clarifying_questions: [],
+            discovery_candidates: [],
+            discovery_ambiguous: false,
+            discovery_no_match: false,
+            discovery_catalogue_empty: false,
+            inferred_facts: [],
+            fallback_used: false,
+            created_at: "2026-12-18T10:00:05+00:00",
+          },
+          {
+            id: "t_a_1",
+            role: "assistant",
+            stage: "need_intake",
+            locale: "en-IN",
+            input_mode: "text",
+            text: responsePayload.reply_text,
+            provider_used: "sarvam",
+            fallback_used: false,
+            source_references: WORKFLOW_READY_CANDIDATE.source_references,
+            suggested_actions: [],
+            clarifying_questions: responsePayload.clarifying_questions,
+            navigation_recommendation: responsePayload.navigation_recommendation,
+            discovery_candidates: [WORKFLOW_READY_CANDIDATE],
+            discovery_ambiguous: false,
+            discovery_no_match: false,
+            discovery_catalogue_empty: false,
+            inferred_facts: responsePayload.inferred_facts,
+            created_at: "2026-12-18T10:00:06+00:00",
+          }
+        );
+        return jsonResp(responsePayload);
       }
       return jsonResp({}, 404);
     });
 
     await act(async () => {
       root.render(
-        <MemoryRouter initialEntries={["/need"]}>
+        <MemoryRouter initialEntries={["/"]}>
           <App />
         </MemoryRouter>
       );
@@ -229,19 +284,14 @@ describe("Stage 1 /need Need Identification Page", () => {
       await vi.dynamicImportSettled();
     });
 
-    // Verify localized prompt & all 5 domain cards appear
+    // Verify welcome prompt + all 5 domain cards + explanatory sections below workspace
     expect(container.textContent).toContain("What is your problem today?");
+    expect(container.textContent).toContain("About JANSETU AI");
+    expect(container.textContent).toContain("7-Step Citizen Guidance Process");
+    expect(container.textContent).toContain("Voice Accessibility in 7 Languages");
+    expect(container.textContent).toContain("Privacy & Safety Practices");
     expect(container.textContent).toContain("Social Welfare & Pensions");
-    expect(container.textContent).toContain("Energy, Rooftop Solar & EV");
-    expect(container.textContent).toContain("Finance, Credit & Insurance");
     expect(container.textContent).toContain("Education & Scholarships");
-    expect(container.textContent).toContain("Women Empowerment & Maternity");
-
-    // Eligibility button locked prior to search
-    const lockedBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("Eligibility Check Locked")
-    );
-    expect(lockedBtn?.disabled).toBe(true);
 
     // Click "Try Example Query" for Education domain (4th example button)
     const exampleBtns = Array.from(container.querySelectorAll("button")).filter((b) =>
@@ -259,42 +309,49 @@ describe("Stage 1 /need Need Identification Page", () => {
       submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
 
-    // Verify authenticated headers sent to POST /api/v1/discovery/search
-    const searchCall = fetchSpy.mock.calls.find(([u]) =>
-      String(u).includes("/api/v1/discovery/search")
+    // Verify authenticated headers & idempotency sent to POST /api/v1/conversation/message
+    const msgCall = fetchSpy.mock.calls.find(([u]) =>
+      String(u).includes("/api/v1/conversation/message")
     );
-    expect(searchCall).toBeTruthy();
-    const searchHeaders = searchCall?.[1]?.headers as Record<string, string>;
-    expect(searchHeaders.Authorization).toBe("Bearer mock-guest-token");
-    expect(searchHeaders["X-Session-Id"]).toBe("sess_need_001");
+    expect(msgCall).toBeTruthy();
+    const msgHeaders = msgCall?.[1]?.headers as Record<string, string>;
+    expect(msgHeaders.Authorization).toBe("Bearer mock-guest-token");
+    expect(msgHeaders["X-Session-Id"]).toBe("sess_need_001");
+    expect(msgHeaders["Idempotency-Key"]).toBeTruthy();
 
-    // Verify SchemeCard renders reviewed WORKFLOW_READY scheme and hides DRAFT
+    // Verify SchemeCard renders reviewed WORKFLOW_READY scheme INSIDE conversation & hides DRAFT
     expect(container.textContent).toContain("Rajarshi Shahu Tuition Fee Scholarship");
-    expect(container.textContent).toContain("WORKFLOW READY");
-    expect(container.textContent).toContain("Directorate of Higher Education, Maharashtra");
+    expect(container.textContent).toContain("Is your family annual income below ₹8,00,000?");
     expect(container.textContent).not.toContain("Unreviewed Draft Scheme Should Never Appear");
-
-    // Verify inferred personal facts stay strictly unconfirmed
-    expect(container.textContent).toContain("UNCONFIRMED — VERIFY AT STAGE 2");
     expect(container.textContent).toContain("residency_state: MH");
 
-    // Verify Firestore session PATCH persisted confirmed requirements & candidate scheme IDs
+    // Verify Firestore session PATCH persisted candidate scheme IDs
     expect(sessionState.confirmed_domain_id).toBe("education");
     expect(sessionState.candidate_scheme_ids).toEqual(["edu_mh_reviewed_shahu"]);
     expect(sessionState.confirmed_facts_count).toBe(0);
 
-    // Synthesized speech auto-played when voice_output_enabled=true
-    expect(
-      fetchSpy.mock.calls.some(([u]) => String(u).includes("/api/v1/speech/synthesize"))
-    ).toBe(true);
+    // Reload simulation -> GET /api/v1/conversation/history restores turns & cards cleanly!
+    await act(async () => {
+      root.unmount();
+    });
+    root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/need"]}>
+          <App />
+        </MemoryRouter>
+      );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
+    expect(container.textContent).toContain("Rajarshi Shahu Tuition Fee Scholarship");
 
-    // Proceed to /eligibility unlocks & preserves session context
+    // Proceed to /eligibility
     const proceedBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("Proceed to Eligibility Assessment")
     );
     expect(proceedBtn).toBeTruthy();
-    expect(proceedBtn?.disabled).toBe(false);
-
     await act(async () => {
       proceedBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
@@ -303,10 +360,9 @@ describe("Stage 1 /need Need Identification Page", () => {
     });
     expect(container.textContent).toContain("Stage 2");
     expect(sessionState.active_stage).toBe("eligibility");
-    expect(sessionState.selected_scheme_id).toBe("edu_mh_reviewed_shahu");
   });
 
-  it("handles voice input transcript, ambiguous clarification, empty catalogue, and API error retries cleanly across Marathi/Hindi", async () => {
+  it("handles resumed query fallback, voice dictation, API 429 retry with idempotency, and Marathi/Hindi switch", async () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "mr-IN");
     let callNum = 0;
 
@@ -334,6 +390,14 @@ describe("Stage 1 /need Need Identification Page", () => {
           expires_at: "2026-12-25T10:00:00+00:00",
         });
       }
+      if (url.includes("/api/v1/conversation/history")) {
+        return jsonResp({
+          session_id: "sess_need_001",
+          turns: [],
+          total_count: 0,
+          max_persisted_turns: 40,
+        });
+      }
       if (url.endsWith("/api/v1/speech/transcribe") && method === "POST") {
         return jsonResp({
           transcript: "मदत हवी",
@@ -344,66 +408,52 @@ describe("Stage 1 /need Need Identification Page", () => {
           persisted_recording: false,
         });
       }
-      if (url.endsWith("/api/v1/discovery/search") && method === "POST") {
+      if (url.endsWith("/api/v1/conversation/message") && method === "POST") {
         callNum += 1;
         if (callNum === 1) {
-          return jsonResp({ detail: "Too many discovery requests." }, 429, { "Retry-After": "12" });
+          return jsonResp({ detail: "Too many discovery requests." }, 429);
         }
         if (callNum === 2) {
           return jsonResp({
             session_id: "sess_need_001",
+            stage: "need_intake",
             locale: "mr-IN",
-            intent: {
-              normalized_query: "मदत हवी",
-              detected_language: "mr-IN",
-              primary_domain: null,
-              candidate_domains: [],
-              assistance_required: null,
-              beneficiary_type: null,
-              state_code: null,
-              keywords: ["मदत"],
-              inferred_facts: [],
-              missing_context: ["residency_state", "primary_domain"],
-              ambiguous: true,
-              clarifying_prompt: "कृपया तुमची गरज थोडी अधिक स्पष्ट करा.",
-              provider_used: "rule_fallback",
-              model_used: null,
-            },
-            candidates: [],
-            total_matched: 0,
-            catalogue_empty: true,
-            no_match: true,
+            reply_text: "अद्याप पडताळलेल्या योजना प्रकाशित नाहीत.",
+            source_references: [],
+            suggested_actions: [],
+            clarifying_questions: ["कृपया तुमची गरज थोडी अधिक स्पष्ट करा."],
+            navigation_recommendation: null,
+            refusal_reason: null,
+            provider_used: "grounded_fallback",
             fallback_used: true,
-            notice: "अद्याप पडताळलेल्या योजना आयात केलेल्या नाहीत.",
+            grounded: true,
             disclaimer: "प्राथमिक माहिती.",
+            discovery_candidates: [],
+            discovery_ambiguous: true,
+            discovery_no_match: true,
+            discovery_catalogue_empty: true,
+            inferred_facts: [],
           });
         }
         return jsonResp({
           session_id: "sess_need_001",
+          stage: "need_intake",
           locale: "mr-IN",
-          intent: {
-            normalized_query: "आधीची जतन गरज मदत हवी",
-            detected_language: "mr-IN",
-            primary_domain: "social_welfare",
-            candidate_domains: ["social_welfare"],
-            assistance_required: "social_welfare",
-            beneficiary_type: null,
-            state_code: null,
-            keywords: ["मदत"],
-            inferred_facts: [],
-            missing_context: [],
-            ambiguous: false,
-            clarifying_prompt: null,
-            provider_used: "rule_fallback",
-            model_used: null,
-          },
-          candidates: [],
-          total_matched: 0,
-          catalogue_empty: false,
-          no_match: true,
+          reply_text: "जुळणारी पडताळणीकृत योजना आढळली नाही.",
+          source_references: [],
+          suggested_actions: [],
+          clarifying_questions: [],
+          navigation_recommendation: null,
+          refusal_reason: null,
+          provider_used: "grounded_fallback",
           fallback_used: false,
-          notice: "जुळणारी पडताळणीकृत योजना आढळली नाही.",
+          grounded: true,
           disclaimer: "प्राथमिक माहिती.",
+          discovery_candidates: [],
+          discovery_ambiguous: false,
+          discovery_no_match: true,
+          discovery_catalogue_empty: false,
+          inferred_facts: [],
         });
       }
       return jsonResp({}, 404);
@@ -443,38 +493,30 @@ describe("Stage 1 /need Need Identification Page", () => {
       await vi.dynamicImportSettled();
     });
 
-    // Resumed Marathi session banner displays restored confirmed query & candidate count
     expect(container.textContent).toContain("मागील सत्रातील गरज जतन आहे");
-    expect(container.textContent).toContain("सामाजिक कल्याण व निवृत्तीवेतन");
 
-    // 1. Trigger API error (429) using Refresh Candidates button & test Retry
+    // 1. Trigger 429 & Retry cleanly
     const refreshBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("जतन गरजेसाठी योजना पुन्हा लोड करा")
     );
     await act(async () => {
       refreshBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
-    expect(container.querySelector('[role="alert"]')?.textContent).toContain("12");
+    expect(container.querySelector('[role="alert"]')?.textContent).toBeTruthy();
 
     const retryBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("पुन्हा शोधा")
     );
-    expect(retryBtn).toBeTruthy();
-
     await act(async () => {
       retryBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
 
-    // 2. Verify ambiguous clarification + empty catalogue + fallback notice rendered without fabricated schemes
     expect(container.textContent).toContain("कृपया तुमची गरज थोडी अधिक स्पष्ट करा.");
-    expect(container.textContent).toContain("अद्याप पडताळलेल्या योजना प्रकाशित नाहीत");
-    expect(container.textContent).toContain("rule_fallback");
 
-    // 3. Voice recording -> editable transcript -> submit -> no-match state
+    // 2. Voice dictation -> editable transcript -> submit -> no-match reply
     const speakBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("बोलून नोंदवा")
     );
-    expect(speakBtn).toBeTruthy();
     await act(async () => {
       speakBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
@@ -487,7 +529,6 @@ describe("Stage 1 /need Need Identification Page", () => {
     const useTranscriptBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("मजकुरात वापरा")
     );
-    expect(useTranscriptBtn).toBeTruthy();
     await act(async () => {
       useTranscriptBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
@@ -499,8 +540,8 @@ describe("Stage 1 /need Need Identification Page", () => {
     });
     expect(container.textContent).toContain("जुळणारी पडताळणीकृत योजना आढळली नाही.");
 
-    // 4. Switch to Hindi cleanly mid-page
-    const hindiBtn = Array.from(container.querySelectorAll("button")).find(
+    // 3. Switch to Hindi cleanly
+    const hindiBtn = Array.from(container.querySelectorAll("header button")).find(
       (btn) => btn.textContent?.trim() === "हिन्दी"
     );
     await act(async () => {

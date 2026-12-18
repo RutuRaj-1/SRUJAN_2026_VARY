@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -142,6 +143,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthLoading, setHealthLoading] = useState<boolean>(true);
   const [healthError, setHealthError] = useState<string | null>(null);
+  const credentialsRef = useRef<StoredSessionCredentials | null>(null);
 
   const applyLocaleLocally = useCallback(
     (nextLocale: SupportedLocale) => {
@@ -195,6 +197,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           stored.guestToken,
           controller.signal
         );
+        credentialsRef.current = { sessionId: restored.id, guestToken: stored.guestToken };
         setSession(restored);
         setGuestToken(stored.guestToken);
         setResumedOnLoad(true);
@@ -273,6 +276,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           sessionId: created.session.id,
           guestToken: created.guest_token,
         });
+        credentialsRef.current = {
+          sessionId: created.session.id,
+          guestToken: created.guest_token,
+        };
         setSession(created.session);
         setGuestToken(created.guest_token);
         setResumedOnLoad(false);
@@ -304,7 +311,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       selectedSchemeId?: string | null;
       selectedSchemeVersionId?: string | null;
     }): Promise<SessionPublicView | null> => {
-      if (!session || !guestToken) {
+      const activeCreds =
+        session && guestToken
+          ? { sessionId: session.id, guestToken }
+          : credentialsRef.current;
+      if (!activeCreds) {
         return null;
       }
       setSyncing(true);
@@ -344,7 +355,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           body.selected_scheme_version_id = updates.selectedSchemeVersionId ?? null;
         }
 
-        const updated = await updateGuestSession(session.id, guestToken, body);
+        const updated = await updateGuestSession(
+          activeCreds.sessionId,
+          activeCreds.guestToken,
+          body
+        );
         setSession(updated);
         if (updates.locale) {
           applyLocaleLocally(updated.locale);
@@ -354,6 +369,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const kind = classifyError(err);
         if (kind === "unauthorized" || kind === "expired") {
           writeStoredCredentials(null);
+          credentialsRef.current = null;
           setSession(null);
           setGuestToken(null);
         }
@@ -377,6 +393,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // Clear local credentials even if server record was already expired/deleted.
     } finally {
       writeStoredCredentials(null);
+      credentialsRef.current = null;
       setSession(null);
       setGuestToken(null);
       setResumedOnLoad(false);
@@ -386,11 +403,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [guestToken, session]);
 
   const refreshSession = useCallback(async (): Promise<SessionPublicView | null> => {
-    if (!session || !guestToken) {
+    const activeCreds =
+      session && guestToken
+        ? { sessionId: session.id, guestToken }
+        : credentialsRef.current;
+    if (!activeCreds) {
       return null;
     }
     try {
-      const fresh = await getGuestSession(session.id, guestToken);
+      const fresh = await getGuestSession(activeCreds.sessionId, activeCreds.guestToken);
       setSession(fresh);
       return fresh;
     } catch {

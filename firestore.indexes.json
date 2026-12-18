@@ -112,6 +112,14 @@
         { "fieldPath": "plan_id", "order": "ASCENDING" },
         { "fieldPath": "recorded_at", "order": "DESCENDING" }
       ]
+    },
+    {
+      "collectionGroup": "conversation_turns",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "sequence", "order": "ASCENDING" }
+      ]
     }
   ],
   "fieldOverrides": []

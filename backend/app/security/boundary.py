@@ -38,6 +38,7 @@ CITIZEN_SCOPED_COLLECTIONS = frozenset(
         "plans",
         "plan_tasks",
         "status_events",
+        "conversation_turns",
     }
 )
 

@@ -62,7 +62,40 @@ def test_firestore_emulator_guest_session_lifecycle_and_auth_boundary() -> None:
     assert patch_resp.json()["locale"] == "en-IN"
     assert patch_resp.json()["active_stage"] == "need_intake"
 
-    # Delete session and verify 404 after deletion
+    # Persist privacy-filtered conversation turn in Firestore Emulator + verify idempotency & history restore
+    msg_hdrs = {"Authorization": f"Bearer {token}", "X-Session-Id": session_id}
+    chat_resp = client.post(
+        "/api/v1/conversation/message",
+        headers={**msg_hdrs, "Idempotency-Key": "emu_msg_1"},
+        json={
+            "message": "Senior citizen pension help; ID 1234 5678 9012",
+            "stage": "need_intake",
+            "locale": "en-IN",
+            "input_mode": "voice",
+        },
+    )
+    assert chat_resp.status_code == 200
+    chat_dup = client.post(
+        "/api/v1/conversation/message",
+        headers={**msg_hdrs, "Idempotency-Key": "emu_msg_1"},
+        json={
+            "message": "Senior citizen pension help; ID 1234 5678 9012",
+            "stage": "need_intake",
+            "locale": "en-IN",
+            "input_mode": "voice",
+        },
+    )
+    assert chat_dup.status_code == 200
+    assert chat_dup.json()["idempotent_replay"] is True
+
+    hist_resp = client.get("/api/v1/conversation/history", headers=msg_hdrs)
+    assert hist_resp.status_code == 200
+    hist_data = hist_resp.json()
+    assert hist_data["total_count"] == 2
+    assert "XXXX-XXXX-9012" in hist_data["turns"][0]["text"]
+    assert "1234 5678 9012" not in hist_data["turns"][0]["text"]
+
+    # Delete session and verify 404 after deletion (including cascading conversation_turns cleanup)
     del_resp = client.delete(
         f"/api/v1/sessions/{session_id}",
         headers={"Authorization": f"Bearer {token}"},
@@ -76,3 +109,4 @@ def test_firestore_emulator_guest_session_lifecycle_and_auth_boundary() -> None:
         ).status_code
         == 404
     )
+    assert client.get("/api/v1/conversation/history", headers=msg_hdrs).status_code == 404

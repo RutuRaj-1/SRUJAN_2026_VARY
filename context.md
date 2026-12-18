@@ -19,7 +19,7 @@ The product is not another scheme catalogue or a generic chat interface. It is a
 - Five domains: (1) social welfare with senior-citizen focus, (2) energy and electric mobility, (3) finance and banking government programmes, (4) student education and scholarships, (5) women empowerment.
 - Initial geography: Maharashtra and selected centrally applicable programmes; a state filter and explicit jurisdiction must be present. Other state-specific schemes may be listed only if validated. Birthplace, residence, domicile and nationality are different facts and must not be conflated.
 - Supported end-to-end voice/text locales (expanded post-Prompt 25): Marathi (`mr-IN`), Hindi (`hi-IN`), Indian English (`en-IN`), Bengali (`bn-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), and Gujarati (`gu-IN`). Marathi, Hindi, and English dictionaries are verified; regional-script dictionaries (`bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) and machine-translated fallback scheme copy are clearly labelled in-app as machine-translated and awaiting native-speaker review.
-- Eight citizen screens: language selection plus seven workflow stages. A persistent conversational assistant is available across every stage, not seven disconnected chatbots.
+- Eight citizen modules unified cleanly into an accessible first-visit seven-language welcome modal (`LanguageSelectionModal`) plus seven workflow stages anchored by a voice-first root conversational workspace (`/` and `/need`) and horizontal seven-step navigation bar. A persistent grounded conversational assistant and privacy-filtered session chat history remain available across the journey.
 - Optional document upload in eligibility and document-resolution stages; the citizen can instead answer questions/check document possession. Real sensitive documents are excluded from the hackathon demo; use synthetic examples.
 - Government portals open in a new tab. JANSETU maintains its own saved state, does not inspect external tabs, and never claims to submit or verify government applications without authorised integrations.
 
@@ -62,17 +62,23 @@ Do not equate literacy and input mode: any user may choose text, voice, MCQ or a
 
 ## 4. Eight-screen experience and complete seven-stage workflow
 
-### Screen 0 — Language selection and accessibility preferences
+### Welcome Modal & Root Entry — Seven-language modal and accessibility preferences
 
-- Language tiles labelled in native scripts: मराठी (`mr-IN`), हिन्दी (`hi-IN`), English (`en-IN`), বাংলা (`bn-IN`), తెలుగు (`te-IN`), தமிழ் (`ta-IN`), and ગુજરાતી (`gu-IN`); accessible text labels, Noto Sans regional typography, and machine-translation indicator banners for `bn-IN`/`te-IN`/`ta-IN`/`gu-IN` awaiting native-speaker review.
+- `LanguageSelectionModal` opens automatically on first visit with rotating native-script headings every 3 seconds (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), manual pause/resume, `prefers-reduced-motion` support, focus trapping, and explicit local persistence (`jansetu.locale.v1`), while remaining re-openable anytime from the minimal top header without losing journey state.
 - Set React i18n locale and document `lang`; persist explicit locale and optional audio preference.
 - Use static, reviewed locale dictionaries for every UI label, button, empty state, privacy notice and error. Do not call translation API each time a button renders.
 - Store canonical policy facts, IDs, amounts, dates, operators and codes independently of UI locale. Backend response adapts language, not database schema.
 - Permit language switching at any stage without losing context; translate explanation or use reviewed cached content, not rules. Keep source title/link in original language where appropriate.
 
-### Stage 1 / Screen 1 — Understand user need and retrieve candidate schemes
+### Unified Step 1 (`/`, `/need`) — Voice-First Conversational Workspace & Candidate Discovery
 
-Prompt: "What problem can we help you with today?" (localized).
+Prompt: "What is your problem today?" (localized), placed prominently below the horizontal seven-step navigation bar with no permanent sidebar.
+
+- Inline consent gate (`consent_accepted=true`) must be acknowledged before guest session creation or message persistence.
+- Supports two voice interaction modes alongside text fallback:
+  - **Voice Dictation:** Sarvam STT returns editable transcript in the composer before submission.
+  - **Voice Conversation:** Sarvam STT → grounded discovery & conversational orchestrator (`POST /api/v1/conversation/message` with idempotency, privacy masking, and Firestore `conversation_turns` persistence) → automatic Sarvam TTS playback without overlapping microphone capture and speaker playback.
+- Displays retrieved reviewed scheme cards (`WORKFLOW_READY` / `REVIEWED_DISCOVERY` only), clarifying questions, and recommended next actions directly inside the conversation stream, plus concise localized overview sections below (About JANSETU AI, Five Scheme Domains, Seven-Step Process, Voice Accessibility, and Privacy Practices).
 
 - Citizen types or records a short voice turn. Display original speech transcript; allow editing.
 - Extract structured intent: domain(s), goal, state of residence if volunteered, explicit constraints, known facts and missing context. Do not guess income, category, disability, gender, age or financial details.

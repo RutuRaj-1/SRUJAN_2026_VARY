@@ -9,8 +9,14 @@ import {
 } from "../../api/speech";
 import { useSession } from "../../state/SessionContext";
 import type { SupportedLocale } from "../../types/enums";
+import {
+  notifyMicrophoneStarting,
+  subscribeSpeechEvents,
+} from "../../utils/speechCoordination";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
+
+export type VoiceInteractionMode = "dictation" | "conversation";
 
 type RecorderPhase =
   | "idle"
@@ -23,7 +29,13 @@ type RecorderPhase =
 interface VoiceRecorderProps {
   locale: SupportedLocale;
   disabled?: boolean;
+  voiceMode?: VoiceInteractionMode;
+  onVoiceModeChange?: (mode: VoiceInteractionMode) => void;
+  showModeSelector?: boolean;
   onConfirmTranscript: (editedTranscript: string) => void;
+  onConversationTranscript?: (transcript: string) => Promise<void> | void;
+  onBeforeStartRecording?: () => Promise<{ sessionId: string; guestToken: string } | null>;
+  allowWithoutSession?: boolean;
 }
 
 function chooseSupportedRecorderMime(): string | undefined {
@@ -37,7 +49,13 @@ function chooseSupportedRecorderMime(): string | undefined {
 export function VoiceRecorder({
   locale,
   disabled = false,
+  voiceMode = "dictation",
+  onVoiceModeChange,
+  showModeSelector = false,
   onConfirmTranscript,
+  onConversationTranscript,
+  onBeforeStartRecording,
+  allowWithoutSession = false,
 }: VoiceRecorderProps) {
   const { t } = useTranslation();
   const { session, guestToken } = useSession();
@@ -47,6 +65,7 @@ export function VoiceRecorder({
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [draftTranscript, setDraftTranscript] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [ttsSpeaking, setTtsSpeaking] = useState<boolean>(false);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -54,6 +73,16 @@ export function VoiceRecorder({
   const timerRef = useRef<number | null>(null);
   const canceledRef = useRef<boolean>(false);
   const lastBlobRef = useRef<{ blob: Blob; filename: string } | null>(null);
+  const activeAuthRef = useRef<{ sessionId: string; guestToken: string } | null>(null);
+  const voiceModeRef = useRef<VoiceInteractionMode>(voiceMode);
+  voiceModeRef.current = voiceMode;
+
+  useEffect(() => {
+    return subscribeSpeechEvents({
+      onTtsStart: () => setTtsSpeaking(true),
+      onTtsStop: () => setTtsSpeaking(false),
+    });
+  }, []);
 
   const cleanupMedia = useCallback(() => {
     if (timerRef.current !== null) {
@@ -95,7 +124,12 @@ export function VoiceRecorder({
 
   const uploadBlobForTranscription = useCallback(
     async (blob: Blob, filename: string) => {
-      if (!session || !guestToken) {
+      const creds =
+        session && guestToken
+          ? { sessionId: session.id, guestToken }
+          : activeAuthRef.current;
+
+      if (!creds) {
         setErrorMessage(t("speech.sessionRequiredHint"));
         setPhase("error");
         return;
@@ -112,21 +146,27 @@ export function VoiceRecorder({
 
       try {
         const result = await transcribeAudioClip({
-          sessionId: session.id,
-          guestToken,
+          sessionId: creds.sessionId,
+          guestToken: creds.guestToken,
           audioBlob: blob,
           filename,
           languageCode: locale,
         });
+        const cleaned = result.transcript.trim();
+        lastBlobRef.current = null;
+        if (voiceModeRef.current === "conversation" && onConversationTranscript && cleaned) {
+          setPhase("idle");
+          await onConversationTranscript(cleaned);
+          return;
+        }
         setDraftTranscript(result.transcript);
         setPhase("reviewing");
-        lastBlobRef.current = null;
       } catch (err) {
         setErrorMessage(mapSpeechError(err));
         setPhase("error");
       }
     },
-    [guestToken, locale, mapSpeechError, session, t]
+    [guestToken, locale, mapSpeechError, onConversationTranscript, session, t]
   );
 
   const stopRecording = useCallback(() => {
@@ -153,10 +193,22 @@ export function VoiceRecorder({
   }, [cleanupMedia]);
 
   const startRecording = useCallback(async () => {
+    notifyMicrophoneStarting();
+
     if (!session || !guestToken) {
-      setErrorMessage(t("speech.sessionRequiredHint"));
-      setPhase("error");
-      return;
+      if (onBeforeStartRecording) {
+        const minted = await onBeforeStartRecording();
+        if (!minted) {
+          return;
+        }
+        activeAuthRef.current = minted;
+      } else {
+        setErrorMessage(t("speech.sessionRequiredHint"));
+        setPhase("error");
+        return;
+      }
+    } else {
+      activeAuthRef.current = { sessionId: session.id, guestToken };
     }
 
     if (
@@ -255,7 +307,8 @@ export function VoiceRecorder({
     setPhase("idle");
   };
 
-  const noSession = !session || !guestToken || disabled;
+  const noSession = (!session || !guestToken) && !allowWithoutSession;
+  const blocked = disabled || noSession;
 
   return (
     <Card
@@ -267,19 +320,76 @@ export function VoiceRecorder({
         <div className="flex items-center gap-2.5">
           <span
             className={`w-3 h-3 rounded-full ${
-              phase === "recording" ? "bg-[#B91C1C] animate-pulse" : "bg-[#0D6862]"
+              phase === "recording"
+                ? "bg-[#B91C1C] animate-pulse"
+                : ttsSpeaking || phase === "transcribing"
+                  ? "bg-[#075A92] animate-pulse"
+                  : "bg-[#0D6862]"
             }`}
             aria-hidden="true"
           />
           <span className="font-sans text-sm font-semibold text-[#1B365D]">
             {t("speech.voiceInputHeading")} ({t(`locales.native.${locale}`)})
           </span>
+          {ttsSpeaking ? (
+            <span
+              role="status"
+              className="px-2.5 py-0.5 rounded-full bg-[#E3F2FD] border border-[#94CAF0] font-sans text-xs font-semibold text-[#075A92]"
+            >
+              {t("speech.speakingStatus")}
+            </span>
+          ) : null}
         </div>
 
         <span className="font-sans text-xs text-[#475569]">
           {t("speech.ephemeralNotice")}
         </span>
       </div>
+
+      {showModeSelector && onVoiceModeChange ? (
+        <div
+          className="flex flex-wrap items-center gap-2 bg-white border border-[#CAD9E4] rounded-[12px] p-2"
+          role="radiogroup"
+          aria-label={t("speech.modes.groupLabel")}
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={voiceMode === "dictation"}
+            onClick={() => onVoiceModeChange("dictation")}
+            className={`flex-1 min-w-[180px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
+              voiceMode === "dictation"
+                ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D] shadow-sm"
+                : "bg-white border-transparent text-[#475569] hover:bg-[#F5F9FC]"
+            }`}
+          >
+            <span className="block font-sans text-xs sm:text-sm font-bold text-[#1B365D]">
+              ✎ {t("speech.modes.dictationLabel")}
+            </span>
+            <span className="block font-sans text-xs text-[#475569]">
+              {t("speech.modes.dictationHint")}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={voiceMode === "conversation"}
+            onClick={() => onVoiceModeChange("conversation")}
+            className={`flex-1 min-w-[180px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
+              voiceMode === "conversation"
+                ? "bg-[#A8E6DB]/45 border-[#0D6862] text-[#1B365D] shadow-sm"
+                : "bg-white border-transparent text-[#475569] hover:bg-[#F5F9FC]"
+            }`}
+          >
+            <span className="block font-sans text-xs sm:text-sm font-bold text-[#0D6862]">
+              🎙 {t("speech.modes.conversationLabel")}
+            </span>
+            <span className="block font-sans text-xs text-[#475569]">
+              {t("speech.modes.conversationHint")}
+            </span>
+          </button>
+        </div>
+      ) : null}
 
       {noSession ? (
         <p className="font-sans text-sm text-[#1B365D] bg-white border border-[#CAD9E4] rounded-[10px] p-3">
@@ -292,7 +402,7 @@ export function VoiceRecorder({
           <Button
             variant="secondary"
             size="md"
-            disabled={noSession}
+            disabled={blocked}
             isLoading={phase === "requesting_mic"}
             onClick={() => void startRecording()}
             className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"

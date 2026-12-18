@@ -130,19 +130,15 @@ class CatalogueRetrievalService:
     def __init__(self, repository: DocumentRepository) -> None:
         self._repo = repository
 
-    def search(
+    def _load_active_reviewed_data(
         self,
         *,
-        session_id: str,
-        intent: ExtractedIntent,
-        locale: SupportedLocale,
-        limit: int = 10,
-        fallback_used: bool = False,
-        today: date | None = None,
-    ) -> DiscoverySearchResponse:
-        current_day = today or date.today()
-        context = AccessContext(actor_role="citizen", session_id=session_id)
-
+        context: AccessContext,
+        current_day: date,
+    ) -> tuple[
+        list[tuple[SchemeDoc, SchemeVersionDoc, list[SchemeSourceReference]]],
+        dict[str, dict[SupportedLocale, SchemeLocalizationDoc]],
+    ]:
         raw_schemes = self._repo.query("schemes", context)
         raw_versions = self._repo.query("scheme_versions", context)
         raw_sources = self._repo.query("source_versions", context)
@@ -213,6 +209,83 @@ class CatalogueRetrievalService:
                 continue
 
             active_reviewed_versions.append((parent_scheme, ver, source_refs))
+        return active_reviewed_versions, locs_by_sv
+
+    def hydrate_candidates_by_ids(
+        self,
+        *,
+        session_id: str,
+        scheme_ids: list[str],
+        locale: SupportedLocale,
+        today: date | None = None,
+    ) -> list[DiscoveryCandidateItem]:
+        """Re-hydrate active, non-expired, non-synthetic candidate cards in the requested locale."""
+        if not scheme_ids:
+            return []
+        current_day = today or date.today()
+        context = AccessContext(actor_role="citizen", session_id=session_id)
+        active_reviewed_versions, locs_by_sv = self._load_active_reviewed_data(
+            context=context, current_day=current_day
+        )
+        by_scheme_id = {scheme.id: (scheme, ver, refs) for scheme, ver, refs in active_reviewed_versions}
+        hydrated: list[DiscoveryCandidateItem] = []
+        for sid in scheme_ids:
+            entry = by_scheme_id.get(sid)
+            if entry is None:
+                continue
+            scheme, ver, source_refs = entry
+            loc_map = locs_by_sv.get(ver.id, {})
+            selected_loc = loc_map.get(locale) or loc_map.get("en-IN")
+            localized_title = selected_loc.title if selected_loc else ver.official_name
+            localized_summary = (
+                selected_loc.summary
+                if selected_loc
+                else (
+                    ver.benefit.amount_description.get(locale)
+                    or ver.benefit.amount_description.get("en-IN")
+                    or ver.official_name
+                )
+            )
+            hydrated.append(
+                DiscoveryCandidateItem(
+                    scheme_id=scheme.id,
+                    canonical_slug=scheme.canonical_slug,
+                    scheme_version_id=ver.id,
+                    revision=ver.revision,
+                    primary_domain_id=scheme.primary_domain_id,
+                    official_name=ver.official_name,
+                    localized_title=localized_title,
+                    localized_summary=localized_summary,
+                    beneficiary_type=ver.beneficiary_type,
+                    jurisdiction=ver.jurisdiction,
+                    application_channel=ver.application_channel,
+                    coverage_status=ver.coverage_status,  # type: ignore[arg-type]
+                    coverage_level=ver.coverage_level,
+                    official_url=ver.official_url,
+                    benefit_summary=ver.benefit,
+                    source_references=source_refs,
+                    match_score=1.0,
+                    match_reasons=[self._reason_domain(scheme.primary_domain_id, locale)],
+                )
+            )
+        return hydrated
+
+    def search(
+        self,
+        *,
+        session_id: str,
+        intent: ExtractedIntent,
+        locale: SupportedLocale,
+        limit: int = 10,
+        fallback_used: bool = False,
+        today: date | None = None,
+    ) -> DiscoverySearchResponse:
+        current_day = today or date.today()
+        context = AccessContext(actor_role="citizen", session_id=session_id)
+
+        active_reviewed_versions, locs_by_sv = self._load_active_reviewed_data(
+            context=context, current_day=current_day
+        )
 
         if not active_reviewed_versions:
             return DiscoverySearchResponse(

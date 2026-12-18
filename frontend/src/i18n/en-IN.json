@@ -66,7 +66,7 @@
     "mobileHeaderLabel": "Mobile Navigation Header",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "journeyGroup": "Citizen Steps (0–7)",
+    "journeyGroup": "Citizen Steps (1–7)",
     "progressLabel": "Journey Progress",
     "stageCounter": "Stage {{current}} of {{total}}",
     "stages": {
@@ -118,7 +118,9 @@
         "title": "Stage 7 — Submission Guidance & Tracking",
         "description": "Track self-reported submission progress, official timelines, and next steps without auto-polling external portals."
       }
-    }
+    },
+    "headerLabel": "Top navigation bar",
+    "stepLockedHint": "Complete previous step to unlock"
   },
   "languageScreen": {
     "badge": "Welcome · Language",
@@ -213,38 +215,79 @@
     "safeguardsHeading": "Active Safeguards & Policy Gates",
     "stages": {
       "need_intake": {
-        "inputs": ["Spoken or typed citizen need in Marathi, Hindi, or English", "Editable speech transcript before search runs", "Optional volunteered state/domain hint"],
-        "outputs": ["Structured intent tags & known facts", "Top 5–10 candidate verified schemes", "Transparent match reasons without guessing sensitive attributes"],
+        "inputs": [
+          "Spoken or typed citizen need in Marathi, Hindi, or English",
+          "Editable speech transcript before search runs",
+          "Optional volunteered state/domain hint"
+        ],
+        "outputs": [
+          "Structured intent tags & known facts",
+          "Top 5–10 candidate verified schemes",
+          "Transparent match reasons without guessing sensitive attributes"
+        ],
         "safeguard": "Unreviewed DRAFT catalogue entries remain hidden until human reviewer sign-off."
       },
       "eligibility": {
-        "inputs": ["Minimal distinguishing questions with 'I don't know' & 'Skip'", "Optional synthetic document check with citizen confirmation"],
-        "outputs": ["Deterministic PASS / FAIL / UNKNOWN evaluation per criterion", "Unmet, satisfied, and missing facts breakdown"],
+        "inputs": [
+          "Minimal distinguishing questions with 'I don't know' & 'Skip'",
+          "Optional synthetic document check with citizen confirmation"
+        ],
+        "outputs": [
+          "Deterministic PASS / FAIL / UNKNOWN evaluation per criterion",
+          "Unmet, satisfied, and missing facts breakdown"
+        ],
         "safeguard": "Speech-predicted income, dates, or category require explicit confirmation prior to evaluation."
       },
       "scheme_detail": {
-        "inputs": ["Selected candidate scheme & version ID", "Selected UI language (Marathi / Hindi / English)"],
-        "outputs": ["Official benefit limits, deadlines, fresh vs. renewal rules", "Compatibility restrictions & verified source links"],
+        "inputs": [
+          "Selected candidate scheme & version ID",
+          "Selected UI language (Marathi / Hindi / English)"
+        ],
+        "outputs": [
+          "Official benefit limits, deadlines, fresh vs. renewal rules",
+          "Compatibility restrictions & verified source links"
+        ],
         "safeguard": "Displays staleness or missing date notices honestly without fabrication."
       },
       "application_guide": {
-        "inputs": ["Selected reviewed workflow & step completion markers", "Step-specific citizen doubts"],
-        "outputs": ["Ordered portal instructions & official deep links", "Safe new-tab handoff (noopener noreferrer)"],
+        "inputs": [
+          "Selected reviewed workflow & step completion markers",
+          "Step-specific citizen doubts"
+        ],
+        "outputs": [
+          "Ordered portal instructions & official deep links",
+          "Safe new-tab handoff (noopener noreferrer)"
+        ],
         "safeguard": "Never reads, autofills, or scrapes external government browser tabs or OTPs."
       },
       "document_resolution": {
-        "inputs": ["Missing, expired, or mismatched required document group"],
-        "outputs": ["Acceptable ANY/ALL alternatives & real issuance services", "Ordered prerequisite plan (e.g. Aaple Sarkar, UIDAI, Udyam)"],
+        "inputs": [
+          "Missing, expired, or mismatched required document group"
+        ],
+        "outputs": [
+          "Acceptable ANY/ALL alternatives & real issuance services",
+          "Ordered prerequisite plan (e.g. Aaple Sarkar, UIDAI, Udyam)"
+        ],
         "safeguard": "Only verified official certificate pathways are surfaced; never invented."
       },
       "readiness_review": {
-        "inputs": ["Confirmed typed facts & document group readiness checks"],
-        "outputs": ["Complete pre-submission readiness summary", "Quick jump to edit facts or resolve pending blockers"],
+        "inputs": [
+          "Confirmed typed facts & document group readiness checks"
+        ],
+        "outputs": [
+          "Complete pre-submission readiness summary",
+          "Quick jump to edit facts or resolve pending blockers"
+        ],
         "safeguard": "Reports checklist completion only — never mislabelled as government approval."
       },
       "follow_up": {
-        "inputs": ["Voluntary self-reported submission confirmation & masked reference"],
-        "outputs": ["Official post-submission timeline & correction route", "Saved plan export/delete/resume controls"],
+        "inputs": [
+          "Voluntary self-reported submission confirmation & masked reference"
+        ],
+        "outputs": [
+          "Official post-submission timeline & correction route",
+          "Saved plan export/delete/resume controls"
+        ],
         "safeguard": "Maintains strict separation between JANSETU status and official government status."
       }
     }
@@ -288,6 +331,14 @@
       "rateLimited": "Too many speech requests right now. Please wait a moment or type instead.",
       "notConfigured": "Speech provider credentials are unavailable on the server. Continuing in text mode.",
       "networkOrTimeout": "Speech service timed out or encountered a network error. Please retry or continue using text."
+    },
+    "speakingStatus": "Speaking aloud...",
+    "modes": {
+      "groupLabel": "Voice interaction mode",
+      "dictationLabel": "Voice Dictation",
+      "dictationHint": "Speak first, review & edit text before sending",
+      "conversationLabel": "Voice Conversation",
+      "conversationHint": "Speak directly to hear grounded answers aloud"
     }
   },
   "domains": {
@@ -769,5 +820,17 @@
       "OUTCOME_REPORTED": "Outcome Reported (Citizen)",
       "CLOSED": "Closed"
     }
+  },
+  "unifiedHome": {
+    "heroTitle": "Voice-First Government Scheme Assistant",
+    "heroSubtitle": "Speak or type your need in any of 7 languages. Discover reviewed schemes, check eligibility, and follow clear official portal steps.",
+    "aboutHeading": "About JANSETU AI",
+    "aboutBody": "JANSETU AI guides Indian citizens from an everyday need to verified official scheme portals using source-grounded AI, deterministic eligibility rules, and clear step-by-step document planning—without guessing facts or claiming approval.",
+    "processHeading": "7-Step Citizen Guidance Process",
+    "processSubheading": "Progress smoothly from describing your need to portal submission and self-reported follow-up.",
+    "voiceHeading": "Voice Accessibility in 7 Languages",
+    "voiceBody": "Switch effortlessly between Voice Dictation (edit your spoken transcript before sending) and Voice Conversation (speak naturally and listen to grounded replies), with full text input always available.",
+    "privacyHeading": "Privacy & Safety Practices",
+    "privacyBody": "Audio clips are processed ephemerally in memory and never stored permanently. Sensitive identifiers are masked automatically, banking PINs or OTPs are never requested, and you can delete your session data anytime."
   }
 }

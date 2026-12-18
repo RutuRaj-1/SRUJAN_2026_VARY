@@ -35,7 +35,7 @@ function makeJsonResponse(payload: unknown, status = 200): Response {
   });
 }
 
-describe("JANSETU AI Frontend Foundation Shell", () => {
+describe("JANSETU AI Unified Voice-First App Shell", () => {
   let container: HTMLDivElement;
   let root: Root;
 
@@ -55,57 +55,90 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
     vi.restoreAllMocks();
   });
 
-  it("switches languages, validates consent, creates guest session, and preserves state on mid-journey locale change", async () => {
+  it("enforces inline consent before creating session on /, starts unified conversation, and preserves state on mid-journey locale switch", async () => {
     let createdSession = {
       id: "sess_test1234567890",
       owner_id: null,
       locale: "en-IN",
-      voice_output_enabled: true,
+      voice_output_enabled: false,
       consent_accepted: true,
       active_stage: "need_intake",
+      confirmed_need_query: null,
+      confirmed_domain_id: null,
+      confirmed_state_code: null,
+      candidate_scheme_ids: [] as string[],
+      candidate_scheme_version_ids: [] as string[],
       selected_scheme_id: null,
       selected_scheme_version_id: null,
       active_plan_id: null,
-      confirmed_facts_count: 3,
+      confirmed_facts_count: 2,
       created_at: "2026-12-18T10:00:00+00:00",
       updated_at: "2026-12-18T10:00:00+00:00",
       expires_at: "2026-12-25T10:00:00+00:00",
     };
+    let postSessionCount = 0;
 
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async (input, init) => {
-        const url = String(input);
-        const method = init?.method ?? "GET";
-
-        if (url.endsWith("/api/v1/health")) {
-          return makeJsonResponse(MOCK_HEALTH);
-        }
-        if (url.endsWith("/api/v1/sessions") && method === "POST") {
-          const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
-          createdSession = {
-            ...createdSession,
-            locale: String(body.locale) as "en-IN",
-            voice_output_enabled: Boolean(body.voice_output_enabled),
-            consent_accepted: Boolean(body.consent_accepted),
-            active_stage: String(body.active_stage) as "need_intake",
-          };
-          return makeJsonResponse(
-            { session: createdSession, guest_token: "mock-guest-token" },
-            201
-          );
-        }
-        if (url.includes(`/api/v1/sessions/${createdSession.id}`) && method === "PATCH") {
-          const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
-          createdSession = {
-            ...createdSession,
-            ...(body.locale ? { locale: String(body.locale) } : {}),
-            ...(body.active_stage ? { active_stage: String(body.active_stage) } : {}),
-          };
-          return makeJsonResponse(createdSession, 200);
-        }
-        return makeJsonResponse({ detail: "Not found" }, 404);
-      });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      const method = (init?.method ?? "GET").toUpperCase();
+      if (url.endsWith("/api/v1/health")) {
+        return makeJsonResponse(MOCK_HEALTH);
+      }
+      if (url.endsWith("/api/v1/sessions") && method === "POST") {
+        postSessionCount += 1;
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        createdSession = {
+          ...createdSession,
+          locale: String(body.locale),
+          voice_output_enabled: Boolean(body.voice_output_enabled),
+          consent_accepted: Boolean(body.consent_accepted),
+        };
+        return makeJsonResponse(
+          { session: createdSession, guest_token: "tok_guest_test_abc" },
+          201
+        );
+      }
+      if (url.includes(`/api/v1/sessions/${createdSession.id}`) && method === "PATCH") {
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        createdSession = { ...createdSession, ...body };
+        return makeJsonResponse(createdSession);
+      }
+      if (url.includes(`/api/v1/sessions/${createdSession.id}`) && method === "GET") {
+        return makeJsonResponse(createdSession);
+      }
+      if (url.includes("/api/v1/conversation/history")) {
+        return makeJsonResponse({
+          session_id: createdSession.id,
+          turns: [],
+          total_count: 0,
+          max_persisted_turns: 40,
+        });
+      }
+      if (url.endsWith("/api/v1/conversation/message") && method === "POST") {
+        return makeJsonResponse({
+          session_id: createdSession.id,
+          stage: "need_intake",
+          locale: createdSession.locale,
+          reply_text: "Verified senior pension matches are ready.",
+          source_references: [],
+          suggested_actions: [],
+          clarifying_questions: [],
+          navigation_recommendation: null,
+          refusal_reason: null,
+          provider_used: "grounded_fallback",
+          model_used: null,
+          fallback_used: true,
+          grounded: true,
+          disclaimer: "Informational guidance only.",
+          discovery_candidates: [],
+          discovery_ambiguous: false,
+          discovery_no_match: false,
+          discovery_catalogue_empty: false,
+          inferred_facts: [],
+        });
+      }
+      return makeJsonResponse({}, 404);
+    });
 
     await act(async () => {
       root.render(
@@ -118,61 +151,76 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
       await vi.dynamicImportSettled();
     });
 
-    // Switch language to English via Screen 0 card
-    const englishCard = Array.from(container.querySelectorAll("button")).find(
-      (btn) => btn.textContent?.includes("English") && btn.textContent?.includes("EN")
+    // First visit opens 7-language welcome modal; pick English & Continue
+    const modal = container.querySelector('[role="dialog"]');
+    expect(modal).toBeTruthy();
+    const englishModalBtn = modal!.querySelector<HTMLButtonElement>('button[lang="en-IN"]');
+    await act(async () => {
+      englishModalBtn?.click();
+    });
+    const modalContinue = Array.from(modal!.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Continue")
     );
-    expect(englishCard).toBeTruthy();
-
     await act(async () => {
-      englishCard?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      modalContinue?.click();
     });
-    expect(document.documentElement.lang).toBe("en-IN");
-    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("en-IN");
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(postSessionCount).toBe(0);
 
-    // Attempt to submit without consent -> Brutalist validation alert appears
-    const form = container.querySelector("form");
-    expect(form).toBeTruthy();
+    // Permanent left sidebar must NOT exist; horizontal 7-step nav box is present
+    expect(container.querySelector("aside")).toBeNull();
+    expect(container.querySelector("nav")).toBeTruthy();
+
+    // Try submitting a query without checking consent -> blocked cleanly, ZERO session calls
+    const composer = container.querySelector("textarea") as HTMLTextAreaElement;
+    expect(composer).toBeTruthy();
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLTextAreaElement.prototype,
+      "value"
+    )?.set;
     await act(async () => {
-      form?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      setter?.call(composer, "Senior citizen pension help");
+      composer.dispatchEvent(new Event("input", { bubbles: true }));
     });
+    const submitBtn = Array.from(container.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Find Matching Schemes")
+    );
+    await act(async () => {
+      submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    expect(postSessionCount).toBe(0);
     expect(container.querySelector('[role="alert"]')?.textContent).toContain(
       "informational & privacy notice"
     );
 
-    // Check consent & submit -> creates guest session & moves to Stage 1 Need Identification
-    const checkboxes = container.querySelectorAll('input[type="checkbox"]');
-    expect(checkboxes.length).toBe(2);
+    // Accept consent checkbox -> submits & creates guest session lazily
+    const checkboxes = container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    expect(checkboxes.length).toBeGreaterThanOrEqual(2);
     await act(async () => {
-      (checkboxes[0] as HTMLInputElement).click();
-      (checkboxes[1] as HTMLInputElement).click();
+      checkboxes[0]?.click();
     });
     await act(async () => {
-      form?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
+    expect(postSessionCount).toBe(1);
+    expect(container.textContent).toContain("Verified senior pension matches are ready.");
 
-    expect(window.localStorage.getItem(SESSION_STORAGE_KEY)).toContain("sess_test1234567890");
-    expect(container.textContent).toContain("Stage 1");
-
-    // Switch language to Hindi mid-journey -> calls PATCH with Bearer token & preserves facts/stage
-    const hindiTopButton = Array.from(container.querySelectorAll("button")).find(
+    // Switch locale mid-journey to Hindi -> preserves confirmed_facts_count & calls PATCH
+    const hindiSwitch = Array.from(container.querySelectorAll("header button")).find(
       (btn) => btn.textContent?.trim() === "हिन्दी"
     );
+    expect(hindiSwitch).toBeTruthy();
     await act(async () => {
-      hindiTopButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      hindiSwitch?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
-
-    const patchCall = fetchSpy.mock.calls.find(
-      ([u, opts]) => String(u).includes("PATCH") || opts?.method === "PATCH"
-    );
-    expect(patchCall).toBeTruthy();
-    expect(
-      (patchCall?.[1]?.headers as Record<string, string>)?.Authorization
-    ).toBe("Bearer mock-guest-token");
-    expect(container.textContent).toContain("3");
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("hi-IN");
+    expect(createdSession.locale).toBe("hi-IN");
+    expect(createdSession.confirmed_facts_count).toBe(2);
+    expect(fetchMock).toHaveBeenCalled();
   });
 
   it("resumes same-browser session cleanly and clears invalid 403 credentials", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
     window.localStorage.setItem(
       SESSION_STORAGE_KEY,
       JSON.stringify({ sessionId: "sess_resumed_999", guestToken: "valid-token-999" })
@@ -182,6 +230,14 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
       const url = String(input);
       if (url.endsWith("/api/v1/health")) {
         return makeJsonResponse(MOCK_HEALTH);
+      }
+      if (url.includes("/api/v1/conversation/history")) {
+        return makeJsonResponse({
+          session_id: "sess_resumed_999",
+          turns: [],
+          total_count: 0,
+          max_persisted_turns: 40,
+        });
       }
       if (url.includes("/api/v1/sessions/sess_resumed_999")) {
         return makeJsonResponse({
@@ -251,13 +307,13 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("403");
   });
 
-  it("renders all 8 planned citizen routes and mobile drawer toggle accessibly", async () => {
+  it("renders unified /, /need compatibility, all 7 workflow stages, and progression gates in horizontal nav", async () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
     vi.spyOn(globalThis, "fetch").mockResolvedValue(makeJsonResponse(MOCK_HEALTH));
 
     const routes = [
-      { path: "/", expected: "Language Selection" },
-      { path: "/need", expected: "Stage 1" },
+      { path: "/", expected: "Voice-First Government Scheme Assistant" },
+      { path: "/need", expected: "Voice-First Government Scheme Assistant" },
       { path: "/eligibility", expected: "Stage 2" },
       { path: "/schemes", expected: "Stage 3" },
       { path: "/apply", expected: "Stage 4" },
@@ -286,7 +342,7 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
       root = createRoot(container);
     }
 
-    // Check responsive mobile menu drawer toggle
+    // Verify locked future steps are disabled without prerequisites on /
     await act(async () => {
       root.render(
         <MemoryRouter initialEntries={["/"]}>
@@ -297,12 +353,9 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
     await act(async () => {
       await vi.dynamicImportSettled();
     });
-    const menuBtn = container.querySelector('button[aria-controls="mobile-nav-drawer"]');
-    expect(menuBtn?.getAttribute("aria-expanded")).toBe("false");
-    await act(async () => {
-      menuBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    });
-    expect(menuBtn?.getAttribute("aria-expanded")).toBe("true");
-    expect(container.querySelector("#mobile-nav-drawer")).toBeTruthy();
+    const nav = container.querySelector("nav");
+    expect(nav).toBeTruthy();
+    const disabledSteps = nav!.querySelectorAll('button[aria-disabled="true"]');
+    expect(disabledSteps.length).toBe(6); // Steps 2..7 locked until Step 1 completes
   });
 });

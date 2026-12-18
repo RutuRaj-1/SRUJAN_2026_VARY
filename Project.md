@@ -35,20 +35,20 @@ Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI 
 
 ---
 
-## 3. Eight-Screen Citizen Journey
+## 3. Unified Voice-First Interface & Seven-Step Citizen Journey
 
-| Screen | Route | Component | Purpose |
+| Step / Surface | Route | Component | Purpose |
 |---|---|---|---|
-| **Screen 0** | `/` | `LanguageSelectPage` | Native-script Marathi (`मराठी`), Hindi (`हिन्दी`), English (`English`), Bengali (`বাংলা`), Telugu (`తెలుగు`), Tamil (`தமிழ்`), Gujarati (`ગુજરાતી`) selection, voice preference toggle, consent confirmation, machine-translation disclosure notice (`bn/te/ta/gu`), and guest session creation/resumption. |
-| **Screen 1** | `/need` | `NeedIntakePage` | Text + Sarvam voice problem intake, editable transcripts, 5 domain cards, clarification loop, and verified candidate card retrieval. |
-| **Screen 2** | `/eligibility` | `EligibilityPage` | Adaptive deduplicated MCQ/boolean/numeric/date questionnaire, `"I don't know"` skip, answer correction, Sarvam spoken prompts with confirmation gate, and live `PASS`/`UNKNOWN`/`FAIL` counts. |
-| **Screen 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`eligible`, `potentially_eligible`, `unmet`), side-by-side comparison (up to 3 schemes), expandable verified detail panel with `SourceStatus` freshness, `EvidenceLink`, and selection persistence. |
-| **Screen 4** | `/apply` | `ApplicationGuidePage` | Ordered step-by-step preparation checklist (`TaskChecklist`), visual guidance cues, new-tab official portal handoff, prerequisite routing to `/documents`, and `/review` gate. |
-| **Screen 5** | `/documents` | `DocumentResolutionPage` | Conditional document group checklist (`DocumentChecklist`), optional in-memory local upload extraction confirmation, interactive prerequisite `DependencyResolutionView` graph, and shortest-path tasks. |
-| **Screen 6** | `/review` | `ReadinessReviewPage` | Consolidated readiness check (`ready` / `action_required` / `unable_to_assess`), corrective deep-links, reference masking preview, and explicit citizen submission confirmation. |
-| **Screen 7** | `/follow-up` | `FollowUpPage` | Submission timestamp, masked acknowledgement reference, `StatusEventDoc` timeline, published processing timelines/grievance channels, and citizen self-reported status/correction logging. |
+| **Welcome Modal** | Overlay on first visit / header trigger | `LanguageSelectionModal` | Rotating 7-language native-script chooser (`मराठी`, `हिन्दी`, `English`, `বাংলা`, `తెలుగు`, `தமிழ்`, `ગુજરાતી`) every 3s with pause/reduced-motion support, focus trap, and persistent locale selection. |
+| **Step 1 (Root)** | `/` and `/need` | `NeedIntakePage` | Unified voice-first home & Need Identification workspace: inline privacy consent gate, dual voice modes (Voice Dictation & Voice Conversation), persisted conversation history with inline `SchemeCard`s, clarifying questions & next actions, plus About, 5 Domains, 7-Step Process, Voice Accessibility & Privacy sections. |
+| **Step 2** | `/eligibility` | `EligibilityPage` | Adaptive deduplicated MCQ/boolean/numeric/date questionnaire, `"I don't know"` skip, answer correction, Sarvam spoken prompts with confirmation gate, and live `PASS`/`UNKNOWN`/`FAIL` counts. |
+| **Step 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`eligible`, `potentially_eligible`, `unmet`), side-by-side comparison (up to 3 schemes), expandable verified detail panel with `SourceStatus` freshness, `EvidenceLink`, and selection persistence. |
+| **Step 4** | `/apply` | `ApplicationGuidePage` | Ordered step-by-step preparation checklist (`TaskChecklist`), visual guidance cues, new-tab official portal handoff, prerequisite routing to `/documents`, and `/review` gate. |
+| **Step 5** | `/documents` | `DocumentResolutionPage` | Conditional document group checklist (`DocumentChecklist`), optional in-memory local upload extraction confirmation, interactive prerequisite `DependencyResolutionView` graph, and shortest-path tasks. |
+| **Step 6** | `/review` | `ReadinessReviewPage` | Consolidated readiness check (`ready` / `action_required` / `unable_to_assess`), corrective deep-links, reference masking preview, and explicit citizen submission confirmation. |
+| **Step 7** | `/follow-up` | `FollowUpPage` | Submission timestamp, masked acknowledgement reference, `StatusEventDoc` timeline, published processing timelines/grievance channels, and citizen self-reported status/correction logging. |
 
-Every stage (`/` through `/follow-up`) is wrapped in `AppLayout` featuring desktop sidebar navigation, mobile drawer navigation, inline locale switching without context loss, live `/api/v1/health` status indicator, session deletion (`Clear & Start New Session`), and the deferred `StageAssistantPanel` grounded copilot.
+Every stage is wrapped in `AppLayout` featuring a minimal top header (without any permanent sidebar), inline 7-language switcher + welcome modal trigger, live `/api/v1/health` status indicator, session deletion (`Clear & Start New Session`), horizontal seven-step navigation box with progression gates, and the `StageAssistantPanel` grounded copilot on Steps 2–7.
 
 ---
 
@@ -71,7 +71,7 @@ FastAPI Gateway + Pydantic v2 + Security/CORS Middleware (backend/Dockerfile)
    └── /api/v1/application   -> ApplicationReadinessService + StatusEvent timeline
    │  Firebase Admin SDK (Service Account / ADC / Emulator; deny-by-default rules)
    ▼
-Firebase Cloud Firestore (21 logical collections + 14 compound indexes)
+Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15 compound indexes)
 ```
 
 ### Key Codebase Directories
@@ -97,7 +97,7 @@ Firebase Cloud Firestore (21 logical collections + 14 compound indexes)
 
 1. **Deny-by-Default Firestore Access:** `firestore.rules` sets `allow read, write: if false;` for all direct client traffic. FastAPI `AccessContext` validates session Bearer tokens (SHA-256 constant-time hash comparison), session ownership, and role gates (`citizen`, `editor`, `reviewer`, `admin`, `system`).
 2. **Ephemeral Media & PII Minimization:** Voice uploads are processed strictly in memory (`persisted_recording=False`). Aadhaar, PAN, and long reference numbers are masked (`XXXX-XXXX-9012`, `MHA***8877`) before Firestore writes; no raw files or bank PINs/OTPs are collected.
-3. **Full Session Purge:** `DELETE /api/v1/sessions/{id}` atomically deletes the session document plus all child `facts`, `document_checks`, `evaluations`, `plans`, `plan_tasks`, and `status_events` documents.
+3. **Full Session Purge:** `DELETE /api/v1/sessions/{id}` atomically deletes the session document plus all child `facts`, `document_checks`, `evaluations`, `plans`, `plan_tasks`, `status_events`, and `conversation_turns` documents.
 4. **Prompt Injection & URL Isolation:** Conversational proposals require explicit citizen confirmation before mutating state. Official URLs must pass backend `http(s)` validation and frontend `safeExternalHttpUrl` filtering.
 
 ---

@@ -19,7 +19,7 @@ export function ProgressIndicator({
   const percent = Math.round((currentStep / totalSteps) * 100);
 
   return (
-    <div className="space-y-2 min-w-0">
+    <div className="space-y-1.5 min-w-0">
       <div className="flex items-center justify-between gap-2 text-xs sm:text-sm font-sans font-semibold">
         <span className="text-[#475569]">{t("nav.progressLabel")}</span>
         <span className="text-[#1B365D]">
@@ -33,7 +33,7 @@ export function ProgressIndicator({
         aria-valuemin={1}
         aria-valuemax={totalSteps}
         aria-valuenow={currentStep}
-        className={`grid grid-cols-8 gap-1 ${compact ? "h-2.5" : "h-3.5"}`}
+        className={`grid grid-cols-7 gap-1.5 ${compact ? "h-2" : "h-2.5"}`}
       >
         {JOURNEY_STAGES.map((stage) => {
           const isCompleted = stage.index < activeRoute.index;
@@ -42,12 +42,12 @@ export function ProgressIndicator({
             <div
               key={stage.stage}
               title={t(`nav.stages.${stage.i18nKey}.nav`)}
-              className={`rounded-full border border-[#CAD9E4] transition-colors ${
+              className={`rounded-full border transition-colors ${
                 isCurrent
                   ? "bg-[#0D6862] border-[#0D6862]"
                   : isCompleted
                     ? "bg-[#075A92] border-[#075A92]"
-                    : "bg-white"
+                    : "bg-[#F5F9FC] border-[#CAD9E4]"
               }`}
             />
           );

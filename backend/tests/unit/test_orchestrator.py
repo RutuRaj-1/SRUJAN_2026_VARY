@@ -245,3 +245,115 @@ def test_orchestrator_prompt_injection_off_topic_and_cross_session_block():
         ).status_code
         == 401
     )
+
+
+def test_conversation_history_persistence_idempotency_masking_and_cascade_delete():
+    from app.schemas.conversation import ConversationTurnDoc
+    from app.services.orchestrator import MAX_PERSISTED_CONVERSATION_TURNS
+    import pytest
+    from pydantic import ValidationError
+
+    repo = _IsolatedPlannerRepo()
+    _seed_planner_catalogue(repo)
+    settings = Settings(app_env="test")  # uses deterministic fallback safely
+    client = _build_conv_client(repo, settings, _mock_client(lambda _r: httpx.Response(503)))
+
+    s1 = client.post("/api/v1/sessions", json={"locale": "en-IN", "consent_accepted": True}).json()
+    s2 = client.post("/api/v1/sessions", json={"locale": "en-IN", "consent_accepted": True}).json()
+    sid = s1["session"]["id"]
+    hdr1 = {"Authorization": f"Bearer {s1['guest_token']}", "X-Session-Id": sid}
+    hdr2_cross = {"Authorization": f"Bearer {s2['guest_token']}", "X-Session-Id": sid}
+
+    # Direct schema validator refuses unmasked 12-digit Aadhaar strings
+    with pytest.raises(ValidationError):
+        ConversationTurnDoc(
+            id="turn_bad_1",
+            session_id=sid,
+            sequence=0,
+            role="citizen",
+            stage="need_intake",
+            locale="en-IN",
+            text="My Aadhaar is 1234 5678 9012",
+            created_at=NOW,
+        )
+
+    # 1. Unified message + discovery retrieval + PII masking + idempotent client_message_id
+    r1 = client.post(
+        "/api/v1/conversation/message",
+        headers={**hdr1, "Idempotency-Key": "msg_unified_01"},
+        json={
+            "message": "I need tuition scholarship in Maharashtra; Aadhaar 1234 5678 9012",
+            "stage": "need_intake",
+            "locale": "en-IN",
+            "input_mode": "voice",
+            "include_discovery": True,
+            "state_code": "MH",
+        },
+    )
+    assert r1.status_code == 200
+    d1 = r1.json()
+    assert d1["idempotent_replay"] is False
+    assert d1["client_message_id"] == "msg_unified_01"
+    assert any(c["scheme_id"] == "sch_shahu" for c in d1["discovery_candidates"])
+    assert all(c["coverage_status"] in ("WORKFLOW_READY", "REVIEWED_DISCOVERY") for c in d1["discovery_candidates"])
+
+    # Verify stored text in Firestore has Aadhaar masked cleanly
+    stored_turns = [
+        v for v in repo.docs.get("conversation_turns", {}).values() if v.get("session_id") == sid
+    ]
+    assert len(stored_turns) == 2
+    assert all("1234 5678 9012" not in t["text"] for t in stored_turns)
+    assert any("XXXX-XXXX-9012" in t["text"] for t in stored_turns)
+
+    # 2. Idempotent retry with same Idempotency-Key returns replay with NO duplicate DB writes
+    r1_dup = client.post(
+        "/api/v1/conversation/message",
+        headers={**hdr1, "Idempotency-Key": "msg_unified_01"},
+        json={
+            "message": "I need tuition scholarship in Maharashtra; Aadhaar 1234 5678 9012",
+            "stage": "need_intake",
+            "locale": "en-IN",
+            "input_mode": "voice",
+            "include_discovery": True,
+        },
+    )
+    assert r1_dup.status_code == 200
+    assert r1_dup.json()["idempotent_replay"] is True
+    assert r1_dup.json()["reply_text"] == d1["reply_text"]
+    assert len([v for v in repo.docs["conversation_turns"].values() if v.get("session_id") == sid]) == 2
+
+    # 3. Cross-session history read blocked (403)
+    assert client.get("/api/v1/conversation/history", headers=hdr2_cross).status_code == 403
+
+    # 4. Reload restoration restores turns + localized scheme cards in requested locale
+    hist = client.get("/api/v1/conversation/history?locale=mr-IN", headers=hdr1)
+    assert hist.status_code == 200
+    hdata = hist.json()
+    assert hdata["total_count"] == 2
+    assert hdata["turns"][0]["input_mode"] == "voice"
+    assert "1234 5678 9012" not in hdata["turns"][0]["text"]
+    assert any(c["scheme_id"] == "sch_shahu" for c in hdata["turns"][1]["discovery_candidates"])
+
+    # 5. Bounded persistence cap (40 turns max -> excess oldest turns pruned cleanly)
+    for idx in range(21):
+        resp = client.post(
+            "/api/v1/conversation/message",
+            headers=hdr1,
+            json={
+                "message": f"Follow up question number {idx}",
+                "stage": "eligibility",
+                "locale": "en-IN",
+                "client_message_id": f"bounded_msg_{idx}",
+            },
+        )
+        assert resp.status_code == 200
+    hist_after = client.get("/api/v1/conversation/history", headers=hdr1).json()
+    assert hist_after["total_count"] <= MAX_PERSISTED_CONVERSATION_TURNS
+
+    # 6. Cascading deletion removes all conversation_turns on DELETE /sessions/{id}
+    del_resp = client.delete(f"/api/v1/sessions/{sid}", headers=hdr1)
+    assert del_resp.status_code == 200
+    assert del_resp.json()["deleted"] is True
+    remaining = [v for v in repo.docs["conversation_turns"].values() if v.get("session_id") == sid]
+    assert remaining == []
+

@@ -23,6 +23,7 @@ def test_firestore_indexes_cover_planned_queries() -> None:
         "plans",
         "plan_tasks",
         "status_events",
+        "conversation_turns",
     }
     assert expected.issubset(collections)
     for entry in data["indexes"]:

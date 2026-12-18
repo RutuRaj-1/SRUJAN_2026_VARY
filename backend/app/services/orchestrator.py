@@ -1,24 +1,31 @@
 """Unified stage-aware conversational orchestrator over deterministic JANSETU engines."""
 
 from datetime import date, datetime, timezone
+import hashlib
 import json
 import re
+import secrets
 from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.config import Settings
-from app.repositories.base import DocumentRepository
+from app.repositories.base import BatchOperation, DocumentRepository, QueryFilter, QueryOptions
+from app.repositories.validated_store import ValidatedFirestoreStore
 from app.schemas.conversation import (
+    ConversationHistoryResponse,
     ConversationHistoryTurn,
     ConversationMessageResponse,
     ConversationSuggestedAction,
+    ConversationTurnDoc,
     GroundedContextPacket,
     NavigationRecommendation,
+    PersistedConversationTurn,
 )
-from app.schemas.discovery import SchemeSourceReference
-from app.schemas.enums import SupportedLocale, WorkflowStage
+from app.schemas.discovery import DiscoveryCandidateItem, InferredFactItem, SchemeSourceReference
+from app.schemas.enums import DomainSlug, SupportedLocale, WorkflowStage
 from app.schemas.session import SessionDoc
 from app.security.boundary import AccessContext
+from app.services.document_checks import mask_sensitive_text
 from app.services.grounding import (
     GroundingService,
     is_prompt_injection,
@@ -26,6 +33,8 @@ from app.services.grounding import (
 )
 from app.services.llm import LLMReasoningService, extract_intent_deterministic
 from app.services.retrieval import CatalogueRetrievalService
+
+MAX_PERSISTED_CONVERSATION_TURNS = 40
 
 _ORCHESTRATOR_DISCLAIMER = (
     "JANSETU AI provides source-grounded civic guidance only. "
@@ -279,6 +288,229 @@ class ConversationalOrchestratorService:
         self._grounding = GroundingService(repository, self._settings)
         self._llm = llm_service or LLMReasoningService(self._settings)
         self._retrieval = CatalogueRetrievalService(repository)
+        self._store = ValidatedFirestoreStore(repository)
+
+    def _load_turn_docs(
+        self,
+        *,
+        session_id: str,
+        context: AccessContext,
+    ) -> list[ConversationTurnDoc]:
+        raw_turns = self._repo.query(
+            "conversation_turns",
+            context,
+            QueryOptions(filters=[QueryFilter(field="session_id", op="==", value=session_id)]),
+        )
+        parsed: list[ConversationTurnDoc] = []
+        for row in raw_turns:
+            try:
+                parsed.append(ConversationTurnDoc.model_validate(row))
+            except Exception:
+                continue
+        parsed.sort(key=lambda item: (item.sequence, item.created_at))
+        return parsed
+
+    def get_history(
+        self,
+        *,
+        session_doc: SessionDoc,
+        context: AccessContext,
+        locale_override: SupportedLocale | None = None,
+        today: date | None = None,
+    ) -> ConversationHistoryResponse:
+        """Return bounded privacy-filtered persisted conversation history with live verified cards."""
+        docs = self._load_turn_docs(session_id=session_doc.id, context=context)
+        bounded = docs[-MAX_PERSISTED_CONVERSATION_TURNS:]
+        all_scheme_ids = list(
+            dict.fromkeys(sid for doc in bounded for sid in doc.candidate_scheme_ids)
+        )
+        active_locale = locale_override or session_doc.locale
+        hydrated_by_id = {
+            item.scheme_id: item
+            for item in self._retrieval.hydrate_candidates_by_ids(
+                session_id=session_doc.id,
+                scheme_ids=all_scheme_ids,
+                locale=active_locale,
+                today=today or datetime.now(timezone.utc).date(),
+            )
+        }
+
+        turns = [
+            PersistedConversationTurn(
+                id=doc.id,
+                role=doc.role,
+                stage=doc.stage,
+                locale=doc.locale,
+                input_mode=doc.input_mode,
+                text=doc.text,
+                client_message_id=doc.client_message_id,
+                provider_used=doc.provider_used,
+                fallback_used=doc.fallback_used,
+                source_references=doc.source_references,
+                suggested_actions=doc.suggested_actions,
+                clarifying_questions=doc.clarifying_questions,
+                navigation_recommendation=doc.navigation_recommendation,
+                refusal_reason=doc.refusal_reason,
+                discovery_candidates=[
+                    hydrated_by_id[sid]
+                    for sid in doc.candidate_scheme_ids
+                    if sid in hydrated_by_id
+                ],
+                discovery_ambiguous=doc.discovery_ambiguous,
+                discovery_no_match=doc.discovery_no_match,
+                discovery_catalogue_empty=doc.discovery_catalogue_empty,
+                discovery_disclaimer=doc.discovery_disclaimer,
+                inferred_facts=doc.inferred_facts,
+                created_at=doc.created_at,
+            )
+            for doc in bounded
+        ]
+        return ConversationHistoryResponse(
+            session_id=session_doc.id,
+            turns=turns,
+            total_count=len(turns),
+            max_persisted_turns=MAX_PERSISTED_CONVERSATION_TURNS,
+        )
+
+    def _find_idempotent_reply(
+        self,
+        *,
+        existing_docs: list[ConversationTurnDoc],
+        session_id: str,
+        client_message_id: str,
+        locale: SupportedLocale,
+        current_day: date,
+    ) -> ConversationMessageResponse | None:
+        match = next(
+            (
+                doc
+                for doc in existing_docs
+                if doc.role == "assistant" and doc.client_message_id == client_message_id
+            ),
+            None,
+        )
+        if match is None:
+            return None
+        hydrated = self._retrieval.hydrate_candidates_by_ids(
+            session_id=session_id,
+            scheme_ids=match.candidate_scheme_ids,
+            locale=locale,
+            today=current_day,
+        )
+        return ConversationMessageResponse(
+            session_id=session_id,
+            stage=match.stage,
+            locale=match.locale,
+            reply_text=match.text,
+            source_references=match.source_references,
+            suggested_actions=match.suggested_actions,
+            clarifying_questions=match.clarifying_questions,
+            navigation_recommendation=match.navigation_recommendation,
+            refusal_reason=match.refusal_reason,
+            provider_used=match.provider_used or "grounded_fallback",
+            model_used=match.model_used,
+            fallback_used=match.fallback_used,
+            grounded=True,
+            disclaimer=_ORCHESTRATOR_DISCLAIMER,
+            client_message_id=client_message_id,
+            idempotent_replay=True,
+            discovery_candidates=hydrated,
+            discovery_ambiguous=match.discovery_ambiguous,
+            discovery_no_match=match.discovery_no_match,
+            discovery_catalogue_empty=match.discovery_catalogue_empty,
+            discovery_disclaimer=match.discovery_disclaimer,
+            inferred_facts=match.inferred_facts,
+        )
+
+    def _persist_turn_pair(
+        self,
+        *,
+        existing_docs: list[ConversationTurnDoc],
+        session_doc: SessionDoc,
+        context: AccessContext,
+        stage: WorkflowStage,
+        locale: SupportedLocale,
+        input_mode: str,
+        user_text: str,
+        response: ConversationMessageResponse,
+        client_message_id: str | None,
+    ) -> None:
+        now = datetime.now(timezone.utc)
+        next_seq = (existing_docs[-1].sequence + 1) if existing_docs else 0
+        key_digest = (
+            hashlib.sha256(f"{session_doc.id}:{client_message_id}".encode("utf-8")).hexdigest()[:16]
+            if client_message_id
+            else secrets.token_hex(8)
+        )
+        safe_user_text = sanitize_user_utterance(user_text) or "[empty]"
+        safe_reply_text = mask_sensitive_text(response.reply_text)[:1500] or "[empty]"
+
+        user_doc = ConversationTurnDoc(
+            id=f"turn_{key_digest}_u",
+            session_id=session_doc.id,
+            owner_id=session_doc.owner_id,
+            client_message_id=client_message_id,
+            sequence=next_seq,
+            role="citizen",
+            stage=stage,
+            locale=locale,
+            input_mode=input_mode,  # type: ignore[arg-type]
+            text=safe_user_text,
+            created_at=now,
+        )
+        assistant_doc = ConversationTurnDoc(
+            id=f"turn_{key_digest}_a",
+            session_id=session_doc.id,
+            owner_id=session_doc.owner_id,
+            client_message_id=client_message_id,
+            sequence=next_seq + 1,
+            role="assistant",
+            stage=stage,
+            locale=locale,
+            input_mode=input_mode,  # type: ignore[arg-type]
+            text=safe_reply_text,
+            provider_used=response.provider_used,
+            model_used=response.model_used,
+            fallback_used=response.fallback_used,
+            source_references=response.source_references,
+            suggested_actions=response.suggested_actions,
+            clarifying_questions=response.clarifying_questions,
+            navigation_recommendation=response.navigation_recommendation,
+            refusal_reason=response.refusal_reason,
+            candidate_scheme_ids=[c.scheme_id for c in response.discovery_candidates[:10]],
+            discovery_ambiguous=response.discovery_ambiguous,
+            discovery_no_match=response.discovery_no_match,
+            discovery_catalogue_empty=response.discovery_catalogue_empty,
+            discovery_disclaimer=response.discovery_disclaimer,
+            inferred_facts=response.inferred_facts[:10],
+            created_at=now,
+        )
+
+        ops: list[BatchOperation] = [
+            BatchOperation(
+                op="create",
+                collection="conversation_turns",
+                doc_id=user_doc.id,
+                data=user_doc.model_dump(mode="json"),
+            ),
+            BatchOperation(
+                op="create",
+                collection="conversation_turns",
+                doc_id=assistant_doc.id,
+                data=assistant_doc.model_dump(mode="json"),
+            ),
+        ]
+        overflow = (len(existing_docs) + 2) - MAX_PERSISTED_CONVERSATION_TURNS
+        if overflow > 0:
+            for stale_doc in existing_docs[:overflow]:
+                ops.append(
+                    BatchOperation(
+                        op="delete",
+                        collection="conversation_turns",
+                        doc_id=stale_doc.id,
+                    )
+                )
+        self._repo.batch_write(ops, context)
 
     def _build_deterministic_actions_from_utterance(
         self,
@@ -617,40 +849,117 @@ class ConversationalOrchestratorService:
         stage: WorkflowStage,
         locale: SupportedLocale | None = None,
         recent_turns: list[ConversationHistoryTurn] | None = None,
+        input_mode: str = "text",
+        client_message_id: str | None = None,
+        persist: bool = True,
+        include_discovery: bool = False,
+        domain_hint: DomainSlug | None = None,
+        state_code: str | None = None,
         today: date | None = None,
     ) -> ConversationMessageResponse:
         """Process one bounded conversational turn safely across all JANSETU stages."""
         current_day = today or datetime.now(timezone.utc).date()
         active_locale: SupportedLocale = locale or session_doc.locale
         sanitized_msg = sanitize_user_utterance(message)
+        cleaned_msg_id = client_message_id.strip() if client_message_id else None
+
+        existing_docs: list[ConversationTurnDoc] = []
+        if persist:
+            existing_docs = self._load_turn_docs(session_id=session_doc.id, context=context)
+            if cleaned_msg_id:
+                replayed = self._find_idempotent_reply(
+                    existing_docs=existing_docs,
+                    session_id=session_doc.id,
+                    client_message_id=cleaned_msg_id,
+                    locale=active_locale,
+                    current_day=current_day,
+                )
+                if replayed is not None:
+                    return replayed
+
+        def _finalize(resp: ConversationMessageResponse) -> ConversationMessageResponse:
+            if persist:
+                self._persist_turn_pair(
+                    existing_docs=existing_docs,
+                    session_doc=session_doc,
+                    context=context,
+                    stage=stage,
+                    locale=active_locale,
+                    input_mode=input_mode,
+                    user_text=sanitized_msg,
+                    response=resp,
+                    client_message_id=cleaned_msg_id,
+                )
+            return resp
 
         # 1. Fail-closed prompt-injection & rule-bypass gate (never calls LLM or mutates DB)
         if is_prompt_injection(sanitized_msg):
-            return ConversationMessageResponse(
-                session_id=session_doc.id,
-                stage=stage,
-                locale=active_locale,
-                reply_text=_localized_injection_refusal(active_locale),
-                source_references=[],
-                suggested_actions=[],
-                clarifying_questions=[],
-                navigation_recommendation=None,
-                refusal_reason="prompt_injection_or_unauthorized_bypass",
-                provider_used="grounded_fallback",
-                model_used=None,
-                fallback_used=False,
-                grounded=True,
-                disclaimer=_ORCHESTRATOR_DISCLAIMER,
+            return _finalize(
+                ConversationMessageResponse(
+                    session_id=session_doc.id,
+                    stage=stage,
+                    locale=active_locale,
+                    reply_text=_localized_injection_refusal(active_locale),
+                    source_references=[],
+                    suggested_actions=[],
+                    clarifying_questions=[],
+                    navigation_recommendation=None,
+                    refusal_reason="prompt_injection_or_unauthorized_bypass",
+                    provider_used="grounded_fallback",
+                    model_used=None,
+                    fallback_used=False,
+                    grounded=True,
+                    disclaimer=_ORCHESTRATOR_DISCLAIMER,
+                    client_message_id=cleaned_msg_id,
+                )
             )
 
-        # 2. Optional read-only scheme retrieval if in early stage or query asks for schemes
+        # 2. Optional discovery retrieval + unconfirmed attribute extraction
+        discovery_candidates: list[DiscoveryCandidateItem] = []
+        inferred_facts: list[InferredFactItem] = []
+        discovery_ambiguous = False
+        discovery_no_match = False
+        discovery_catalogue_empty = False
+        discovery_disclaimer: str | None = None
         extra_candidate_ids: list[str] = []
-        if stage in ("locale", "need_intake", "discovery") or _DISCOVERY_HINTS_RE.search(sanitized_msg):
+
+        if include_discovery:
+            intent, discovery_fallback = await self._llm.extract_intent(
+                query=sanitized_msg,
+                locale=active_locale,
+                explicit_state_code=state_code or session_doc.confirmed_state_code,
+                domain_hint=domain_hint or session_doc.confirmed_domain_id,
+            )
+            inferred_facts = intent.inferred_facts
+            discovery_ambiguous = intent.ambiguous
+            try:
+                retrieved = self._retrieval.search(
+                    session_id=session_doc.id,
+                    intent=intent,
+                    locale=active_locale,
+                    limit=10,
+                    fallback_used=discovery_fallback,
+                    today=current_day,
+                )
+                discovery_candidates = [
+                    c
+                    for c in retrieved.candidates
+                    if c.coverage_status in ("WORKFLOW_READY", "REVIEWED_DISCOVERY")
+                ]
+                discovery_no_match = retrieved.no_match
+                discovery_catalogue_empty = retrieved.catalogue_empty
+                discovery_disclaimer = retrieved.disclaimer
+                extra_candidate_ids = [item.scheme_id for item in discovery_candidates]
+            except Exception:
+                discovery_candidates = []
+        elif stage in ("locale", "need_intake", "discovery") or _DISCOVERY_HINTS_RE.search(sanitized_msg):
             det_intent = extract_intent_deterministic(
                 query=sanitized_msg,
                 locale=active_locale,
-                explicit_state_code=session_doc.confirmed_state_code,
+                explicit_state_code=state_code or session_doc.confirmed_state_code,
+                domain_hint=domain_hint or session_doc.confirmed_domain_id,
             )
+            inferred_facts = det_intent.inferred_facts
             try:
                 retrieved = self._retrieval.search(
                     session_id=session_doc.id,
@@ -676,23 +985,26 @@ class ConversationalOrchestratorService:
 
         # Refuse clear out-of-scope non-welfare questions deterministically before LLM
         if any(p.search(sanitized_msg) for p in _OFF_TOPIC_PATTERNS):
-            return ConversationMessageResponse(
-                session_id=session_doc.id,
-                stage=stage,
-                locale=active_locale,
-                reply_text=_localized_off_topic_refusal(active_locale),
-                source_references=packet.allowed_source_references[:2],
-                suggested_actions=[],
-                clarifying_questions=[],
-                navigation_recommendation=_default_navigation(
-                    stage=stage, packet=packet, locale=active_locale
-                ),
-                refusal_reason="out_of_scope",
-                provider_used="grounded_fallback",
-                model_used=None,
-                fallback_used=False,
-                grounded=True,
-                disclaimer=_ORCHESTRATOR_DISCLAIMER,
+            return _finalize(
+                ConversationMessageResponse(
+                    session_id=session_doc.id,
+                    stage=stage,
+                    locale=active_locale,
+                    reply_text=_localized_off_topic_refusal(active_locale),
+                    source_references=packet.allowed_source_references[:2],
+                    suggested_actions=[],
+                    clarifying_questions=[],
+                    navigation_recommendation=_default_navigation(
+                        stage=stage, packet=packet, locale=active_locale
+                    ),
+                    refusal_reason="out_of_scope",
+                    provider_used="grounded_fallback",
+                    model_used=None,
+                    fallback_used=False,
+                    grounded=True,
+                    disclaimer=_ORCHESTRATOR_DISCLAIMER,
+                    client_message_id=cleaned_msg_id,
+                )
             )
 
         det_actions = self._build_deterministic_actions_from_utterance(
@@ -702,11 +1014,18 @@ class ConversationalOrchestratorService:
         )
         default_nav = _default_navigation(stage=stage, packet=packet, locale=active_locale)
 
+        effective_recent_turns = list(recent_turns or [])
+        if not effective_recent_turns and existing_docs:
+            effective_recent_turns = [
+                ConversationHistoryTurn(role=d.role, text=d.text[:500])
+                for d in existing_docs[-6:]
+            ]
+
         # 4. Call Sarvam/Gemini adapter with grounded packet + strict Pydantic & grounding validation
         system_prompt, user_prompt = _build_orchestrator_prompts(
             packet=packet,
             message=sanitized_msg,
-            recent_turns=recent_turns or [],
+            recent_turns=effective_recent_turns[-6:],
         )
         validated_holder: dict[str, tuple[_RawOrchestratorJSON, str, list[SchemeSourceReference]]] = {}
 
@@ -751,21 +1070,30 @@ class ConversationalOrchestratorService:
                         label=parsed.recommended_route,
                         reason="Recommended next verified stage.",
                     )
-            return ConversationMessageResponse(
-                session_id=session_doc.id,
-                stage=stage,
-                locale=active_locale,
-                reply_text=safe_reply,
-                source_references=verified_refs,
-                suggested_actions=safe_actions,
-                clarifying_questions=[q[:240] for q in parsed.clarifying_questions[:2] if q.strip()],
-                navigation_recommendation=nav_rec,
-                refusal_reason=parsed.refusal_reason,
-                provider_used=provider_used,  # type: ignore[arg-type]
-                model_used=model_used,
-                fallback_used=fallback_used,
-                grounded=True,
-                disclaimer=_ORCHESTRATOR_DISCLAIMER,
+            return _finalize(
+                ConversationMessageResponse(
+                    session_id=session_doc.id,
+                    stage=stage,
+                    locale=active_locale,
+                    reply_text=safe_reply,
+                    source_references=verified_refs,
+                    suggested_actions=safe_actions,
+                    clarifying_questions=[q[:240] for q in parsed.clarifying_questions[:2] if q.strip()],
+                    navigation_recommendation=nav_rec,
+                    refusal_reason=parsed.refusal_reason,
+                    provider_used=provider_used,  # type: ignore[arg-type]
+                    model_used=model_used,
+                    fallback_used=fallback_used,
+                    grounded=True,
+                    disclaimer=_ORCHESTRATOR_DISCLAIMER,
+                    client_message_id=cleaned_msg_id,
+                    discovery_candidates=discovery_candidates,
+                    discovery_ambiguous=discovery_ambiguous,
+                    discovery_no_match=discovery_no_match,
+                    discovery_catalogue_empty=discovery_catalogue_empty,
+                    discovery_disclaimer=discovery_disclaimer,
+                    inferred_facts=inferred_facts,
+                )
             )
 
         # 5. Deterministic Grounded Fallback (missing creds, provider failure, invalid JSON, or hallucination)
@@ -774,19 +1102,28 @@ class ConversationalOrchestratorService:
             packet=packet,
             locale=active_locale,
         )
-        return ConversationMessageResponse(
-            session_id=session_doc.id,
-            stage=stage,
-            locale=active_locale,
-            reply_text=fallback_reply,
-            source_references=packet.allowed_source_references[:3],
-            suggested_actions=det_actions,
-            clarifying_questions=fallback_qs,
-            navigation_recommendation=default_nav,
-            refusal_reason=fallback_refusal,
-            provider_used="grounded_fallback",
-            model_used=None,
-            fallback_used=True,
-            grounded=True,
-            disclaimer=_ORCHESTRATOR_DISCLAIMER,
+        return _finalize(
+            ConversationMessageResponse(
+                session_id=session_doc.id,
+                stage=stage,
+                locale=active_locale,
+                reply_text=fallback_reply,
+                source_references=packet.allowed_source_references[:3],
+                suggested_actions=det_actions,
+                clarifying_questions=fallback_qs,
+                navigation_recommendation=default_nav,
+                refusal_reason=fallback_refusal,
+                provider_used="grounded_fallback",
+                model_used=None,
+                fallback_used=True,
+                grounded=True,
+                disclaimer=_ORCHESTRATOR_DISCLAIMER,
+                client_message_id=cleaned_msg_id,
+                discovery_candidates=discovery_candidates,
+                discovery_ambiguous=discovery_ambiguous,
+                discovery_no_match=discovery_no_match,
+                discovery_catalogue_empty=discovery_catalogue_empty,
+                discovery_disclaimer=discovery_disclaimer,
+                inferred_facts=inferred_facts,
+            )
         )

@@ -1,10 +1,19 @@
-"""Strict Pydantic schemas for the stage-aware grounded conversational orchestrator."""
+"""Strict Pydantic schemas for the stage-aware grounded conversational orchestrator and persisted turns."""
 
+from datetime import datetime
+import re
 from typing import Any, Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.schemas.discovery import SchemeSourceReference
+from app.schemas.discovery import (
+    DiscoveryCandidateItem,
+    InferredFactItem,
+    SchemeSourceReference,
+)
 from app.schemas.enums import DomainSlug, SupportedLocale, WorkflowStage
+from app.security.boundary import validate_identifier
+
+_UNMASKED_AADHAAR_RE = re.compile(r"\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b")
 
 ConversationActionType = Literal[
     "confirm_fact",
@@ -34,6 +43,11 @@ class ConversationMessageRequest(BaseModel):
     locale: SupportedLocale | None = None
     input_mode: Literal["text", "voice"] = "text"
     recent_turns: list[ConversationHistoryTurn] = Field(default_factory=list, max_length=6)
+    client_message_id: str | None = Field(default=None, min_length=4, max_length=64)
+    persist: bool = True
+    include_discovery: bool = False
+    domain_hint: DomainSlug | None = None
+    state_code: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
 
 
 class ConversationSuggestedAction(BaseModel):
@@ -135,3 +149,94 @@ class ConversationMessageResponse(BaseModel):
     fallback_used: bool = False
     grounded: bool = True
     disclaimer: str
+    client_message_id: str | None = None
+    idempotent_replay: bool = False
+    discovery_candidates: list[DiscoveryCandidateItem] = Field(default_factory=list)
+    discovery_ambiguous: bool = False
+    discovery_no_match: bool = False
+    discovery_catalogue_empty: bool = False
+    discovery_disclaimer: str | None = None
+    inferred_facts: list[InferredFactItem] = Field(default_factory=list)
+
+
+class ConversationTurnDoc(BaseModel):
+    """Firestore `conversation_turns` document storing privacy-filtered bounded session chat history."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    client_message_id: str | None = Field(default=None, max_length=64)
+    sequence: int = Field(ge=0)
+    role: Literal["citizen", "assistant"]
+    stage: WorkflowStage
+    locale: SupportedLocale
+    input_mode: Literal["text", "voice"] = "text"
+    text: str = Field(min_length=1, max_length=1500)
+    provider_used: Literal["sarvam", "gemini", "grounded_fallback"] | None = None
+    model_used: str | None = Field(default=None, max_length=128)
+    fallback_used: bool = False
+    source_references: list[SchemeSourceReference] = Field(default_factory=list)
+    suggested_actions: list[ConversationSuggestedAction] = Field(default_factory=list)
+    clarifying_questions: list[str] = Field(default_factory=list)
+    navigation_recommendation: NavigationRecommendation | None = None
+    refusal_reason: str | None = Field(default=None, max_length=128)
+    candidate_scheme_ids: list[str] = Field(default_factory=list, max_length=10)
+    discovery_ambiguous: bool = False
+    discovery_no_match: bool = False
+    discovery_catalogue_empty: bool = False
+    discovery_disclaimer: str | None = Field(default=None, max_length=400)
+    inferred_facts: list[InferredFactItem] = Field(default_factory=list, max_length=10)
+    created_at: datetime
+
+    @model_validator(mode="after")
+    def _validate_turn(self) -> "ConversationTurnDoc":
+        validate_identifier(self.id, "conversation_turn.id")
+        validate_identifier(self.session_id, "session_id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        for sid in self.candidate_scheme_ids:
+            validate_identifier(sid, "candidate_scheme_id")
+        if _UNMASKED_AADHAAR_RE.search(self.text):
+            raise ValueError("Unmasked 12-digit identifier numbers are forbidden in conversation_turns.")
+        return self
+
+
+class PersistedConversationTurn(BaseModel):
+    """Citizen-facing persisted turn hydrated with active verified scheme snapshots."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    role: Literal["citizen", "assistant"]
+    stage: WorkflowStage
+    locale: SupportedLocale
+    input_mode: Literal["text", "voice"]
+    text: str
+    client_message_id: str | None = None
+    provider_used: Literal["sarvam", "gemini", "grounded_fallback"] | None = None
+    fallback_used: bool = False
+    source_references: list[SchemeSourceReference] = Field(default_factory=list)
+    suggested_actions: list[ConversationSuggestedAction] = Field(default_factory=list)
+    clarifying_questions: list[str] = Field(default_factory=list)
+    navigation_recommendation: NavigationRecommendation | None = None
+    refusal_reason: str | None = None
+    discovery_candidates: list[DiscoveryCandidateItem] = Field(default_factory=list)
+    discovery_ambiguous: bool = False
+    discovery_no_match: bool = False
+    discovery_catalogue_empty: bool = False
+    discovery_disclaimer: str | None = None
+    inferred_facts: list[InferredFactItem] = Field(default_factory=list)
+    created_at: datetime
+
+
+class ConversationHistoryResponse(BaseModel):
+    """Response payload for GET /api/v1/conversation/history."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    session_id: str
+    turns: list[PersistedConversationTurn] = Field(default_factory=list)
+    total_count: int
+    max_persisted_turns: int
