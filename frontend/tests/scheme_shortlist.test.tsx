@@ -131,7 +131,7 @@ describe("Stage 3 /schemes Personalized Shortlist UI", () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
     window.localStorage.setItem(
       SESSION_STORAGE_KEY,
-      JSON.stringify({ sessionId: "sess_sl_001", guestToken: "tok_sl_secret_123" })
+      JSON.stringify({ sessionId: "sess_sl_001", guestToken: "mock-guest-token" })
     );
     container = document.createElement("div");
     document.body.appendChild(container);

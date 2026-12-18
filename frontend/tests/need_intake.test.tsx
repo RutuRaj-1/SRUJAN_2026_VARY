@@ -92,7 +92,7 @@ describe("Stage 1 /need Need Identification Page", () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
     window.localStorage.setItem(
       SESSION_STORAGE_KEY,
-      JSON.stringify({ sessionId: "sess_need_001", guestToken: "tok_need_secret_123" })
+      JSON.stringify({ sessionId: "sess_need_001", guestToken: "mock-guest-token" })
     );
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -262,7 +262,7 @@ describe("Stage 1 /need Need Identification Page", () => {
     );
     expect(searchCall).toBeTruthy();
     const searchHeaders = searchCall?.[1]?.headers as Record<string, string>;
-    expect(searchHeaders.Authorization).toBe("Bearer tok_need_secret_123");
+    expect(searchHeaders.Authorization).toBe("Bearer mock-guest-token");
     expect(searchHeaders["X-Session-Id"]).toBe("sess_need_001");
 
     // Verify SchemeCard renders reviewed WORKFLOW_READY scheme and hides DRAFT

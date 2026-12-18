@@ -91,7 +91,7 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
             active_stage: String(body.active_stage) as "need_intake",
           };
           return makeJsonResponse(
-            { session: createdSession, guest_token: "secret-guest-token-12345" },
+            { session: createdSession, guest_token: "mock-guest-token" },
             201
           );
         }
@@ -165,7 +165,7 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
     expect(patchCall).toBeTruthy();
     expect(
       (patchCall?.[1]?.headers as Record<string, string>)?.Authorization
-    ).toBe("Bearer secret-guest-token-12345");
+    ).toBe("Bearer mock-guest-token");
     expect(container.textContent).toContain("3");
   });
 

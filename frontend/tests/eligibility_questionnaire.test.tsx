@@ -45,7 +45,7 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
     window.localStorage.setItem(
       SESSION_STORAGE_KEY,
-      JSON.stringify({ sessionId: "sess_elig_001", guestToken: "tok_elig_secret_123" })
+      JSON.stringify({ sessionId: "sess_elig_001", guestToken: "mock-guest-token" })
     );
     container = document.createElement("div");
     document.body.appendChild(container);

@@ -45,7 +45,7 @@ describe("Stage 3 /schemes Expandable Verified Scheme Details UI", () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
     window.localStorage.setItem(
       SESSION_STORAGE_KEY,
-      JSON.stringify({ sessionId: "sess_det_001", guestToken: "tok_det_secret_123" })
+      JSON.stringify({ sessionId: "sess_det_001", guestToken: "mock-guest-token" })
     );
     container = document.createElement("div");
     document.body.appendChild(container);
