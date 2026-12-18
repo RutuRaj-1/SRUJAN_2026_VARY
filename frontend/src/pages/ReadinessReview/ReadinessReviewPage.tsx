@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -162,14 +162,14 @@ export function ReadinessReviewPage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
               ■ {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
             </StatusBadge>
           </div>
-          <p className="font-sans text-sm text-[#222222]">
+          <p className="font-sans text-sm text-[#1B365D]">
             {t("readinessScreen.sessionRequiredNotice")}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -203,7 +203,7 @@ export function ReadinessReviewPage() {
           {/* Spoken Readiness Summary */}
           <Card variant="cream" padding="md" className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs font-black uppercase text-black">
+              <p className="font-mono text-xs font-black uppercase text-[#1B365D]">
                 ■ {t("readinessScreen.voiceSummaryHeading")}
               </p>
               {readiness.scheme_title ? (
@@ -212,7 +212,7 @@ export function ReadinessReviewPage() {
                 </span>
               ) : null}
             </div>
-            <p className="font-sans text-sm sm:text-base text-black">
+            <p className="font-sans text-sm sm:text-base text-[#1B365D]">
               {readiness.voice_summary_text}
             </p>
             <AudioPlayer
@@ -232,13 +232,13 @@ export function ReadinessReviewPage() {
                 {readiness.issues.map((issue) => (
                   <div
                     key={issue.issue_id}
-                    className="bg-[#FEF08A] border-2 border-black p-3 flex flex-wrap items-center justify-between gap-2"
+                    className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 flex flex-wrap items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <span className="font-mono text-[10px] font-black uppercase bg-white border border-black px-1.5 py-0.5 mr-2">
+                      <span className="font-mono text-xs font-black uppercase bg-white border border-[#CAD9E4] px-1.5 py-0.5 mr-2">
                         {issue.category}
                       </span>
-                      <span className="font-sans text-sm font-medium text-black">
+                      <span className="font-sans text-sm font-medium text-[#1B365D]">
                         {issue.message}
                       </span>
                     </div>
@@ -259,7 +259,7 @@ export function ReadinessReviewPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-black">
+                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
                   {t("readinessScreen.eligibilityPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -287,7 +287,7 @@ export function ReadinessReviewPage() {
 
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-black">
+                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
                   {t("readinessScreen.docsPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -299,7 +299,7 @@ export function ReadinessReviewPage() {
                     : "N/A"}
                 </StatusBadge>
               </div>
-              <p className="font-mono text-xs text-[#555555]">
+              <p className="font-mono text-xs text-[#475569]">
                 Unresolved Prerequisites: {readiness.unresolved_prerequisite_count}
               </p>
               <Button variant="outline" size="sm" onClick={() => navigate("/documents")}>
@@ -309,7 +309,7 @@ export function ReadinessReviewPage() {
 
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-black">
+                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
                   {t("readinessScreen.tasksPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -343,7 +343,7 @@ export function ReadinessReviewPage() {
 
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-black">
+                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
                   {t("readinessScreen.freshnessPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -374,20 +374,20 @@ export function ReadinessReviewPage() {
 
           {/* Official Submission Handoff & Explicit Citizen Confirmation */}
           <Card variant="surface" padding="lg" className="space-y-4">
-            <h2 className="font-mono text-base font-black uppercase text-black">
+            <h2 className="font-mono text-base font-black uppercase text-[#1B365D]">
               ■ {t("readinessScreen.submissionPanelTitle")}
             </h2>
 
             {readiness.submission_instructions ? (
-              <div className="bg-[#F4F3EE] border-2 border-black p-3 space-y-2 font-mono text-xs">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 space-y-2 font-mono text-xs">
                 <p>
-                  <span className="font-bold uppercase text-[#555555]">Authority:</span>{" "}
+                  <span className="font-bold uppercase text-[#475569]">Authority:</span>{" "}
                   {readiness.submission_instructions.issuing_authority} (
                   {readiness.submission_instructions.channel})
                 </p>
                 {readiness.submission_instructions.processing_timeline_text ? (
                   <p>
-                    <span className="font-bold uppercase text-[#555555]">Timeline:</span>{" "}
+                    <span className="font-bold uppercase text-[#475569]">Timeline:</span>{" "}
                     {readiness.submission_instructions.processing_timeline_text}
                   </p>
                 ) : null}
@@ -396,7 +396,7 @@ export function ReadinessReviewPage() {
                     href={safeExternalHttpUrl(readiness.submission_instructions.official_url)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"
+                    className="btn-brutal inline-flex items-center px-3 py-1.5 bg-[#1B365D] text-white font-mono text-xs font-bold uppercase"
                   >
                     {t("readinessScreen.openOfficialPortal")}
                   </a>
@@ -408,7 +408,7 @@ export function ReadinessReviewPage() {
               <div>
                 <label
                   htmlFor="submission-ref-input"
-                  className="block font-mono text-xs font-bold uppercase text-black mb-1"
+                  className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
                 >
                   {t("readinessScreen.refInputLabel")}
                 </label>
@@ -419,11 +419,11 @@ export function ReadinessReviewPage() {
                   onChange={(e) => setReferenceInput(e.target.value)}
                   disabled={!readiness.can_record_submission || submitting}
                   placeholder={t("readinessScreen.refInputPlaceholder")}
-                  className="w-full px-3 py-2 border-2 border-black bg-[#F4F3EE] text-black font-mono text-sm rounded-none disabled:opacity-60"
+                  className="w-full px-3 py-2 border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] font-mono text-sm rounded-[12px] disabled:opacity-60"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 cursor-pointer bg-[#E8E5DA] border-2 border-black p-3">
+              <label className="flex items-start gap-2.5 cursor-pointer bg-[#E3F2FD] border border-[#CAD9E4] p-3">
                 <input
                   type="checkbox"
                   checked={confirmedCheck}
@@ -431,7 +431,7 @@ export function ReadinessReviewPage() {
                   onChange={(e) => setConfirmedCheck(e.target.checked)}
                   className="mt-1 w-4 h-4 accent-black"
                 />
-                <span className="font-sans text-sm font-medium text-black">
+                <span className="font-sans text-sm font-medium text-[#1B365D]">
                   {t("readinessScreen.confirmCheckboxLabel")}
                 </span>
               </label>
@@ -465,7 +465,7 @@ export function ReadinessReviewPage() {
             </form>
           </Card>
 
-          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
             ■ {readiness.disclaimer}
           </p>
         </>

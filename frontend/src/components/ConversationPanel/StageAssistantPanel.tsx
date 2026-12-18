@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -175,14 +175,14 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
   return (
     <section
       aria-label={t("copilot.badge")}
-      className="border-t-3 border-black pt-4 space-y-3"
+      className="border-t-3 border-[#CAD9E4] pt-4 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#E8E5DA] border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111]">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#E3F2FD] border border-[#CAD9E4] p-3 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone="active" size="sm">
             {t("copilot.badge")}
           </StatusBadge>
-          <span className="font-mono text-xs font-bold text-black">
+          <span className="font-mono text-xs font-bold text-[#1B365D]">
             {t("copilot.modeIndicator", { stage })}
           </span>
         </div>
@@ -209,7 +209,7 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
           {confirmedNote ? (
             <div
               role="status"
-              className="bg-emerald-100 border-2 border-black p-3 font-mono text-xs font-bold text-black"
+              className="bg-emerald-100 border border-[#CAD9E4] p-3 font-mono text-xs font-bold text-[#1B365D]"
             >
               ✓ {confirmedNote}
             </div>
@@ -228,13 +228,13 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
             onSendMessage={handleSend}
             extraRailContent={
               <div className="space-y-1.5">
-                <p className="font-mono text-[10px] font-bold uppercase text-[#555555]">
+                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
                   {t("copilot.quickPromptsLabel")}
                 </p>
                 <button
                   type="button"
                   onClick={() => setComposerText(quickPrompt)}
-                  className="w-full text-left p-2 bg-white border-2 border-black font-sans text-xs text-black hover:bg-[#FEF08A]"
+                  className="w-full text-left p-2 bg-white border border-[#CAD9E4] font-sans text-xs text-[#1B365D] hover:bg-[#FFF4B5]"
                 >
                   “{quickPrompt}”
                 </button>
@@ -245,7 +245,7 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
               <div className="space-y-3">
                 {latestResponse.clarifying_questions.length > 0 ? (
                   <Card variant="cream" padding="sm" className="space-y-1.5">
-                    <p className="font-mono text-[11px] font-black uppercase text-black">
+                    <p className="font-mono text-xs font-black uppercase text-[#1B365D]">
                       ■ {t("copilot.clarificationsHeading")}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -254,7 +254,7 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
                           key={cq}
                           type="button"
                           onClick={() => setComposerText(cq)}
-                          className="px-2.5 py-1 bg-white border border-black font-sans text-xs text-black hover:bg-[#FEF08A]"
+                          className="px-2.5 py-1 bg-white border border-[#CAD9E4] font-sans text-xs text-[#1B365D] hover:bg-[#FFF4B5]"
                         >
                           {cq}
                         </button>
@@ -264,19 +264,19 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
                 ) : null}
 
                 {latestResponse.suggested_actions.length > 0 ? (
-                  <Card variant="surface" padding="sm" className="space-y-2 border-black">
-                    <p className="font-mono text-[11px] font-black uppercase text-black">
+                  <Card variant="surface" padding="sm" className="space-y-2 border-[#CAD9E4]">
+                    <p className="font-mono text-xs font-black uppercase text-[#1B365D]">
                       ■ {t("copilot.proposedActionsHeading")}
                     </p>
                     <div className="space-y-2">
                       {latestResponse.suggested_actions.map((act) => (
                         <div
                           key={act.action_id}
-                          className="bg-[#FEF08A] border-2 border-black p-2.5 flex flex-wrap items-center justify-between gap-2"
+                          className="bg-[#FFF4B5] border border-[#CAD9E4] p-2.5 flex flex-wrap items-center justify-between gap-2"
                         >
                           <div className="min-w-0">
-                            <p className="font-mono text-xs font-bold text-black">{act.label}</p>
-                            <p className="font-sans text-xs text-[#222222]">{act.description}</p>
+                            <p className="font-mono text-xs font-bold text-[#1B365D]">{act.label}</p>
+                            <p className="font-sans text-xs text-[#1B365D]">{act.description}</p>
                           </div>
                           <Button
                             variant="primary"
@@ -294,12 +294,12 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
                 ) : null}
 
                 {latestResponse.navigation_recommendation ? (
-                  <div className="bg-[#E8E5DA] border-2 border-black p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-3 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-mono text-[11px] font-black uppercase text-black">
+                      <p className="font-mono text-xs font-black uppercase text-[#1B365D]">
                         {t("copilot.navSuggestionHeading")}
                       </p>
-                      <p className="font-sans text-xs text-[#222222]">
+                      <p className="font-sans text-xs text-[#1B365D]">
                         {latestResponse.navigation_recommendation.reason}
                       </p>
                     </div>

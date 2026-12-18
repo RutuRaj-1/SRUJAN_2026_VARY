@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+﻿import { useTranslation } from "react-i18next";
 
 import type { FreshnessState } from "../../types/schemeDetails";
 import { StatusBadge } from "../ui/StatusBadge";
@@ -27,9 +27,9 @@ export function EvidenceLink({
   const { t } = useTranslation();
 
   return (
-    <div className="bg-[#E8E5DA] border-2 border-black p-3 space-y-1.5 text-xs">
+    <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-3 space-y-1.5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono font-bold text-black">
+        <span className="font-mono font-bold text-[#1B365D]">
           {publisher} · {sourceVersionId}
         </span>
         {freshnessState ? (
@@ -43,17 +43,17 @@ export function EvidenceLink({
       </div>
 
       {documentTitle ? (
-        <p className="font-sans font-medium text-[#111111]">{documentTitle}</p>
+        <p className="font-sans font-medium text-[#1B365D]">{documentTitle}</p>
       ) : null}
 
       {evidenceLocator ? (
-        <p className="font-mono text-[11px] text-[#555555]">
+        <p className="font-mono text-xs text-[#475569]">
           {t("evidence.locatorLabel")}: {evidenceLocator}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-black font-mono text-[11px]">
-        <div className="flex flex-wrap gap-3 text-[#555555]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#CAD9E4] font-mono text-xs">
+        <div className="flex flex-wrap gap-3 text-[#475569]">
           {retrievedAt ? (
             <span>
               {t("evidence.retrievedLabel")}: {retrievedAt.slice(0, 10)}
@@ -71,12 +71,12 @@ export function EvidenceLink({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold underline text-[#0D6862] hover:text-black"
+            className="font-bold underline text-[#0D6862] hover:text-[#1B365D]"
           >
             {t("evidence.openOfficialLink")} ↗
           </a>
         ) : (
-          <span className="text-[#555555]">{t("evidence.urlUnavailable")}</span>
+          <span className="text-[#475569]">{t("evidence.urlUnavailable")}</span>
         )}
       </div>
     </div>

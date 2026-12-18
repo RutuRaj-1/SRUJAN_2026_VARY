@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -80,14 +80,14 @@ export function StagePlaceholder({ stage }: StagePlaceholderProps) {
       {!session ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
               ■ {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
             </StatusBadge>
           </div>
-          <p className="font-sans text-sm text-[#222222]">
+          <p className="font-sans text-sm text-[#1B365D]">
             {t("session.requiredNoticeBody")}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -112,10 +112,10 @@ export function StagePlaceholder({ stage }: StagePlaceholderProps) {
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card variant="surface" padding="sm" className="space-y-3">
-            <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-black border-b-2 border-black pb-2">
+            <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-2">
               {t("placeholder.inputsHeading")}
             </h3>
-            <ul className="space-y-2 font-sans text-sm text-[#222222]">
+            <ul className="space-y-2 font-sans text-sm text-[#1B365D]">
               {Array.isArray(inputs)
                 ? inputs.map((item) => (
                     <li key={item} className="flex items-start gap-2">
@@ -130,10 +130,10 @@ export function StagePlaceholder({ stage }: StagePlaceholderProps) {
           </Card>
 
           <Card variant="cream" padding="sm" className="space-y-3">
-            <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-black border-b-2 border-black pb-2">
+            <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-2">
               {t("placeholder.outputsHeading")}
             </h3>
-            <ul className="space-y-2 font-sans text-sm text-[#222222]">
+            <ul className="space-y-2 font-sans text-sm text-[#1B365D]">
               {Array.isArray(outputs)
                 ? outputs.map((item) => (
                     <li key={item} className="flex items-start gap-2">
@@ -148,11 +148,11 @@ export function StagePlaceholder({ stage }: StagePlaceholderProps) {
           </Card>
         </div>
 
-        <Card variant="flat" padding="sm" className="bg-[#F4F3EE] space-y-1.5">
+        <Card variant="flat" padding="sm" className="bg-[#F5F9FC] space-y-1.5">
           <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#0D6862]">
             {t("placeholder.safeguardsHeading")}
           </p>
-          <p className="font-sans text-sm text-[#111111]">{safeguard}</p>
+          <p className="font-sans text-sm text-[#1B365D]">{safeguard}</p>
         </Card>
       </ConversationLayout>
 

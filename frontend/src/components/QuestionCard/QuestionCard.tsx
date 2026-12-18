@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from "react";
+﻿import { useEffect, useId, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { PrioritizedQuestionItem } from "../../types/eligibility";
@@ -204,9 +204,9 @@ export function QuestionCard({
     : question.prompt;
 
   return (
-    <Card variant="surface" padding="md" className="border-3 border-black space-y-5">
+    <Card variant="surface" padding="md" className="border-2 border-[#075A92] space-y-5">
       {/* Header Metadata Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#CAD9E4]">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone="neutral" size="sm">
             {isEditing
@@ -227,7 +227,7 @@ export function QuestionCard({
             </StatusBadge>
           ) : null}
         </div>
-        <span className="font-mono text-xs text-[#555555] uppercase">
+        <span className="font-mono text-xs text-[#475569] uppercase">
           {question.fact_key}
         </span>
       </div>
@@ -236,7 +236,7 @@ export function QuestionCard({
       {question.is_contradictory ? (
         <div
           role="note"
-          className="bg-[#FEF08A] border-2 border-black p-3 font-sans text-xs sm:text-sm font-medium text-black"
+          className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-sans text-xs sm:text-sm font-medium text-[#1B365D]"
         >
           ■ {t("questionCard.contradictionHint")}
         </div>
@@ -244,11 +244,11 @@ export function QuestionCard({
 
       {/* Question Prompt & Sarvam Audio Playback */}
       <div className="space-y-2">
-        <h2 className="font-sans text-lg sm:text-2xl font-bold text-black leading-snug">
+        <h2 className="font-sans text-lg sm:text-2xl font-bold text-[#1B365D] leading-snug">
           {question.prompt}
         </h2>
         {question.help_text ? (
-          <p className="font-sans text-sm text-[#555555] leading-relaxed">
+          <p className="font-sans text-sm text-[#475569] leading-relaxed">
             {question.help_text}
           </p>
         ) : null}
@@ -269,12 +269,12 @@ export function QuestionCard({
       {voiceDraftPending ? (
         <div
           role="status"
-          className="bg-[#FEF08A] border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111] space-y-1"
+          className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 shadow-sm space-y-1"
         >
-          <p className="font-mono text-xs font-bold uppercase text-black">
+          <p className="font-mono text-xs font-bold uppercase text-[#1B365D]">
             ■ {t("questionCard.voiceDraftTitle")}
           </p>
-          <p className="font-sans text-xs sm:text-sm text-[#111111]">
+          <p className="font-sans text-xs sm:text-sm text-[#1B365D]">
             {t("questionCard.voiceDraftHint")}
           </p>
         </div>
@@ -283,7 +283,7 @@ export function QuestionCard({
       {voiceMissMessage ? (
         <div
           role="status"
-          className="bg-[#E8E5DA] border-2 border-black p-2.5 font-sans text-xs text-black"
+          className="bg-[#E3F2FD] border border-[#CAD9E4] p-2.5 font-sans text-xs text-[#1B365D]"
         >
           ■ {voiceMissMessage}
         </div>
@@ -295,7 +295,7 @@ export function QuestionCard({
       <form onSubmit={handleSubmit} className="space-y-4">
         {question.input_kind === "multiple_choice" ? (
           <fieldset className="space-y-2.5" disabled={isSubmitting}>
-            <legend className="font-mono text-xs font-bold uppercase tracking-wider text-[#555555]">
+            <legend className="font-mono text-xs font-bold uppercase tracking-wider text-[#475569]">
               {t("questionCard.selectOptionPrompt")}
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
@@ -314,10 +314,10 @@ export function QuestionCard({
                         setProvenance("user_mcq");
                       }
                     }}
-                    className={`text-left p-3.5 border-2 border-black transition-all cursor-pointer flex items-start justify-between gap-2 ${
+                    className={`text-left p-3.5 border border-[#CAD9E4] transition-all cursor-pointer flex items-start justify-between gap-2 ${
                       isSelected
-                        ? "bg-[#0D6862] text-white shadow-[3px_3px_0px_0px_#111111]"
-                        : "bg-[#F4F3EE] text-black hover:bg-white shadow-[2px_2px_0px_0px_#111111]"
+                        ? "bg-[#0D6862] text-white shadow-sm"
+                        : "bg-[#F5F9FC] text-[#1B365D] hover:bg-white shadow-sm"
                     }`}
                   >
                     <span className="font-sans text-sm sm:text-base font-medium leading-snug">
@@ -350,10 +350,10 @@ export function QuestionCard({
                       setProvenance("user_mcq");
                     }
                   }}
-                  className={`p-4 border-2 border-black font-mono text-sm sm:text-base font-black uppercase tracking-wider cursor-pointer transition-all ${
+                  className={`p-4 border border-[#CAD9E4] font-mono text-sm sm:text-base font-black uppercase tracking-wider cursor-pointer transition-all ${
                     isSelected
-                      ? "bg-[#0D6862] text-white shadow-[3px_3px_0px_0px_#111111]"
-                      : "bg-[#F4F3EE] text-black hover:bg-white shadow-[2px_2px_0px_0px_#111111]"
+                      ? "bg-[#0D6862] text-white shadow-sm"
+                      : "bg-[#F5F9FC] text-[#1B365D] hover:bg-white shadow-sm"
                   }`}
                 >
                   {isSelected ? "■ " : "□ "}
@@ -367,11 +367,11 @@ export function QuestionCard({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor={inputId}
-                className="font-mono text-xs font-bold uppercase tracking-wider text-black"
+                className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]"
               >
                 {question.fact_key}
               </label>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#555555]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
                 {question.units ? (
                   <span>{t("questionCard.unitsLabel", { units: question.units })}</span>
                 ) : null}
@@ -435,13 +435,13 @@ export function QuestionCard({
                   ? t("questionCard.numericPlaceholder")
                   : t("questionCard.textPlaceholder")
               }
-              className="w-full px-3.5 py-2.5 text-base border-2 border-black bg-[#F4F3EE] text-black focus:bg-white rounded-none font-sans"
+              className="w-full px-3.5 py-2.5 text-base border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] focus:bg-white rounded-[12px] font-sans"
             />
           </div>
         )}
 
         {/* Primary Action Row */}
-        <div className="pt-2 border-t-2 border-black flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-2 border-t-2 border-[#CAD9E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {onPrev ? (
               <Button

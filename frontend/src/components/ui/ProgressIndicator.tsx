@@ -20,9 +20,9 @@ export function ProgressIndicator({
 
   return (
     <div className="space-y-2 min-w-0">
-      <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-wider">
-        <span className="text-[#555555]">{t("nav.progressLabel")}</span>
-        <span className="text-black">
+      <div className="flex items-center justify-between gap-2 text-xs sm:text-sm font-sans font-semibold">
+        <span className="text-[#475569]">{t("nav.progressLabel")}</span>
+        <span className="text-[#1B365D]">
           {t("nav.stageCounter", { current: currentStep, total: totalSteps })} ({percent}%)
         </span>
       </div>
@@ -42,11 +42,11 @@ export function ProgressIndicator({
             <div
               key={stage.stage}
               title={t(`nav.stages.${stage.i18nKey}.nav`)}
-              className={`border border-black transition-colors ${
+              className={`rounded-full border border-[#CAD9E4] transition-colors ${
                 isCurrent
-                  ? "bg-[#0D6862]"
+                  ? "bg-[#0D6862] border-[#0D6862]"
                   : isCompleted
-                    ? "bg-[#111111]"
+                    ? "bg-[#075A92] border-[#075A92]"
                     : "bg-white"
               }`}
             />

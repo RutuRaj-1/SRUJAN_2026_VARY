@@ -16,19 +16,19 @@ export function DisclaimerBanner({
   return (
     <div
       role="note"
-      className={`bg-amber-100 border-2 border-black rounded-none shadow-[3px_3px_0px_0px_#111111] p-4 flex items-start gap-3 ${className}`}
+      className={`bg-[#FFF4B5] border border-[#785300]/30 rounded-[12px] shadow-sm p-4 flex items-start gap-3 ${className}`}
     >
       <div
-        className="w-8 h-8 shrink-0 bg-black text-amber-200 border border-black flex items-center justify-center font-mono font-bold text-sm"
+        className="w-8 h-8 shrink-0 rounded-[8px] bg-[#785300] text-white flex items-center justify-center font-mono font-bold text-sm"
         aria-hidden="true"
       >
         {icon ?? "!"}
       </div>
       <div className="min-w-0 space-y-1">
-        <p className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-black">
+        <p className="font-sans text-sm sm:text-base font-bold uppercase tracking-wide text-[#785300]">
           {title}
         </p>
-        <p className="font-sans text-sm text-[#222222] leading-relaxed">{body}</p>
+        <p className="font-sans text-sm sm:text-base text-[#1B365D] leading-relaxed">{body}</p>
       </div>
     </div>
   );

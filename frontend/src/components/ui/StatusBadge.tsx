@@ -16,12 +16,12 @@ interface StatusBadgeProps {
 }
 
 const TONE_CLASSES: Record<StatusTone, string> = {
-  active: "bg-emerald-200 text-[#111111] border-2 border-black",
-  prototype: "bg-[#FEF08A] text-[#111111] border-2 border-black",
-  warning: "bg-[#EA580C] text-white border-2 border-black",
-  error: "bg-[#B91C1C] text-white border-2 border-black",
-  not_configured: "bg-[#E5E7EB] text-[#111111] border-2 border-black",
-  neutral: "bg-[#E8E5DA] text-[#111111] border-2 border-black",
+  active: "bg-[#A8E6DB]/60 text-[#0D6862] border border-[#0D6862]/40",
+  prototype: "bg-[#FFF4B5] text-[#785300] border border-[#785300]/35",
+  warning: "bg-[#FFF4B5] text-[#785300] border border-[#785300]/50",
+  error: "bg-[#FEE2E2] text-[#B91C1C] border border-[#B91C1C]/40",
+  not_configured: "bg-[#F5F9FC] text-[#475569] border border-[#CAD9E4]",
+  neutral: "bg-[#E3F2FD] text-[#1B365D] border border-[#CAD9E4]",
 };
 
 export function StatusBadge({
@@ -30,11 +30,11 @@ export function StatusBadge({
   className = "",
   children,
 }: StatusBadgeProps) {
-  const sizeClass = size === "sm" ? "text-xs px-2.5 py-0.5" : "text-sm px-3 py-1";
+  const sizeClass = size === "sm" ? "text-xs px-3 py-1" : "text-sm px-3.5 py-1.5";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-mono font-bold rounded-none tracking-wider uppercase select-none shadow-[1px_1px_0px_0px_#111111] whitespace-nowrap ${TONE_CLASSES[tone]} ${sizeClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 font-sans font-semibold rounded-[10px] tracking-wide select-none whitespace-nowrap ${TONE_CLASSES[tone]} ${sizeClass} ${className}`}
     >
       <span aria-hidden="true" className="text-[0.65em] leading-none">
         ■

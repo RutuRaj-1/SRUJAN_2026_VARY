@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -194,14 +194,14 @@ export function DocumentResolutionPage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
               ■ {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
             </StatusBadge>
           </div>
-          <p className="font-sans text-sm text-[#222222]">
+          <p className="font-sans text-sm text-[#1B365D]">
             {t("docChecklist.sessionRequiredNotice")}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -232,10 +232,10 @@ export function DocumentResolutionPage() {
 
       {session && guestToken && !loading && !reqs ? (
         <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
             ■ {t("docChecklist.noSchemeTitle")}
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#222222]">
+          <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("docChecklist.noSchemeBody")}
           </p>
           <Button variant="primary" size="md" onClick={() => navigate("/schemes")}>
@@ -246,13 +246,13 @@ export function DocumentResolutionPage() {
 
       {reqs && session && guestToken ? (
         <>
-          <Card variant="surface" padding="md" className="border-3 border-black space-y-3">
+          <Card variant="surface" padding="md" className="border-2 border-[#075A92] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-mono text-xs font-bold uppercase text-[#555555]">
+                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
                   {reqs.scheme_title} · {reqs.scheme_version_id}
                 </p>
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
                   {t("docChecklist.readinessHeading")}
                 </h2>
               </div>
@@ -271,7 +271,7 @@ export function DocumentResolutionPage() {
               aria-valuemax={100}
               aria-valuenow={Math.round(reqs.summary.readiness_percent)}
               aria-label={t("docChecklist.readinessHeading")}
-              className="w-full h-3.5 bg-[#E8E5DA] border-2 border-black"
+              className="w-full h-3.5 bg-[#E3F2FD] border border-[#CAD9E4]"
             >
               <div
                 className="h-full bg-[#0D6862] transition-all duration-200"
@@ -279,16 +279,16 @@ export function DocumentResolutionPage() {
               />
             </div>
 
-            <p className="font-mono text-xs text-[#555555] bg-[#FEF08A] border border-black p-2">
+            <p className="font-mono text-xs text-[#475569] bg-[#FFF4B5] border border-[#CAD9E4] p-2">
               ■ {t("docChecklist.separateEligibilityBanner")}
             </p>
           </Card>
 
           <Card variant="cream" padding="md" className="space-y-2">
-            <p className="font-mono text-xs font-black uppercase tracking-wider text-black">
+            <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
               ■ {t("docChecklist.voiceSummaryHeading")}
             </p>
-            <p className="font-sans text-sm sm:text-base text-black">
+            <p className="font-sans text-sm sm:text-base text-[#1B365D]">
               {reqs.voice_summary_text}
             </p>
             <AudioPlayer
@@ -316,7 +316,7 @@ export function DocumentResolutionPage() {
             />
           ) : null}
 
-          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
             ■ {reqs.disclaimer}
           </p>
         </>

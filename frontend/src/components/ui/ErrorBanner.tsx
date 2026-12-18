@@ -18,7 +18,7 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className="border-2 border-black bg-red-100 text-black shadow-[3px_3px_0px_0px_#111111] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      className="border border-[#B91C1C]/40 bg-[#FEE2E2] text-[#B91C1C] rounded-[12px] shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
     >
       <div className="flex items-start gap-2.5 min-w-0">
         <span
@@ -27,7 +27,7 @@ export function ErrorBanner({
         >
           ■
         </span>
-        <p className="font-mono text-xs sm:text-sm font-bold text-[#991B1B] break-words">
+        <p className="font-sans text-sm sm:text-base font-semibold text-[#B91C1C] break-words">
           {message}
         </p>
       </div>

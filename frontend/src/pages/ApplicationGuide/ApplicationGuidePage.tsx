@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -205,14 +205,14 @@ export function ApplicationGuidePage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
               ■ {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
             </StatusBadge>
           </div>
-          <p className="font-sans text-sm text-[#222222]">
+          <p className="font-sans text-sm text-[#1B365D]">
             {t("applyPlanner.sessionRequiredNotice")}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -242,7 +242,7 @@ export function ApplicationGuidePage() {
       {conflictNotice ? (
         <div
           role="status"
-          className="bg-[#FEF08A] border-2 border-black p-3 font-mono text-xs font-bold text-black"
+          className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-mono text-xs font-bold text-[#1B365D]"
         >
           ■ {t("applyPlanner.conflictNotice")}
         </div>
@@ -252,10 +252,10 @@ export function ApplicationGuidePage() {
 
       {session && guestToken && !loading && !planData ? (
         <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
             ■ {t("applyPlanner.noSchemeTitle")}
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#222222]">
+          <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("applyPlanner.noSchemeBody")}
           </p>
           <Button variant="primary" size="md" onClick={() => navigate("/schemes")}>
@@ -269,7 +269,7 @@ export function ApplicationGuidePage() {
           {planData.recomputed ? (
             <div
               role="status"
-              className="bg-[#FEF08A] border-2 border-black p-3 font-mono text-xs font-bold text-black"
+              className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-mono text-xs font-bold text-[#1B365D]"
             >
               ■{" "}
               {t("applyPlanner.recomputedNotice", {
@@ -283,11 +283,11 @@ export function ApplicationGuidePage() {
           <Card variant="surface" padding="md" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-mono text-xs font-bold uppercase text-[#555555]">
+                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
                   {planData.scheme_title} · {planData.scheme_version_id} ·{" "}
                   {planData.application_channel}
                 </p>
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
                   {t("applyPlanner.progressHeading")}
                 </h2>
               </div>
@@ -300,7 +300,7 @@ export function ApplicationGuidePage() {
                   })}
                 </p>
                 {planData.optional_total > 0 ? (
-                  <p className="font-mono text-xs text-[#555555]">
+                  <p className="font-mono text-xs text-[#475569]">
                     {t("applyPlanner.optionalSummary", {
                       completed: planData.optional_completed,
                       total: planData.optional_total,
@@ -316,7 +316,7 @@ export function ApplicationGuidePage() {
               aria-valuemax={100}
               aria-valuenow={mandatoryPercent}
               aria-label={t("applyPlanner.progressHeading")}
-              className="w-full h-3.5 bg-[#E8E5DA] border-2 border-black"
+              className="w-full h-3.5 bg-[#E3F2FD] border border-[#CAD9E4]"
             >
               <div
                 className="h-full bg-[#0D6862] transition-all duration-200"
@@ -325,8 +325,8 @@ export function ApplicationGuidePage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div className="bg-[#F4F3EE] border border-black p-2.5 flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-[#555555]">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2.5 flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold uppercase text-[#475569]">
                   {t("applyPlanner.eligStatusLabel")}
                 </span>
                 <StatusBadge
@@ -342,8 +342,8 @@ export function ApplicationGuidePage() {
                   {planData.eligibility_summary.overall_result ?? "UNKNOWN"}
                 </StatusBadge>
               </div>
-              <div className="bg-[#F4F3EE] border border-black p-2.5 flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-[#555555]">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2.5 flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold uppercase text-[#475569]">
                   {t("applyPlanner.docReadinessLabel")}
                 </span>
                 <StatusBadge
@@ -358,7 +358,7 @@ export function ApplicationGuidePage() {
             </div>
 
             {activeTask ? (
-              <p className="font-mono text-xs font-bold text-black bg-[#E8E5DA] border border-black p-2">
+              <p className="font-mono text-xs font-bold text-[#1B365D] bg-[#E3F2FD] border border-[#CAD9E4] p-2">
                 ▶{" "}
                 {t("applyPlanner.resumeBanner", {
                   order: activeTask.order,
@@ -374,7 +374,7 @@ export function ApplicationGuidePage() {
               <h3 className="font-mono text-sm font-black uppercase text-[#991B1B]">
                 ! {t("applyPlanner.eligBlockedBannerTitle")}
               </h3>
-              <p className="font-sans text-sm text-[#222222]">
+              <p className="font-sans text-sm text-[#1B365D]">
                 {t("applyPlanner.eligBlockedBannerBody")}
               </p>
               <Button variant="outline" size="sm" onClick={() => navigate("/eligibility")}>
@@ -386,13 +386,13 @@ export function ApplicationGuidePage() {
           {/* Unresolved Prerequisites Alert -> Route to /documents */}
           {planData.unresolved_prerequisite_count > 0 ? (
             <Card variant="cream" padding="md" className="space-y-2">
-              <h3 className="font-mono text-sm font-black uppercase text-black">
+              <h3 className="font-mono text-sm font-black uppercase text-[#1B365D]">
                 ■{" "}
                 {t("applyPlanner.prereqBannerTitle", {
                   count: planData.unresolved_prerequisite_count,
                 })}
               </h3>
-              <p className="font-sans text-sm text-[#222222]">
+              <p className="font-sans text-sm text-[#1B365D]">
                 {t("applyPlanner.prereqBannerBody")}
               </p>
               <Button variant="secondary" size="sm" onClick={() => navigate("/documents")}>
@@ -403,10 +403,10 @@ export function ApplicationGuidePage() {
 
           {/* Spoken Overview + Scheme Official Portal New Tab */}
           <Card variant="cream" padding="md" className="space-y-3">
-            <p className="font-mono text-xs font-black uppercase tracking-wider text-black">
+            <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
               ■ {t("applyPlanner.voiceSummaryHeading")}
             </p>
-            <p className="font-sans text-sm sm:text-base text-black">
+            <p className="font-sans text-sm sm:text-base text-[#1B365D]">
               {planData.voice_summary_text}
             </p>
             <AudioPlayer
@@ -415,15 +415,15 @@ export function ApplicationGuidePage() {
               autoPlay={Boolean(session.voice_output_enabled)}
             />
             {safeExternalHttpUrl(planData.application_portal_url) ? (
-              <div className="pt-2 border-t border-black flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs text-[#555555]">
+              <div className="pt-2 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs text-[#475569]">
                   {t("applyPlanner.portalReturnNote")}
                 </span>
                 <a
                   href={safeExternalHttpUrl(planData.application_portal_url)!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"
+                  className="btn-brutal inline-flex items-center px-3 py-1.5 bg-[#1B365D] text-white font-mono text-xs font-bold uppercase"
                 >
                   {t("applyPlanner.officialPortalBtn")}
                 </a>
@@ -434,7 +434,7 @@ export function ApplicationGuidePage() {
           {!planData.steps_published ? (
             <div
               role="note"
-              className="bg-[#FEF08A] border-2 border-black p-3 font-mono text-xs text-black"
+              className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-mono text-xs text-[#1B365D]"
             >
               ■ {t("applyPlanner.noStepsPublishedNotice")}
             </div>
@@ -450,14 +450,14 @@ export function ApplicationGuidePage() {
             onGoToDocuments={() => navigate("/documents")}
           />
 
-          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
             ■ {planData.disclaimer}
           </p>
         </>
       ) : null}
 
       {/* Navigation Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-black">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-[#CAD9E4]">
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="md" onClick={() => navigate("/schemes")}>
             {t("applyPlanner.backToSchemes")}
@@ -492,7 +492,7 @@ export function ApplicationGuidePage() {
         </div>
       </div>
       {planData && !planData.can_proceed_to_review ? (
-        <p className="font-mono text-xs text-[#555555] text-right">
+        <p className="font-mono text-xs text-[#475569] text-right">
           ■ {t("applyPlanner.reviewLockedHint")}
         </p>
       ) : null}

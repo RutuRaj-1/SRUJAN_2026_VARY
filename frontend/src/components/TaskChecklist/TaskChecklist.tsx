@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SupportedLocale, TaskStatus } from "../../types/enums";
@@ -90,7 +90,7 @@ export function TaskChecklist({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1.5 min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 bg-black text-white font-mono text-xs font-bold">
+                  <span className="px-2 py-0.5 bg-[#1B365D] text-white font-mono text-xs font-bold">
                     #{String(task.order).padStart(2, "0")}
                   </span>
                   <StatusBadge tone={taskStatusTone(task.status)} size="sm">
@@ -101,22 +101,22 @@ export function TaskChecklist({
                       ? t("applyPlanner.mandatoryBadge")
                       : t("applyPlanner.optionalBadge")}
                   </StatusBadge>
-                  <span className="font-mono text-[11px] font-bold uppercase text-[#555555]">
+                  <span className="font-mono text-xs font-bold uppercase text-[#475569]">
                     {typeLabel}
                   </span>
                   {isCurrent ? (
-                    <span className="px-2 py-0.5 bg-[#FEF08A] border border-black font-mono text-[10px] font-black uppercase text-black">
+                    <span className="px-2 py-0.5 bg-[#FFF4B5] border border-[#CAD9E4] font-mono text-xs font-black uppercase text-[#1B365D]">
                       ACTIVE RESUME STEP
                     </span>
                   ) : null}
                 </div>
 
-                <h3 className="font-sans text-base sm:text-lg font-bold text-black">
+                <h3 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {task.localized_title}
                 </h3>
 
                 {depTitles.length > 0 ? (
-                  <p className="font-mono text-xs text-[#555555]">
+                  <p className="font-mono text-xs text-[#475569]">
                     {t("depGraph.prereqsLabel")}: {depTitles.join(" · ")}
                   </p>
                 ) : null}
@@ -135,7 +135,7 @@ export function TaskChecklist({
             {task.blocker_reason ? (
               <div
                 role="alert"
-                className="bg-red-50 border-2 border-black p-3 flex flex-wrap items-center justify-between gap-2"
+                className="bg-red-50 border border-[#CAD9E4] p-3 flex flex-wrap items-center justify-between gap-2"
               >
                 <p className="font-mono text-xs font-bold text-[#991B1B]">
                   ! {task.blocker_reason}
@@ -149,50 +149,50 @@ export function TaskChecklist({
             ) : null}
 
             {isExpanded ? (
-              <div className="border-t-2 border-black pt-3 space-y-3">
+              <div className="border-t-2 border-[#CAD9E4] pt-3 space-y-3">
                 {task.step_detail.description ? (
-                  <p className="font-sans text-sm text-[#222222] leading-relaxed">
+                  <p className="font-sans text-sm text-[#1B365D] leading-relaxed">
                     {task.step_detail.description}
                   </p>
                 ) : null}
 
                 {/* Verified Visual Workflow Guide */}
-                <div className="bg-[#E8E5DA] border-2 border-black p-3 space-y-2">
+                <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-3 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-mono text-[11px] font-black uppercase tracking-wider text-black">
+                    <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
                       ■ {t("applyPlanner.visualGuideHeading")}
                     </p>
                     {task.step_detail.illustration_ref ? (
-                      <span className="px-2 py-0.5 bg-white border border-black font-mono text-[10px] font-bold">
+                      <span className="px-2 py-0.5 bg-white border border-[#CAD9E4] font-mono text-xs font-bold">
                         {t("applyPlanner.illustrationRefLabel")}:{" "}
                         {task.step_detail.illustration_ref}
                       </span>
                     ) : null}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2 font-mono text-xs">
-                    <div className="bg-white border border-black p-2">
-                      <p className="font-bold uppercase text-[10px] text-[#555555]">
+                    <div className="bg-white border border-[#CAD9E4] p-2">
+                      <p className="font-bold uppercase text-xs text-[#475569]">
                         1. {t("applyPlanner.visualInputLabel")}
                       </p>
-                      <p className="text-black mt-0.5">
+                      <p className="text-[#1B365D] mt-0.5">
                         {task.step_detail.required_document_labels.length > 0
                           ? task.step_detail.required_document_labels.slice(0, 3).join(", ")
                           : task.step_detail.expected_input_type ?? typeLabel}
                       </p>
                     </div>
-                    <div className="bg-white border border-black p-2">
-                      <p className="font-bold uppercase text-[10px] text-[#555555]">
+                    <div className="bg-white border border-[#CAD9E4] p-2">
+                      <p className="font-bold uppercase text-xs text-[#475569]">
                         2. {t("applyPlanner.visualActionLabel")}
                       </p>
-                      <p className="text-black mt-0.5">
+                      <p className="text-[#1B365D] mt-0.5">
                         {task.step_detail.issuing_authority ?? t("schemeDetails.unavailable")}
                       </p>
                     </div>
-                    <div className="bg-white border border-black p-2">
-                      <p className="font-bold uppercase text-[10px] text-[#555555]">
+                    <div className="bg-white border border-[#CAD9E4] p-2">
+                      <p className="font-bold uppercase text-xs text-[#475569]">
                         3. {t("applyPlanner.visualOutcomeLabel")}
                       </p>
-                      <p className="text-black mt-0.5">
+                      <p className="text-[#1B365D] mt-0.5">
                         {task.step_detail.completion_criteria ?? task.localized_title}
                       </p>
                     </div>
@@ -202,14 +202,14 @@ export function TaskChecklist({
                 {/* Required Documents List for Step */}
                 {task.step_detail.required_document_labels.length > 0 ? (
                   <div className="space-y-1">
-                    <p className="font-mono text-xs font-bold uppercase text-black">
+                    <p className="font-mono text-xs font-bold uppercase text-[#1B365D]">
                       {t("applyPlanner.requiredDocsHeading")}:
                     </p>
                     <ul className="flex flex-wrap gap-1.5">
                       {task.step_detail.required_document_labels.map((docLabel) => (
                         <li
                           key={docLabel}
-                          className="px-2 py-0.5 bg-white border border-black font-mono text-xs text-black"
+                          className="px-2 py-0.5 bg-white border border-[#CAD9E4] font-mono text-xs text-[#1B365D]"
                         >
                           {docLabel}
                         </li>
@@ -219,28 +219,28 @@ export function TaskChecklist({
                 ) : null}
 
                 {/* Issuing Authority, Offline Counter, Timeline */}
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono bg-[#F4F3EE] border border-black p-2.5">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono bg-[#F5F9FC] border border-[#CAD9E4] p-2.5">
                   <div>
-                    <dt className="font-bold uppercase text-[#555555]">
+                    <dt className="font-bold uppercase text-[#475569]">
                       {t("depGraph.authorityLabel")}
                     </dt>
-                    <dd className="text-black">
+                    <dd className="text-[#1B365D]">
                       {task.step_detail.issuing_authority ?? t("schemeDetails.unavailable")}
                     </dd>
                   </div>
                   {task.step_detail.offline_channel ? (
                     <div>
-                      <dt className="font-bold uppercase text-[#555555]">
+                      <dt className="font-bold uppercase text-[#475569]">
                         {t("depGraph.offlineLabel")}
                       </dt>
-                      <dd className="text-black">{task.step_detail.offline_channel}</dd>
+                      <dd className="text-[#1B365D]">{task.step_detail.offline_channel}</dd>
                     </div>
                   ) : null}
                   <div>
-                    <dt className="font-bold uppercase text-[#555555]">
+                    <dt className="font-bold uppercase text-[#475569]">
                       {t("depGraph.timelineLabel")}
                     </dt>
-                    <dd className="text-black">
+                    <dd className="text-[#1B365D]">
                       {task.step_detail.known_timeline_text ??
                         t("depGraph.feeTimelineUnavailable")}
                     </dd>
@@ -248,10 +248,10 @@ export function TaskChecklist({
                   {task.step_detail.known_fee_inr !== null &&
                   task.step_detail.known_fee_inr !== undefined ? (
                     <div>
-                      <dt className="font-bold uppercase text-[#555555]">
+                      <dt className="font-bold uppercase text-[#475569]">
                         {t("depGraph.feeLabel")}
                       </dt>
-                      <dd className="text-black">INR {task.step_detail.known_fee_inr}</dd>
+                      <dd className="text-[#1B365D]">INR {task.step_detail.known_fee_inr}</dd>
                     </div>
                   ) : null}
                 </dl>
@@ -281,7 +281,7 @@ export function TaskChecklist({
                       href={safeExternalHttpUrl(task.step_detail.official_deep_link)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"
+                      className="btn-brutal inline-flex items-center px-3 py-1.5 bg-[#1B365D] text-white font-mono text-xs font-bold uppercase"
                     >
                       {t("applyPlanner.officialPortalBtn")}
                     </a>
@@ -368,7 +368,7 @@ export function TaskChecklist({
                 </div>
 
                 {task.step_detail.official_deep_link ? (
-                  <p className="font-mono text-[11px] text-[#555555]">
+                  <p className="font-mono text-xs text-[#475569]">
                     ■ {t("applyPlanner.portalReturnNote")}
                   </p>
                 ) : null}

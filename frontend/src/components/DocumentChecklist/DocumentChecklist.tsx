@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DocumentsApiError, extractDocumentOcrPreview } from "../../api/documents";
@@ -108,10 +108,10 @@ export function DocumentChecklist({
         <Card
           variant="cream"
           padding="md"
-          className="border-3 border-black bg-[#FEF08A] space-y-3"
+          className="border-2 border-[#075A92] bg-[#FFF4B5] space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-mono text-xs sm:text-sm font-black uppercase text-black">
+            <h3 className="font-mono text-xs sm:text-sm font-black uppercase text-[#1B365D]">
               ■ {t("docChecklist.ocrPreviewTitle")} — {ocrPreview.filename}
             </h3>
             <StatusBadge tone="prototype" size="sm">
@@ -122,7 +122,7 @@ export function DocumentChecklist({
             </StatusBadge>
           </div>
 
-          <p className="font-sans text-xs sm:text-sm font-medium text-black">
+          <p className="font-sans text-xs sm:text-sm font-medium text-[#1B365D]">
             {ocrPreview.disclaimer}
           </p>
 
@@ -135,7 +135,7 @@ export function DocumentChecklist({
           ) : null}
 
           {Object.keys(ocrPreview.extracted_fields).length > 0 ? (
-            <pre className="bg-white border-2 border-black p-2.5 font-mono text-xs text-black overflow-x-auto">
+            <pre className="bg-white border border-[#CAD9E4] p-2.5 font-mono text-xs text-[#1B365D] overflow-x-auto">
               {JSON.stringify(ocrPreview.extracted_fields, null, 2)}
             </pre>
           ) : null}
@@ -173,7 +173,7 @@ export function DocumentChecklist({
         return (
           <Card key={grp.group_id} variant="surface" padding="md" className="space-y-4">
             {/* Group Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-black">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-[#CAD9E4]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge tone={groupBadgeTone} size="sm">
@@ -187,15 +187,15 @@ export function DocumentChecklist({
                     {t(`schemeDetails.applicability.${grp.applicability}`)}
                   </StatusBadge>
                 </div>
-                <h3 className="font-sans text-base sm:text-lg font-bold text-black">
+                <h3 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {grp.title}
                 </h3>
-                <p className="font-mono text-xs text-[#555555]">
+                <p className="font-mono text-xs text-[#475569]">
                   {t("docChecklist.groupMinRequired", { min: grp.min_required })} · (
                   {grp.satisfied_count}/{grp.min_required})
                 </p>
                 {grp.condition_description ? (
-                  <p className="font-mono text-[11px] text-[#555555]">
+                  <p className="font-mono text-xs text-[#475569]">
                     {grp.condition_description}
                   </p>
                 ) : null}
@@ -213,14 +213,14 @@ export function DocumentChecklist({
                 return (
                   <div
                     key={docId}
-                    className={`border-2 border-black p-3.5 space-y-3 ${
-                      mem.group_satisfied_by_this ? "bg-emerald-50" : "bg-[#F4F3EE]"
+                    className={`border border-[#CAD9E4] p-3.5 space-y-3 ${
+                      mem.group_satisfied_by_this ? "bg-emerald-50" : "bg-[#F5F9FC]"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-sans text-sm sm:text-base font-bold text-black">
+                          <span className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
                             {mem.label}
                           </span>
                           {mem.is_preferred ? (
@@ -239,7 +239,7 @@ export function DocumentChecklist({
                             </StatusBadge>
                           ) : null}
                         </div>
-                        <p className="font-mono text-xs text-[#555555]">
+                        <p className="font-mono text-xs text-[#475569]">
                           {t("schemeDetails.issuerLabel")}: {mem.issuer}
                           {mem.validity_days
                             ? ` · ${t("schemeDetails.validityLabel", {
@@ -248,7 +248,7 @@ export function DocumentChecklist({
                             : ""}
                         </p>
                         {mem.note ? (
-                          <p className="font-sans text-xs text-[#222222]">{mem.note}</p>
+                          <p className="font-sans text-xs text-[#1B365D]">{mem.note}</p>
                         ) : null}
                       </div>
 
@@ -258,12 +258,12 @@ export function DocumentChecklist({
                     </div>
 
                     {!isNotApplicable ? (
-                      <div className="space-y-2.5 pt-2 border-t border-black">
+                      <div className="space-y-2.5 pt-2 border-t border-[#CAD9E4]">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                           <div>
                             <label
                               htmlFor={`exp_${docId}`}
-                              className="block font-mono text-[11px] font-bold uppercase text-[#555555] mb-1"
+                              className="block font-mono text-xs font-bold uppercase text-[#475569] mb-1"
                             >
                               {t("docChecklist.expiryLabel")}
                             </label>
@@ -278,14 +278,14 @@ export function DocumentChecklist({
                                   [docId]: e.target.value,
                                 }))
                               }
-                              className="w-full px-3 py-1.5 text-sm border-2 border-black bg-white text-black rounded-none font-mono"
+                              className="w-full px-3 py-1.5 text-sm border border-[#CAD9E4] bg-white text-[#1B365D] rounded-[12px] font-mono"
                             />
                           </div>
 
                           <div>
                             <label
                               htmlFor={`note_${docId}`}
-                              className="block font-mono text-[11px] font-bold uppercase text-[#555555] mb-1"
+                              className="block font-mono text-xs font-bold uppercase text-[#475569] mb-1"
                             >
                               {t("docChecklist.flagIncompleteBtn")}
                             </label>
@@ -301,7 +301,7 @@ export function DocumentChecklist({
                                   [docId]: e.target.value,
                                 }))
                               }
-                              className="w-full px-3 py-1.5 text-sm border-2 border-black bg-white text-black rounded-none font-sans"
+                              className="w-full px-3 py-1.5 text-sm border border-[#CAD9E4] bg-white text-[#1B365D] rounded-[12px] font-sans"
                             />
                           </div>
                         </div>
@@ -390,7 +390,7 @@ export function DocumentChecklist({
 
                           {/* Optional Local Upload & OCR Check */}
                           {requirements.ocr_enabled ? (
-                            <label className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase px-3 py-1.5 bg-white border-2 border-black shadow-[2px_2px_0px_0px_#111111] cursor-pointer hover:bg-[#E8E5DA]">
+                            <label className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase px-3 py-1.5 bg-white border border-[#CAD9E4] shadow-sm cursor-pointer hover:bg-[#E3F2FD]">
                               <span>
                                 {ocrBusyDoc === docId
                                   ? t("docChecklist.ocrBusy")
@@ -409,7 +409,7 @@ export function DocumentChecklist({
                               />
                             </label>
                           ) : (
-                            <span className="font-mono text-[11px] text-[#555555]">
+                            <span className="font-mono text-xs text-[#475569]">
                               {t("docChecklist.ocrDisabledNote")}
                             </span>
                           )}

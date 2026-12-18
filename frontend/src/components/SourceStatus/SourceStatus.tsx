@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+﻿import { useTranslation } from "react-i18next";
 
 import type { FreshnessState } from "../../types/schemeDetails";
 import { StatusBadge } from "../ui/StatusBadge";
@@ -25,7 +25,7 @@ export function SourceStatus({
   const { t } = useTranslation();
 
   return (
-    <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111] space-y-2">
+    <div className="bg-white border border-[#CAD9E4] p-3 shadow-sm space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge
@@ -41,15 +41,15 @@ export function SourceStatus({
             {t(`sourceStatus.freshness.${freshnessStatus}`)}
           </StatusBadge>
         </div>
-        <span className="font-mono text-xs font-bold text-black">
+        <span className="font-mono text-xs font-bold text-[#1B365D]">
           {schemeVersionId} · {t("schemeCard.revisionLabel", { rev: revision })}
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-[#555555]">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#475569]">
         <span>
           {t("sourceStatus.lastReviewedLabel")}:{" "}
-          <strong className="text-black">
+          <strong className="text-[#1B365D]">
             {lastReviewedAt
               ? lastReviewedAt.slice(0, 10)
               : t("schemeDetails.unavailable")}
@@ -57,7 +57,7 @@ export function SourceStatus({
         </span>
         <span>
           {t("sourceStatus.publishedLabel")}:{" "}
-          <strong className="text-black">
+          <strong className="text-[#1B365D]">
             {publishedAt
               ? publishedAt.slice(0, 10)
               : t("schemeDetails.unavailable")}
@@ -65,7 +65,7 @@ export function SourceStatus({
         </span>
         <span>
           {t("sourceStatus.validUntilLabel")}:{" "}
-          <strong className="text-black">
+          <strong className="text-[#1B365D]">
             {effectiveTo ?? t("schemeDetails.unavailableOngoing")}
           </strong>
         </span>

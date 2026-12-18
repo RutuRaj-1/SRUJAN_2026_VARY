@@ -120,28 +120,28 @@ export function ConversationLayout({
   return (
     <section
       aria-label={t("conversation.assistantHeader")}
-      className="border-3 border-black bg-white shadow-[4px_4px_0px_0px_#111111] flex flex-col md:flex-row overflow-hidden max-w-[1380px] mx-auto"
+      className="border border-[#CAD9E4] rounded-[16px] bg-white shadow-md flex flex-col md:flex-row overflow-hidden max-w-[1380px] mx-auto"
     >
       {/* Context & Active Session Rail */}
-      <aside className="w-full md:w-72 bg-[#F4F3EE] border-b-2 md:border-b-0 md:border-r-2 border-black p-4 flex flex-col justify-between gap-4 shrink-0">
+      <aside className="w-full md:w-76 bg-[#F5F9FC] border-b md:border-b-0 md:border-r border-[#CAD9E4] p-4 flex flex-col justify-between gap-4 shrink-0">
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b-2 border-black">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#CAD9E4]">
+            <span className="font-sans text-sm font-bold text-[#1B365D]">
               {t("conversation.railTitle")}
             </span>
-            <span className="w-2.5 h-2.5 bg-[#0D6862] border border-black" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0D6862]" aria-hidden="true" />
           </div>
 
-          <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111] space-y-1.5">
-            <p className="font-mono text-xs font-bold uppercase text-black">{contextTitle}</p>
-            <p className="font-sans text-xs text-[#222222] leading-relaxed">{contextSubtitle}</p>
+          <div className="bg-white border border-[#CAD9E4] rounded-[12px] p-3.5 shadow-sm space-y-1.5">
+            <p className="font-sans text-sm font-bold text-[#1B365D]">{contextTitle}</p>
+            <p className="font-sans text-sm text-[#475569] leading-relaxed">{contextSubtitle}</p>
           </div>
 
-          <div className="bg-[#FEF08A] border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111] space-y-1">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-black">
+          <div className="bg-[#FFF4B5] border border-[#785300]/30 rounded-[12px] p-3.5 shadow-sm space-y-1">
+            <p className="font-sans text-xs font-bold uppercase tracking-wider text-[#785300]">
               ■ {t("conversation.reviewGateBadge")}
             </p>
-            <p className="font-sans text-xs text-[#111111] leading-snug">
+            <p className="font-sans text-sm text-[#1B365D] leading-snug">
               {t("conversation.reviewGateText")}
             </p>
           </div>
@@ -149,17 +149,17 @@ export function ConversationLayout({
           {extraRailContent}
         </div>
 
-        <div className="pt-3 border-t-2 border-black font-mono text-xs space-y-1">
+        <div className="pt-3 border-t border-[#CAD9E4] font-sans text-sm space-y-1">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[#555555] uppercase">{t("session.sessionIdLabel")}:</span>
-            <span className="font-bold text-black truncate">
+            <span className="text-[#475569]">{t("session.sessionIdLabel")}:</span>
+            <span className="font-mono text-xs font-semibold text-[#1B365D] truncate">
               {session && guestToken ? session.id : t("session.badgeNone")}
             </span>
           </div>
           {session ? (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[#555555] uppercase">{t("common.confirmedFacts")}:</span>
-              <span className="font-bold text-black">{session.confirmed_facts_count}</span>
+              <span className="text-[#475569]">{t("common.confirmedFacts")}:</span>
+              <span className="font-bold text-[#1B365D]">{session.confirmed_facts_count}</span>
             </div>
           ) : null}
         </div>
@@ -167,12 +167,12 @@ export function ConversationLayout({
 
       {/* Main Conversational Stage Content, VoiceRecorder & Text Composer */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-white">
-        <div className="bg-[#F4F3EE] border-b-2 border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
+        <div className="bg-[#F5F9FC] border-b border-[#CAD9E4] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-sans text-sm font-bold text-[#1B365D]">
             {t("conversation.assistantHeader")}
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-[#0D6862]">
-            <span className="w-2 h-2 bg-[#0D6862] border border-black" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#0D6862]">
+            <span className="w-2 h-2 rounded-full bg-[#0D6862]" aria-hidden="true" />
             {resolvedModeLabel}
           </span>
         </div>
@@ -181,13 +181,13 @@ export function ConversationLayout({
           {/* Initial Assistant Guidance Bubble with Sarvam AudioPlayer */}
           <div className="flex items-start gap-3 max-w-[96%] sm:max-w-[88%]">
             <div
-              className="w-8 h-8 shrink-0 bg-white border-2 border-black shadow-[1px_1px_0px_0px_#111111] flex items-center justify-center font-mono text-xs font-black text-black"
+              className="w-9 h-9 shrink-0 rounded-[10px] bg-[#E3F2FD] border border-[#CAD9E4] flex items-center justify-center font-mono text-xs font-bold text-[#075A92]"
               aria-hidden="true"
             >
               JS
             </div>
-            <div className="bg-[#F4F3EE] text-black font-sans border-2 border-black shadow-[2px_2px_0px_0px_#111111] px-4 py-3 text-sm sm:text-base leading-relaxed min-w-0 flex-1">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555] mb-1">
+            <div className="bg-[#F5F9FC] text-[#1B365D] font-sans border border-[#CAD9E4] rounded-[12px] shadow-sm px-4 py-3.5 text-base leading-relaxed min-w-0 flex-1">
+              <p className="font-sans text-xs font-bold uppercase tracking-wider text-[#475569] mb-1">
                 {t("conversation.assistantLabel")}
               </p>
               <p>{greetingText}</p>
@@ -207,13 +207,13 @@ export function ConversationLayout({
                 className="flex items-start gap-3 max-w-[94%] sm:max-w-[88%] lg:max-w-[80%] ml-auto flex-row-reverse"
               >
                 <div
-                  className="w-8 h-8 shrink-0 bg-black text-white border-2 border-black shadow-[1px_1px_0px_0px_#111111] flex items-center justify-center font-mono text-xs font-black"
+                  className="w-9 h-9 shrink-0 rounded-[10px] bg-[#075A92] text-white flex items-center justify-center font-mono text-xs font-bold"
                   aria-hidden="true"
                 >
                   U
                 </div>
-                <div className="bg-black text-white font-mono font-medium border-2 border-black shadow-[2px_2px_0px_0px_#111111] px-4 py-3 text-sm sm:text-base leading-relaxed">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#DCD8CD] mb-1">
+                <div className="bg-[#075A92] text-white font-sans font-medium rounded-[12px] shadow-sm px-4 py-3.5 text-base leading-relaxed">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#E3F2FD] mb-1">
                     {t("conversation.userLabel")}
                   </p>
                   <p>{turn.text}</p>
@@ -225,18 +225,18 @@ export function ConversationLayout({
                 className="flex items-start gap-3 max-w-[96%] sm:max-w-[88%]"
               >
                 <div
-                  className="w-8 h-8 shrink-0 bg-white border-2 border-black shadow-[1px_1px_0px_0px_#111111] flex items-center justify-center font-mono text-xs font-black text-black"
+                  className="w-9 h-9 shrink-0 rounded-[10px] bg-[#E3F2FD] border border-[#CAD9E4] flex items-center justify-center font-mono text-xs font-bold text-[#075A92]"
                   aria-hidden="true"
                 >
                   JS
                 </div>
-                <div className="bg-[#F4F3EE] text-black font-sans border-2 border-black shadow-[2px_2px_0px_0px_#111111] px-4 py-3 text-sm sm:text-base leading-relaxed min-w-0 flex-1">
+                <div className="bg-[#F5F9FC] text-[#1B365D] font-sans border border-[#CAD9E4] rounded-[12px] shadow-sm px-4 py-3.5 text-base leading-relaxed min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555]">
+                    <p className="font-sans text-xs font-bold uppercase tracking-wider text-[#475569]">
                       {t("conversation.assistantLabel")}
                     </p>
                     {turn.badgeText ? (
-                      <span className="font-mono text-[10px] font-bold uppercase bg-white border border-black px-1.5 py-0.5 text-black">
+                      <span className="font-mono text-xs font-semibold bg-[#E3F2FD] border border-[#CAD9E4] rounded-[6px] px-2 py-0.5 text-[#1B365D]">
                         {turn.badgeText}
                       </span>
                     ) : null}
@@ -268,12 +268,12 @@ export function ConversationLayout({
         {/* Always-Available Text Fallback & Editable Transcript Composer */}
         <form
           onSubmit={handleSubmitTurn}
-          className="border-t-2 border-black p-3 bg-white flex flex-col sm:flex-row sm:items-end gap-2"
+          className="border-t border-[#CAD9E4] p-4 bg-white flex flex-col sm:flex-row sm:items-end gap-3"
         >
           <div className="flex-1 min-w-0">
             <label
               htmlFor={composerInputId}
-              className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555] mb-1"
+              className="block font-sans text-xs font-bold uppercase tracking-wider text-[#475569] mb-1.5"
             >
               {t("speech.textComposerLabel")}
             </label>
@@ -285,7 +285,7 @@ export function ConversationLayout({
               onKeyDown={handleKeyDown}
               disabled={isSubmitting || composerDisabled}
               placeholder={resolvedPlaceholder}
-              className="w-full px-3.5 py-2 text-base border-2 border-black bg-[#F4F3EE] text-black focus:bg-white rounded-none resize-none font-sans disabled:opacity-60"
+              className="w-full px-4 py-2.5 text-base border border-[#CAD9E4] rounded-[10px] bg-[#F5F9FC] text-[#1B365D] focus:bg-white focus:border-[#075A92] resize-none font-sans disabled:opacity-60"
             />
           </div>
           <Button
@@ -294,7 +294,7 @@ export function ConversationLayout({
             size="md"
             isLoading={isSubmitting}
             disabled={!activeComposerText.trim() || isSubmitting || composerDisabled}
-            className="shrink-0 h-[46px]"
+            className="shrink-0 h-[48px]"
           >
             ↵ {resolvedSubmitLabel}
           </Button>

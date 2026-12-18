@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -157,10 +157,10 @@ export function FollowUpPage() {
 
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
-          <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+          <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
             ■ {t("session.requiredNoticeTitle")}
           </h2>
-          <p className="font-sans text-sm text-[#222222]">
+          <p className="font-sans text-sm text-[#1B365D]">
             {t("followUpScreen.sessionRequiredNotice")}
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -191,10 +191,10 @@ export function FollowUpPage() {
 
       {session && guestToken && !loading && !statusData ? (
         <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
             ■ {t("followUpScreen.noPlanTitle")}
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#222222]">
+          <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("followUpScreen.noPlanBody")}
           </p>
           <Button variant="primary" size="md" onClick={() => navigate("/review")}>
@@ -209,10 +209,10 @@ export function FollowUpPage() {
           <Card variant="surface" padding="md" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-mono text-xs font-bold uppercase text-[#555555]">
+                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
                   {statusData.scheme_title} · {statusData.scheme_version_id}
                 </p>
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
                   {t("followUpScreen.statusHeading")}
                 </h2>
               </div>
@@ -230,19 +230,19 @@ export function FollowUpPage() {
               </StatusBadge>
             </div>
 
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs bg-[#F4F3EE] border-2 border-black p-3">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs bg-[#F5F9FC] border border-[#CAD9E4] p-3">
               <div>
-                <dt className="font-bold uppercase text-[#555555]">
+                <dt className="font-bold uppercase text-[#475569]">
                   {t("followUpScreen.submittedAtLabel")}
                 </dt>
-                <dd className="text-black font-bold mt-0.5">
+                <dd className="text-[#1B365D] font-bold mt-0.5">
                   {statusData.submitted_at
                     ? new Date(statusData.submitted_at).toLocaleString()
                     : t("schemeDetails.unavailable")}
                 </dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#555555]">
+                <dt className="font-bold uppercase text-[#475569]">
                   {t("followUpScreen.maskedRefLabel")}
                 </dt>
                 <dd className="text-[#0D6862] font-black mt-0.5">
@@ -251,17 +251,17 @@ export function FollowUpPage() {
               </div>
             </dl>
 
-            <p className="font-mono text-xs bg-[#FEF08A] border border-black p-2.5 text-black">
+            <p className="font-mono text-xs bg-[#FFF4B5] border border-[#CAD9E4] p-2.5 text-[#1B365D]">
               ■ {t("followUpScreen.provenanceDisclaimer")}
             </p>
           </Card>
 
           {/* Spoken Follow-Up Overview */}
           <Card variant="cream" padding="md" className="space-y-2">
-            <p className="font-mono text-xs font-black uppercase text-black">
+            <p className="font-mono text-xs font-black uppercase text-[#1B365D]">
               ■ {t("followUpScreen.voiceSummaryHeading")}
             </p>
-            <p className="font-sans text-sm sm:text-base text-black">
+            <p className="font-sans text-sm sm:text-base text-[#1B365D]">
               {statusData.voice_summary_text}
             </p>
             <AudioPlayer
@@ -273,12 +273,12 @@ export function FollowUpPage() {
 
           {/* Persisted Application Timeline */}
           <Card variant="surface" padding="md" className="space-y-3">
-            <h3 className="font-mono text-sm font-black uppercase text-black">
+            <h3 className="font-mono text-sm font-black uppercase text-[#1B365D]">
               ■ {t("followUpScreen.timelineEventsHeading")} ({statusData.events.length})
             </h3>
-            <ol className="space-y-2.5 border-l-[3px] border-black pl-4">
+            <ol className="space-y-2.5 border-l-[3px] border-[#CAD9E4] pl-4">
               {statusData.events.map((ev) => (
-                <li key={ev.id} className="bg-[#F4F3EE] border-2 border-black p-3 space-y-1">
+                <li key={ev.id} className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge
@@ -287,11 +287,11 @@ export function FollowUpPage() {
                       >
                         {ev.provenance_label}
                       </StatusBadge>
-                      <span className="font-mono text-xs font-black text-black">
+                      <span className="font-mono text-xs font-black text-[#1B365D]">
                         {ev.status} · {ev.event_type}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-[#555555]">
+                    <span className="font-mono text-xs text-[#475569]">
                       {new Date(ev.recorded_at).toLocaleString()}
                     </span>
                   </div>
@@ -307,25 +307,25 @@ export function FollowUpPage() {
 
           {/* Tracking Links, Grievance Channels & Follow-Up Instructions */}
           <Card variant="surface" padding="md" className="space-y-3">
-            <h3 className="font-mono text-sm font-black uppercase text-black">
+            <h3 className="font-mono text-sm font-black uppercase text-[#1B365D]">
               ■ {t("followUpScreen.trackingChannelsHeading")}
             </h3>
-            <ul className="list-disc pl-5 font-sans text-sm text-[#222222] space-y-1">
+            <ul className="list-disc pl-5 font-sans text-sm text-[#1B365D] space-y-1">
               {statusData.follow_up_instructions.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <div className="bg-[#E8E5DA] border border-black p-2.5 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold uppercase text-[#555555]">
+            <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-2.5 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold uppercase text-[#475569]">
                 {t("followUpScreen.processingTimelineLabel")}:
               </span>
-              <span className="font-black text-black">
+              <span className="font-black text-[#1B365D]">
                 {statusData.processing_timeline_text ?? t("schemeDetails.unavailable")}
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
-              <div className="bg-[#F4F3EE] border border-black p-2.5 space-y-1">
-                <p className="font-bold uppercase text-[#555555]">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2.5 space-y-1">
+                <p className="font-bold uppercase text-[#475569]">
                   {t("followUpScreen.trackingLinksLabel")}
                 </p>
                 {statusData.official_tracking_links.map(safeExternalHttpUrl).filter(Boolean).length > 0 ? (
@@ -344,18 +344,18 @@ export function FollowUpPage() {
                       </a>
                     ))
                 ) : (
-                  <p className="text-[#555555]">{t("schemeDetails.unavailable")}</p>
+                  <p className="text-[#475569]">{t("schemeDetails.unavailable")}</p>
                 )}
               </div>
 
-              <div className="bg-[#F4F3EE] border border-black p-2.5 space-y-1">
-                <p className="font-bold uppercase text-[#555555]">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2.5 space-y-1">
+                <p className="font-bold uppercase text-[#475569]">
                   {t("followUpScreen.grievanceLabel")}
                 </p>
                 {statusData.grievance_channels.length > 0 ? (
                   statusData.grievance_channels.map((g) => <p key={g}>{g}</p>)
                 ) : (
-                  <p className="text-[#555555]">{t("schemeDetails.unavailable")}</p>
+                  <p className="text-[#475569]">{t("schemeDetails.unavailable")}</p>
                 )}
               </div>
             </div>
@@ -372,7 +372,7 @@ export function FollowUpPage() {
 
           {/* Self-Reported Correction / Outcome Update Form */}
           <Card variant="cream" padding="md" className="space-y-3">
-            <h3 className="font-mono text-sm font-black uppercase text-black">
+            <h3 className="font-mono text-sm font-black uppercase text-[#1B365D]">
               ■ {t("followUpScreen.updateFormHeading")}
             </h3>
             <form onSubmit={(e) => void handleReportStatusEvent(e)} className="space-y-3">
@@ -380,7 +380,7 @@ export function FollowUpPage() {
                 <div>
                   <label
                     htmlFor="followup-event-type"
-                    className="block font-mono text-xs font-bold uppercase text-black mb-1"
+                    className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
                   >
                     {t("followUpScreen.eventTypeLabel")}
                   </label>
@@ -392,7 +392,7 @@ export function FollowUpPage() {
                       setEventType(val);
                       setNextStatus(val);
                     }}
-                    className="w-full px-3 py-2 border-2 border-black bg-white font-mono text-xs font-bold"
+                    className="w-full px-3 py-2 border border-[#CAD9E4] bg-white font-mono text-xs font-bold"
                   >
                     <option value="CORRECTION_REPORTED">
                       {t("followUpScreen.eventTypes.CORRECTION_REPORTED")}
@@ -406,7 +406,7 @@ export function FollowUpPage() {
                 <div>
                   <label
                     htmlFor="followup-next-status"
-                    className="block font-mono text-xs font-bold uppercase text-black mb-1"
+                    className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
                   >
                     {t("followUpScreen.nextStatusLabel")}
                   </label>
@@ -416,7 +416,7 @@ export function FollowUpPage() {
                     onChange={(e) =>
                       setNextStatus(e.target.value as StatusEventCreateRequest["status"])
                     }
-                    className="w-full px-3 py-2 border-2 border-black bg-white font-mono text-xs font-bold"
+                    className="w-full px-3 py-2 border border-[#CAD9E4] bg-white font-mono text-xs font-bold"
                   >
                     <option value="CORRECTION_REPORTED">
                       {t("followUpScreen.planStatuses.CORRECTION_REPORTED")}
@@ -434,7 +434,7 @@ export function FollowUpPage() {
               <div>
                 <label
                   htmlFor="followup-new-ref"
-                  className="block font-mono text-xs font-bold uppercase text-black mb-1"
+                  className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
                 >
                   {t("followUpScreen.newRefLabel")}
                 </label>
@@ -443,7 +443,7 @@ export function FollowUpPage() {
                   type="text"
                   value={refInput}
                   onChange={(e) => setRefInput(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-black bg-white font-mono text-sm"
+                  className="w-full px-3 py-2 border border-[#CAD9E4] bg-white font-mono text-sm"
                 />
               </div>
 
@@ -458,7 +458,7 @@ export function FollowUpPage() {
             </form>
           </Card>
 
-          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
             ■ {statusData.disclaimer}
           </p>
         </>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -164,7 +164,7 @@ export function AudioPlayer({
 
   return (
     <div
-      className="pt-2 mt-2 border-t border-black/30 space-y-2"
+      className="pt-2 mt-2 border-t border-[#CAD9E4]/30 space-y-2"
       aria-label={t("speech.audioPlayerLabel")}
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -223,9 +223,9 @@ export function AudioPlayer({
       {state === "error" && errorText ? (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 bg-amber-100 border border-black px-2.5 py-1.5 text-xs font-mono"
+          className="flex flex-wrap items-center justify-between gap-2 bg-amber-100 border border-[#CAD9E4] px-2.5 py-1.5 text-xs font-mono"
         >
-          <span className="text-black font-bold">■ {errorText}</span>
+          <span className="text-[#1B365D] font-bold">■ {errorText}</span>
           <Button
             variant="outline"
             size="sm"

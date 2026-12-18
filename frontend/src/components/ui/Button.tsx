@@ -19,23 +19,23 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#0D6862] text-white border-2 border-black shadow-[2px_2px_0px_0px_#111111] hover:bg-[#094F4A]",
+    "bg-[#075A92] text-white border border-[#075A92] shadow-sm hover:bg-[#064A79]",
   secondary:
-    "bg-[#E8E5DA] text-black border-2 border-black shadow-[2px_2px_0px_0px_#111111] hover:bg-[#DCD8CD]",
+    "bg-[#E3F2FD] text-[#1B365D] border border-[#CAD9E4] shadow-sm hover:bg-[#D4EBFB] hover:border-[#94CAF0]",
   outline:
-    "border-2 border-black text-black bg-white shadow-[2px_2px_0px_0px_#111111] hover:bg-[#F4F3EE]",
+    "border border-[#CAD9E4] text-[#1B365D] bg-white shadow-sm hover:bg-[#E3F2FD] hover:border-[#075A92]",
   ghost:
-    "text-black hover:bg-black hover:text-white border-2 border-transparent hover:border-black",
+    "text-[#1B365D] hover:bg-[#E3F2FD] hover:text-[#075A92] border border-transparent",
   danger:
-    "bg-[#B91C1C] text-white border-2 border-black shadow-[2px_2px_0px_0px_#111111] hover:bg-[#991B1B]",
+    "bg-[#B91C1C] text-white border border-[#B91C1C] shadow-sm hover:bg-[#991B1B]",
   dark:
-    "bg-[#111111] text-white border-2 border-black shadow-[2px_2px_0px_0px_#111111] hover:bg-[#262626]",
+    "bg-[#1B365D] text-white border border-[#1B365D] shadow-sm hover:bg-[#132846]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "text-xs sm:text-sm px-3.5 py-1.5 gap-1.5",
-  md: "text-sm sm:text-base px-4 py-2 gap-2",
-  lg: "text-base px-6 py-3 gap-2.5",
+  sm: "text-sm px-4 py-2 gap-1.5",
+  md: "text-base px-5 py-2.5 gap-2",
+  lg: "text-lg px-6 py-3 gap-2.5",
 };
 
 export function Button({
@@ -55,7 +55,7 @@ export function Button({
       type={type}
       disabled={isDisabled}
       aria-busy={isLoading || undefined}
-      className={`inline-flex items-center justify-center font-mono font-bold tracking-wider uppercase transition-all duration-100 rounded-none focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none select-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-sans font-semibold tracking-wide transition-all duration-150 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#075A92] focus:ring-offset-1 disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none select-none active:scale-[0.99] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       {isLoading ? (

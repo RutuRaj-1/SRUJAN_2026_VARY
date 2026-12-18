@@ -69,7 +69,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const renderLanguagePills = () => (
     <div
-      className="inline-flex items-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#111111]"
+      className="inline-flex items-center rounded-[10px] border border-[#CAD9E4] bg-white shadow-sm overflow-hidden"
       role="group"
       aria-label={t("locales.label")}
     >
@@ -81,12 +81,12 @@ export function AppLayout({ children }: AppLayoutProps) {
             type="button"
             onClick={() => handleLocaleSwitch(loc)}
             aria-pressed={isCurrent}
-            className={`px-2.5 py-1 text-xs font-mono font-bold transition-colors ${
-              idx > 0 ? "border-l-2 border-black" : ""
+            className={`px-3 py-1.5 text-sm font-sans font-semibold transition-colors ${
+              idx > 0 ? "border-l border-[#CAD9E4]" : ""
             } ${
               isCurrent
-                ? "bg-black text-white"
-                : "bg-white text-black hover:bg-[#E8E5DA]"
+                ? "bg-[#075A92] text-white"
+                : "bg-white text-[#1B365D] hover:bg-[#E3F2FD]"
             }`}
           >
             {t(`locales.${loc}`)}
@@ -98,7 +98,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const renderNavLinks = (onNavigate?: () => void) => (
     <nav aria-label={t("nav.journeyGroup")} className="space-y-1.5">
-      <p className="px-2 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#555555]">
+      <p className="px-2 pb-1 font-mono text-xs font-bold uppercase tracking-widest text-[#475569]">
         {t("nav.journeyGroup")}
       </p>
       {JOURNEY_STAGES.map((item) => (
@@ -108,10 +108,10 @@ export function AppLayout({ children }: AppLayoutProps) {
           end={item.path === "/"}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `flex items-center justify-between gap-2 px-3 py-2.5 text-sm font-mono font-bold transition-all rounded-none ${
+            `flex items-center justify-between gap-2 px-3.5 py-2.5 text-base font-sans font-semibold transition-all rounded-[10px] ${
               isActive
-                ? "bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_#111111]"
-                : "border-2 border-transparent text-neutral-900 hover:border-black hover:bg-white"
+                ? "bg-[#075A92] text-white border border-[#075A92] shadow-sm"
+                : "border border-transparent text-[#1B365D] hover:border-[#CAD9E4] hover:bg-white"
             }`
           }
         >
@@ -119,10 +119,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             <>
               <span className="truncate">{t(`nav.stages.${item.i18nKey}.nav`)}</span>
               <span
-                className={`px-1.5 py-0.5 text-[11px] border shrink-0 ${
+                className={`px-2 py-0.5 text-xs rounded-[6px] font-mono shrink-0 ${
                   isActive
-                    ? "bg-white text-black border-black"
-                    : "bg-[#E5E5E0] text-black border-black"
+                    ? "bg-white/20 text-white border border-white/30"
+                    : "bg-[#E3F2FD] text-[#1B365D] border border-[#CAD9E4]"
                 }`}
               >
                 {t(`nav.stages.${item.i18nKey}.code`)}
@@ -135,10 +135,10 @@ export function AppLayout({ children }: AppLayoutProps) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F4F3EE] text-[#111111]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F5F9FC] text-[#1B365D]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:border-2 focus:border-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[#075A92] focus:text-white focus:px-4 focus:py-2 focus:rounded-[10px] focus:font-sans focus:text-sm focus:font-semibold"
       >
         {t("common.skipToMain")}
       </a>
@@ -146,22 +146,22 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* Desktop Left Sidebar (>= lg) */}
       <aside
         aria-label={t("nav.sidebarLabel")}
-        className="hidden lg:flex lg:flex-col w-[320px] shrink-0 border-r-[3px] border-black bg-[#F4F3EE] p-5 justify-between gap-6"
+        className="hidden lg:flex lg:flex-col w-[330px] shrink-0 border-r border-[#CAD9E4] bg-white p-5 justify-between gap-6"
       >
         <div className="space-y-6">
           {/* Brand Tile */}
-          <div className="flex items-center gap-3 pb-4 border-b-2 border-black">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#CAD9E4]">
             <div
-              className="w-9 h-9 bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_#111111] flex items-center justify-center font-mono font-black text-sm shrink-0"
+              className="w-10 h-10 rounded-[10px] bg-[#075A92] text-white shadow-sm flex items-center justify-center font-mono font-bold text-base shrink-0"
               aria-hidden="true"
             >
               JS
             </div>
             <div className="min-w-0">
-              <p className="font-sans text-lg font-black tracking-tight leading-none text-black">
+              <p className="font-sans text-xl font-extrabold tracking-tight leading-none text-[#1B365D]">
                 {t("app.name")}
               </p>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555] mt-1">
+              <p className="font-sans text-xs font-semibold tracking-wide text-[#475569] mt-1">
                 {t("app.tagline")}
               </p>
             </div>
@@ -175,7 +175,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         {/* Bottom Session Status Card */}
         <Card variant="cream" padding="sm" className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
+            <span className="font-sans text-sm font-bold text-[#1B365D]">
               {t("session.sidebarTitle")}
             </span>
             <StatusBadge tone={session ? "active" : "neutral"} size="sm">
@@ -188,14 +188,14 @@ export function AppLayout({ children }: AppLayoutProps) {
           </div>
 
           {session ? (
-            <div className="space-y-1.5 font-mono text-xs text-[#222222]">
+            <div className="space-y-1.5 font-sans text-sm text-[#1B365D]">
               <div className="flex justify-between gap-2">
-                <span className="text-[#555555]">{t("session.sessionIdLabel")}:</span>
-                <span className="font-bold text-black truncate">{session.id}</span>
+                <span className="text-[#475569]">{t("session.sessionIdLabel")}:</span>
+                <span className="font-mono text-xs font-semibold text-[#1B365D] truncate">{session.id}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[#555555]">{t("session.confirmedFactsLabel")}:</span>
-                <span className="font-bold text-black">{session.confirmed_facts_count}</span>
+                <span className="text-[#475569]">{t("session.confirmedFactsLabel")}:</span>
+                <span className="font-bold text-[#1B365D]">{session.confirmed_facts_count}</span>
               </div>
               <div className="pt-2">
                 <Button
@@ -210,7 +210,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               </div>
             </div>
           ) : (
-            <p className="font-sans text-xs text-[#222222] leading-relaxed">
+            <p className="font-sans text-sm text-[#475569] leading-relaxed">
               {t("session.requiredNoticeBody")}
             </p>
           )}
@@ -222,17 +222,17 @@ export function AppLayout({ children }: AppLayoutProps) {
         {/* Mobile Sticky Header (< lg) */}
         <header
           aria-label={t("nav.mobileHeaderLabel")}
-          className="lg:hidden sticky top-0 z-40 bg-[#F4F3EE] border-b-[3px] border-black"
+          className="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#CAD9E4]"
         >
           <div className="flex items-center justify-between gap-2 px-4 py-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className="w-8 h-8 bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_#111111] flex items-center justify-center font-mono font-black text-xs shrink-0"
+                className="w-9 h-9 rounded-[10px] bg-[#075A92] text-white flex items-center justify-center font-mono font-bold text-sm shrink-0"
                 aria-hidden="true"
               >
                 JS
               </div>
-              <span className="font-sans font-black text-base tracking-tight truncate">
+              <span className="font-sans font-extrabold text-lg tracking-tight text-[#1B365D] truncate">
                 {t("app.name")}
               </span>
             </div>
@@ -252,7 +252,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 aria-label={
                   mobileMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")
                 }
-                className="p-1.5 w-8 h-8 flex items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#111111] font-mono font-bold text-sm"
+                className="p-1.5 w-9 h-9 rounded-[10px] flex items-center justify-center border border-[#CAD9E4] bg-white text-[#1B365D] hover:bg-[#E3F2FD] font-sans font-bold text-base"
               >
                 {mobileMenuOpen ? "✕" : "☰"}
               </button>
@@ -269,12 +269,12 @@ export function AppLayout({ children }: AppLayoutProps) {
           {mobileMenuOpen ? (
             <div
               id="mobile-nav-drawer"
-              className="border-t-2 border-black bg-white p-4 space-y-4 animate-fadeIn"
+              className="border-t border-[#CAD9E4] bg-white p-4 space-y-4 animate-fadeIn"
             >
               <ProgressIndicator currentStage={activeRoute.stage} compact />
               {renderNavLinks(() => setMobileMenuOpen(false))}
               {session ? (
-                <div className="pt-2 border-t-2 border-black">
+                <div className="pt-2 border-t border-[#CAD9E4]">
                   <Button
                     variant="outline"
                     size="sm"
@@ -291,9 +291,9 @@ export function AppLayout({ children }: AppLayoutProps) {
         </header>
 
         {/* Desktop Top Sticky Utilities Bar (>= lg) */}
-        <div className="hidden lg:flex items-center justify-between gap-4 px-8 py-3 border-b-2 border-black bg-[#F4F3EE] sticky top-0 z-30">
+        <div className="hidden lg:flex items-center justify-between gap-4 px-8 py-3.5 border-b border-[#CAD9E4] bg-white/90 backdrop-blur sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-black bg-white px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_0px_#111111]">
+            <span className="font-mono text-sm font-semibold text-[#1B365D] bg-[#E3F2FD] px-3 py-1 rounded-[10px] border border-[#CAD9E4]">
               {t(`nav.stages.${activeRoute.i18nKey}.code`)} //{" "}
               {t(`nav.stages.${activeRoute.i18nKey}.nav`)}
             </span>
@@ -334,9 +334,9 @@ export function AppLayout({ children }: AppLayoutProps) {
             <div
               role="status"
               aria-live="polite"
-              className="border-2 border-black bg-emerald-100 text-black shadow-[3px_3px_0px_0px_#111111] px-4 py-3 flex items-center justify-between gap-3"
+              className="rounded-[12px] border border-[#0D6862]/40 bg-[#A8E6DB]/45 text-[#0D6862] shadow-sm px-4 py-3 flex items-center justify-between gap-3"
             >
-              <p className="font-mono text-xs sm:text-sm font-bold text-black">
+              <p className="font-sans text-sm sm:text-base font-semibold text-[#1B365D]">
                 ■ {t("session.localePreservedNote")}
               </p>
               <Button variant="outline" size="sm" onClick={dismissNotices}>
@@ -353,17 +353,17 @@ export function AppLayout({ children }: AppLayoutProps) {
         </main>
 
         {/* Global Footer */}
-        <footer className="border-t-[3px] border-black bg-white p-4 sm:p-6 space-y-4">
+        <footer className="border-t border-[#CAD9E4] bg-white p-4 sm:p-6 space-y-4">
           <div className="max-w-[1440px] mx-auto space-y-3">
             <DisclaimerBanner
               title={t("footer.disclaimerTitle")}
               body={t("footer.disclaimerBody")}
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#555555] uppercase tracking-wider">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-sans text-[#475569]">
               <span>
                 {t("app.name")} — {t("app.tagline")}
               </span>
-              <span>{t("footer.architectureTag")}</span>
+              <span className="font-mono text-xs uppercase tracking-wider">{t("footer.architectureTag")}</span>
             </div>
           </div>
         </footer>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -262,23 +262,23 @@ export function VoiceRecorder({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
-            className={`w-3 h-3 border border-black ${
+            className={`w-3 h-3 border border-[#CAD9E4] ${
               phase === "recording" ? "bg-[#B91C1C] animate-pulse" : "bg-[#0D6862]"
             }`}
             aria-hidden="true"
           />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]">
             {t("speech.voiceInputHeading")} ({locale})
           </span>
         </div>
 
-        <span className="font-mono text-[11px] text-[#555555]">
+        <span className="font-mono text-xs text-[#475569]">
           {t("speech.ephemeralNotice")}
         </span>
       </div>
 
       {noSession ? (
-        <p className="font-sans text-xs sm:text-sm text-[#222222] bg-white border border-black p-2.5">
+        <p className="font-sans text-xs sm:text-sm text-[#1B365D] bg-white border border-[#CAD9E4] p-2.5">
           {t("speech.sessionRequiredHint")}
         </p>
       ) : null}
@@ -301,7 +301,7 @@ export function VoiceRecorder({
             <span
               role="status"
               aria-live="polite"
-              className="px-2.5 py-1 border-2 border-black bg-[#FEF08A] font-mono text-xs font-bold text-black"
+              className="px-2.5 py-1 border border-[#CAD9E4] bg-[#FFF4B5] font-mono text-xs font-bold text-[#1B365D]"
             >
               {t("speech.recordingLive", {
                 seconds: elapsedSeconds,
@@ -329,7 +329,7 @@ export function VoiceRecorder({
       {phase === "error" && errorMessage ? (
         <div
           role="alert"
-          className="bg-red-100 border-2 border-black p-3 space-y-2 shadow-[2px_2px_0px_0px_#111111]"
+          className="bg-red-100 border border-[#CAD9E4] p-3 space-y-2 shadow-sm"
         >
           <p className="font-mono text-xs font-bold text-[#991B1B]">
             ■ {errorMessage}
@@ -349,15 +349,15 @@ export function VoiceRecorder({
         <div
           role="region"
           aria-label={t("speech.editTranscriptLabel")}
-          className="bg-white border-2 border-black p-3 space-y-2.5 shadow-[2px_2px_0px_0px_#111111]"
+          className="bg-white border border-[#CAD9E4] p-3 space-y-2.5 shadow-sm"
         >
           <label
             htmlFor={transcriptBoxId}
-            className="block font-mono text-xs font-bold uppercase tracking-wider text-black"
+            className="block font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]"
           >
             {t("speech.editTranscriptLabel")}
           </label>
-          <p className="font-sans text-xs text-[#555555]">
+          <p className="font-sans text-xs text-[#475569]">
             {t("speech.editTranscriptHint")}
           </p>
           <textarea
@@ -365,7 +365,7 @@ export function VoiceRecorder({
             rows={2}
             value={draftTranscript}
             onChange={(e) => setDraftTranscript(e.target.value)}
-            className="w-full px-3 py-2 text-sm border-2 border-black bg-[#F4F3EE] focus:bg-white text-black rounded-none font-sans"
+            className="w-full px-3 py-2 text-sm border border-[#CAD9E4] bg-[#F5F9FC] focus:bg-white text-[#1B365D] rounded-[12px] font-sans"
           />
           <div className="flex flex-wrap items-center gap-2">
             <Button

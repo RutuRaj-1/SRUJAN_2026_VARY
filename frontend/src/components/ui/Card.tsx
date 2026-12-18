@@ -10,11 +10,11 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
-  surface: "bg-white border-2 border-black shadow-[3px_3px_0px_0px_#111111]",
-  cream: "bg-[#E8E5DA] border-2 border-black shadow-[3px_3px_0px_0px_#111111]",
-  flat: "bg-white border-2 border-black",
-  outline: "bg-transparent border-2 border-black",
-  dark: "bg-[#111111] text-white border-2 border-black shadow-[3px_3px_0px_0px_#111111]",
+  surface: "bg-white border border-[#CAD9E4] shadow-sm",
+  cream: "bg-[#E3F2FD] border border-[#CAD9E4] shadow-sm",
+  flat: "bg-white border border-[#CAD9E4]",
+  outline: "bg-transparent border border-[#CAD9E4]",
+  dark: "bg-[#1B365D] text-white border border-[#1B365D] shadow-sm",
 };
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
@@ -33,7 +33,7 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-none transition-all ${VARIANT_CLASSES[variant]} ${PADDING_CLASSES[padding]} ${className}`}
+      className={`rounded-[12px] transition-all ${VARIANT_CLASSES[variant]} ${PADDING_CLASSES[padding]} ${className}`}
       {...rest}
     >
       {children}
