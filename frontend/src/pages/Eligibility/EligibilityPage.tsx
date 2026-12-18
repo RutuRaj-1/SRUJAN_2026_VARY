@@ -1,5 +1,609 @@
-import { StagePlaceholder } from "../StagePlaceholder";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import {
+  EligibilityApiError,
+  fetchEligibilityQuestions,
+  submitEligibilityAnswer,
+} from "../../api/eligibility";
+import {
+  QuestionCard,
+  type QuestionDraftValue,
+} from "../../components/QuestionCard/QuestionCard";
+import { Button } from "../../components/ui/Button";
+import { Card } from "../../components/ui/Card";
+import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { LoadingState } from "../../components/ui/LoadingState";
+import { PageHeader } from "../../components/ui/PageHeader";
+import { StatusBadge } from "../../components/ui/StatusBadge";
+import { useSession } from "../../state/SessionContext";
+import type {
+  AnsweredFactItem,
+  PrioritizedQuestionItem,
+  QuestionnaireStateResponse,
+} from "../../types/eligibility";
+import type { FactProvenance, SupportedLocale } from "../../types/enums";
+
+function formatFactValue(
+  fact: AnsweredFactItem,
+  locale: SupportedLocale,
+  yesLabel: string,
+  noLabel: string
+): string {
+  if (typeof fact.value === "boolean") {
+    return fact.value ? yesLabel : noLabel;
+  }
+  const match = fact.options.find((opt) => opt.value === String(fact.value));
+  if (match) {
+    return match.labels[locale] || match.labels["en-IN"] || String(fact.value);
+  }
+  if (fact.units) {
+    return `${String(fact.value)} ${fact.units}`;
+  }
+  return String(fact.value);
+}
 
 export function EligibilityPage() {
-  return <StagePlaceholder stage="eligibility" />;
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const {
+    session,
+    guestToken,
+    locale,
+    initializing,
+    syncing,
+    startSession,
+    syncSessionPreferences,
+    refreshSession,
+  } = useSession();
+
+  const [qState, setQState] = useState<QuestionnaireStateResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [editingFact, setEditingFact] = useState<AnsweredFactItem | null>(null);
+
+  const syncedStageRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!session || !guestToken) return;
+    if (
+      session.active_stage !== "eligibility" &&
+      syncedStageRef.current !== session.id
+    ) {
+      syncedStageRef.current = session.id;
+      void syncSessionPreferences({ activeStage: "eligibility" });
+    }
+  }, [guestToken, session, syncSessionPreferences]);
+
+  const loadQuestionnaire = useCallback(async () => {
+    if (!session || !guestToken) return;
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const data = await fetchEligibilityQuestions({
+        sessionId: session.id,
+        guestToken,
+        locale,
+      });
+      setQState(data);
+      setActiveIndex((prev) =>
+        data.questions.length === 0 ? 0 : Math.min(prev, data.questions.length - 1)
+      );
+    } catch (err) {
+      if (err instanceof EligibilityApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [guestToken, locale, session, t]);
+
+  useEffect(() => {
+    if (initializing) return;
+    if (!session || !guestToken) {
+      setQState(null);
+      return;
+    }
+    void loadQuestionnaire();
+  }, [guestToken, initializing, loadQuestionnaire, session?.id, locale]);
+
+  const handleQuickStartGuest = async () => {
+    await startSession({
+      locale,
+      voiceOutputEnabled: false,
+      consentAccepted: true,
+      initialStage: "eligibility",
+    });
+  };
+
+  const handleConfirmAnswer = async (args: {
+    factKey: string;
+    value: QuestionDraftValue;
+    provenance: FactProvenance;
+  }) => {
+    if (!session || !guestToken) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const updated = await submitEligibilityAnswer({
+        sessionId: session.id,
+        guestToken,
+        payload: {
+          fact_key: args.factKey,
+          action: "confirm",
+          value: args.value,
+          provenance: args.provenance,
+          explicit_confirmation: true,
+          locale,
+        },
+      });
+      setQState(updated);
+      setEditingFact(null);
+      setActiveIndex((prev) =>
+        updated.questions.length === 0
+          ? 0
+          : Math.min(prev, updated.questions.length - 1)
+      );
+      await refreshSession();
+    } catch (err) {
+      if (err instanceof EligibilityApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSkipQuestion = async (factKey: string) => {
+    if (!session || !guestToken) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const updated = await submitEligibilityAnswer({
+        sessionId: session.id,
+        guestToken,
+        payload: {
+          fact_key: factKey,
+          action: "skip",
+          provenance: "user_mcq",
+          explicit_confirmation: false,
+          locale,
+        },
+      });
+      setQState(updated);
+      setActiveIndex((prev) =>
+        updated.questions.length === 0
+          ? 0
+          : Math.min(prev, updated.questions.length - 1)
+      );
+      await refreshSession();
+    } catch (err) {
+      if (err instanceof EligibilityApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleUnskipQuestion = async (factKey: string) => {
+    if (!session || !guestToken) return;
+    const remainingSkips = (qState?.skipped_fact_keys ?? []).filter(
+      (k) => k !== factKey
+    );
+    await syncSessionPreferences({ skippedFactKeys: remainingSkips });
+    await loadQuestionnaire();
+    setActiveIndex(0);
+  };
+
+  const handleProceedToSchemes = async () => {
+    if (session && guestToken) {
+      await syncSessionPreferences({ activeStage: "scheme_detail" });
+    }
+    navigate("/schemes");
+  };
+
+  const editQuestionModel = useMemo<PrioritizedQuestionItem | null>(() => {
+    if (!editingFact) return null;
+    const promptText = editingFact.prompt || editingFact.fact_key;
+    return {
+      fact_key: editingFact.fact_key,
+      value_type: editingFact.value_type,
+      input_kind: editingFact.input_kind,
+      units: editingFact.units ?? null,
+      sensitivity: "low",
+      prompt: promptText,
+      help_text: null,
+      prompts: {
+        "mr-IN": promptText,
+        "hi-IN": promptText,
+        "en-IN": promptText,
+      },
+      help_texts: {},
+      options: editingFact.options,
+      min_value: editingFact.min_value ?? null,
+      max_value: editingFact.max_value ?? null,
+      schemes_resolved_count: 1,
+      scheme_ids: [],
+      is_contradictory: false,
+      is_skipped: false,
+      source_version_ids: [],
+    };
+  }, [editingFact]);
+
+  if (initializing) {
+    return <LoadingState label={t("common.loading")} />;
+  }
+
+  const activeQuestion = qState?.questions[activeIndex] ?? null;
+  const answeredCount = qState?.answered_facts.length ?? 0;
+  const totalCount = answeredCount + (qState?.questions.length ?? 0);
+  const progressPercent =
+    totalCount > 0 ? Math.round((answeredCount / totalCount) * 100) : 100;
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        breadcrumb={[t("app.name"), t("nav.stages.eligibility.nav")]}
+        badge={t("eligibilityScreen.badge")}
+        title={t("nav.stages.eligibility.title")}
+        description={t("nav.stages.eligibility.description")}
+        action={
+          <StatusBadge
+            tone={qState?.assessment_complete ? "active" : "prototype"}
+            size="md"
+          >
+            {qState
+              ? qState.assessment_complete
+                ? t("eligibilityScreen.allResolvedBadge")
+                : t("eligibilityScreen.remainingLabel", {
+                    remaining: qState.remaining_questions,
+                  })
+              : `${t("nav.stages.eligibility.code")} // ${t("common.active")}`}
+          </StatusBadge>
+        }
+      />
+
+      {!session || !guestToken ? (
+        <Card variant="cream" padding="md" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+              ■ {t("session.requiredNoticeTitle")}
+            </h2>
+            <StatusBadge tone="prototype" size="sm">
+              {t("session.badgeNone")}
+            </StatusBadge>
+          </div>
+          <p className="font-sans text-sm text-[#222222]">
+            {t("eligibilityScreen.sessionRequiredNotice")}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void handleQuickStartGuest()}
+              isLoading={syncing}
+            >
+              {t("session.quickStartButton")}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate("/")}>
+              {t("session.goToLanguageButton")}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {errorMsg ? (
+        <ErrorBanner
+          message={errorMsg}
+          onRetry={() => void loadQuestionnaire()}
+          retryLabel={t("common.retry")}
+        />
+      ) : null}
+
+      {loading && !qState ? (
+        <LoadingState label={t("common.loading")} />
+      ) : null}
+
+      {qState &&
+      qState.evaluation.assessments.length === 0 &&
+      qState.evaluation.skipped_candidates.length === 0 ? (
+        <Card variant="cream" padding="lg" className="space-y-4">
+          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+            ■ {t("eligibilityScreen.noCandidatesTitle")}
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-[#222222]">
+            {t("eligibilityScreen.noCandidatesBody")}
+          </p>
+          <Button variant="primary" size="md" onClick={() => navigate("/need")}>
+            {t("eligibilityScreen.goToNeedBtn")}
+          </Button>
+        </Card>
+      ) : null}
+
+      {qState && qState.evaluation.assessments.length > 0 ? (
+        <>
+          {/* Tri-State Preliminary Scoreboard */}
+          <section aria-labelledby="scoreboard-heading" className="space-y-3">
+            <h2
+              id="scoreboard-heading"
+              className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-black"
+            >
+              {t("eligibilityScreen.scoreboardHeading")}
+            </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-emerald-200 border-2 border-black p-4 shadow-[2px_2px_0px_0px_#111111]">
+                <p className="font-mono text-xs font-bold uppercase text-black">
+                  {t("eligibilityScreen.eligibleCountLabel")}
+                </p>
+                <p className="font-mono text-2xl sm:text-3xl font-black text-black mt-1">
+                  {qState.summary_counts.eligible}
+                </p>
+              </div>
+              <div className="bg-[#FEF08A] border-2 border-black p-4 shadow-[2px_2px_0px_0px_#111111]">
+                <p className="font-mono text-xs font-bold uppercase text-black">
+                  {t("eligibilityScreen.potentialCountLabel")}
+                </p>
+                <p className="font-mono text-2xl sm:text-3xl font-black text-black mt-1">
+                  {qState.summary_counts.potentially_eligible}
+                </p>
+              </div>
+              <div className="bg-red-100 border-2 border-black p-4 shadow-[2px_2px_0px_0px_#111111]">
+                <p className="font-mono text-xs font-bold uppercase text-[#991B1B]">
+                  {t("eligibilityScreen.unmetCountLabel")}
+                </p>
+                <p className="font-mono text-2xl sm:text-3xl font-black text-[#991B1B] mt-1">
+                  {qState.summary_counts.unmet}
+                </p>
+              </div>
+              <div className="bg-[#E8E5DA] border-2 border-black p-4 shadow-[2px_2px_0px_0px_#111111]">
+                <p className="font-mono text-xs font-bold uppercase text-[#555555]">
+                  {t("eligibilityScreen.skippedGateLabel")}
+                </p>
+                <p className="font-mono text-2xl sm:text-3xl font-black text-black mt-1">
+                  {qState.summary_counts.skipped_gate}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Question Progress Bar */}
+          <div className="bg-white border-2 border-black p-4 shadow-[2px_2px_0px_0px_#111111] space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold uppercase">
+              <span>{t("eligibilityScreen.progressHeading")}</span>
+              <span>
+                {answeredCount} / {Math.max(1, totalCount)} ({progressPercent}%)
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label={t("eligibilityScreen.progressHeading")}
+              className="w-full h-3 bg-[#E8E5DA] border-2 border-black"
+            >
+              <div
+                className="h-full bg-[#0D6862] transition-all duration-200"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Active Question or Edit Card or Completion Card */}
+          {editingFact && editQuestionModel ? (
+            <QuestionCard
+              question={editQuestionModel}
+              locale={locale}
+              questionIndex={0}
+              totalQuestions={1}
+              isSubmitting={submitting}
+              isEditing
+              initialValue={editingFact.value}
+              onConfirm={handleConfirmAnswer}
+              onCancelEdit={() => setEditingFact(null)}
+            />
+          ) : activeQuestion ? (
+            <QuestionCard
+              question={activeQuestion}
+              locale={locale}
+              questionIndex={activeIndex}
+              totalQuestions={qState.questions.length}
+              isSubmitting={submitting}
+              autoPlayVoice={Boolean(session?.voice_output_enabled)}
+              onConfirm={handleConfirmAnswer}
+              onSkip={handleSkipQuestion}
+              onPrev={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+              onNext={() =>
+                setActiveIndex((prev) =>
+                  Math.min(qState.questions.length - 1, prev + 1)
+                )
+              }
+              hasPrev={activeIndex > 0}
+              hasNext={activeIndex < qState.questions.length - 1}
+            />
+          ) : (
+            <Card variant="cream" padding="md" className="space-y-3 border-3 border-black">
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge tone="active" size="sm">
+                  {t("eligibilityScreen.allResolvedBadge")}
+                </StatusBadge>
+              </div>
+              <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+                {t("eligibilityScreen.completedTitle")}
+              </h2>
+              <p className="font-sans text-sm text-[#222222]">
+                {t("eligibilityScreen.completedBody")}
+              </p>
+            </Card>
+          )}
+
+          {/* Confirmed & Skipped Facts Review / Correction Panel */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <Card variant="surface" padding="md" className="space-y-3">
+              <h2 className="font-mono text-sm font-black uppercase tracking-wider text-black border-b-2 border-black pb-2">
+                {t("eligibilityScreen.answeredHeading")}
+              </h2>
+
+              {qState.answered_facts.length === 0 &&
+              qState.skipped_fact_keys.length === 0 ? (
+                <p className="font-sans text-sm text-[#555555]">
+                  {t("eligibilityScreen.answeredEmpty")}
+                </p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {qState.answered_facts.map((fact) => (
+                    <li
+                      key={fact.fact_id}
+                      className="bg-[#F4F3EE] border-2 border-black p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    >
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-bold uppercase text-black">
+                            {fact.prompt || fact.fact_key}
+                          </span>
+                          <StatusBadge tone="active" size="sm">
+                            {fact.provenance === "user_voice_confirmed"
+                              ? t("eligibilityScreen.provenanceVoice")
+                              : t("eligibilityScreen.provenanceManual")}
+                          </StatusBadge>
+                        </div>
+                        <p className="font-mono text-sm font-black text-[#0D6862]">
+                          {formatFactValue(
+                            fact,
+                            locale,
+                            t("questionCard.booleanYes"),
+                            t("questionCard.booleanNo")
+                          )}
+                        </p>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={submitting}
+                        onClick={() => setEditingFact(fact)}
+                        className="shrink-0"
+                      >
+                        {t("eligibilityScreen.editAnswerBtn")}
+                      </Button>
+                    </li>
+                  ))}
+
+                  {qState.skipped_fact_keys.map((skippedKey) => (
+                    <li
+                      key={`skip_${skippedKey}`}
+                      className="bg-[#E8E5DA] border-2 border-black p-3 flex flex-wrap items-center justify-between gap-2"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-bold uppercase text-black">
+                          {skippedKey}
+                        </span>
+                        <StatusBadge tone="prototype" size="sm">
+                          {t("eligibilityScreen.skippedTag")}
+                        </StatusBadge>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={submitting}
+                        onClick={() => void handleUnskipQuestion(skippedKey)}
+                      >
+                        {t("eligibilityScreen.answerQuestionBtn")}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+
+            {/* Per-Scheme Live Deterministic Status */}
+            <Card variant="surface" padding="md" className="space-y-3">
+              <h2 className="font-mono text-sm font-black uppercase tracking-wider text-black border-b-2 border-black pb-2">
+                {t("eligibilityScreen.liveResultsHeading")}
+              </h2>
+
+              <ul className="space-y-3">
+                {qState.evaluation.assessments.map((ev) => {
+                  const tone =
+                    ev.overall_status === "PASS"
+                      ? "active"
+                      : ev.overall_status === "FAIL"
+                      ? "error"
+                      : "prototype";
+                  return (
+                    <li
+                      key={ev.evaluation_id}
+                      className="bg-[#F4F3EE] border-2 border-black p-3 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-sans text-sm font-bold text-black">
+                          {ev.official_name}
+                        </span>
+                        <StatusBadge tone={tone} size="sm">
+                          {t(`eligibilityScreen.status${ev.overall_status}`)}
+                        </StatusBadge>
+                      </div>
+                      <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+                        <span className="px-2 py-0.5 bg-white border border-black">
+                          {t("eligibilityScreen.satisfiedConditionsCount", {
+                            count: ev.satisfied_conditions.length,
+                          })}
+                        </span>
+                        <span className="px-2 py-0.5 bg-white border border-black">
+                          {t("eligibilityScreen.missingFieldsCount", {
+                            count: ev.missing_facts.length,
+                          })}
+                        </span>
+                        <span className="px-2 py-0.5 bg-white border border-black">
+                          {t("eligibilityScreen.failedConditionsCount", {
+                            count: ev.failed_conditions.length,
+                          })}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="font-mono text-[11px] text-[#555555] bg-[#E8E5DA] border border-black p-2.5">
+                ■ {qState.disclaimer}
+              </p>
+            </Card>
+          </div>
+        </>
+      ) : null}
+
+      {/* Navigation & /schemes Progression Bar */}
+      <Card
+        variant="surface"
+        padding="md"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <Button variant="outline" size="md" onClick={() => navigate("/need")}>
+          {t("eligibilityScreen.backToNeed")}
+        </Button>
+
+        <Button
+          variant="primary"
+          size="lg"
+          disabled={!qState || !qState.can_proceed_to_schemes || syncing}
+          isLoading={syncing}
+          onClick={() => void handleProceedToSchemes()}
+        >
+          {qState?.assessment_complete
+            ? t("eligibilityScreen.proceedSchemesComplete")
+            : t("eligibilityScreen.proceedSchemesSkip")}
+        </Button>
+      </Card>
+    </div>
+  );
 }

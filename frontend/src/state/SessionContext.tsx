@@ -65,10 +65,12 @@ interface SessionContextValue {
     confirmedStateCode?: string | null;
     candidateSchemeIds?: string[];
     candidateSchemeVersionIds?: string[];
+    skippedFactKeys?: string[];
     selectedSchemeId?: string | null;
     selectedSchemeVersionId?: string | null;
   }) => Promise<SessionPublicView | null>;
   clearSession: () => Promise<void>;
+  refreshSession: () => Promise<SessionPublicView | null>;
   dismissNotices: () => void;
 }
 
@@ -298,6 +300,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       confirmedStateCode?: string | null;
       candidateSchemeIds?: string[];
       candidateSchemeVersionIds?: string[];
+      skippedFactKeys?: string[];
       selectedSchemeId?: string | null;
       selectedSchemeVersionId?: string | null;
     }): Promise<SessionPublicView | null> => {
@@ -330,6 +333,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         }
         if (updates.candidateSchemeVersionIds !== undefined) {
           body.candidate_scheme_version_ids = updates.candidateSchemeVersionIds;
+        }
+        if (updates.skippedFactKeys !== undefined) {
+          body.skipped_fact_keys = updates.skippedFactKeys;
         }
         if ("selectedSchemeId" in updates) {
           body.selected_scheme_id = updates.selectedSchemeId ?? null;
@@ -379,6 +385,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [guestToken, session]);
 
+  const refreshSession = useCallback(async (): Promise<SessionPublicView | null> => {
+    if (!session || !guestToken) {
+      return null;
+    }
+    try {
+      const fresh = await getGuestSession(session.id, guestToken);
+      setSession(fresh);
+      return fresh;
+    } catch {
+      return null;
+    }
+  }, [guestToken, session]);
+
   const dismissNotices = useCallback(() => {
     setLocalePreservedNotice(false);
     setSessionError(null);
@@ -402,6 +421,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       startSession,
       syncSessionPreferences,
       clearSession,
+      refreshSession,
       dismissNotices,
     }),
     [
@@ -416,6 +436,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       locale,
       localePreservedNotice,
       refreshHealth,
+      refreshSession,
       resumedOnLoad,
       session,
       sessionError,

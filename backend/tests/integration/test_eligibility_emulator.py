@@ -219,11 +219,70 @@ def test_eligibility_evaluate_and_invalidate_in_firestore_emulator() -> None:
         assert res2.json()["invalidated_evaluation_ids"] == [eval1_id]
         assert res2.json()["assessments"][0]["overall_status"] == "FAIL"
         assert repo.get("evaluations", eval1_id, citizen_ctx)["is_valid"] is False  # type: ignore[index]
+
+        # Seed QuestionFieldDoc items & verify adaptive questionnaire GET + POST /answers in Emulator
+        repo.create(
+            "fields",
+            "age_years",
+            {
+                "id": "age_years",
+                "fact_key": "age_years",
+                "value_type": "integer",
+                "units": None,
+                "sensitivity": "low",
+                "prompts": {"mr-IN": "वय?", "hi-IN": "आयु?", "en-IN": "Age?"},
+                "help_text": {},
+                "options": [],
+                "min_value": 0.0,
+                "max_value": 120.0,
+                "source_version_ids": ["src_emu_shravan__v1"],
+                "is_synthetic": False,
+            },
+            admin_ctx,
+        )
+        repo.create(
+            "fields",
+            "family_annual_income_inr",
+            {
+                "id": "family_annual_income_inr",
+                "fact_key": "family_annual_income_inr",
+                "value_type": "integer",
+                "units": "INR",
+                "sensitivity": "high",
+                "prompts": {"mr-IN": "उत्पन्न?", "hi-IN": "आय?", "en-IN": "Annual income?"},
+                "help_text": {},
+                "options": [],
+                "min_value": 0.0,
+                "max_value": 5000000.0,
+                "source_version_ids": ["src_emu_shravan__v1"],
+                "is_synthetic": False,
+            },
+            admin_ctx,
+        )
+        ans_res = client.post(
+            "/api/v1/eligibility/answers",
+            headers={"Authorization": f"Bearer {tok}", "X-Session-Id": sid},
+            json={
+                "fact_key": "family_annual_income_inr",
+                "action": "confirm",
+                "value": 19000,
+                "provenance": "user_text",
+                "explicit_confirmation": True,
+            },
+        )
+        assert ans_res.status_code == 200
+        assert ans_res.json()["summary_counts"]["eligible"] == 1
+        assert ans_res.json()["assessment_complete"] is True
+        for ev_item in ans_res.json()["evaluation"]["assessments"]:
+            created_eval_ids.append(ev_item["evaluation_id"])
     finally:
         for eid in created_eval_ids:
             repo.delete("evaluations", eid, admin_ctx)
+        repo.delete("fields", "age_years", admin_ctx)
+        repo.delete("fields", "family_annual_income_inr", admin_ctx)
         repo.delete("facts", f"f_{sid}_age", admin_ctx)
         repo.delete("facts", f"f_{sid}_inc", admin_ctx)
+        repo.delete("facts", f"fact_{sid}__family_annual_income_inr", admin_ctx)
         repo.delete("eligibility_rules", "rule_emu_shravan_v1", admin_ctx)
         repo.delete("scheme_versions", "sch_emu_shravan__v1", admin_ctx)
         repo.delete("schemes", "sch_emu_shravan", admin_ctx)

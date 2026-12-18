@@ -40,6 +40,7 @@ class SessionDoc(BaseModel):
     confirmed_state_code: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
     candidate_scheme_ids: list[str] = Field(default_factory=list, max_length=10)
     candidate_scheme_version_ids: list[str] = Field(default_factory=list, max_length=10)
+    skipped_fact_keys: list[str] = Field(default_factory=list, max_length=64)
     selected_scheme_id: str | None = Field(default=None, max_length=128)
     selected_scheme_version_id: str | None = Field(default=None, max_length=128)
     active_plan_id: str | None = Field(default=None, max_length=128)
@@ -66,6 +67,8 @@ class SessionDoc(BaseModel):
             validate_identifier(sid, "candidate_scheme_id")
         for svid in self.candidate_scheme_version_ids:
             validate_identifier(svid, "candidate_scheme_version_id")
+        for fkey in self.skipped_fact_keys:
+            validate_identifier(fkey, "skipped_fact_key")
         return self
 
 

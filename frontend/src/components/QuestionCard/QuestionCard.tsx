@@ -1,0 +1,497 @@
+import { useEffect, useId, useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
+
+import type { PrioritizedQuestionItem } from "../../types/eligibility";
+import type { FactProvenance, SupportedLocale } from "../../types/enums";
+import { parseVoiceTranscriptForQuestion } from "../../utils/voiceAnswerParser";
+import { AudioPlayer } from "../AudioPlayer/AudioPlayer";
+import { Button } from "../ui/Button";
+import { Card } from "../ui/Card";
+import { ErrorBanner } from "../ui/ErrorBanner";
+import { StatusBadge } from "../ui/StatusBadge";
+import { VoiceRecorder } from "../VoiceRecorder/VoiceRecorder";
+
+export type QuestionDraftValue = string | number | boolean;
+
+interface QuestionCardProps {
+  question: PrioritizedQuestionItem;
+  locale: SupportedLocale;
+  questionIndex: number;
+  totalQuestions: number;
+  isSubmitting?: boolean;
+  autoPlayVoice?: boolean;
+  isEditing?: boolean;
+  initialValue?: QuestionDraftValue;
+  onConfirm: (args: {
+    factKey: string;
+    value: QuestionDraftValue;
+    provenance: FactProvenance;
+  }) => Promise<void> | void;
+  onSkip?: (factKey: string) => Promise<void> | void;
+  onCancelEdit?: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+}
+
+export function QuestionCard({
+  question,
+  locale,
+  questionIndex,
+  totalQuestions,
+  isSubmitting = false,
+  autoPlayVoice = false,
+  isEditing = false,
+  initialValue,
+  onConfirm,
+  onSkip,
+  onCancelEdit,
+  onPrev,
+  onNext,
+  hasPrev = false,
+  hasNext = false,
+}: QuestionCardProps) {
+  const { t } = useTranslation();
+  const inputId = useId();
+
+  const [selectedChoice, setSelectedChoice] = useState<string>("");
+  const [selectedBool, setSelectedBool] = useState<boolean | null>(null);
+  const [textOrNumeric, setTextOrNumeric] = useState<string>("");
+  const [provenance, setProvenance] = useState<FactProvenance>(
+    question.input_kind === "multiple_choice" || question.input_kind === "boolean"
+      ? "user_mcq"
+      : "user_text"
+  );
+  const [voiceDraftPending, setVoiceDraftPending] = useState<boolean>(false);
+  const [voiceMissMessage, setVoiceMissMessage] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setVoiceDraftPending(false);
+    setVoiceMissMessage(null);
+    setValidationError(null);
+    setProvenance(
+      question.input_kind === "multiple_choice" || question.input_kind === "boolean"
+        ? "user_mcq"
+        : "user_text"
+    );
+
+    if (initialValue !== undefined && initialValue !== null) {
+      if (question.input_kind === "multiple_choice") {
+        setSelectedChoice(String(initialValue));
+        setSelectedBool(null);
+        setTextOrNumeric("");
+      } else if (question.input_kind === "boolean") {
+        setSelectedBool(Boolean(initialValue));
+        setSelectedChoice("");
+        setTextOrNumeric("");
+      } else {
+        setTextOrNumeric(String(initialValue));
+        setSelectedChoice("");
+        setSelectedBool(null);
+      }
+    } else {
+      setSelectedChoice("");
+      setSelectedBool(null);
+      setTextOrNumeric("");
+    }
+  }, [initialValue, question.fact_key, question.input_kind]);
+
+  const handleVoiceTranscript = (transcript: string) => {
+    setValidationError(null);
+    const parsed = parseVoiceTranscriptForQuestion(transcript, question);
+    if (!parsed) {
+      setVoiceDraftPending(false);
+      setVoiceMissMessage(t("questionCard.voiceParseMiss"));
+      return;
+    }
+
+    setVoiceMissMessage(null);
+    setVoiceDraftPending(true);
+    setProvenance("user_voice_confirmed");
+
+    if (question.input_kind === "multiple_choice") {
+      setSelectedChoice(String(parsed.value));
+    } else if (question.input_kind === "boolean") {
+      setSelectedBool(Boolean(parsed.value));
+    } else {
+      setTextOrNumeric(String(parsed.value));
+    }
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setValidationError(null);
+
+    if (question.input_kind === "multiple_choice") {
+      if (!selectedChoice) {
+        setValidationError(t("questionCard.validationEmpty"));
+        return;
+      }
+      await onConfirm({
+        factKey: question.fact_key,
+        value: selectedChoice,
+        provenance,
+      });
+      return;
+    }
+
+    if (question.input_kind === "boolean") {
+      if (selectedBool === null) {
+        setValidationError(t("questionCard.validationEmpty"));
+        return;
+      }
+      await onConfirm({
+        factKey: question.fact_key,
+        value: selectedBool,
+        provenance,
+      });
+      return;
+    }
+
+    const cleaned = textOrNumeric.trim();
+    if (!cleaned) {
+      setValidationError(t("questionCard.validationEmpty"));
+      return;
+    }
+
+    if (question.input_kind === "numeric") {
+      const parsedNum = Number(cleaned);
+      if (!Number.isFinite(parsedNum)) {
+        setValidationError(t("questionCard.validationNumber"));
+        return;
+      }
+      if (question.value_type === "integer" && !Number.isInteger(parsedNum)) {
+        setValidationError(t("questionCard.validationInteger"));
+        return;
+      }
+      if (
+        (question.min_value !== null &&
+          question.min_value !== undefined &&
+          parsedNum < question.min_value) ||
+        (question.max_value !== null &&
+          question.max_value !== undefined &&
+          parsedNum > question.max_value)
+      ) {
+        setValidationError(t("questionCard.validationNumber"));
+        return;
+      }
+      await onConfirm({
+        factKey: question.fact_key,
+        value: parsedNum,
+        provenance,
+      });
+      return;
+    }
+
+    if (question.input_kind === "date") {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) {
+        setValidationError(t("questionCard.validationDate"));
+        return;
+      }
+    }
+
+    await onConfirm({
+      factKey: question.fact_key,
+      value: cleaned,
+      provenance,
+    });
+  };
+
+  const spokenText = question.help_text
+    ? `${question.prompt} ${question.help_text}`
+    : question.prompt;
+
+  return (
+    <Card variant="surface" padding="md" className="border-3 border-black space-y-5">
+      {/* Header Metadata Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black">
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge tone="neutral" size="sm">
+            {isEditing
+              ? t("questionCard.editingPreviousBadge")
+              : t("questionCard.questionIndex", {
+                  current: questionIndex + 1,
+                  total: Math.max(1, totalQuestions),
+                })}
+          </StatusBadge>
+          <StatusBadge tone="active" size="sm">
+            {t("questionCard.resolvesSchemes", {
+              count: question.schemes_resolved_count,
+            })}
+          </StatusBadge>
+          {question.is_contradictory ? (
+            <StatusBadge tone="warning" size="sm">
+              {t("questionCard.contradictionBadge")}
+            </StatusBadge>
+          ) : null}
+        </div>
+        <span className="font-mono text-xs text-[#555555] uppercase">
+          {question.fact_key}
+        </span>
+      </div>
+
+      {/* Contradiction Alert */}
+      {question.is_contradictory ? (
+        <div
+          role="note"
+          className="bg-[#FEF08A] border-2 border-black p-3 font-sans text-xs sm:text-sm font-medium text-black"
+        >
+          ■ {t("questionCard.contradictionHint")}
+        </div>
+      ) : null}
+
+      {/* Question Prompt & Sarvam Audio Playback */}
+      <div className="space-y-2">
+        <h2 className="font-sans text-lg sm:text-2xl font-bold text-black leading-snug">
+          {question.prompt}
+        </h2>
+        {question.help_text ? (
+          <p className="font-sans text-sm text-[#555555] leading-relaxed">
+            {question.help_text}
+          </p>
+        ) : null}
+        <AudioPlayer
+          text={spokenText}
+          locale={locale}
+          autoPlay={Boolean(autoPlayVoice && !isEditing)}
+        />
+      </div>
+
+      {/* Voice Input (Sarvam STT + Explicit Confirmation Required Before Saving) */}
+      <VoiceRecorder
+        locale={locale}
+        onConfirmTranscript={handleVoiceTranscript}
+        disabled={isSubmitting}
+      />
+
+      {voiceDraftPending ? (
+        <div
+          role="status"
+          className="bg-[#FEF08A] border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111] space-y-1"
+        >
+          <p className="font-mono text-xs font-bold uppercase text-black">
+            ■ {t("questionCard.voiceDraftTitle")}
+          </p>
+          <p className="font-sans text-xs sm:text-sm text-[#111111]">
+            {t("questionCard.voiceDraftHint")}
+          </p>
+        </div>
+      ) : null}
+
+      {voiceMissMessage ? (
+        <div
+          role="status"
+          className="bg-[#E8E5DA] border-2 border-black p-2.5 font-sans text-xs text-black"
+        >
+          ■ {voiceMissMessage}
+        </div>
+      ) : null}
+
+      {validationError ? <ErrorBanner message={validationError} /> : null}
+
+      {/* Typed Answer Input Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {question.input_kind === "multiple_choice" ? (
+          <fieldset className="space-y-2.5" disabled={isSubmitting}>
+            <legend className="font-mono text-xs font-bold uppercase tracking-wider text-[#555555]">
+              {t("questionCard.selectOptionPrompt")}
+            </legend>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
+              {question.options.map((opt) => {
+                const isSelected = selectedChoice === opt.value;
+                const optLabel = opt.labels[locale] || opt.labels["en-IN"] || opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => {
+                      setSelectedChoice(opt.value);
+                      if (provenance !== "user_voice_confirmed") {
+                        setProvenance("user_mcq");
+                      }
+                    }}
+                    className={`text-left p-3.5 border-2 border-black transition-all cursor-pointer flex items-start justify-between gap-2 ${
+                      isSelected
+                        ? "bg-[#0D6862] text-white shadow-[3px_3px_0px_0px_#111111]"
+                        : "bg-[#F4F3EE] text-black hover:bg-white shadow-[2px_2px_0px_0px_#111111]"
+                    }`}
+                  >
+                    <span className="font-sans text-sm sm:text-base font-medium leading-snug">
+                      {optLabel}
+                    </span>
+                    <span className="font-mono text-xs font-black shrink-0">
+                      {isSelected ? "■" : "□"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        ) : question.input_kind === "boolean" ? (
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { val: true, label: t("questionCard.booleanYes") },
+              { val: false, label: t("questionCard.booleanNo") },
+            ].map((choice) => {
+              const isSelected = selectedBool === choice.val;
+              return (
+                <button
+                  key={String(choice.val)}
+                  type="button"
+                  disabled={isSubmitting}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setSelectedBool(choice.val);
+                    if (provenance !== "user_voice_confirmed") {
+                      setProvenance("user_mcq");
+                    }
+                  }}
+                  className={`p-4 border-2 border-black font-mono text-sm sm:text-base font-black uppercase tracking-wider cursor-pointer transition-all ${
+                    isSelected
+                      ? "bg-[#0D6862] text-white shadow-[3px_3px_0px_0px_#111111]"
+                      : "bg-[#F4F3EE] text-black hover:bg-white shadow-[2px_2px_0px_0px_#111111]"
+                  }`}
+                >
+                  {isSelected ? "■ " : "□ "}
+                  {choice.label}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor={inputId}
+                className="font-mono text-xs font-bold uppercase tracking-wider text-black"
+              >
+                {question.fact_key}
+              </label>
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#555555]">
+                {question.units ? (
+                  <span>{t("questionCard.unitsLabel", { units: question.units })}</span>
+                ) : null}
+                {question.min_value !== null &&
+                question.min_value !== undefined &&
+                question.max_value !== null &&
+                question.max_value !== undefined ? (
+                  <span>
+                    {t("questionCard.rangeHint", {
+                      min: question.min_value,
+                      max: question.max_value,
+                    })}
+                  </span>
+                ) : null}
+                {question.input_kind === "date" ? (
+                  <span>{t("questionCard.dateHint")}</span>
+                ) : null}
+              </div>
+            </div>
+
+            <input
+              id={inputId}
+              type={
+                question.input_kind === "numeric"
+                  ? "number"
+                  : question.input_kind === "date"
+                  ? "date"
+                  : "text"
+              }
+              step={
+                question.input_kind === "numeric"
+                  ? question.value_type === "integer"
+                    ? "1"
+                    : "any"
+                  : undefined
+              }
+              min={
+                question.input_kind === "numeric" &&
+                question.min_value !== null &&
+                question.min_value !== undefined
+                  ? question.min_value
+                  : undefined
+              }
+              max={
+                question.input_kind === "numeric" &&
+                question.max_value !== null &&
+                question.max_value !== undefined
+                  ? question.max_value
+                  : undefined
+              }
+              disabled={isSubmitting}
+              value={textOrNumeric}
+              onChange={(e) => {
+                setTextOrNumeric(e.target.value);
+                if (provenance !== "user_voice_confirmed") {
+                  setProvenance("user_text");
+                }
+              }}
+              placeholder={
+                question.input_kind === "numeric"
+                  ? t("questionCard.numericPlaceholder")
+                  : t("questionCard.textPlaceholder")
+              }
+              className="w-full px-3.5 py-2.5 text-base border-2 border-black bg-[#F4F3EE] text-black focus:bg-white rounded-none font-sans"
+            />
+          </div>
+        )}
+
+        {/* Primary Action Row */}
+        <div className="pt-2 border-t-2 border-black flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {onPrev ? (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={!hasPrev || isSubmitting}
+                onClick={onPrev}
+              >
+                {t("questionCard.prevQuestion")}
+              </Button>
+            ) : null}
+            {onNext ? (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={!hasNext || isSubmitting}
+                onClick={onNext}
+              >
+                {t("questionCard.nextQuestion")}
+              </Button>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {isEditing && onCancelEdit ? (
+              <Button
+                variant="outline"
+                size="md"
+                disabled={isSubmitting}
+                onClick={onCancelEdit}
+              >
+                {t("questionCard.cancelEdit")}
+              </Button>
+            ) : onSkip ? (
+              <Button
+                variant="secondary"
+                size="md"
+                disabled={isSubmitting}
+                onClick={() => void onSkip(question.fact_key)}
+              >
+                {t("questionCard.idkSkip")}
+              </Button>
+            ) : null}
+
+            <Button type="submit" variant="primary" size="md" isLoading={isSubmitting}>
+              ✓ {isEditing ? t("questionCard.updateAnswer") : t("questionCard.confirmAnswer")}
+            </Button>
+          </div>
+        </div>
+      </form>
+    </Card>
+  );
+}

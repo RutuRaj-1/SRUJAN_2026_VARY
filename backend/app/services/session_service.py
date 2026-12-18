@@ -52,6 +52,7 @@ def _to_public_view(session: SessionDoc, confirmed_facts_count: int = 0) -> Sess
         confirmed_state_code=session.confirmed_state_code,
         candidate_scheme_ids=session.candidate_scheme_ids,
         candidate_scheme_version_ids=session.candidate_scheme_version_ids,
+        skipped_fact_keys=session.skipped_fact_keys,
         selected_scheme_id=session.selected_scheme_id,
         selected_scheme_version_id=session.selected_scheme_version_id,
         active_plan_id=session.active_plan_id,
@@ -166,6 +167,8 @@ class GuestSessionService:
             updates["candidate_scheme_version_ids"] = list(
                 dict.fromkeys(payload.candidate_scheme_version_ids)
             )[:10]
+        if payload.skipped_fact_keys is not None:
+            updates["skipped_fact_keys"] = list(dict.fromkeys(payload.skipped_fact_keys))[:64]
         if "selected_scheme_id" in fields_set:
             updates["selected_scheme_id"] = payload.selected_scheme_id
         if "selected_scheme_version_id" in fields_set:

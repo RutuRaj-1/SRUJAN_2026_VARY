@@ -13,6 +13,7 @@ export interface SessionPublicView {
   confirmed_state_code?: string | null;
   candidate_scheme_ids?: string[];
   candidate_scheme_version_ids?: string[];
+  skipped_fact_keys?: string[];
   selected_scheme_id?: string | null;
   selected_scheme_version_id?: string | null;
   active_plan_id?: string | null;
@@ -39,6 +40,7 @@ export interface SessionUpdatePayload {
   confirmed_state_code?: string | null;
   candidate_scheme_ids?: string[];
   candidate_scheme_version_ids?: string[];
+  skipped_fact_keys?: string[];
   selected_scheme_id?: string | null;
   selected_scheme_version_id?: string | null;
 }

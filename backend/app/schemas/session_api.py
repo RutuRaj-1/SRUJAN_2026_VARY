@@ -32,6 +32,7 @@ class SessionUpdateRequest(BaseModel):
     confirmed_state_code: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
     candidate_scheme_ids: list[str] | None = Field(default=None, max_length=10)
     candidate_scheme_version_ids: list[str] | None = Field(default=None, max_length=10)
+    skipped_fact_keys: list[str] | None = Field(default=None, max_length=64)
     selected_scheme_id: str | None = Field(default=None, max_length=128)
     selected_scheme_version_id: str | None = Field(default=None, max_length=128)
 
@@ -45,6 +46,9 @@ class SessionUpdateRequest(BaseModel):
         if self.candidate_scheme_version_ids is not None:
             for svid in self.candidate_scheme_version_ids:
                 validate_identifier(svid, "candidate_scheme_version_id")
+        if self.skipped_fact_keys is not None:
+            for fkey in self.skipped_fact_keys:
+                validate_identifier(fkey, "skipped_fact_key")
         if self.selected_scheme_id is not None:
             validate_identifier(self.selected_scheme_id, "selected_scheme_id")
         if self.selected_scheme_version_id is not None:
@@ -68,6 +72,7 @@ class SessionPublicView(BaseModel):
     confirmed_state_code: str | None = None
     candidate_scheme_ids: list[str] = Field(default_factory=list)
     candidate_scheme_version_ids: list[str] = Field(default_factory=list)
+    skipped_fact_keys: list[str] = Field(default_factory=list)
     selected_scheme_id: str | None = None
     selected_scheme_version_id: str | None = None
     active_plan_id: str | None = None
