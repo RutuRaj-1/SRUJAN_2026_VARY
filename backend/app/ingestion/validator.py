@@ -10,8 +10,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.ingestion.errors import SourcePolicyError
 from app.ingestion.manifest import SourceManifest, load_manifest
 from app.ingestion.normalizer import DraftCatalogueRecord
-from app.schemas.catalogue import SchemeDoc, SchemeLocalizationDoc, SchemeVersionDoc, SourceVersionDoc
+from app.ingestion.publisher import ReviewedCatalogueRecord
 from app.schemas.enums import ALL_DOMAIN_SLUGS
+from app.schemas.integrity import CatalogueIntegrityError
 
 
 class ValidationIssue(BaseModel):
@@ -144,6 +145,15 @@ def validate_catalogue_directory(
         "scheme_versions": 0,
         "source_versions": 0,
         "scheme_localizations": 0,
+        "fields": 0,
+        "eligibility_rules": 0,
+        "document_types": 0,
+        "document_groups": 0,
+        "document_group_members": 0,
+        "prerequisite_services": 0,
+        "dependency_edges": 0,
+        "application_steps": 0,
+        "audit": 0,
     }
 
     for folder_name in ("drafts", "reviewed"):
@@ -205,17 +215,11 @@ def validate_catalogue_directory(
                 src = record.source_version
                 locs = record.localizations
                 content_hash = record.content_hash
+                reviewed_record: ReviewedCatalogueRecord | None = None
             else:
                 try:
-                    scheme = SchemeDoc.model_validate(raw.get("scheme"))
-                    sv = SchemeVersionDoc.model_validate(raw.get("scheme_version"))
-                    src = SourceVersionDoc.model_validate(raw.get("source_version"))
-                    locs = [
-                        SchemeLocalizationDoc.model_validate(item)
-                        for item in raw.get("localizations", [])
-                    ]
-                    content_hash = str(raw.get("content_hash") or "")
-                except (ValidationError, TypeError) as exc:
+                    reviewed_record = ReviewedCatalogueRecord.model_validate(raw)
+                except (ValidationError, CatalogueIntegrityError, ValueError, TypeError) as exc:
                     report.errors.append(
                         ValidationIssue(
                             file_path=rel_path,
@@ -225,24 +229,11 @@ def validate_catalogue_directory(
                     )
                     continue
 
-                if sv.coverage_status not in ("REVIEWED_DISCOVERY", "WORKFLOW_READY"):
-                    report.errors.append(
-                        ValidationIssue(
-                            file_path=rel_path,
-                            category="reviewed_status_error",
-                            message=f"Reviewed record has non-publishable coverage_status '{sv.coverage_status}'.",
-                        )
-                    )
-                    continue
-                if src.approval_state != "APPROVED":
-                    report.errors.append(
-                        ValidationIssue(
-                            file_path=rel_path,
-                            category="unapproved_source_error",
-                            message="Reviewed record cannot cite an unapproved source_version.",
-                        )
-                    )
-                    continue
+                scheme = reviewed_record.scheme
+                sv = reviewed_record.scheme_version
+                src = reviewed_record.source_version
+                locs = reviewed_record.localizations
+                content_hash = reviewed_record.content_hash
 
             url_err = _validate_url_against_manifest(sv.official_url, manifest)
             if url_err:
@@ -311,18 +302,29 @@ def validate_catalogue_directory(
             )
             if sv.coverage_status == "DRAFT":
                 report.draft_count += 1
-            elif sv.coverage_status == "REVIEWED_DISCOVERY":
-                report.reviewed_discovery_count += 1
+            elif sv.coverage_status in ("REVIEWED_DISCOVERY", "WORKFLOW_READY"):
+                if sv.coverage_status == "REVIEWED_DISCOVERY":
+                    report.reviewed_discovery_count += 1
+                else:
+                    report.workflow_ready_count += 1
                 reviewed_counts["schemes"] += 1
                 reviewed_counts["scheme_versions"] += 1
                 reviewed_counts["source_versions"] += 1
                 reviewed_counts["scheme_localizations"] += len(locs)
-            elif sv.coverage_status == "WORKFLOW_READY":
-                report.workflow_ready_count += 1
-                reviewed_counts["schemes"] += 1
-                reviewed_counts["scheme_versions"] += 1
-                reviewed_counts["source_versions"] += 1
-                reviewed_counts["scheme_localizations"] += len(locs)
+                reviewed_counts["audit"] += 1
+                if reviewed_record is not None:
+                    reviewed_counts["fields"] += len(reviewed_record.fields)
+                    reviewed_counts["eligibility_rules"] += len(reviewed_record.eligibility_rules)
+                    reviewed_counts["document_types"] += len(reviewed_record.document_types)
+                    reviewed_counts["document_groups"] += len(reviewed_record.document_groups)
+                    reviewed_counts["document_group_members"] += len(
+                        reviewed_record.document_group_members
+                    )
+                    reviewed_counts["prerequisite_services"] += len(
+                        reviewed_record.prerequisite_services
+                    )
+                    reviewed_counts["dependency_edges"] += len(reviewed_record.dependency_edges)
+                    reviewed_counts["application_steps"] += len(reviewed_record.application_steps)
 
     report.duplicate_count = len(report.duplicates)
     report.error_count = len(report.errors)

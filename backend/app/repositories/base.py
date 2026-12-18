@@ -1,10 +1,12 @@
-"""Abstract repository contracts for Firestore document operations."""
+"""Abstract repository contracts for Firestore document and transaction operations."""
 
 from abc import ABC, abstractmethod
-from typing import Any, Literal
+from typing import Any, Callable, Literal, TypeVar
 from pydantic import BaseModel, Field
 
 from app.security.boundary import AccessContext
+
+ResultT = TypeVar("ResultT")
 
 FilterOp = Literal[
     "==",
@@ -45,6 +47,37 @@ class QueryOptions(BaseModel):
     order_by: str | None = None
     descending: bool = False
     limit: int | None = Field(default=None, ge=1, le=500)
+
+
+class TransactionSession(ABC):
+    """Authorized read/write operations executed atomically inside a transaction."""
+
+    @abstractmethod
+    def get(self, collection: str, doc_id: str) -> dict[str, Any] | None:
+        """Read a document inside the transaction (must precede writes in Firestore)."""
+
+    @abstractmethod
+    def create(self, collection: str, doc_id: str, data: dict[str, Any]) -> dict[str, Any]:
+        """Stage a document creation inside the transaction."""
+
+    @abstractmethod
+    def set(
+        self,
+        collection: str,
+        doc_id: str,
+        data: dict[str, Any],
+        *,
+        merge: bool = False,
+    ) -> dict[str, Any]:
+        """Stage a document set inside the transaction."""
+
+    @abstractmethod
+    def update(self, collection: str, doc_id: str, updates: dict[str, Any]) -> None:
+        """Stage a document update inside the transaction."""
+
+    @abstractmethod
+    def delete(self, collection: str, doc_id: str) -> None:
+        """Stage a document deletion inside the transaction."""
 
 
 class DocumentRepository(ABC):
@@ -104,3 +137,11 @@ class DocumentRepository(ABC):
         context: AccessContext,
     ) -> int:
         """Atomically execute up to 500 write operations and return operation count."""
+
+    @abstractmethod
+    def run_transaction(
+        self,
+        fn: Callable[[TransactionSession], ResultT],
+        context: AccessContext,
+    ) -> ResultT:
+        """Execute a unit of work atomically inside a Firestore transaction."""

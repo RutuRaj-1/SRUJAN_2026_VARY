@@ -6,6 +6,7 @@ from app.repositories.base import (
     FilterOp,
     QueryFilter,
     QueryOptions,
+    TransactionSession,
 )
 from app.repositories.errors import (
     DocumentAlreadyExistsError,
@@ -43,5 +44,6 @@ __all__ = [
     "QueryOptions",
     "RepositoryAccessError",
     "RepositoryValidationError",
+    "TransactionSession",
     "ValidatedFirestoreStore",
 ]

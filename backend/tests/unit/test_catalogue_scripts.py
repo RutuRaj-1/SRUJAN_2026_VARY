@@ -75,8 +75,11 @@ def test_repo_baseline_validate_and_dry_run_pass(capsys: pytest.CaptureFixture[s
     out_imp = capsys.readouterr().out
     assert "Planned total Firestore writes (dry-run only): 0" in out_imp
 
-    rc_exec = import_catalogue.main(["--data-dir", str(REPO_ROOT / "data"), "--execute"])
-    assert rc_exec == 2
+    # Unauthorized role for --execute is rejected cleanly
+    rc_unauth = import_catalogue.main(
+        ["--data-dir", str(REPO_ROOT / "data"), "--execute", "--role", "editor"]
+    )
+    assert rc_unauth == 1
 
 
 def test_validator_catches_duplicates_invalid_sources_and_synthetic_leaks(tmp_path: Path) -> None:

@@ -1,9 +1,9 @@
 """Reusable Cloud Firestore repository implementation with authorization checks."""
 
-from typing import Any
+from typing import Any, Callable, TypeVar
 
 from google.api_core.exceptions import AlreadyExists, GoogleAPICallError, NotFound
-from google.cloud.firestore_v1 import Query
+from google.cloud.firestore_v1 import Query, transaction as fs_transaction
 from google.cloud.firestore_v1.base_query import FieldFilter
 
 from app.repositories.base import (
@@ -11,10 +11,12 @@ from app.repositories.base import (
     DocumentRepository,
     QueryFilter,
     QueryOptions,
+    TransactionSession,
 )
 from app.repositories.errors import (
     DocumentAlreadyExistsError,
     DocumentNotFoundError,
+    FirestoreError,
     FirestoreUnavailableError,
     RepositoryValidationError,
 )
@@ -27,6 +29,7 @@ from app.security.boundary import (
 )
 
 MAX_FIRESTORE_BATCH_SIZE = 500
+ResultT = TypeVar("ResultT")
 
 
 class FirestoreRepository(DocumentRepository):
@@ -345,3 +348,166 @@ class FirestoreRepository(DocumentRepository):
 
         self._client_manager.mark_connected()
         return len(operations)
+
+    def run_transaction(
+        self,
+        fn: Callable[[TransactionSession], ResultT],
+        context: AccessContext,
+    ) -> ResultT:
+        client = self._get_client()
+        txn = client.transaction()
+
+        @fs_transaction.transactional
+        def _execute(active_txn: Any) -> ResultT:
+            session = _FirestoreTransactionSession(
+                repo=self,
+                client=client,
+                txn=active_txn,
+                context=context,
+            )
+            return fn(session)
+
+        try:
+            result = _execute(txn)
+        except (
+            FirestoreError,
+            DocumentAlreadyExistsError,
+            DocumentNotFoundError,
+            RepositoryValidationError,
+        ):
+            raise
+        except AlreadyExists as exc:
+            raise DocumentAlreadyExistsError("Transaction create conflicted with existing document.") from exc
+        except NotFound as exc:
+            raise DocumentNotFoundError("Transaction update targeted a missing document.") from exc
+        except GoogleAPICallError as exc:
+            self._client_manager.mark_unavailable()
+            raise FirestoreUnavailableError("Firestore transaction failed.") from exc
+
+        self._client_manager.mark_connected()
+        return result
+
+
+class _FirestoreTransactionSession(TransactionSession):
+    """Transaction-scoped document wrapper enforcing authorization and validation."""
+
+    def __init__(
+        self,
+        *,
+        repo: FirestoreRepository,
+        client: Any,
+        txn: Any,
+        context: AccessContext,
+    ) -> None:
+        self._repo = repo
+        self._client = client
+        self._txn = txn
+        self._context = context
+
+    def get(self, collection: str, doc_id: str) -> dict[str, Any] | None:
+        validate_identifier(collection, "collection")
+        validate_identifier(doc_id, "document")
+        authorize_collection_access(
+            context=self._context,
+            collection=collection,
+            operation="read",
+        )
+        doc_ref = self._client.collection(collection).document(doc_id)
+        snapshot = doc_ref.get(transaction=self._txn)
+        if not snapshot.exists:
+            return None
+        data = snapshot.to_dict() or {}
+        self._repo._enforce_citizen_record_scope(
+            collection, doc_id, data, self._context, "read"
+        )
+        return {"id": snapshot.id, **data}
+
+    def create(self, collection: str, doc_id: str, data: dict[str, Any]) -> dict[str, Any]:
+        validate_identifier(collection, "collection")
+        validate_identifier(doc_id, "document")
+        if not isinstance(data, dict):
+            raise RepositoryValidationError("Document payload must be a dictionary.")
+        record_session_id = self._repo._extract_record_session_id(collection, doc_id, data)
+        record_owner_id = self._repo._extract_record_owner_id(data)
+        authorize_collection_access(
+            context=self._context,
+            collection=collection,
+            operation="write",
+            record_session_id=record_session_id,
+            record_owner_id=record_owner_id,
+        )
+        self._repo._enforce_citizen_record_scope(
+            collection, doc_id, data, self._context, "write"
+        )
+        payload = dict(data)
+        doc_ref = self._client.collection(collection).document(doc_id)
+        self._txn.create(doc_ref, payload)
+        return {"id": doc_id, **payload}
+
+    def set(
+        self,
+        collection: str,
+        doc_id: str,
+        data: dict[str, Any],
+        *,
+        merge: bool = False,
+    ) -> dict[str, Any]:
+        validate_identifier(collection, "collection")
+        validate_identifier(doc_id, "document")
+        if not isinstance(data, dict):
+            raise RepositoryValidationError("Document payload must be a dictionary.")
+        record_session_id = self._repo._extract_record_session_id(collection, doc_id, data)
+        record_owner_id = self._repo._extract_record_owner_id(data)
+        authorize_collection_access(
+            context=self._context,
+            collection=collection,
+            operation="write",
+            record_session_id=record_session_id,
+            record_owner_id=record_owner_id,
+        )
+        self._repo._enforce_citizen_record_scope(
+            collection, doc_id, data, self._context, "write"
+        )
+        payload = dict(data)
+        doc_ref = self._client.collection(collection).document(doc_id)
+        self._txn.set(doc_ref, payload, merge=merge)
+        return {"id": doc_id, **payload}
+
+    def update(self, collection: str, doc_id: str, updates: dict[str, Any]) -> None:
+        validate_identifier(collection, "collection")
+        validate_identifier(doc_id, "document")
+        if not isinstance(updates, dict) or not updates:
+            raise RepositoryValidationError("Updates payload must be a non-empty dictionary.")
+        authorize_collection_access(
+            context=self._context,
+            collection=collection,
+            operation="write",
+        )
+        doc_ref = self._client.collection(collection).document(doc_id)
+        if collection in CITIZEN_SCOPED_COLLECTIONS and self._context.actor_role == "citizen":
+            existing = doc_ref.get(transaction=self._txn)
+            if not existing.exists:
+                raise DocumentNotFoundError(
+                    f"Document '{doc_id}' was not found in '{collection}'."
+                )
+            self._repo._enforce_citizen_record_scope(
+                collection, doc_id, existing.to_dict() or {}, self._context, "write"
+            )
+        self._txn.update(doc_ref, dict(updates))
+
+    def delete(self, collection: str, doc_id: str) -> None:
+        validate_identifier(collection, "collection")
+        validate_identifier(doc_id, "document")
+        authorize_collection_access(
+            context=self._context,
+            collection=collection,
+            operation="write",
+        )
+        doc_ref = self._client.collection(collection).document(doc_id)
+        if collection in CITIZEN_SCOPED_COLLECTIONS and self._context.actor_role == "citizen":
+            existing = doc_ref.get(transaction=self._txn)
+            if existing.exists:
+                self._repo._enforce_citizen_record_scope(
+                    collection, doc_id, existing.to_dict() or {}, self._context, "write"
+                )
+        self._txn.delete(doc_ref)

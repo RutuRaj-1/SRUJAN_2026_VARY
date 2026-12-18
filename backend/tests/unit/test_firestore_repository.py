@@ -31,6 +31,56 @@ class _FakeSnapshot:
         return deepcopy(self._data) if self._data is not None else None
 
 
+class _FakeTransaction:
+    def __init__(self, client: "_FakeFirestoreClient") -> None:
+        self._client = client
+        self._read_only = False
+        self._max_attempts = 1
+        self._id: bytes | None = b"fake-txn-id"
+        self._snapshot_backup: dict[str, dict[str, dict[str, Any]]] | None = None
+        self._ops: list[tuple[str, _FakeDocRef, Any, bool]] = []
+
+    def _clean_up(self) -> None:
+        self._ops = []
+
+    def _begin(self, retry_id: Any = None) -> None:
+        self._snapshot_backup = deepcopy(self._client.collections)
+        self._ops = []
+
+    def get(self, ref: _FakeDocRef) -> _FakeSnapshot:
+        return ref.get()
+
+    def create(self, ref: _FakeDocRef, data: dict[str, Any]) -> None:
+        self._ops.append(("create", ref, data, False))
+
+    def set(self, ref: _FakeDocRef, data: dict[str, Any], merge: bool = False) -> None:
+        self._ops.append(("set", ref, data, merge))
+
+    def update(self, ref: _FakeDocRef, data: dict[str, Any]) -> None:
+        self._ops.append(("update", ref, data, False))
+
+    def delete(self, ref: _FakeDocRef) -> None:
+        self._ops.append(("delete", ref, None, False))
+
+    def _commit(self) -> None:
+        for op, ref, data, merge in self._ops:
+            if op == "create":
+                ref.create(data)
+            elif op == "set":
+                ref.set(data, merge=merge)
+            elif op == "update":
+                ref.update(data)
+            elif op == "delete":
+                ref.delete()
+        self._snapshot_backup = None
+
+    def _rollback(self) -> None:
+        if self._snapshot_backup is not None:
+            self._client.collections = self._snapshot_backup
+            self._snapshot_backup = None
+        self._ops = []
+
+
 class _FakeDocRef:
     def __init__(self, store: dict[str, dict[str, Any]], doc_id: str) -> None:
         self._store = store
@@ -55,7 +105,7 @@ class _FakeDocRef:
     def delete(self) -> None:
         self._store.pop(self.id, None)
 
-    def get(self) -> _FakeSnapshot:
+    def get(self, transaction: Any = None) -> _FakeSnapshot:
         return _FakeSnapshot(self.id, self._store.get(self.id))
 
 
@@ -158,6 +208,9 @@ class _FakeFirestoreClient:
 
     def batch(self) -> _FakeBatch:
         return _FakeBatch()
+
+    def transaction(self) -> _FakeTransaction:
+        return _FakeTransaction(self)
 
 
 def _make_repo() -> tuple[FirestoreRepository, FirestoreClientManager, _FakeFirestoreClient]:
