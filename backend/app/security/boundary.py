@@ -4,7 +4,7 @@ import re
 from typing import Literal
 from pydantic import BaseModel
 
-from app.repositories.errors import RepositoryAccessError, RepositoryValidationError
+from app.exceptions import RepositoryAccessError, RepositoryValidationError
 
 ActorRole = Literal["system", "citizen", "editor", "reviewer", "admin"]
 OperationType = Literal["read", "write"]

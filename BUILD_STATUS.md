@@ -4,8 +4,8 @@ Tracks the locked 25-prompt implementation sequence defined in `context.md` (Sec
 
 ## Summary
 
-- **Current Phase:** Prompt 03 Complete (Ready for Prompt 04)
-- **Completed Prompts:** 3 / 25
+- **Current Phase:** Prompt 04 Complete (Ready for Prompt 05)
+- **Completed Prompts:** 4 / 25
 - **Active Blockers:** None (production Firestore credentials intentionally not configured for local dev/test; emulator verified)
 
 ## Prompt Tracker
@@ -15,7 +15,7 @@ Tracks the locked 25-prompt implementation sequence defined in `context.md` (Sec
 | 01 | Monorepo structure, React/Vite/TS/Tailwind/i18next shell, FastAPI `/api/v1/health`, smoke integration, env examples, Firestore deny-by-default rules, README & BUILD_STATUS | `COMPLETED` | Backend `pytest` (2/2 passed), frontend `tsc -b --noEmit`, `vitest run` (2/2 passed), `vite build` passed, live `/api/v1/health` CORS + Vite proxy connectivity verified (HTTP 200) |
 | 02 | Firebase Admin SDK lazy connection, emulator config, repository interface, access boundary & connection test | `COMPLETED` | `firebase-admin` installed; lazy client + `FirestoreRepository` + `AccessContext` boundary; `pytest` inside Firestore Emulator (`15 passed`: 14 unit/mocked + 1 real emulator CRUD/health probe smoke); frontend `tsc`, `vitest` (2/2), `vite build` passed; live production Firestore not tested by design |
 | 03 | Pydantic & TypeScript models, Firestore collection/document design, typed rule/doc/task schemas, indexes & validation fixtures | `COMPLETED` | Strict Pydantic + TypeScript schemas (`catalogue`, `documents`, `rules`, `session`, `integrity`), 14 compound indexes in `firestore.indexes.json`, `ValidatedFirestoreStore` owner/session/immutability/synthetic guards, synthetic fixtures; backend `pytest` inside Firestore Emulator (`23 passed`), frontend `tsc`, `vitest` (`3 passed`), `vite build` passed |
-| 04 | Controlled data ingestion pipeline, source manifest, JSON extraction/validation, dedup, coverage levels & CLI import dry run | `PENDING` | — |
+| 04 | Controlled data ingestion pipeline, source manifest, JSON extraction/validation, dedup, coverage levels & CLI import dry run | `COMPLETED` | Implemented `app/ingestion/` (HTTPX `SafeHttpFetcher` with allowlist/`robots.txt`/rate-limit/CAPTCHA checks, BeautifulSoup HTML + `pypdf` PDF extractors with field-level `FieldEvidence`, `DRAFT`-only normalizer, deduplication, SHA-256 hashing, validator), extended `data/sources/manifest.json`, implemented `scripts/validate_catalogue.py` & `scripts/import_catalogue.py --dry-run`; backend `pytest` inside Firestore Emulator (`30 passed`), CLI dry-run & validation passed, frontend `tsc`/`vitest` (`3 passed`)/`vite build` passed |
 | 05 | Reviewer publishing workflow, transactional Firestore import, immutable versions, stale/conflict checks & coverage counters | `PENDING` | — |
 | 06 | Curate up to 20 verified social-welfare schemes (senior-citizen focus) & priority workflow | `PENDING` | — |
 | 07 | Curate up to 20 verified energy/EV schemes (citizen vs business distinction) | `PENDING` | — |

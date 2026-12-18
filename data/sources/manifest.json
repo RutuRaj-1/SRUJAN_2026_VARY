@@ -1,6 +1,11 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "jansetu-ai",
-  "description": "Authoritative source manifest for controlled scheme ingestion (populated in Prompt 04+).",
+  "description": "Authoritative source manifest for controlled scheme ingestion. Populated with verified sources in Prompts 06-10.",
+  "allowed_host_suffixes": [
+    ".gov.in",
+    ".nic.in"
+  ],
+  "allowed_hosts": [],
   "sources": []
 }
