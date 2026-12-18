@@ -1,0 +1,78 @@
+"""Integration test for Firestore-backed guest sessions against Firestore Emulator."""
+
+import os
+from fastapi.testclient import TestClient
+import pytest
+
+from app.config import Settings
+from app.main import create_app
+
+
+@pytest.mark.skipif(
+    not os.getenv("FIRESTORE_EMULATOR_HOST"),
+    reason="FIRESTORE_EMULATOR_HOST must be set for Firestore Emulator integration tests.",
+)
+def test_firestore_emulator_guest_session_lifecycle_and_auth_boundary() -> None:
+    settings = Settings(
+        app_env="test",
+        firebase_project_id=os.getenv("FIREBASE_PROJECT_ID", "demo-jansetu-ai"),
+        firestore_emulator_host=os.getenv("FIRESTORE_EMULATOR_HOST"),
+    )
+    app = create_app(settings)
+    client = TestClient(app)
+
+    create_resp = client.post(
+        "/api/v1/sessions",
+        json={
+            "locale": "mr-IN",
+            "voice_output_enabled": False,
+            "consent_accepted": True,
+            "active_stage": "need_intake",
+        },
+    )
+    assert create_resp.status_code == 201
+    data = create_resp.json()
+    session_id = data["session"]["id"]
+    token = data["guest_token"]
+
+    # Unauthorized cross-session access rejected with 403
+    assert (
+        client.get(
+            f"/api/v1/sessions/{session_id}",
+            headers={"Authorization": "Bearer wrong-token-value"},
+        ).status_code
+        == 403
+    )
+
+    # Valid Bearer resumes session from Firestore Emulator
+    get_resp = client.get(
+        f"/api/v1/sessions/{session_id}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert get_resp.status_code == 200
+    assert get_resp.json()["active_stage"] == "need_intake"
+
+    # Locale switch preserves active_stage
+    patch_resp = client.patch(
+        f"/api/v1/sessions/{session_id}",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"locale": "en-IN"},
+    )
+    assert patch_resp.status_code == 200
+    assert patch_resp.json()["locale"] == "en-IN"
+    assert patch_resp.json()["active_stage"] == "need_intake"
+
+    # Delete session and verify 404 after deletion
+    del_resp = client.delete(
+        f"/api/v1/sessions/{session_id}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert del_resp.status_code == 200
+    assert del_resp.json()["deleted"] is True
+    assert (
+        client.get(
+            f"/api/v1/sessions/{session_id}",
+            headers={"Authorization": f"Bearer {token}"},
+        ).status_code
+        == 404
+    )

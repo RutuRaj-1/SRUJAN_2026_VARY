@@ -1,0 +1,155 @@
+"""Server-verified guest session creation, resumption, update, and deletion service."""
+
+from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
+import secrets
+from typing import Any
+
+from app.exceptions import DocumentNotFoundError, RepositoryAccessError
+from app.repositories.base import DocumentRepository, QueryFilter, QueryOptions
+from app.repositories.validated_store import ValidatedFirestoreStore
+from app.schemas.session import SessionDoc
+from app.schemas.session_api import (
+    SessionCreateRequest,
+    SessionCreateResponse,
+    SessionDeleteResponse,
+    SessionPublicView,
+    SessionUpdateRequest,
+)
+from app.security.boundary import AccessContext, validate_identifier
+
+_GUEST_SESSION_TTL = timedelta(days=7)
+
+
+class SessionExpiredError(RepositoryAccessError):
+    """Raised when a session's expiry timestamp has passed."""
+
+
+def hash_guest_token(raw_token: str) -> str:
+    """Compute SHA-256 hex digest of a guest session bearer token."""
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+
+def verify_guest_token(raw_token: str, expected_hash: str | None) -> bool:
+    """Verify raw guest bearer token in constant time against stored SHA-256 hash."""
+    if not raw_token or not expected_hash:
+        return False
+    candidate_hash = hash_guest_token(raw_token)
+    return hmac.compare_digest(candidate_hash, expected_hash)
+
+
+def _to_public_view(session: SessionDoc, confirmed_facts_count: int = 0) -> SessionPublicView:
+    return SessionPublicView(
+        id=session.id,
+        owner_id=session.owner_id,
+        locale=session.locale,
+        voice_output_enabled=session.voice_output_enabled,
+        consent_accepted=session.consent_accepted,
+        active_stage=session.active_stage,
+        selected_scheme_id=session.selected_scheme_id,
+        selected_scheme_version_id=session.selected_scheme_version_id,
+        active_plan_id=session.active_plan_id,
+        confirmed_facts_count=confirmed_facts_count,
+        created_at=session.created_at,
+        updated_at=session.updated_at,
+        expires_at=session.expires_at,
+    )
+
+
+class GuestSessionService:
+    """Manages Firestore-backed guest citizen sessions with server-enforced ownership."""
+
+    def __init__(self, repository: DocumentRepository) -> None:
+        self._repo = repository
+        self._store = ValidatedFirestoreStore(repository)
+
+    def create_guest_session(self, payload: SessionCreateRequest) -> SessionCreateResponse:
+        """Mint a random session ID & guest bearer token, store its hash, and return view."""
+        session_id = f"sess_{secrets.token_hex(12)}"
+        raw_token = secrets.token_urlsafe(32)
+        now = datetime.now(timezone.utc)
+        expires_at = now + _GUEST_SESSION_TTL
+
+        session_doc = SessionDoc(
+            id=session_id,
+            owner_id=None,
+            guest_token_hash=hash_guest_token(raw_token),
+            locale=payload.locale,
+            voice_output_enabled=payload.voice_output_enabled,
+            consent_accepted=payload.consent_accepted,
+            active_stage=payload.active_stage,
+            created_at=now,
+            updated_at=now,
+            expires_at=expires_at,
+        )
+        context = AccessContext(actor_role="citizen", session_id=session_id)
+        created = self._store.create_scoped_record("sessions", session_doc, context)
+        return SessionCreateResponse(
+            session=_to_public_view(created, confirmed_facts_count=0),
+            guest_token=raw_token,
+        )
+
+    def _load_and_verify(
+        self,
+        session_id: str,
+        guest_token: str,
+    ) -> tuple[SessionDoc, AccessContext, int]:
+        validate_identifier(session_id, "session.id")
+        context = AccessContext(actor_role="citizen", session_id=session_id)
+        session = self._store.get_scoped_record("sessions", session_id, SessionDoc, context)
+        if session is None:
+            raise DocumentNotFoundError(f"Session '{session_id}' was not found.")
+        if not verify_guest_token(guest_token, session.guest_token_hash):
+            raise RepositoryAccessError("Unauthorized: invalid session credentials.")
+        if session.expires_at <= datetime.now(timezone.utc):
+            raise SessionExpiredError("Session has expired. Please start a new session.")
+
+        fact_docs = self._repo.query(
+            "facts",
+            context,
+            QueryOptions(filters=[QueryFilter(field="session_id", op="==", value=session_id)]),
+        )
+        confirmed_count = sum(1 for item in fact_docs if item.get("confirmed") is True)
+        return session, context, confirmed_count
+
+    def get_verified_session(self, session_id: str, guest_token: str) -> SessionPublicView:
+        """Resume and verify caller ownership of an existing guest session."""
+        session, _, confirmed_count = self._load_and_verify(session_id, guest_token)
+        return _to_public_view(session, confirmed_facts_count=confirmed_count)
+
+    def update_verified_session(
+        self,
+        session_id: str,
+        guest_token: str,
+        payload: SessionUpdateRequest,
+    ) -> SessionPublicView:
+        """Update locale/preferences/stage while preserving existing journey state & facts."""
+        current, context, confirmed_count = self._load_and_verify(session_id, guest_token)
+        now = datetime.now(timezone.utc)
+
+        updates: dict[str, Any] = {"updated_at": now.isoformat()}
+        if payload.locale is not None:
+            updates["locale"] = payload.locale
+        if payload.voice_output_enabled is not None:
+            updates["voice_output_enabled"] = payload.voice_output_enabled
+        if payload.consent_accepted is not None:
+            updates["consent_accepted"] = payload.consent_accepted
+        if payload.active_stage is not None:
+            updates["active_stage"] = payload.active_stage
+
+        merged_dict = {**current.model_dump(mode="json"), **updates}
+        SessionDoc.model_validate(merged_dict)
+        updated_raw = self._repo.update("sessions", session_id, updates, context)
+        updated_doc = SessionDoc.model_validate(updated_raw)
+        return _to_public_view(updated_doc, confirmed_facts_count=confirmed_count)
+
+    def delete_verified_session(
+        self,
+        session_id: str,
+        guest_token: str,
+    ) -> SessionDeleteResponse:
+        """Verify ownership and delete the citizen session record."""
+        _, context, _ = self._load_and_verify(session_id, guest_token)
+        deleted = self._repo.delete("sessions", session_id, context)
+        return SessionDeleteResponse(deleted=deleted, session_id=session_id)

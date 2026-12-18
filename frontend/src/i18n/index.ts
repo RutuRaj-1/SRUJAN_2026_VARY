@@ -7,8 +7,32 @@ import mrIN from "./mr-IN.json";
 
 export const SUPPORTED_LOCALES = ["mr-IN", "hi-IN", "en-IN"] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+export const LOCALE_STORAGE_KEY = "jansetu.locale.v1";
 
-const defaultLocale = (import.meta.env.VITE_DEFAULT_LOCALE as SupportedLocale | undefined) ?? "mr-IN";
+export function isSupportedLocale(value: unknown): value is SupportedLocale {
+  return typeof value === "string" && (SUPPORTED_LOCALES as readonly string[]).includes(value);
+}
+
+export function readStoredLocale(): SupportedLocale | null {
+  try {
+    const raw = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    return isSupportedLocale(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+export function persistLocalePreference(locale: SupportedLocale): void {
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  } catch {
+    // Ignore storage unavailability in restricted browser contexts.
+  }
+}
+
+const envLocale = import.meta.env.VITE_DEFAULT_LOCALE;
+const initialLocale: SupportedLocale =
+  readStoredLocale() ?? (isSupportedLocale(envLocale) ? envLocale : "mr-IN");
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -16,7 +40,7 @@ void i18n.use(initReactI18next).init({
     "hi-IN": { translation: hiIN },
     "mr-IN": { translation: mrIN },
   },
-  lng: SUPPORTED_LOCALES.includes(defaultLocale) ? defaultLocale : "mr-IN",
+  lng: initialLocale,
   fallbackLng: "en-IN",
   interpolation: {
     escapeValue: false,

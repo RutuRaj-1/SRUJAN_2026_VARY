@@ -1,1 +1,123 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brutal-bg: #F4F3EE;
+  --color-brutal-surface: #FFFFFF;
+  --color-brutal-cream: #E8E5DA;
+  --color-brutal-black: #111111;
+  --color-brutal-charcoal: #222222;
+  --color-brutal-muted: #555555;
+  --color-brutal-subtle: #DCD8CD;
+  --color-brutal-teal: #0D6862;
+  --color-brutal-tealDark: #084743;
+  --color-brutal-sage: #26543E;
+  --color-brutal-terracotta: #C2410C;
+  --color-brutal-gold: #B45309;
+  --color-brutal-error: #B91C1C;
+
+  --font-sans: "Space Grotesk", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+
+  --shadow-brutal-sm: 2px 2px 0px 0px #111111;
+  --shadow-brutal: 3px 3px 0px 0px #111111;
+  --shadow-brutal-lg: 5px 5px 0px 0px #111111;
+  --shadow-brutal-teal: 3px 3px 0px 0px #0D6862;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F4F3EE;
+    color: #111111;
+    font-family: "Space Grotesk", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #111111 !important;
+    outline-offset: 2px !important;
+  }
+
+  ::selection {
+    background-color: #111111;
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #E8E5DA;
+    border-left: 2px solid #111111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #111111;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0D6862;
+  }
+}
+
+@layer components {
+  .btn-brutal {
+    border: 2px solid #111111;
+    box-shadow: 2px 2px 0px 0px #111111;
+    transition: all 0.1s ease-in-out;
+    border-radius: 0px;
+  }
+  .btn-brutal:hover:not(:disabled) {
+    box-shadow: 3px 3px 0px 0px #111111;
+    transform: translate(-1px, -1px);
+  }
+  .btn-brutal:active:not(:disabled) {
+    box-shadow: 0px 0px 0px 0px #111111;
+    transform: translate(2px, 2px);
+  }
+
+  .card-brutal {
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0px 0px #111111;
+    background-color: #FFFFFF;
+    border-radius: 0px;
+  }
+
+  .tech-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.2s cubic-bezier(0, 0, 0.2, 1) forwards;
+  }
+}

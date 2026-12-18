@@ -2,24 +2,223 @@
   "app": {
     "name": "JANSETU AI",
     "tagline": "From Voice to Entitlements",
-    "scaffoldTitle": "Foundation Shell Ready",
-    "scaffoldNote": "This baseline verifies frontend build, i18n locale switching, routing, and FastAPI health connectivity. Domain workflows will be added in subsequent prompts."
-  },
-  "health": {
-    "heading": "Backend Health Check",
-    "checking": "Checking backend connection...",
-    "connected": "Connected",
-    "unreachable": "Backend unreachable",
-    "retry": "Retry",
-    "service": "Service",
-    "environment": "Environment",
-    "defaultLocale": "Default Locale",
-    "firestore": "Firestore"
+    "subtitle": "Source-Grounded Citizen Welfare & Entitlement Workflow Copilot",
+    "scaffoldTitle": "Citizen Journey Foundation Ready",
+    "scaffoldNote": "Multilingual design system, 8-screen route shell, and Firestore-backed guest sessions are active. AI, eligibility rules, and portal checklists connect next."
   },
   "locales": {
     "label": "Language",
     "mr-IN": "मराठी",
     "hi-IN": "हिन्दी",
-    "en-IN": "English"
+    "en-IN": "English",
+    "native": {
+      "mr-IN": "मराठी",
+      "hi-IN": "हिन्दी",
+      "en-IN": "English"
+    },
+    "englishHint": {
+      "mr-IN": "Marathi (Default — Maharashtra)",
+      "hi-IN": "Hindi (National)",
+      "en-IN": "Indian English"
+    },
+    "samplePhrase": {
+      "mr-IN": "तुम्हाला आज कोणत्या शासकीय योजनेसाठी मदत हवी आहे?",
+      "hi-IN": "आज हम किस सरकारी योजना में आपकी सहायता कर सकते हैं?",
+      "en-IN": "What government service or problem can we help you with today?"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "continue": "Continue",
+    "back": "Previous Stage",
+    "next": "Next Stage",
+    "skipToMain": "Skip to main content",
+    "yes": "Yes",
+    "no": "No",
+    "required": "Required",
+    "active": "Active",
+    "planned": "Stage Ready",
+    "status": "Status",
+    "confirmedFacts": "Confirmed Facts",
+    "selectedStage": "Current Stage",
+    "close": "Close"
+  },
+  "nav": {
+    "sidebarLabel": "Desktop Navigation Sidebar",
+    "mobileHeaderLabel": "Mobile Navigation Header",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "journeyGroup": "CITIZEN WORKFLOW (SCREENS 0–7)",
+    "progressLabel": "Journey Progress",
+    "stageCounter": "Stage {{current}} of {{total}}",
+    "stages": {
+      "locale": {
+        "code": "00",
+        "nav": "Language Selection",
+        "title": "Select Language & Accessibility Preferences",
+        "description": "Choose Marathi, Hindi, or English, configure optional voice output, and begin or resume your scoped guest session."
+      },
+      "need_intake": {
+        "code": "01",
+        "nav": "Need Identification",
+        "title": "Stage 1 — Understand Your Need",
+        "description": "Describe your situation in text or voice so JANSETU AI can identify relevant official programmes without guessing personal facts."
+      },
+      "eligibility": {
+        "code": "02",
+        "nav": "Eligibility Assessment",
+        "title": "Stage 2 — Adaptive Eligibility Check",
+        "description": "Answer only distinguishing questions or confirm optional document facts with PASS / FAIL / UNKNOWN explanations."
+      },
+      "scheme_detail": {
+        "code": "03",
+        "nav": "Scheme Details",
+        "title": "Stage 3 — Verified Scheme Breakdown",
+        "description": "Inspect official benefits, deadlines, fresh vs. renewal terms, compatibility rules, and official portal URLs."
+      },
+      "application_guide": {
+        "code": "04",
+        "nav": "Application Guidance",
+        "title": "Stage 4 — Portal Application Copilot",
+        "description": "Follow ordered official portal steps safely in a new browser tab without sharing passwords, PINs, or OTPs."
+      },
+      "document_resolution": {
+        "code": "05",
+        "nav": "Document Resolution",
+        "title": "Stage 5 — Missing Document & Prerequisite Resolver",
+        "description": "Resolve missing or expired certificates using official issuance services (Aaple Sarkar, UIDAI, Udyam, NSP OTR) and return smoothly."
+      },
+      "readiness_review": {
+        "code": "06",
+        "nav": "Readiness Review",
+        "title": "Stage 6 — Pre-Submission Readiness Review",
+        "description": "Review confirmed answers and document groups before submission. Readiness checks never claim government approval."
+      },
+      "follow_up": {
+        "code": "07",
+        "nav": "Submission & Follow-up",
+        "title": "Stage 7 — Submission Guidance & Tracking",
+        "description": "Track self-reported submission progress, official timelines, and next steps without auto-polling external portals."
+      }
+    }
+  },
+  "languageScreen": {
+    "badge": "SCREEN 0 // ACCESSIBILITY FIRST",
+    "heroHeading": "CHOOSE YOUR PREFERRED LANGUAGE",
+    "heroBody": "Switch between Marathi, Hindi, and Indian English at any point without losing confirmed answers or session progress.",
+    "selectCardsLabel": "Supported languages",
+    "preferencesHeading": "SESSION PREFERENCES & PRIVACY",
+    "voiceToggleLabel": "Enable spoken audio summaries when voice playback becomes available",
+    "voiceToggleHint": "Audio playback integrates in upcoming AI voice prompts; your preference is saved cleanly.",
+    "consentLabel": "I understand JANSETU AI provides informational guidance only and never collects banking PINs, passwords, or OTPs.",
+    "consentRequiredError": "Please confirm the informational & privacy notice before starting your citizen session.",
+    "startButton": "Start Guest Journey",
+    "updateContinueButton": "Save Language & Continue",
+    "resumeButton": "Resume Saved Journey",
+    "resumingBadge": "EXISTING SESSION DETECTED IN THIS BROWSER",
+    "resumingTitle": "Welcome Back — Resume Your Session",
+    "resumingSummary": "Session {{id}} was restored securely with stage '{{stage}}' and {{facts}} confirmed answers preserved.",
+    "startFreshButton": "Clear & Start New Session",
+    "clearConfirmHint": "Clears your current browser session on the server and resets local preferences."
+  },
+  "session": {
+    "badgeGuest": "GUEST SESSION",
+    "badgeNone": "NO SESSION",
+    "badgeSyncing": "SYNCING...",
+    "sidebarTitle": "SESSION & PRIVACY",
+    "sessionIdLabel": "Session ID",
+    "expiresLabel": "Expires",
+    "confirmedFactsLabel": "Preserved Answers",
+    "localePreservedNote": "Language changed — all confirmed facts & stage progress stay intact.",
+    "requiredNoticeTitle": "Active Session Needed to Persist Progress",
+    "requiredNoticeBody": "You can inspect this stage preview freely. Start a scoped guest session on Screen 0 (or below) to persist progress across refreshes.",
+    "quickStartButton": "Start Guest Session Here",
+    "goToLanguageButton": "Go to Screen 0 (Language)",
+    "errors": {
+      "unauthorized": "Session token rejected or unauthorized (403). Your browser storage has been cleared for safety.",
+      "expired": "Your guest session expired. Please start a fresh session.",
+      "unavailable": "Session backend could not reach Firestore right now. Ensure FastAPI and the Firestore Emulator are running.",
+      "generic": "Unable to sync session state with the server."
+    }
+  },
+  "health": {
+    "heading": "Backend Health Check",
+    "checking": "Checking API...",
+    "connected": "API LIVE",
+    "offline": "API OFFLINE",
+    "unreachable": "Backend unreachable",
+    "retry": "Retry Check",
+    "service": "Service",
+    "environment": "Environment",
+    "defaultLocale": "Default Locale",
+    "firestore": "Firestore",
+    "states": {
+      "connected": "CONNECTED",
+      "configured": "CONFIGURED",
+      "unavailable": "UNAVAILABLE",
+      "unconfigured": "UNCONFIGURED"
+    }
+  },
+  "conversation": {
+    "railTitle": "JOURNEY CONTEXT",
+    "newSessionHint": "Session {{id}} is token-verified and scoped strictly to this browser.",
+    "assistantHeader": "CONVERSATIONAL COPILOT WORKSPACE",
+    "modeLabel": "STRUCTURED PLACEHOLDER // PROMPTS 12–18",
+    "assistantLabel": "JANSETU COPILOT",
+    "userLabel": "CITIZEN",
+    "composerPlaceholder": "Voice/text intake activates after AI & retrieval integration in upcoming prompts...",
+    "composerDisabledAction": "Queued Next Phase",
+    "previewPrompt": "Stage guidance and adaptive questions will appear here once reviewed schemes are published.",
+    "reviewGateBadge": "REVIEW GATE ACTIVE",
+    "reviewGateText": "Zero unreviewed DRAFT records (100 curated across 5 domains) are surfaced as verified catalogue claims. Only human-reviewed records enter discovery."
+  },
+  "placeholder": {
+    "statusBadge": "STRUCTURED FOUNDATION SHELL",
+    "inputsHeading": "Planned Inputs in This Stage",
+    "outputsHeading": "Planned Deterministic Outputs",
+    "safeguardsHeading": "Active Safeguards & Policy Gates",
+    "stages": {
+      "need_intake": {
+        "inputs": ["Spoken or typed citizen need in Marathi, Hindi, or English", "Editable speech transcript before search runs", "Optional volunteered state/domain hint"],
+        "outputs": ["Structured intent tags & known facts", "Top 5–10 candidate verified schemes", "Transparent match reasons without guessing sensitive attributes"],
+        "safeguard": "Unreviewed DRAFT catalogue entries remain hidden until human reviewer sign-off."
+      },
+      "eligibility": {
+        "inputs": ["Minimal distinguishing questions with 'I don't know' & 'Skip'", "Optional synthetic document check with citizen confirmation"],
+        "outputs": ["Deterministic PASS / FAIL / UNKNOWN evaluation per criterion", "Unmet, satisfied, and missing facts breakdown"],
+        "safeguard": "Speech-predicted income, dates, or category require explicit confirmation prior to evaluation."
+      },
+      "scheme_detail": {
+        "inputs": ["Selected candidate scheme & version ID", "Selected UI language (Marathi / Hindi / English)"],
+        "outputs": ["Official benefit limits, deadlines, fresh vs. renewal rules", "Compatibility restrictions & verified source links"],
+        "safeguard": "Displays staleness or missing date notices honestly without fabrication."
+      },
+      "application_guide": {
+        "inputs": ["Selected reviewed workflow & step completion markers", "Step-specific citizen doubts"],
+        "outputs": ["Ordered portal instructions & official deep links", "Safe new-tab handoff (noopener noreferrer)"],
+        "safeguard": "Never reads, autofills, or scrapes external government browser tabs or OTPs."
+      },
+      "document_resolution": {
+        "inputs": ["Missing, expired, or mismatched required document group"],
+        "outputs": ["Acceptable ANY/ALL alternatives & real issuance services", "Ordered prerequisite plan (e.g. Aaple Sarkar, UIDAI, Udyam)"],
+        "safeguard": "Only verified official certificate pathways are surfaced; never invented."
+      },
+      "readiness_review": {
+        "inputs": ["Confirmed typed facts & document group readiness checks"],
+        "outputs": ["Complete pre-submission readiness summary", "Quick jump to edit facts or resolve pending blockers"],
+        "safeguard": "Reports checklist completion only — never mislabelled as government approval."
+      },
+      "follow_up": {
+        "inputs": ["Voluntary self-reported submission confirmation & masked reference"],
+        "outputs": ["Official post-submission timeline & correction route", "Saved plan export/delete/resume controls"],
+        "safeguard": "Maintains strict separation between JANSETU status and official government status."
+      }
+    }
+  },
+  "footer": {
+    "disclaimerTitle": "INFORMATIONAL CIVIC GUIDANCE ONLY",
+    "disclaimerBody": "JANSETU AI is an informational eligibility & application preparation copilot. It is not an official government portal, never guarantees approval, and never collects bank PINs or OTPs.",
+    "architectureTag": "TACTILE BRUTALIST SHELL // FIRESTORE SESSION SCOPING"
   }
 }
