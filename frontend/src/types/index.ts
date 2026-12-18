@@ -5,5 +5,6 @@ export * from "./eligibility";
 export * from "./enums";
 export * from "./health";
 export * from "./rules";
+export * from "./schemeDetails";
 export * from "./session";
 export * from "./shortlist";

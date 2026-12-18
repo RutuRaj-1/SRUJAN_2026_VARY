@@ -461,6 +461,59 @@
     "clarifyToApplyBtn": "आगे बढ़ने के लिए शेष पात्रता जानकारी पूरी करें →",
     "cannotApplyUnmetHint": "इस योजना की अनिवार्य शर्तें वर्तमान में पूरी नहीं हैं। यदि आवश्यक हो तो चरण 2 में उत्तर सुधारें।",
     "refreshShortlistBtn": "मूल्यांकन रीफ्रेश करें",
-    "backToEligibility": "← पात्रता उत्तर सुधारें"
+    "backToEligibility": "← पात्रता उत्तर सुधारें",
+    "viewDetailsBtn": "पूरा विवरण देखें",
+    "closeDetailsBtn": "← सूची पर लौटें"
+  },
+  "evidence": {
+    "locatorLabel": "साक्ष्य अनुभाग",
+    "retrievedLabel": "संकलित",
+    "reviewedLabel": "समीक्षित",
+    "openOfficialLink": "आधिकारिक स्रोत खोलें",
+    "urlUnavailable": "आधिकारिक URL उपलब्ध नहीं है"
+  },
+  "sourceStatus": {
+    "lastReviewedLabel": "अंतिम समीक्षा",
+    "publishedLabel": "प्रकाशित",
+    "validUntilLabel": "वैध तिथि",
+    "freshness": {
+      "fresh": "सत्यापित अद्यतन",
+      "expiring_soon": "शीघ्र समाप्त — पोर्टल जांचें",
+      "unverified_date": "अंतिम तिथि अनिर्दिष्ट"
+    }
+  },
+  "schemeDetails": {
+    "sectionBadge": "सत्यापित योजना विवरण // कोई काल्पनिक डेटा नहीं",
+    "loadingDetails": "सत्यापित योजना विवरण लोड हो रहा है...",
+    "overviewHeading": "उद्देश्य, परिचय और लाभ विवरण",
+    "criteriaHeading": "पात्रता शर्तें और अपवाद",
+    "exclusionsHeading": "अपात्रता / अपवर्जन शर्तें",
+    "noRulesStructured": "विस्तृत नियम अभी उपलब्ध नहीं हैं (केवल खोज संस्करण)।",
+    "assessmentHeading": "आपका व्यक्तिगत पात्रता मूल्यांकन",
+    "docsHeading": "आवश्यक दस्तावेज़ और मान्य विकल्प (उपलब्धता मानी नहीं गई)",
+    "noDocsStructured": "इस योजना संस्करण के लिए अभी संरचित दस्तावेज़ समूह प्रकाशित नहीं हैं।",
+    "minRequiredLabel": "न्यूनतम आवश्यक: {{min}}",
+    "preferredDocTag": "प्राथमिक",
+    "issuerLabel": "जारीकर्ता",
+    "validityLabel": "वैधता: {{days}} दिन",
+    "applicability": {
+      "required": "आवश्यक",
+      "applicable_confirmed": "लागू (पुष्ट तथ्यों के आधार पर)",
+      "conditional_unconfirmed": "शर्त पर आधारित (सत्यापित करें)",
+      "not_applicable": "लागू नहीं (पुष्ट तथ्यों के आधार पर)"
+    },
+    "channelsHeading": "आवेदन माध्यम, आधिकारिक पोर्टल, अंतिम तिथि व समयसीमा",
+    "authorityLabel": "जारीकर्ता प्राधिकरण",
+    "channelLabel": "आवेदन माध्यम",
+    "deadlineLabel": "आवेदन की अंतिम तिथि",
+    "timelineLabel": "प्रकाशित प्रक्रिया समयसीमा",
+    "contactLabel": "आधिकारिक संपर्क जानकारी",
+    "deepLinksHeading": "सत्यापित आधिकारिक पोर्टल लिंक",
+    "unavailable": "सत्यापित रिकॉर्ड में उपलब्ध नहीं",
+    "unavailableOngoing": "अनिर्दिष्ट (निरंतर / आधिकारिक पोर्टल देखें)",
+    "unavailableCheckPortal": "अलग से उपलब्ध नहीं — आधिकारिक पोर्टल पर जांचें",
+    "spokenExplanationHeading": "योजना का ऑडियो स्पष्टीकरण (Sarvam TTS)",
+    "sourcesHeading": "सत्यापित आधिकारिक स्रोत एवं संदर्भ",
+    "notesHeading": "महत्वपूर्ण आधिकारिक सूचनाएं"
   }
 }

@@ -3,11 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
+  fetchSchemeDetails,
   fetchSchemeShortlist,
   selectShortlistedScheme,
   ShortlistApiError,
 } from "../../api/shortlist";
 import { AudioPlayer } from "../../components/AudioPlayer/AudioPlayer";
+import { SchemeDetailsPanel } from "../../components/SchemeCard/SchemeDetailsPanel";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
@@ -16,6 +18,7 @@ import { PageHeader } from "../../components/ui/PageHeader";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 import { useSession } from "../../state/SessionContext";
 import type { DomainSlug, TriStateResult } from "../../types/enums";
+import type { SchemeDetailsResponse } from "../../types/schemeDetails";
 import type {
   SchemeShortlistResponse,
   SelectSchemeResponse,
@@ -49,6 +52,9 @@ export function SchemeDetailPage() {
   const [selectionResult, setSelectionResult] = useState<SelectSchemeResponse | null>(
     null
   );
+  const [inspectedSchemeId, setInspectedSchemeId] = useState<string | null>(null);
+  const [schemeDetails, setSchemeDetails] = useState<SchemeDetailsResponse | null>(null);
+  const [loadingDetails, setLoadingDetails] = useState<boolean>(false);
 
   const syncedStageRef = useRef<string | null>(null);
 
@@ -89,10 +95,45 @@ export function SchemeDetailPage() {
     if (initializing) return;
     if (!session || !guestToken) {
       setShortlist(null);
+      setSchemeDetails(null);
       return;
     }
     void loadShortlist();
   }, [guestToken, initializing, loadShortlist, session?.id, locale]);
+
+  const handleOpenDetails = useCallback(
+    async (schemeId: string) => {
+      if (!session || !guestToken) return;
+      setInspectedSchemeId(schemeId);
+      setLoadingDetails(true);
+      setErrorMsg(null);
+      try {
+        const detail = await fetchSchemeDetails({
+          sessionId: session.id,
+          guestToken,
+          schemeId,
+          locale,
+        });
+        setSchemeDetails(detail);
+      } catch (err) {
+        if (err instanceof ShortlistApiError) {
+          setErrorMsg(err.message);
+        } else {
+          setErrorMsg(t("session.errors.unavailable"));
+        }
+      } finally {
+        setLoadingDetails(false);
+      }
+    },
+    [guestToken, locale, session, t]
+  );
+
+  // Re-localize details panel automatically if user switches language while inspecting a scheme
+  useEffect(() => {
+    if (inspectedSchemeId && session && guestToken) {
+      void handleOpenDetails(inspectedSchemeId);
+    }
+  }, [locale, inspectedSchemeId, session?.id, guestToken]);
 
   const allItems = useMemo<ShortlistedSchemeItem[]>(() => {
     if (!shortlist) return [];
@@ -169,17 +210,20 @@ export function SchemeDetailPage() {
     navigate("/eligibility");
   };
 
-  const handleProceedToApply = async () => {
-    if (!selectedSchemeItem) return;
+  const handleProceedToApply = async (explicitSchemeId?: string) => {
+    const targetItem = explicitSchemeId
+      ? allItems.find((i) => i.scheme_id === explicitSchemeId) ?? selectedSchemeItem
+      : selectedSchemeItem;
+    if (!targetItem) return;
     if (
-      selectedSchemeItem.overall_status === "PASS" &&
-      selectedSchemeItem.coverage_status === "WORKFLOW_READY"
+      targetItem.overall_status === "PASS" &&
+      targetItem.coverage_status === "WORKFLOW_READY"
     ) {
       if (session && guestToken) {
         await syncSessionPreferences({
           activeStage: "application_guide",
-          selectedSchemeId: selectedSchemeItem.scheme_id,
-          selectedSchemeVersionId: selectedSchemeItem.scheme_version_id,
+          selectedSchemeId: targetItem.scheme_id,
+          selectedSchemeVersionId: targetItem.scheme_version_id,
         });
       }
       navigate("/apply");
@@ -297,6 +341,34 @@ export function SchemeDetailPage() {
       ) : null}
 
       {loading && !shortlist ? <LoadingState label={t("common.loading")} /> : null}
+
+      {loadingDetails ? (
+        <LoadingState label={t("schemeDetails.loadingDetails")} />
+      ) : null}
+
+      {schemeDetails ? (
+        <SchemeDetailsPanel
+          details={schemeDetails}
+          locale={locale}
+          autoPlayVoice={Boolean(session?.voice_output_enabled)}
+          isSelected={activeSelectedId === schemeDetails.scheme_id}
+          selecting={selectingId === schemeDetails.scheme_id}
+          onClose={() => {
+            setInspectedSchemeId(null);
+            setSchemeDetails(null);
+          }}
+          onSelect={() => {
+            const matchedItem = allItems.find(
+              (i) => i.scheme_id === schemeDetails.scheme_id
+            );
+            if (matchedItem) {
+              void handleSelectScheme(matchedItem);
+            }
+          }}
+          onGoEligibility={() => void handleGoToEligibility()}
+          onProceedApply={() => void handleProceedToApply(schemeDetails.scheme_id)}
+        />
+      ) : null}
 
       {shortlist && shortlist.counts.total === 0 ? (
         <Card variant="cream" padding="lg" className="space-y-4">
@@ -755,15 +827,24 @@ export function SchemeDetailPage() {
 
                             {/* Card Footer Actions */}
                             <div className="pt-3 border-t-2 border-black flex flex-wrap items-center justify-between gap-2">
-                              <Button
-                                size="sm"
-                                variant={isComparing ? "dark" : "outline"}
-                                onClick={() => handleToggleCompare(item.scheme_id)}
-                              >
-                                {isComparing
-                                  ? t("shortlistScreen.compareRemove")
-                                  : t("shortlistScreen.compareAdd")}
-                              </Button>
+                              <div className="flex flex-wrap gap-2">
+                                <Button
+                                  size="sm"
+                                  variant={isComparing ? "dark" : "outline"}
+                                  onClick={() => handleToggleCompare(item.scheme_id)}
+                                >
+                                  {isComparing
+                                    ? t("shortlistScreen.compareRemove")
+                                    : t("shortlistScreen.compareAdd")}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="secondary"
+                                  onClick={() => void handleOpenDetails(item.scheme_id)}
+                                >
+                                  {t("shortlistScreen.viewDetailsBtn")}
+                                </Button>
+                              </div>
 
                               <Button
                                 size="sm"

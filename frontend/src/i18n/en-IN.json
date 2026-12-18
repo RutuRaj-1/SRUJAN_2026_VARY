@@ -461,6 +461,59 @@
     "clarifyToApplyBtn": "Complete Missing Eligibility Info to Unlock →",
     "cannotApplyUnmetHint": "This scheme currently has unmet mandatory criteria. Return to Stage 2 if any facts need correction.",
     "refreshShortlistBtn": "Refresh Assessments",
-    "backToEligibility": "← Edit Eligibility Answers"
+    "backToEligibility": "← Edit Eligibility Answers",
+    "viewDetailsBtn": "View Complete Details",
+    "closeDetailsBtn": "← Back to Shortlist"
+  },
+  "evidence": {
+    "locatorLabel": "Evidence Section",
+    "retrievedLabel": "Retrieved",
+    "reviewedLabel": "Reviewed",
+    "openOfficialLink": "Open Official Source",
+    "urlUnavailable": "Official source URL unavailable"
+  },
+  "sourceStatus": {
+    "lastReviewedLabel": "Last Reviewed",
+    "publishedLabel": "Published",
+    "validUntilLabel": "Valid Until",
+    "freshness": {
+      "fresh": "VERIFIED FRESH",
+      "expiring_soon": "EXPIRING SOON — RECHECK PORTAL",
+      "unverified_date": "END DATE UNSPECIFIED"
+    }
+  },
+  "schemeDetails": {
+    "sectionBadge": "VERIFIED SCHEME BREAKDOWN // NO FABRICATION",
+    "loadingDetails": "Loading verified scheme details...",
+    "overviewHeading": "Overview, Objectives & Benefits",
+    "criteriaHeading": "Eligibility Criteria & Exclusions",
+    "exclusionsHeading": "Disqualifying / Exclusion Conditions",
+    "noRulesStructured": "Detailed rules are only available in overview form (Discovery Only).",
+    "assessmentHeading": "Personalized Eligibility Assessment",
+    "docsHeading": "Required Documents & Acceptable Alternatives (Availability Not Assumed)",
+    "noDocsStructured": "No structured document groups published yet for this scheme version.",
+    "minRequiredLabel": "Minimum required: {{min}}",
+    "preferredDocTag": "PREFERRED",
+    "issuerLabel": "Issuer",
+    "validityLabel": "Validity: {{days}} days",
+    "applicability": {
+      "required": "REQUIRED",
+      "applicable_confirmed": "APPLICABLE (CONFIRMED FACTS)",
+      "conditional_unconfirmed": "CONDITIONAL (VERIFY AT STAGE 2/5)",
+      "not_applicable": "NOT APPLICABLE (CONFIRMED FACTS)"
+    },
+    "channelsHeading": "Application Channels, Official Portals, Deadlines & Timelines",
+    "authorityLabel": "Issuing Authority",
+    "channelLabel": "Application Channel",
+    "deadlineLabel": "Application Deadline",
+    "timelineLabel": "Published Processing Timeline",
+    "contactLabel": "Official Contact Information",
+    "deepLinksHeading": "Verified Official Portal Links",
+    "unavailable": "Unavailable in verified records",
+    "unavailableOngoing": "Not specified (ongoing / verify official portal)",
+    "unavailableCheckPortal": "Unavailable separately — verify directly on official portal",
+    "spokenExplanationHeading": "Spoken Scheme Explanation (Sarvam TTS)",
+    "sourcesHeading": "Verified Official Sources & Citations",
+    "notesHeading": "Important Official Notes"
   }
 }

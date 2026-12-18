@@ -1,5 +1,6 @@
 import { getApiBaseUrl } from "./health";
 import type { SupportedLocale } from "../types/enums";
+import type { SchemeDetailsResponse } from "../types/schemeDetails";
 import type {
   SchemeShortlistResponse,
   SelectSchemeResponse,
@@ -113,4 +114,43 @@ export async function selectShortlistedScheme(options: {
     throw await parseShortlistError(response);
   }
   return (await response.json()) as SelectSchemeResponse;
+}
+
+export async function fetchSchemeDetails(options: {
+  sessionId: string;
+  guestToken: string;
+  schemeId: string;
+  locale: SupportedLocale;
+  signal?: AbortSignal;
+}): Promise<SchemeDetailsResponse> {
+  let response: Response;
+  try {
+    const qs = new URLSearchParams({ locale: options.locale });
+    response = await fetch(
+      `${getApiBaseUrl()}/api/v1/schemes/${encodeURIComponent(options.schemeId)}/details?${qs.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${options.guestToken}`,
+          "X-Session-Id": options.sessionId,
+        },
+        signal: options.signal,
+      }
+    );
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new ShortlistApiError(
+      0,
+      "Unable to reach scheme details service. Please retry.",
+      true
+    );
+  }
+
+  if (!response.ok) {
+    throw await parseShortlistError(response);
+  }
+  return (await response.json()) as SchemeDetailsResponse;
 }
