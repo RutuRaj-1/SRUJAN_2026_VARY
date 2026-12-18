@@ -1,6 +1,6 @@
 # JANSETU AI — Consolidated Catalogue Report
 
-- **Generated At (UTC):** 2026-12-18T10:02:19.833537+00:00
+- **Generated At (UTC):** 2026-12-18T13:25:58.617463+00:00
 - **Catalogue Validation:** PASSED (`errors=0`, `duplicates=0`, `synthetic_violations=0`)
 - **Total Unique Curated Schemes (`DRAFT`):** 100
 - **Published / Reviewed (`REVIEWED_DISCOVERY` + `WORKFLOW_READY`):** 0 + 0 = 0 (human reviewer sign-off pending)

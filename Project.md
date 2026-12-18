@@ -1,0 +1,109 @@
+# JANSETU AI — Complete Project Overview & Technical Architecture
+
+> **"From Voice to Entitlements"**  
+> **Problem Statement:** SRUJAN 2026 — PS28: AI-Based Multilingual Voice Assistant for Government Services  
+> **Design System:** Tactile Modern Brutalism (`Space Grotesk`, `JetBrains Mono`, high-contrast `#F4F3EE` / `#FFFFFF` / `#0D6862` / `#111111`)
+
+---
+
+## 1. Executive Summary
+
+**JANSETU AI** is a mobile-first, multilingual (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**) conversational citizen copilot built for Indian welfare, energy/EV, financial-inclusion, education, and women-empowerment schemes (with initial depth across **Maharashtra** and **Central Government** programmes).
+
+Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI implements a **deterministic, source-grounded workflow engine** paired with server-side **Sarvam AI** (`saaras:v4` STT, `bulbul:v4-flash` TTS, `sarvam-105b` Chat) and **Gemini** (`gemini-2.5-flash` structured-output fallback) adapters:
+
+1. Citizens speak or type an everyday problem without knowing scheme names.
+2. Verified, reviewer-approved schemes are retrieved and matched cleanly (`DRAFT`, `STALE`, `ARCHIVED`, expired, and synthetic records are excluded).
+3. An **adaptive questionnaire** deduplicates shared rules across candidates and preserves confirmed answers (`FactDoc`) while separating unconfirmed AI inferences from eligibility rules.
+4. A **deterministic Kleene K3 tri-state rule engine** evaluates `PASS` / `FAIL` / `UNKNOWN` against `RuleExpression` ASTs (`AND`, `OR`, `NOT`, `EQ`, `NEQ`, `IN`, `NOT_IN`, `LT`, `LTE`, `GT`, `GTE`, `BETWEEN`) — never conflating missing facts with rejection or LLM output with eligibility.
+5. **Document Readiness & Dependency Resolution** separates document possession from scheme eligibility, evaluates conditional/alternative document groups, and traverses directed `DependencyEdgeDoc` graphs (`REQUIRES`, `ISSUED_BY`, `CORRECTED_BY`) with cycle detection and topological ordering to resolve missing certificates (e.g., Aaple Sarkar Income/Domicile, UIDAI, Udyam, NSP OTR).
+6. A **Personalized Application Planner** builds an ordered, version-linked roadmap in Cloud Firestore, supports safe new-tab official portal handoffs (`noopener noreferrer`) without scraping or autofilling external government forms, performs pre-submission readiness verification, and tracks citizen self-reported status separately from verified government status.
+
+---
+
+## 2. Core Product Differentiation
+
+| Capability | Architectural Guarantee |
+|---|---|
+| **Need-to-Entitlement Discovery** | Multilingual intent extraction mapped onto verified catalogue tags, aliases, beneficiary types, and state/central jurisdiction scoring. |
+| **Deterministic Tri-State Eligibility** | Pure Python evaluation (`services/eligibility.py`) enforcing numeric/date boundaries, unconfirmed-attribute rejection, and source freshness gates. |
+| **Conditional Document Intelligence** | Evaluates `min_required` document groups, acceptable alternatives, `generated_during_application` exemptions, expiry alerts, and in-memory local extraction confirmation without storing uploads. |
+| **Recursive Obstacle Dependency Graph** | Traverses missing-document prerequisites (`services/dependency_graph.py`), detects cycles, eliminates duplicate shared prerequisites, and scores shortest verified resolution paths. |
+| **Version-Locked Application Copilot** | Persistent Firestore `PlanDoc` / `PlanTaskDoc` workflow with optimistic revision concurrency (`expected_revision`), `Idempotency-Key` support, and automatic recomputation on fact/document/scheme-version updates. |
+| **Source-Grounded Stage Copilot** | Cross-stage assistant (`services/grounding.py` + `services/orchestrator.py`) strictly grounded in verified Firestore records, with prompt-injection refusal and citizen confirmation gates for all proposed actions. |
+| **Truthful Provenance Boundaries** | Clearly distinguishes `CITIZEN-REPORTED` status events from `official_verified` integrations, marks unpublished fees/timelines/contacts explicitly, and never guarantees government approval or benefit payout. |
+
+---
+
+## 3. Eight-Screen Citizen Journey
+
+| Screen | Route | Component | Purpose |
+|---|---|---|---|
+| **Screen 0** | `/` | `LanguageSelectPage` | Native-script Marathi (`मराठी`), Hindi (`हिन्दी`), English (`English`) selection, voice preference toggle, consent confirmation, and guest session creation/resumption. |
+| **Screen 1** | `/need` | `NeedIntakePage` | Text + Sarvam voice problem intake, editable transcripts, 5 domain cards, clarification loop, and verified candidate card retrieval. |
+| **Screen 2** | `/eligibility` | `EligibilityPage` | Adaptive deduplicated MCQ/boolean/numeric/date questionnaire, `"I don't know"` skip, answer correction, Sarvam spoken prompts with confirmation gate, and live `PASS`/`UNKNOWN`/`FAIL` counts. |
+| **Screen 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`eligible`, `potentially_eligible`, `unmet`), side-by-side comparison (up to 3 schemes), expandable verified detail panel with `SourceStatus` freshness, `EvidenceLink`, and selection persistence. |
+| **Screen 4** | `/apply` | `ApplicationGuidePage` | Ordered step-by-step preparation checklist (`TaskChecklist`), visual guidance cues, new-tab official portal handoff, prerequisite routing to `/documents`, and `/review` gate. |
+| **Screen 5** | `/documents` | `DocumentResolutionPage` | Conditional document group checklist (`DocumentChecklist`), optional in-memory local upload extraction confirmation, interactive prerequisite `DependencyResolutionView` graph, and shortest-path tasks. |
+| **Screen 6** | `/review` | `ReadinessReviewPage` | Consolidated readiness check (`ready` / `action_required` / `unable_to_assess`), corrective deep-links, reference masking preview, and explicit citizen submission confirmation. |
+| **Screen 7** | `/follow-up` | `FollowUpPage` | Submission timestamp, masked acknowledgement reference, `StatusEventDoc` timeline, published processing timelines/grievance channels, and citizen self-reported status/correction logging. |
+
+Every stage (`/` through `/follow-up`) is wrapped in `AppLayout` featuring desktop sidebar navigation, mobile drawer navigation, inline locale switching without context loss, live `/api/v1/health` status indicator, session deletion (`Clear & Start New Session`), and the deferred `StageAssistantPanel` grounded copilot.
+
+---
+
+## 4. Technical Architecture & Module Map
+
+```text
+React 19 + TypeScript + Vite + Tailwind CSS + i18next (vercel.json SPA)
+   │  HTTPS / Bearer Session Token / JSON + Ephemeral Audio Blobs
+   ▼
+FastAPI Gateway + Pydantic v2 + Security/CORS Middleware (backend/Dockerfile)
+   ├── /api/v1/health        -> Dependency state probe (Firestore/Sarvam/Gemini)
+   ├── /api/v1/sessions      -> Guest token auth, locale/stage sync, cascading delete
+   ├── /api/v1/speech        -> Sarvam STT (saaras:v4) & TTS (bulbul:v4-flash)
+   ├── /api/v1/discovery     -> LLMReasoningService + Firestore RetrievalService
+   ├── /api/v1/eligibility   -> Kleene K3 Evaluator + Adaptive QuestionnaireService
+   ├── /api/v1/schemes       -> ShortlistService + SchemeDetailsService
+   ├── /api/v1/documents     -> DocumentReadinessService + DependencyResolutionService
+   ├── /api/v1/plans         -> ApplicationPlannerService (revision/idempotent txns)
+   ├── /api/v1/conversation  -> GroundingService + ConversationalOrchestratorService
+   └── /api/v1/application   -> ApplicationReadinessService + StatusEvent timeline
+   │  Firebase Admin SDK (Service Account / ADC / Emulator; deny-by-default rules)
+   ▼
+Firebase Cloud Firestore (21 logical collections + 14 compound indexes)
+```
+
+### Key Codebase Directories
+- **`frontend/src/`**: Pages (`pages/`), reusable UI (`components/`), typed REST clients (`api/`), `SessionContext` (`state/`), localization dictionaries (`i18n/mr-IN.json`, `hi-IN.json`, `en-IN.json`), URL sanitization (`utils/safeUrl.ts`), and strict TS mirrors (`types/`).
+- **`backend/app/`**: Routers (`api/v1/`), Pydantic v2 contracts (`schemas/`), domain engines (`services/`), Firestore Admin abstraction (`repositories/`), RBAC & identifier validation (`security/`), and ingestion/publishing pipeline (`ingestion/`).
+- **`data/`**: `sources/manifest.json` (100 official allowlisted sources), `drafts/` (100 unique curated schemes across 5 domains), `workflows/` (10 deep workflow bundles), `document_services/` (verified prerequisite portals), `reviewed/` (strictly gated reviewer-approved bundles), `fixtures/` (synthetic isolation tests), and verification reports.
+- **`scripts/`**: `validate_catalogue.py`, `import_catalogue.py`, `generate_catalogue_report.py`, `verify_live_sources.py`, `generate_review_checklist.py`, `seed_e2e_emulator.py`, and `run_e2e_emulator.ps1`.
+- **`e2e/`**: Playwright real-browser tests against Vite preview + FastAPI + Firestore Emulator.
+
+---
+
+## 5. Five-Domain Catalogue & Governance Model
+
+- **Target Catalogue:** `100` unique canonical schemes (`20` each in `social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) plus `10` deep application workflow bundles (`2` per domain).
+- **Governance State Machine (`publisher.py`):** `DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` → `STALE` / `ARCHIVED`.
+  - Automated ingestion (`ingestion/fetcher.py`) enforces allowlists, `robots.txt`, rate limits, and refuses `401`/`403` and CAPTCHAs.
+  - All curated items remain in `DRAFT` until independent human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`).
+  - Citizen discovery, eligibility evaluation, planning, and grounded Q&A exclude `DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records.
+
+---
+
+## 6. Security, Privacy & Truthful AI Safeguards
+
+1. **Deny-by-Default Firestore Access:** `firestore.rules` sets `allow read, write: if false;` for all direct client traffic. FastAPI `AccessContext` validates session Bearer tokens (SHA-256 constant-time hash comparison), session ownership, and role gates (`citizen`, `editor`, `reviewer`, `admin`, `system`).
+2. **Ephemeral Media & PII Minimization:** Voice uploads are processed strictly in memory (`persisted_recording=False`). Aadhaar, PAN, and long reference numbers are masked (`XXXX-XXXX-9012`, `MHA***8877`) before Firestore writes; no raw files or bank PINs/OTPs are collected.
+3. **Full Session Purge:** `DELETE /api/v1/sessions/{id}` atomically deletes the session document plus all child `facts`, `document_checks`, `evaluations`, `plans`, `plan_tasks`, and `status_events` documents.
+4. **Prompt Injection & URL Isolation:** Conversational proposals require explicit citizen confirmation before mutating state. Official URLs must pass backend `http(s)` validation and frontend `safeExternalHttpUrl` filtering.
+
+---
+
+## 7. Demonstration & Release Separation
+
+- **Implementation Status:** All 25 prompts designed, integrated, and tested end-to-end.
+- **Demonstration Environment (Emulator-Isolated):** Seeded strictly into the local **Firestore Emulator** (`demo-jansetu-ai`) using explicitly prefixed `e2e_*` records (`scripts/seed_e2e_emulator.py`) covering Journey 1 (Senior Citizen Pension with Income Certificate resolution) and Journey 2 (Student Scholarship with adaptive eligibility, alternative document resolution, copilot Q&A, and follow-up).
+- **Production Release Gate:** Production Firestore rollout remains gated on human reviewer sign-off across `data/drafts/` and `data/workflows/`, deployment credential provisioning, and security/legal operational sign-off detailed in [RELEASE_READINESS.md](RELEASE_READINESS.md).

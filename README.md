@@ -1,251 +1,218 @@
 # JANSETU AI
 
-**From Voice to Entitlements** — Multilingual, source-grounded citizen-to-entitlement intelligence platform for Indian government welfare, energy, finance, education, and women-empowerment schemes (SRUJAN 2026 Hackathon — Problem Statement PS28).
+**From Voice to Entitlements** — Multilingual, source-grounded citizen-to-entitlement intelligence platform for Indian government welfare, energy/EV, banking/finance, education, and women-empowerment schemes (SRUJAN 2026 — Problem Statement PS28).
 
-JANSETU AI goes beyond keyword scheme search. It combines multilingual voice/text intake (`mr-IN`, `hi-IN`, `en-IN`), deterministic tri-state eligibility rules (`PASS` / `FAIL` / `UNKNOWN`), conditional document-group readiness checks, cross-service prerequisite certificate resolution (e.g., Aaple Sarkar, UIDAI/NPCI, Udyam, NSP OTR, ICDS MCP), and step-by-step official portal guidance while strictly preserving official verification and privacy boundaries.
+JANSETU AI pairs multilingual voice and text interactions (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**) with a **deterministic policy engine** in FastAPI backed by **Firebase Cloud Firestore** (`allow read, write: if false;` on client SDKs):
+- Adaptive candidate-deduplicating questionnaires with confirmed-fact reuse and explicit voice confirmation gates.
+- Deterministic Kleene K3 tri-state eligibility evaluation (`PASS` / `FAIL` / `UNKNOWN`) separated from document readiness and LLM opinions.
+- Conditional document-group verification & recursive prerequisite dependency graph resolution (e.g., Aaple Sarkar Income/Domicile, UIDAI, Udyam, NSP OTR, ICDS MCP).
+- Version-locked application preparation roadmap (`PlanDoc`/`PlanTaskDoc`), safe new-tab official portal handoffs (`noopener noreferrer`), pre-submission readiness verification, and self-reported status timelines clearly separated from authorized government integrations.
 
 ---
 
-## Current Project Status
+## Project & Release Status
 
-Tracking the 25-prompt incremental architecture in [BUILD_STATUS.md](BUILD_STATUS.md): **10 / 25 prompts completed**.
-
-- **Foundation & Architecture (Prompts 01–03):** React/TypeScript/Vite/Tailwind/i18next shell, FastAPI `/api/v1/health`, lazy Firebase Admin SDK initialization (Emulator / Service Account / ADC), `FirestoreRepository` with server-side `AccessContext` authorization boundaries, deny-by-default `firestore.rules`, 14 compound indexes in `firestore.indexes.json`, strict Pydantic & TypeScript schemas, and synthetic-fixture isolation guards.
-- **Controlled Data Pipeline & Governance (Prompts 04–05):** Allowlist/`robots.txt`/rate-limit/CAPTCHA-respecting `app/ingestion/` pipeline (`HTTPX`, BeautifulSoup, `pypdf`), field-level `FieldEvidence` provenance, `DRAFT`-only extraction, canonical ID deduplication, human-reviewer state machine (`DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` / `STALE` / `ARCHIVED`), transactional idempotent Firestore import with immutable published versions, atomic `audit` records, and freshness/conflict anomaly detection.
-- **Curated 5-Domain Knowledge Base (Prompts 06–10):** **100 unique curated `DRAFT` schemes** (20 per domain across Maharashtra + Central Government programmes) and **10 detailed `DRAFT` end-to-end application workflows** (2 per domain), summarized in [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.md).
-- **Upcoming Increments (Prompts 11–25):** Multi-screen citizen UI (Screens 0–7), deterministic eligibility & dependency resolution APIs, Sarvam AI voice/chat & optional Gemini fallback, OCR readiness checks, E2E verification, and release readiness.
+| Dimension | Status | Details |
+|---|---|---|
+| **Software Implementation (`Prompts 01–25`)** | **25 / 25 Complete** | Full React/TS/Tailwind UI (Screens 0–7), FastAPI API v1 (`/api/v1/*`), Firestore repository/security boundary, Sarvam STT/TTS/LLM, Gemini fallback, rule/doc/graph/planner/orchestrator engines, and security/E2E verification. See [BUILD_STATUS.md](BUILD_STATUS.md). |
+| **Controlled Emulator Demo Readiness** | **Ready** | Isolated emulator demonstration via `scripts/seed_e2e_emulator.py` & `scripts/run_e2e_emulator.ps1` + live Sarvam AI & Gemini keys configured in local gitignored `.env`. |
+| **Production Catalogue & Public Release** | **Gated (`0` Published)** | `100` unique `DRAFT` schemes (`20` × 5 domains) + `10` workflow bundles validated; human reviewer sign-off, live verification of 33 inaccessible/gated portals, and production cloud secrets remain release blockers. See [RELEASE_READINESS.md](RELEASE_READINESS.md). |
 
 ---
 
 ## Architecture & Tech Stack
 
-- **Frontend (`frontend/`):** React, TypeScript (`strict`), Vite, Tailwind CSS, React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`)
-- **Backend (`backend/`):** Python, FastAPI, Pydantic v2, HTTPX, BeautifulSoup4, `pypdf`, `firebase-admin`
-- **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL)
-  - Client SDK direct reads/writes are blocked (`allow read, write: if false;`).
-  - All persistence passes through FastAPI (`FirestoreRepository` + `ValidatedFirestoreStore`) under server-side role/session checks.
-- **AI Integrations (server-side only; scheduled in upcoming prompts):** Sarvam AI (STT, TTS, Chat) and optional Gemini fallback.
-
-### Eight-Screen Citizen Journey (Target Architecture)
-
-| Screen | Stage | Core Responsibility |
-|---|---|---|
-| **Screen 0** | Language & Accessibility | Native script selection (`मराठी`, `हिन्दी`, `English`), audio sample & accessibility preferences |
-| **Screen 1** | Need Intake & Discovery | Voice/text problem intake, editable transcript, intent extraction, candidate scheme shortlist |
-| **Screen 2** | Adaptive Eligibility | Minimal distinguishing questions + optional document checks with `PASS` / `FAIL` / `UNKNOWN` rule traces |
-| **Screen 3** | Scheme Details | Grounded benefits, income/category/domicile criteria, fresh vs. renewal terms, compatibility restrictions, official links |
-| **Screen 4** | Application Copilot | Ordered step cards, official portal new-tab handoff (`noopener noreferrer`), progress persistence |
-| **Screen 5** | Prerequisite Resolution | Missing/expired document branching to real issuance/renewal services (e.g., Aaple Sarkar, UIDAI, Udyam) |
-| **Screen 6** | Pre-Submission Review | Fact/document checklist readiness review (never misrepresented as government approval) |
-| **Screen 7** | Submission & Tracking | Official channel guidance, self-reported submission reference (`SUBMISSION_REPORTED`), status reminders |
+- **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + `manualChunks`), Tailwind CSS v4 (Tactile Modern Brutalism UI from [Design.md](Design.md)), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`), Playwright E2E, Vitest.
+- **Backend (`backend/`):** Python 3.11+ (tested on 3.14), FastAPI, Pydantic v2, HTTPX (async + `SafeHttpFetcher`), BeautifulSoup4, `pypdf`, `firebase-admin`, Uvicorn, Pytest.
+- **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL), 21 collections, 14 compound indexes, deny-by-default client rules, FastAPI-enforced session Bearer token ownership & RBAC (`AccessContext`).
+- **AI & Speech Providers (Server-Only):**
+  - **Sarvam AI:** `saaras:v4` (`/speech-to-text`), `bulbul:v4-flash` (`/text-to-speech`), `sarvam-105b` (`/v2/chat/completions`).
+  - **Gemini (Optional/Fallback):** `gemini-2.5-flash` (`:generateContent`) structured reasoning fallback.
+- **Complete Technical Overview:** See [Project.md](Project.md).
 
 ---
 
-## Repository Structure
+## Repository Layout
 
 ```text
 .
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # FastAPI routers (health, upcoming citizen/catalogue routes)
-│   │   ├── ingestion/      # Fetcher, HTML/PDF extractors, normalizer, validator, publisher
-│   │   ├── repositories/   # Lazy Firebase Admin client, FirestoreRepository, ValidatedFirestoreStore
-│   │   ├── schemas/        # Strict Pydantic v2 models (catalogue, rules, documents, session, integrity)
+│   │   ├── api/v1/         # health, sessions, speech, discovery, eligibility, schemes, documents, plans, conversation, application
+│   │   ├── ingestion/      # SafeHttpFetcher (allowlist/robots/CAPTCHA), extractors, normalizer, validator, publisher
+│   │   ├── repositories/   # Lazy Firebase Admin SDK client, FirestoreRepository, ValidatedFirestoreStore
+│   │   ├── schemas/        # Strict Pydantic v2 contracts
 │   │   ├── security/       # AccessContext, identifier checks, authorization boundaries
-│   │   ├── services/       # Eligibility, dependency resolver, AI/OCR service slots
-│   │   ├── config.py       # Settings loader (env-based; never hardcodes credentials)
-│   │   └── main.py         # FastAPI entry point & CORS configuration
-│   ├── tests/
-│   │   ├── unit/           # Unit tests (schemas, rules, repository, ingestion, publishing, 5-domain data)
-│   │   └── integration/    # API health checks & Firestore Emulator CRUD tests
+│   │   ├── services/       # Eligibility, questionnaire, retrieval, dependency graph, planner, orchestrator, grounding, speech, readiness
+│   │   ├── config.py       # Env-driven Settings (server secrets isolated via SecretStr)
+│   │   └── main.py         # FastAPI app, CORS allowlist, X-Request-ID & security headers
+│   ├── tests/              # 76 unit, emulator CRUD, live AI/speech & security/privacy tests
+│   ├── Dockerfile          # Non-root production container with /api/v1/health check
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── accessibility/  # Accessibility helpers
-│   │   ├── api/            # Typed backend client
-│   │   ├── components/     # Shared UI modules
-│   │   ├── hooks/          # React hooks
-│   │   ├── i18n/           # Static locale dictionaries (mr-IN, hi-IN, en-IN)
-│   │   ├── pages/          # Module directories for planned Screens 0–7
-│   │   ├── state/          # Session & workflow state modules
-│   │   └── types/          # Strict TypeScript mirrors of backend schemas
-│   └── tests/              # Vitest unit & health-check tests
+│   │   ├── pages/          # 8 lazy-loaded citizen screens (/ .. /follow-up)
+│   │   ├── components/     # AppLayout, ConversationLayout, StageAssistantPanel, VoiceRecorder, AudioPlayer, SchemeCard, QuestionCard, DocumentChecklist, DependencyResolutionView, TaskChecklist, EvidenceLink, SourceStatus
+│   │   ├── api/, state/, i18n/, types/, utils/
+│   └── tests/              # 13 Vitest suites (18 tests)
 ├── data/
-│   ├── drafts/             # Unapproved DRAFT scheme records by domain (never auto-published)
-│   ├── reviewed/           # Human-reviewed records eligible for Firestore import
-│   ├── workflows/          # End-to-end DRAFT workflow bundles (rules, questions, docs, steps)
-│   ├── document_services/  # Prerequisite certificate/seeding/registration service definitions
-│   ├── fixtures/           # Synthetic test data (strictly blocked from production catalogue)
+│   ├── drafts/             # 100 validated DRAFT schemes (20 per domain across 5 domains)
+│   ├── reviewed/           # Human-approved records eligible for production Firestore import
+│   ├── workflows/          # 10 curated end-to-end application workflow bundles
+│   ├── document_services/  # Verified prerequisite services (Aaple Sarkar, UIDAI, Udyam, NSP, ICDS)
+│   ├── fixtures/           # Synthetic validation fixtures (strictly isolated)
 │   ├── sources/manifest.json
 │   ├── CATALOGUE_REPORT.md
-│   └── catalogue_report.json
-├── scripts/
-│   ├── validate_catalogue.py         # Manifest, schema, URL-policy & cross-domain dedup validator
-│   ├── import_catalogue.py           # Dry-run & transactional Firestore import (--execute/--stats/--check-freshness)
-│   └── generate_catalogue_report.py  # Generates data/CATALOGUE_REPORT.md & catalogue_report.json
-├── firebase.json
-├── firestore.rules
-├── firestore.indexes.json
-├── .env.example
-├── BUILD_STATUS.md
-└── context.md
+│   ├── SOURCE_VERIFICATION_REPORT.md
+│   └── HUMAN_REVIEW_CHECKLIST.md
+├── e2e/tests/journeys.spec.ts
+├── scripts/                # validate_catalogue.py, import_catalogue.py, verify_live_sources.py, generate_catalogue_report.py, generate_review_checklist.py, seed_e2e_emulator.py, run_e2e_emulator.ps1
+├── .env.example & .env.production.example
+├── frontend/.env.production.example
+├── vercel.json
+├── Project.md
+├── FINAL_TEST_REPORT.md
+├── RELEASE_READINESS.md
+└── BUILD_STATUS.md
 ```
 
 ---
 
-## Security & Secret Hygiene
+## Prerequisites & Local Installation
 
-> **Never commit `.env`, API keys, service-account JSONs, or private credentials.**
+- **Node.js** 20+ & **npm**
+- **Python** 3.11+ (verified on Python 3.14)
+- **Firebase CLI** (`npm install -g firebase-tools`) + **Java JDK/JRE** (for local Firestore Emulator)
 
-- `.gitignore` excludes `.env`, `.env.local`, `.env.*.local`, `*.pem`, `*.key`, `*serviceAccount*.json`, `*firebase-adminsdk*.json`, and `*credentials*.json`.
-- Keep `SARVAM_API_KEY`, `GEMINI_API_KEY`, and `GOOGLE_APPLICATION_CREDENTIALS` **strictly on the server side**; never prefix secret keys with `VITE_` or place them inside `frontend/`.
-- `/api/v1/health` exposes only safe state labels (`unconfigured`, `configured`, `connected`, `unavailable`) and never leaks secret keys, tokens, or filesystem credential paths.
-- Citizen safety boundaries: JANSETU AI never collects banking PINs, passwords, or OTPs, never guarantees loan or benefit sanction, and never bypasses authentication or CAPTCHAs on official portals.
+### 1. Environment Setup (No Hardcoded Secrets)
 
----
-
-## Prerequisites
-
-- **Node.js** 20+ and **npm**
-- **Python** 3.11+ (tested on Python 3.14)
-- **Firebase CLI** + **Java (JRE/JDK)** for running the local Firestore Emulator
-
----
-
-## Local Setup & Run
-
-### 1. Environment Variables
-
-Copy the example environment file at the repository root:
+Copy `.env.example` to `.env` in the repository root and configure values locally:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` locally with non-committed values or placeholders appropriate for your environment:
+Key configuration variables:
+- **Runtime & CORS:** `APP_ENV=development`, `DEMO_MODE=true`, `DEFAULT_LOCALE=mr-IN`, `VOICE_ENABLED=true`, `OCR_ENABLED=false`, `FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
+- **Firestore (Emulator Mode):** `FIREBASE_PROJECT_ID=demo-jansetu-ai`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`
+- **AI Credentials (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
+- **Frontend Public Config Only:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_DEFAULT_LOCALE=mr-IN`
 
-| Variable | Scope | Example / Notes |
-|---|---|---|
-| `APP_ENV`, `LOG_LEVEL`, `DEMO_MODE` | Backend | `development`, `INFO`, `true` |
-| `FRONTEND_ORIGINS` | Backend | `http://localhost:5173,http://127.0.0.1:5173` |
-| `FIREBASE_PROJECT_ID` | Backend | `demo-jansetu-ai` for emulator, or `<your-firebase-project-id>` |
-| `FIRESTORE_EMULATOR_HOST` | Backend | `127.0.0.1:8088` when using the local emulator |
-| `GOOGLE_APPLICATION_CREDENTIALS` | Backend | `<path-to-service-account.json>` (outside repo; leave blank for emulator/ADC) |
-| `SARVAM_API_KEY`, `GEMINI_API_KEY` | Backend | Optional server-side API keys (`<your-api-key>`); reserved for AI prompts |
-| `VITE_API_BASE_URL`, `VITE_DEFAULT_LOCALE` | Frontend | Public values only (`http://localhost:8000`, `mr-IN`) |
+> Never commit `.env`, `.env.local`, service account JSONs, or put server keys in `VITE_*` variables. `.gitignore` blocks credential patterns automatically.
 
-### 2. Backend (FastAPI)
+### 2. Backend Installation
 
 ```powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
 ```
 
-Verify API connectivity and dependency state:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
-# Optional read-only Firestore probe (performs zero writes):
-Invoke-RestMethod "http://127.0.0.1:8000/api/v1/health?probe=true"
-```
-
-### 3. Frontend (React + Vite)
+### 3. Frontend Installation
 
 ```powershell
 cd frontend
 npm install
-npm run dev
 ```
 
-Open `http://localhost:5173` in a browser to verify i18n locale switching (`mr-IN`, `hi-IN`, `en-IN`) and live `/api/v1/health` connectivity.
-
 ---
 
-## Firebase Cloud Firestore Setup
+## Running & Demonstration Walkthrough (Isolated Emulator Demo)
 
-`firebase.json` configures the local Firestore Emulator on `127.0.0.1:8088` (Emulator UI on `4000`) to avoid port conflicts. Client access in `firestore.rules` is denied by default (`allow read, write: if false;`).
+### Option A: Automated Full End-to-End Demo & Playwright Verification
 
-FastAPI supports three lazy-initialized connection modes:
-
-1. **Local Firestore Emulator (recommended for development & testing):**
-   Set in `.env`:
-   ```env
-   FIREBASE_PROJECT_ID=demo-jansetu-ai
-   FIRESTORE_EMULATOR_HOST=127.0.0.1:8088
-   ```
-   Start the emulator from the repo root:
-   ```powershell
-   firebase emulators:start --only firestore
-   ```
-
-2. **Local Service-Account Credentials (server-side only):**
-   Store your Firebase Admin SDK private JSON outside version control and configure:
-   ```env
-   FIREBASE_PROJECT_ID=<your-firebase-project-id>
-   GOOGLE_APPLICATION_CREDENTIALS=<absolute-path-to-service-account.json>
-   ```
-
-3. **Application Default Credentials (ADC / cloud runtime):**
-   ```env
-   FIREBASE_PROJECT_ID=<your-firebase-project-id>
-   ```
-   Authenticate via `gcloud auth application-default login` or attach an IAM runtime service account. Never run test scripts or dummy writes against production Firestore.
-
----
-
-## Scheme Catalogue, Validation & Emulator Import Pipeline
-
-All 5 domains currently contain **20 curated `DRAFT` schemes each (100 unique total)** plus **2 detailed `DRAFT` workflow bundles per domain (10 total)**. None are auto-published (`REVIEWED_DISCOVERY=0`, `WORKFLOW_READY=0`) until explicit human reviewer approval and live source verification.
-
-Run catalogue validation and dry-run checks from the repository root:
+Runs Firestore Emulator (`demo-jansetu-ai`), seeds 32 isolated `e2e_*` demonstration records (never modifying production), launches Uvicorn + optimized Vite bundle, runs both E2E journeys in Chromium, and cleans up fixtures automatically:
 
 ```powershell
-# 1. Validate manifest allowlists, schemas, cross-domain uniqueness & synthetic isolation
+firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
+```
+
+### Option B: Interactive Browser Walkthrough
+
+1. Start Firestore Emulator and seed isolated demo journeys (`e2e_pension_shravan` & `e2e_edu_shahu`):
+   ```powershell
+   firebase emulators:start --only firestore --project demo-jansetu-ai
+   ```
+   In another terminal (with `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`):
+   ```powershell
+   $env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8088"
+   backend\.venv\Scripts\python.exe scripts\seed_e2e_emulator.py --seed
+   ```
+2. Start FastAPI backend & Vite dev server:
+   ```powershell
+   # Terminal 1
+   cd backend; .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
+
+   # Terminal 2
+   cd frontend; npm run dev
+   ```
+3. Open `http://localhost:5173`:
+   - **Journey 1 (Marathi `mr-IN` Senior Citizen Pension):** Select `मराठी` → search senior pension on `/need` → confirm age (`68`) & income (`15000`) on `/eligibility` → inspect verified source/details & select on `/schemes` → view prerequisite blocker on `/apply` → resolve Tahsildar Income Certificate (`आपले सरकार उत्पन्न दाखला सेवा`) on `/documents` → return cleanly to `/apply` with unblocked tasks → review & record masked submission on `/review` → inspect `CITIZEN-REPORTED` timeline & switch to `English` mid-session on `/follow-up`.
+   - **Journey 2 (English `en-IN` Student Scholarship):** Search scholarship → trigger `FAIL` at `950000` income & correct answer to `450000` to unlock adaptive `Technical` stream question → select scholarship → satisfy alternative document (`Maharashtra Ration Card`) on `/documents` → query grounded Stage Copilot drawer → confirm mandatory task, submit, log self-reported correction, and verify session deletion (`Clear & Start New Session`).
+
+---
+
+## Catalogue Validation, Review & Transactional Publishing
+
+All `100` curated schemes currently reside in `data/drafts/` (`DRAFT` state) until independent human verification:
+
+```powershell
+# 1. Validate schemas, manifest allowlists, cross-domain uniqueness & synthetic isolation
 backend\.venv\Scripts\python.exe scripts\validate_catalogue.py
 
-# 2. Preview Firestore import plan without writing any records
+# 2. Attempt polite, non-bypassing live HTTP verification on pending snapshot URLs
+backend\.venv\Scripts\python.exe scripts\verify_live_sources.py
+
+# 3. Preview planned Firestore writes (zero writes)
 backend\.venv\Scripts\python.exe scripts\import_catalogue.py --dry-run
 
-# 3. Regenerate consolidated catalogue status report (data/CATALOGUE_REPORT.md & JSON)
+# 4. Regenerate human review checklist & consolidated report
+backend\.venv\Scripts\python.exe scripts\generate_review_checklist.py
 backend\.venv\Scripts\python.exe scripts\generate_catalogue_report.py
+
+# 5. Execute transactional import ONLY after promoting genuinely approved bundles to data/reviewed/
+firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe scripts\import_catalogue.py --execute --stats --check-freshness --role reviewer --operator-id <reviewer-id>"
 ```
-
-Execute transactional import, stats inspection, and freshness/conflict audit safely against the **Firestore Emulator**:
-
-```powershell
-firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe scripts\import_catalogue.py --execute --stats --check-freshness"
-```
-
-Optional flags for `scripts/import_catalogue.py`: `--role <citizen|editor|reviewer|admin|system>`, `--operator-id <id>`, `--domain <domain_slug>`, `--json`.
 
 ---
 
-## Running Tests & Quality Checks
+## Production Deployment Configuration
 
-### Backend Suite (inside Firestore Emulator)
+1. **Firebase Cloud Firestore Security Rules & Indexes:**
+   - Deploy `firestore.rules` (strictly `allow read, write: if false;` for direct clients) and `firestore.indexes.json` (`14` compound indexes) via Firebase CLI (`firebase deploy --only firestore`).
+   - Do **not** commit service-account JSON keys. On Cloud Run / GKE / managed VMs, prefer attached **Application Default Credentials (ADC)** with least-privilege Firestore IAM roles and `FIREBASE_PROJECT_ID` set; or mount an external secret at `GOOGLE_APPLICATION_CREDENTIALS`.
+2. **Backend Container (`backend/Dockerfile`):**
+   - Configure server-only secrets from `.env.production.example` (`APP_ENV=production`, `DEMO_MODE=false`, `HTTPS` `FRONTEND_ORIGINS`, `SARVAM_API_KEY`, optional `GEMINI_API_KEY`).
+   - Expose port `8000` behind TLS termination (`--proxy-headers`); built-in `HEALTHCHECK` probes `GET /api/v1/health`. Swagger UI (`/docs`) disables automatically when `APP_ENV=production`.
+3. **Frontend Hosting (`vercel.json` & `frontend/.env.production.example`):**
+   - Set `VITE_API_BASE_URL` to your HTTPS backend origin and `VITE_DEFAULT_LOCALE=mr-IN`.
+   - `vercel.json` configures SPA routing (`/(.*) -> /index.html`) and strict security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: microphone=(self)`).
 
-Runs unit tests, API health checks, schema/rule validation, ingestion/publishing workflow tests, 5-domain catalogue verification, and real Firestore Emulator CRUD smoke tests:
+---
+
+## Running All Verification Suites
 
 ```powershell
-firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -v"
-```
+# Complete Backend + Firestore Emulator + Live AI/Speech + Security/Privacy Audit (76 tests)
+$env:RUN_LIVE_AI_TESTS='1'; $env:RUN_LIVE_SARVAM_TESTS='1'
+firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -s -v"
 
-### Frontend Typecheck, Tests & Production Build
+# Frontend Typecheck, Vitest Unit/UI Suite & Optimized Production Build
+cd frontend; npm run typecheck; npm test; npm run build
 
-```powershell
-cd frontend
-npm run typecheck
-npm test
-npm run build
+# Playwright End-to-End Journeys (2 full citizen workflows across all 8 screens)
+firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
 
 ---
 
 ## Documentation Index
 
-- Canonical specification & 25-prompt roadmap: [context.md](context.md)
-- Detailed prompt completion & verification log: [BUILD_STATUS.md](BUILD_STATUS.md)
-- Consolidated 5-domain catalogue & workflow report: [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.md)
+- Complete architecture & project specification: [Project.md](Project.md)
+- Canonical requirements & 25-prompt roadmap: [context.md](context.md)
+- Tactile Modern Brutalism UI specification: [Design.md](Design.md)
+- Final observed test metrics & benchmarks: [FINAL_TEST_REPORT.md](FINAL_TEST_REPORT.md)
+- Catalogue coverage, NFR audit & release gates: [RELEASE_READINESS.md](RELEASE_READINESS.md)
+- Catalogue statistics, URL probe & human review checklist: [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.md), [data/SOURCE_VERIFICATION_REPORT.md](data/SOURCE_VERIFICATION_REPORT.md), [data/HUMAN_REVIEW_CHECKLIST.md](data/HUMAN_REVIEW_CHECKLIST.md)
+- Prompt-by-prompt build log: [BUILD_STATUS.md](BUILD_STATUS.md)
