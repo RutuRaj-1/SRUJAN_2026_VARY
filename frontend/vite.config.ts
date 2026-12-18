@@ -1,12 +1,36 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import type { Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+function pwaPreviewHeadersPlugin(): Plugin {
+  return {
+    name: "jansetu-pwa-preview-headers",
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const reqPath = (req.url || "/").split("?", 1)[0];
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        res.setHeader("X-Frame-Options", "DENY");
+        res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+        res.setHeader("Permissions-Policy", "microphone=(self), camera=(), geolocation=()");
+        if (reqPath === "/sw.js" || reqPath === "/registerSW.js" || reqPath === "/index.html" || reqPath === "/") {
+          res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        } else if (reqPath === "/manifest.webmanifest") {
+          res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+          res.setHeader("Cache-Control", "no-cache, must-revalidate");
+        }
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    pwaPreviewHeadersPlugin(),
     VitePWA({
       registerType: "prompt",
       includeAssets: [],
@@ -57,6 +81,22 @@ export default defineConfig({
             // Never cache authenticated API endpoints, speech audio, citizen facts, history, or uploads
             urlPattern: ({ url }) => url.pathname.startsWith("/api/"),
             handler: "NetworkOnly",
+            method: "GET",
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/api/"),
+            handler: "NetworkOnly",
+            method: "POST",
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/api/"),
+            handler: "NetworkOnly",
+            method: "PATCH",
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/api/"),
+            handler: "NetworkOnly",
+            method: "DELETE",
           },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -100,10 +140,12 @@ export default defineConfig({
     },
   },
   preview: {
-    port: 4173,
+    host: "127.0.0.1",
+    port: Number(process.env.PREVIEW_PORT || 4173),
+    allowedHosts: [".trycloudflare.com", ".lhr.life", "localhost", "127.0.0.1"],
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8000",
+        target: process.env.PREVIEW_API_TARGET || "http://127.0.0.1:8000",
         changeOrigin: true,
       },
     },

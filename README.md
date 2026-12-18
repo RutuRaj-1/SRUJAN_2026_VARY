@@ -138,6 +138,29 @@ Verify live database connectivity safely (read-only probe, zero secret exposure)
 Invoke-RestMethod "http://127.0.0.1:8000/api/v1/health?probe=true"
 ```
 
+## Temporary HTTPS Smartphone Testing Environment (Isolated Emulator + Tunnel)
+
+Use these dedicated scripts to test the installable PWA, microphone recording (`getUserMedia`), and QR onboarding on physical Android/iOS devices without touching live Cloud Firestore (`jansetu-ai-6bbcb`), production citizen data, or unreviewed `DRAFT` schemes:
+
+- **Architecture:** Vite Production Preview (`127.0.0.1:4175` with same-origin `/api` proxy) → FastAPI (`127.0.0.1:8010`, `DEMO_MODE=true`) → Firestore Emulator (`demo-jansetu-ai` on `127.0.0.1:8088`, seeded with `e2e_*` synthetic fixtures) ← HTTPS Reverse Tunnel (`cloudflare` or `localhost.run` `ssh.exe` fallback).
+- **Exact Windows PowerShell Commands:**
+  ```powershell
+  # 1. Start isolated emulator + tunnel + Vite preview + FastAPI + QR code
+  powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1
+
+  # 2. Rebuild frontend/backend after laptop edits WITHOUT losing your installed tunnel URL
+  powershell -ExecutionPolicy Bypass -File scripts\rebuild_https_preview.ps1
+
+  # 3. Stop all preview processes cleanly (leaves ports 5173/8000 dev servers untouched)
+  powershell -ExecutionPolicy Bypass -File scripts\stop_https_preview.ps1
+
+  # 4. Restart cleanly from scratch (new ephemeral HTTPS URL + updated QR code)
+  powershell -ExecutionPolicy Bypass -File scripts\stop_https_preview.ps1 ; powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1
+  ```
+- **How Laptop Code Changes Reflect in an Installed PWA:** Because `/sw.js` and `/index.html` are served with `Cache-Control: no-cache, no-store, must-revalidate` and VitePWA uses `registerType: "prompt"`, running `scripts\rebuild_https_preview.ps1` preserves your active `localhost.run` / Cloudflare URL; reopening or refreshing the installed smartphone PWA triggers the **Update App Safely** banner while preserving active guest session credentials and saved answers. *(Note: unauthenticated free `nokey@localhost.run` subdomains rotate periodically; register a free SSH key with `localhost.run` or use an authenticated tunnel for multi-hour sessions.)*
+
+---
+
 ## Isolated Emulator Testing (Never Touches Live Firestore)
 
 Automated regression and Playwright E2E suites remain strictly isolated via `FIRESTORE_EMULATOR_HOST` (`demo-jansetu-ai`) and `backend/tests/conftest.py`:

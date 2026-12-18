@@ -40,6 +40,7 @@ firebase-debug.log
 # E2E & Test artifacts
 playwright-report/
 test-results/
+data/qr/
 
 # OS / Editor
 .DS_Store

@@ -31,4 +31,4 @@
 ## 5. Offline Handling, Service Worker Caching & Safe App Updates
 - [ ] Toggle Airplane Mode mid-session: confirm offline banner renders immediately while local session credentials and screen content remain intact; restore network and tap `Retry Connection`.
 - [ ] Verify via Browser DevTools → Application → Cache Storage that **no** `/api/v1/*` responses, conversation turns, uploaded documents, or session tokens are cached by the service worker (`NetworkOnly` + `Cache-Control: no-store`).
-- [ ] Deploy an updated frontend build while a session is open: verify the `Update App Safely` banner appears, tap `Update App Safely`, and confirm the active guest session resumes cleanly from Firestore after reload.
+- [ ] Deploy an updated frontend build while a session is open (`powershell -ExecutionPolicy Bypass -File scripts\rebuild_https_preview.ps1` for temporary HTTPS preview, keeping the same tunnel URL): reopen/refresh the installed PWA, verify the `Update App Safely` banner appears, tap `Update App Safely`, and confirm the active guest session resumes cleanly from Firestore after reload.
