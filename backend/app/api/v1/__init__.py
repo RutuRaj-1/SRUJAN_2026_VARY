@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from app.api.v1.discovery import router as discovery_router
 from app.api.v1.health import router as health_router
 from app.api.v1.sessions import router as sessions_router
 from app.api.v1.speech import router as speech_router
@@ -10,3 +11,4 @@ api_v1_router = APIRouter(prefix="/api/v1")
 api_v1_router.include_router(health_router, tags=["health"])
 api_v1_router.include_router(sessions_router, tags=["sessions"])
 api_v1_router.include_router(speech_router, tags=["speech"])
+api_v1_router.include_router(discovery_router, tags=["discovery"])

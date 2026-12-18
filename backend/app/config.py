@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     sarvam_tts_model: str = "bulbul:v4-flash"
     sarvam_chat_model: str = "sarvam-105b"
     gemini_api_key: SecretStr | None = None
+    gemini_chat_model: str = "gemini-2.5-flash"
 
     @property
     def cors_origins(self) -> list[str]:
