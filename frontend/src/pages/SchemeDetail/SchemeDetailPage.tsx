@@ -1,5 +1,853 @@
-import { StagePlaceholder } from "../StagePlaceholder";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import {
+  fetchSchemeShortlist,
+  selectShortlistedScheme,
+  ShortlistApiError,
+} from "../../api/shortlist";
+import { AudioPlayer } from "../../components/AudioPlayer/AudioPlayer";
+import { Button } from "../../components/ui/Button";
+import { Card } from "../../components/ui/Card";
+import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { LoadingState } from "../../components/ui/LoadingState";
+import { PageHeader } from "../../components/ui/PageHeader";
+import { StatusBadge } from "../../components/ui/StatusBadge";
+import { useSession } from "../../state/SessionContext";
+import type { DomainSlug, TriStateResult } from "../../types/enums";
+import type {
+  SchemeShortlistResponse,
+  SelectSchemeResponse,
+  ShortlistedSchemeItem,
+} from "../../types/shortlist";
+
+type CategoryFilter = "ALL" | TriStateResult;
 
 export function SchemeDetailPage() {
-  return <StagePlaceholder stage="scheme_detail" />;
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const {
+    session,
+    guestToken,
+    locale,
+    initializing,
+    syncing,
+    startSession,
+    syncSessionPreferences,
+    refreshSession,
+  } = useSession();
+
+  const [shortlist, setShortlist] = useState<SchemeShortlistResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [selectingId, setSelectingId] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareLimitAlert, setCompareLimitAlert] = useState<boolean>(false);
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("ALL");
+  const [domainFilter, setDomainFilter] = useState<"ALL" | DomainSlug>("ALL");
+  const [selectionResult, setSelectionResult] = useState<SelectSchemeResponse | null>(
+    null
+  );
+
+  const syncedStageRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!session || !guestToken) return;
+    if (
+      session.active_stage !== "scheme_detail" &&
+      syncedStageRef.current !== session.id
+    ) {
+      syncedStageRef.current = session.id;
+      void syncSessionPreferences({ activeStage: "scheme_detail" });
+    }
+  }, [guestToken, session, syncSessionPreferences]);
+
+  const loadShortlist = useCallback(async () => {
+    if (!session || !guestToken) return;
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const data = await fetchSchemeShortlist({
+        sessionId: session.id,
+        guestToken,
+        locale,
+      });
+      setShortlist(data);
+    } catch (err) {
+      if (err instanceof ShortlistApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [guestToken, locale, session, t]);
+
+  useEffect(() => {
+    if (initializing) return;
+    if (!session || !guestToken) {
+      setShortlist(null);
+      return;
+    }
+    void loadShortlist();
+  }, [guestToken, initializing, loadShortlist, session?.id, locale]);
+
+  const allItems = useMemo<ShortlistedSchemeItem[]>(() => {
+    if (!shortlist) return [];
+    return [
+      ...shortlist.eligible,
+      ...shortlist.potentially_eligible,
+      ...shortlist.unmet,
+    ];
+  }, [shortlist]);
+
+  const availableDomains = useMemo<DomainSlug[]>(() => {
+    return Array.from(new Set(allItems.map((i) => i.primary_domain_id)));
+  }, [allItems]);
+
+  const compareItems = useMemo<ShortlistedSchemeItem[]>(() => {
+    return compareIds
+      .map((id) => allItems.find((item) => item.scheme_id === id))
+      .filter((x): x is ShortlistedSchemeItem => x !== undefined);
+  }, [allItems, compareIds]);
+
+  const activeSelectedId =
+    selectionResult?.selected_scheme_id ??
+    shortlist?.selected_scheme_id ??
+    session?.selected_scheme_id ??
+    null;
+
+  const selectedSchemeItem = useMemo<ShortlistedSchemeItem | null>(() => {
+    if (!activeSelectedId) return null;
+    return allItems.find((i) => i.scheme_id === activeSelectedId) ?? null;
+  }, [activeSelectedId, allItems]);
+
+  const handleToggleCompare = (schemeId: string) => {
+    setCompareLimitAlert(false);
+    setCompareIds((prev) => {
+      if (prev.includes(schemeId)) {
+        return prev.filter((id) => id !== schemeId);
+      }
+      if (prev.length >= 3) {
+        setCompareLimitAlert(true);
+        return prev;
+      }
+      return [...prev, schemeId];
+    });
+  };
+
+  const handleSelectScheme = async (item: ShortlistedSchemeItem) => {
+    if (!session || !guestToken) return;
+    setSelectingId(item.scheme_id);
+    setErrorMsg(null);
+    try {
+      const res = await selectShortlistedScheme({
+        sessionId: session.id,
+        guestToken,
+        schemeId: item.scheme_id,
+        schemeVersionId: item.scheme_version_id,
+      });
+      setSelectionResult(res);
+      await refreshSession();
+    } catch (err) {
+      if (err instanceof ShortlistApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setSelectingId(null);
+    }
+  };
+
+  const handleGoToEligibility = async () => {
+    if (session && guestToken) {
+      await syncSessionPreferences({ activeStage: "eligibility" });
+    }
+    navigate("/eligibility");
+  };
+
+  const handleProceedToApply = async () => {
+    if (!selectedSchemeItem) return;
+    if (
+      selectedSchemeItem.overall_status === "PASS" &&
+      selectedSchemeItem.coverage_status === "WORKFLOW_READY"
+    ) {
+      if (session && guestToken) {
+        await syncSessionPreferences({
+          activeStage: "application_guide",
+          selectedSchemeId: selectedSchemeItem.scheme_id,
+          selectedSchemeVersionId: selectedSchemeItem.scheme_version_id,
+        });
+      }
+      navigate("/apply");
+      return;
+    }
+    await handleGoToEligibility();
+  };
+
+  const handleQuickStartGuest = async () => {
+    await startSession({
+      locale,
+      voiceOutputEnabled: false,
+      consentAccepted: true,
+      initialStage: "scheme_detail",
+    });
+  };
+
+  if (initializing) {
+    return <LoadingState label={t("common.loading")} />;
+  }
+
+  const filterByDomain = (items: ShortlistedSchemeItem[]) =>
+    domainFilter === "ALL"
+      ? items
+      : items.filter((i) => i.primary_domain_id === domainFilter);
+
+  const visibleGroups: Array<{
+    status: TriStateResult;
+    title: string;
+    items: ShortlistedSchemeItem[];
+  }> = [];
+
+  if (shortlist) {
+    if (categoryFilter === "ALL" || categoryFilter === "PASS") {
+      visibleGroups.push({
+        status: "PASS",
+        title: t("shortlistScreen.groupHeadingPASS"),
+        items: filterByDomain(shortlist.eligible),
+      });
+    }
+    if (categoryFilter === "ALL" || categoryFilter === "UNKNOWN") {
+      visibleGroups.push({
+        status: "UNKNOWN",
+        title: t("shortlistScreen.groupHeadingUNKNOWN"),
+        items: filterByDomain(shortlist.potentially_eligible),
+      });
+    }
+    if (categoryFilter === "ALL" || categoryFilter === "FAIL") {
+      visibleGroups.push({
+        status: "FAIL",
+        title: t("shortlistScreen.groupHeadingFAIL"),
+        items: filterByDomain(shortlist.unmet),
+      });
+    }
+  }
+
+  const selectedIsUnresolved = Boolean(
+    selectedSchemeItem && selectedSchemeItem.overall_status === "UNKNOWN"
+  );
+  const selectedIsUnmet = Boolean(
+    selectedSchemeItem && selectedSchemeItem.overall_status === "FAIL"
+  );
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        breadcrumb={[t("app.name"), t("nav.stages.scheme_detail.nav")]}
+        badge={t("shortlistScreen.badge")}
+        title={t("nav.stages.scheme_detail.title")}
+        description={t("nav.stages.scheme_detail.description")}
+        action={
+          <StatusBadge tone={shortlist?.counts.eligible ? "active" : "prototype"} size="md">
+            {shortlist
+              ? t("shortlistScreen.tabAll", { count: shortlist.counts.total })
+              : `${t("nav.stages.scheme_detail.code")} // ${t("common.active")}`}
+          </StatusBadge>
+        }
+      />
+
+      {!session || !guestToken ? (
+        <Card variant="cream" padding="md" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+              ■ {t("session.requiredNoticeTitle")}
+            </h2>
+            <StatusBadge tone="prototype" size="sm">
+              {t("session.badgeNone")}
+            </StatusBadge>
+          </div>
+          <p className="font-sans text-sm text-[#222222]">
+            {t("shortlistScreen.sessionRequiredNotice")}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void handleQuickStartGuest()}
+              isLoading={syncing}
+            >
+              {t("session.quickStartButton")}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate("/")}>
+              {t("session.goToLanguageButton")}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {errorMsg ? (
+        <ErrorBanner
+          message={errorMsg}
+          onRetry={() => void loadShortlist()}
+          retryLabel={t("common.retry")}
+        />
+      ) : null}
+
+      {loading && !shortlist ? <LoadingState label={t("common.loading")} /> : null}
+
+      {shortlist && shortlist.counts.total === 0 ? (
+        <Card variant="cream" padding="lg" className="space-y-4">
+          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+            ■ {t("shortlistScreen.emptyTitle")}
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-[#222222]">
+            {t("shortlistScreen.emptyBody")}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary" size="md" onClick={() => navigate("/need")}>
+              {t("shortlistScreen.goToNeedBtn")}
+            </Button>
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => void handleGoToEligibility()}
+            >
+              {t("shortlistScreen.goToEligibilityBtn")}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {shortlist && shortlist.counts.total > 0 ? (
+        <>
+          {/* Stale evaluation refresh notice */}
+          {shortlist.refreshed_due_to_stale ? (
+            <div
+              role="status"
+              className="bg-[#FEF08A] border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111] font-sans text-xs sm:text-sm font-medium text-black"
+            >
+              ■ {t("shortlistScreen.refreshedBanner")}
+            </div>
+          ) : null}
+
+          {/* Localized Spoken Shortlist Summary */}
+          <Card variant="cream" padding="md" className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs font-black uppercase tracking-wider text-black">
+                ■ {t("shortlistScreen.voiceSummaryHeading")}
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                isLoading={loading}
+                onClick={() => void loadShortlist()}
+              >
+                ↻ {t("shortlistScreen.refreshShortlistBtn")}
+              </Button>
+            </div>
+            <p className="font-sans text-sm sm:text-base text-black">
+              {shortlist.voice_summary_text}
+            </p>
+            <AudioPlayer
+              text={shortlist.voice_summary_text}
+              locale={locale}
+              autoPlay={Boolean(session?.voice_output_enabled)}
+            />
+          </Card>
+
+          {/* Filter Bar: Category Tabs + Domain Filter */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white border-2 border-black p-3 shadow-[2px_2px_0px_0px_#111111]">
+            <div
+              role="tablist"
+              aria-label={t("shortlistScreen.groupTabsLabel")}
+              className="flex flex-wrap gap-2"
+            >
+              {(
+                [
+                  {
+                    key: "ALL",
+                    label: t("shortlistScreen.tabAll", { count: shortlist.counts.total }),
+                  },
+                  {
+                    key: "PASS",
+                    label: t("shortlistScreen.tabPASS", {
+                      count: shortlist.counts.eligible,
+                    }),
+                  },
+                  {
+                    key: "UNKNOWN",
+                    label: t("shortlistScreen.tabUNKNOWN", {
+                      count: shortlist.counts.potentially_eligible,
+                    }),
+                  },
+                  {
+                    key: "FAIL",
+                    label: t("shortlistScreen.tabFAIL", {
+                      count: shortlist.counts.unmet,
+                    }),
+                  },
+                ] as Array<{ key: CategoryFilter; label: string }>
+              ).map((tab) => (
+                <Button
+                  key={tab.key}
+                  size="sm"
+                  role="tab"
+                  aria-selected={categoryFilter === tab.key}
+                  variant={categoryFilter === tab.key ? "dark" : "outline"}
+                  onClick={() => setCategoryFilter(tab.key)}
+                >
+                  {tab.label}
+                </Button>
+              ))}
+            </div>
+
+            {availableDomains.length > 1 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[11px] font-bold uppercase text-[#555555]">
+                  {t("shortlistScreen.domainFilterLabel")}:
+                </span>
+                <Button
+                  size="sm"
+                  variant={domainFilter === "ALL" ? "primary" : "outline"}
+                  onClick={() => setDomainFilter("ALL")}
+                >
+                  {t("shortlistScreen.domainAll")}
+                </Button>
+                {availableDomains.map((dom) => (
+                  <Button
+                    key={dom}
+                    size="sm"
+                    variant={domainFilter === dom ? "primary" : "outline"}
+                    onClick={() => setDomainFilter(dom)}
+                  >
+                    {t(`domains.${dom}.shortLabel`)}
+                  </Button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          {compareLimitAlert ? (
+            <ErrorBanner
+              message={t("shortlistScreen.compareLimitError")}
+              onDismiss={() => setCompareLimitAlert(false)}
+              dismissLabel={t("common.close")}
+            />
+          ) : null}
+
+          {/* Side-by-Side Comparison Matrix (Up to 3 Schemes) */}
+          {compareItems.length > 0 ? (
+            <Card variant="surface" padding="md" className="border-3 border-black space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-black">
+                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+                  {t("shortlistScreen.compareHeading", { count: compareItems.length })}
+                </h2>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setCompareIds([]);
+                    setCompareLimitAlert(false);
+                  }}
+                >
+                  {t("shortlistScreen.compareClear")}
+                </Button>
+              </div>
+
+              <div className="overflow-x-auto min-w-0">
+                <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#F4F3EE] border-2 border-black">
+                      <th className="p-2.5 border-r-2 border-black font-mono uppercase">
+                        {t("shortlistScreen.compareFieldAttr")}
+                      </th>
+                      {compareItems.map((ci) => (
+                        <th
+                          key={ci.scheme_id}
+                          className="p-2.5 border-r-2 border-black font-sans font-bold min-w-[200px]"
+                        >
+                          {ci.localized_title}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-2 border-black">
+                      <th className="p-2.5 border-r-2 border-black font-mono bg-[#F4F3EE]">
+                        {t("shortlistScreen.compareEligibility")}
+                      </th>
+                      {compareItems.map((ci) => (
+                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-black">
+                          <StatusBadge
+                            tone={
+                              ci.overall_status === "PASS"
+                                ? "active"
+                                : ci.overall_status === "FAIL"
+                                ? "error"
+                                : "prototype"
+                            }
+                            size="sm"
+                          >
+                            {t(`eligibilityScreen.status${ci.overall_status}`)}
+                          </StatusBadge>
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-2 border-black">
+                      <th className="p-2.5 border-r-2 border-black font-mono bg-[#F4F3EE]">
+                        {t("shortlistScreen.compareBenefit")}
+                      </th>
+                      {compareItems.map((ci) => (
+                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-black font-sans">
+                          {ci.benefit_summary.amount_inr !== null &&
+                          ci.benefit_summary.amount_inr !== undefined ? (
+                            <span className="font-mono font-bold text-[#0D6862] block">
+                              ₹{ci.benefit_summary.amount_inr.toLocaleString("en-IN")}
+                            </span>
+                          ) : null}
+                          <span>
+                            {ci.benefit_summary.amount_description[locale] ||
+                              ci.benefit_summary.amount_description["en-IN"] ||
+                              ci.benefit_summary.benefit_type}
+                          </span>
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-2 border-black">
+                      <th className="p-2.5 border-r-2 border-black font-mono bg-[#F4F3EE]">
+                        {t("shortlistScreen.compareJurisdiction")}
+                      </th>
+                      {compareItems.map((ci) => (
+                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-black font-mono">
+                          {ci.jurisdiction.level === "central"
+                            ? t("schemeCard.jurisdictionCentral")
+                            : ci.jurisdiction.state_codes.join(", ")}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-2 border-black">
+                      <th className="p-2.5 border-r-2 border-black font-mono bg-[#F4F3EE]">
+                        {t("shortlistScreen.compareChannel")}
+                      </th>
+                      {compareItems.map((ci) => (
+                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-black font-mono uppercase">
+                          {ci.application_channel}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-2 border-black">
+                      <th className="p-2.5 border-r-2 border-black font-mono bg-[#F4F3EE]">
+                        {t("shortlistScreen.compareDocs")}
+                      </th>
+                      {compareItems.map((ci) => (
+                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-black">
+                          {ci.document_requirements.length > 0 ? (
+                            <ul className="space-y-1 list-disc pl-4">
+                              {ci.document_requirements.map((dg) => (
+                                <li key={dg.group_id}>
+                                  <span className="font-bold">{dg.title}:</span>{" "}
+                                  {dg.document_labels.join(" / ")}
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <span className="font-mono text-xs text-[#555555]">
+                              {t("shortlistScreen.noDocGroupsPublished")}
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          ) : null}
+
+          {/* Categorized Scheme Groups */}
+          <div className="space-y-8">
+            {visibleGroups.map((grp) => {
+              const badgeTone =
+                grp.status === "PASS"
+                  ? "active"
+                  : grp.status === "FAIL"
+                  ? "error"
+                  : "prototype";
+              return (
+                <section key={grp.status} className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-black">
+                    <h2 className="font-mono text-sm sm:text-base font-black uppercase tracking-wider text-black">
+                      {grp.title}
+                    </h2>
+                    <StatusBadge tone={badgeTone} size="sm">
+                      {grp.items.length}
+                    </StatusBadge>
+                  </div>
+
+                  {grp.items.length === 0 ? (
+                    <p className="font-mono text-xs text-[#555555] bg-[#F4F3EE] border-2 border-dashed border-black p-4">
+                      {t("shortlistScreen.noItemsInList")}
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                      {grp.items.map((item) => {
+                        const isSelected = activeSelectedId === item.scheme_id;
+                        const isComparing = compareIds.includes(item.scheme_id);
+
+                        return (
+                          <Card
+                            key={item.scheme_version_id}
+                            variant="surface"
+                            padding="md"
+                            className={`flex flex-col justify-between gap-4 ${
+                              isSelected
+                                ? "border-3 border-[#0D6862] shadow-[5px_5px_0px_0px_#0D6862]"
+                                : ""
+                            }`}
+                          >
+                            <div className="space-y-3">
+                              {/* Top Badges */}
+                              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-black">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <StatusBadge tone={badgeTone} size="sm">
+                                    {t(`eligibilityScreen.status${item.overall_status}`)}
+                                  </StatusBadge>
+                                  <StatusBadge tone="neutral" size="sm">
+                                    {t(`domains.${item.primary_domain_id}.shortLabel`)}
+                                  </StatusBadge>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono text-[11px]">
+                                  <span className="px-2 py-0.5 bg-[#E8E5DA] border border-black font-bold">
+                                    {item.jurisdiction.level === "central"
+                                      ? t("schemeCard.jurisdictionCentral")
+                                      : item.jurisdiction.state_codes.join(", ")}
+                                  </span>
+                                  <span className="font-bold text-[#555555]">
+                                    {t("shortlistScreen.rankScore", {
+                                      score: item.relevance_score,
+                                    })}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Title */}
+                              <div>
+                                <h3 className="font-sans text-lg sm:text-xl font-bold text-black leading-snug">
+                                  {item.localized_title}
+                                </h3>
+                                <p className="font-mono text-[11px] text-[#555555]">
+                                  {item.scheme_version_id} ·{" "}
+                                  {t("schemeCard.revisionLabel", { rev: item.revision })}
+                                </p>
+                              </div>
+
+                              {/* Benefit Summary */}
+                              <div className="bg-[#F4F3EE] border-2 border-black p-3 space-y-1">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="font-mono text-[11px] font-bold uppercase text-black">
+                                    {t("schemeCard.benefitHeading")}
+                                  </span>
+                                  {item.benefit_summary.amount_inr !== null &&
+                                  item.benefit_summary.amount_inr !== undefined ? (
+                                    <span className="font-mono text-xs font-black px-2 py-0.5 bg-white border border-black text-[#0D6862]">
+                                      ₹{item.benefit_summary.amount_inr.toLocaleString("en-IN")}
+                                    </span>
+                                  ) : null}
+                                </div>
+                                <p className="font-sans text-sm text-black">
+                                  {item.localized_summary}
+                                </p>
+                              </div>
+
+                              {/* Conditions Breakdown */}
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                <div className="bg-emerald-50 border border-black p-2 space-y-1">
+                                  <p className="font-mono font-bold uppercase text-black">
+                                    {t("shortlistScreen.satisfiedHeading")} (
+                                    {item.satisfied_conditions.length})
+                                  </p>
+                                  <ul className="space-y-0.5 font-mono text-[11px]">
+                                    {item.satisfied_conditions.slice(0, 4).map((c) => (
+                                      <li key={`${c.rule_id}_${c.field_key}`}>
+                                        ✓ {c.reason_code}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                                <div className="bg-amber-50 border border-black p-2 space-y-1">
+                                  <p className="font-mono font-bold uppercase text-black">
+                                    {t("shortlistScreen.missingHeading")} (
+                                    {item.missing_facts.length})
+                                  </p>
+                                  <ul className="space-y-0.5 font-mono text-[11px]">
+                                    {item.missing_facts.slice(0, 4).map((m) => (
+                                      <li key={m.field_key}>? {m.field_key}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                                <div className="bg-red-50 border border-black p-2 space-y-1">
+                                  <p className="font-mono font-bold uppercase text-[#991B1B]">
+                                    {t("shortlistScreen.unmetHeading")} (
+                                    {item.failed_conditions.length})
+                                  </p>
+                                  <ul className="space-y-0.5 font-mono text-[11px] text-[#991B1B]">
+                                    {item.failed_conditions.slice(0, 4).map((f) => (
+                                      <li key={`${f.rule_id}_${f.field_key}`}>
+                                        × {f.reason_code}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              {/* Published Doc Requirements Preview */}
+                              <div className="bg-white border border-black p-2.5 text-xs space-y-1">
+                                <p className="font-mono text-[11px] font-bold uppercase text-[#555555]">
+                                  {t("shortlistScreen.docsSummaryHeading")}
+                                </p>
+                                {item.document_requirements.length > 0 ? (
+                                  <ul className="space-y-0.5 font-sans">
+                                    {item.document_requirements.map((dg) => (
+                                      <li key={dg.group_id}>
+                                        ■ {dg.title}: {dg.document_labels.join(" / ")}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                ) : (
+                                  <p className="font-mono text-[11px] text-[#555555]">
+                                    {t("shortlistScreen.noDocGroupsPublished")}
+                                  </p>
+                                )}
+                              </div>
+
+                              {/* Official Evidence References */}
+                              <div className="bg-[#E8E5DA] border-2 border-black p-2.5 space-y-1 text-xs">
+                                <p className="font-mono text-[11px] font-bold uppercase text-black">
+                                  {t("schemeCard.sourcesHeading")}
+                                </p>
+                                <ul className="space-y-1">
+                                  {item.source_references.map((src) => (
+                                    <li
+                                      key={src.source_version_id}
+                                      className="flex flex-wrap items-center justify-between gap-2"
+                                    >
+                                      <span className="font-sans font-medium text-black">
+                                        {src.publisher} ({src.source_version_id})
+                                      </span>
+                                      {src.source_url ? (
+                                        <a
+                                          href={src.source_url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="font-mono font-bold underline text-[#0D6862] hover:text-black"
+                                        >
+                                          {t("schemeCard.officialSourceLink")} ↗
+                                        </a>
+                                      ) : null}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+
+                            {/* Card Footer Actions */}
+                            <div className="pt-3 border-t-2 border-black flex flex-wrap items-center justify-between gap-2">
+                              <Button
+                                size="sm"
+                                variant={isComparing ? "dark" : "outline"}
+                                onClick={() => handleToggleCompare(item.scheme_id)}
+                              >
+                                {isComparing
+                                  ? t("shortlistScreen.compareRemove")
+                                  : t("shortlistScreen.compareAdd")}
+                              </Button>
+
+                              <Button
+                                size="sm"
+                                variant={isSelected ? "dark" : "primary"}
+                                isLoading={selectingId === item.scheme_id}
+                                onClick={() => void handleSelectScheme(item)}
+                              >
+                                {isSelected
+                                  ? `✓ ${t("shortlistScreen.selectedSchemeBadge")}`
+                                  : t("shortlistScreen.selectSchemeBtn")}
+                              </Button>
+                            </div>
+                          </Card>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+
+          {/* Selection Feedback & Safe Stage Progression */}
+          {selectionResult ? (
+            <Card variant="cream" padding="md" className="border-2 border-black space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge
+                  tone={
+                    selectionResult.can_proceed_to_apply
+                      ? "active"
+                      : selectionResult.requires_eligibility_clarification
+                      ? "prototype"
+                      : "error"
+                  }
+                  size="sm"
+                >
+                  {selectionResult.selected_scheme_id}
+                </StatusBadge>
+              </div>
+              <p className="font-sans text-sm sm:text-base font-medium text-black">
+                {selectionResult.message}
+              </p>
+            </Card>
+          ) : null}
+
+          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+            ■ {shortlist.disclaimer}
+          </p>
+        </>
+      ) : null}
+
+      {/* Navigation & Progression Bar */}
+      <Card
+        variant="surface"
+        padding="md"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            variant="outline"
+            size="md"
+            onClick={() => void handleGoToEligibility()}
+          >
+            {t("shortlistScreen.backToEligibility")}
+          </Button>
+          {selectedIsUnmet ? (
+            <p className="font-sans text-xs sm:text-sm text-[#991B1B]">
+              {t("shortlistScreen.cannotApplyUnmetHint")}
+            </p>
+          ) : null}
+        </div>
+
+        <Button
+          variant="primary"
+          size="lg"
+          disabled={!selectedSchemeItem || selectedIsUnmet || syncing}
+          isLoading={syncing}
+          onClick={() => void handleProceedToApply()}
+        >
+          {selectedIsUnresolved
+            ? t("shortlistScreen.clarifyToApplyBtn")
+            : t("shortlistScreen.proceedApplyBtn")}
+        </Button>
+      </Card>
+    </div>
+  );
 }
