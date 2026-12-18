@@ -675,5 +675,66 @@
       "application_guide": "मेरा वर्तमान आवेदन चरण समझाएं।",
       "document_resolution": "लंबित दस्तावेज़ कहां से और कैसे बनवाएं?"
     }
+  },
+  "readinessScreen": {
+    "badge": "चरण 06 // आवेदन-पूर्व तैयारी समीक्षा",
+    "sessionRequiredNotice": "तैयारी की जांच और आवेदन जमा पुष्टि सहेजने के लिए पहले अतिथि सत्र शुरू करें।",
+    "categories": {
+      "ready": "जमा करने के लिए तैयार",
+      "action_required": "सुधार आवश्यक",
+      "unable_to_assess": "मूल्यांकन संभव नहीं"
+    },
+    "voiceSummaryHeading": "आवाज़ में तैयारी सारांश",
+    "issuesHeading": "ध्यान देने योग्य मुद्दे (आपकी प्रगति सुरक्षित रहेगी)",
+    "eligibilityPanelTitle": "पुष्ट की गई पात्रता",
+    "docsPanelTitle": "दस्तावेज़ समूह जांच",
+    "tasksPanelTitle": "पूर्ण व लंबित कार्य",
+    "freshnessPanelTitle": "स्रोत वैधता व संस्करण",
+    "completedLabel": "पूर्ण",
+    "pendingLabel": "लंबित / अवरुद्ध",
+    "submissionPanelTitle": "आधिकारिक पोर्टल जमा और नागरिक पुष्टि",
+    "openOfficialPortal": "आधिकारिक पोर्टल नए टैब में खोलें ↗",
+    "confirmCheckboxLabel": "मैं पुष्टि करता/करती हूँ कि मैंने स्वयं आधिकारिक पोर्टल या अधिकृत केंद्र पर आवेदन जमा किया है (JANSETU AI स्वतः जमा नहीं करता)।",
+    "refInputLabel": "आवेदन / पावती संख्या (वैकल्पिक — स्वतः मास्क होगी)",
+    "refInputPlaceholder": "जैसे MH2026123456 (आधार/PIN/OTP न लिखें)",
+    "recordSubmissionBtn": "जमा पुष्टि सहेजें व टाइमलाइन देखें →",
+    "lockedNotice": "जमा पुष्टि अनलॉक करने के लिए ऊपर दिए गए आवश्यक सुधार पूरे करें।",
+    "backToDocs": "← दस्तावेज़ समाधान पर लौटें",
+    "backToApply": "← आवेदन कार्य सुधारें",
+    "goToFollowUp": "आवेदन टाइमलाइन देखें (/follow-up) →"
+  },
+  "followUpScreen": {
+    "badge": "चरण 07 // आवेदन व फॉलो-अप टाइमलाइन",
+    "sessionRequiredNotice": "अपनी आवेदन टाइमलाइन देखने के लिए पहले अतिथि सत्र शुरू करें।",
+    "noPlanTitle": "कोई सक्रिय या जमा आवेदन नहीं मिला",
+    "noPlanBody": "पहले चरण 4 (/apply) पूरा कर चरण 6 (/review) में जमा पुष्टि सहेजें।",
+    "goToReviewBtn": "तैयारी समीक्षा पर जाएं (/review)",
+    "statusHeading": "दर्ज आवेदन स्थिति और स्रोत प्रकार",
+    "submittedAtLabel": "जमा रिपोर्ट दिनांक",
+    "maskedRefLabel": "मास्क की गई संदर्भ संख्या",
+    "provenanceDisclaimer": "CITIZEN-REPORTED प्रविष्टियां केवल नागरिक द्वारा स्वयं बताई गई जानकारी हैं। आधिकारिक सरकारी सत्यापन हेतु अधिकृत पोर्टल एकीकरण आवश्यक है।",
+    "voiceSummaryHeading": "आवाज़ में फॉलो-अप विवरण",
+    "timelineEventsHeading": "सहेजी गई स्थिति टाइमलाइन",
+    "trackingChannelsHeading": "फॉलो-अप निर्देश, प्रक्रिया समयसीमा व आधिकारिक शिकायत लिंक",
+    "processingTimelineLabel": "प्रकाशित प्रक्रिया समयसीमा",
+    "trackingLinksLabel": "आधिकारिक ट्रैकिंग / पोर्टल लिंक",
+    "grievanceLabel": "आधिकारिक शिकायत एवं सहायता चैनल",
+    "updateFormHeading": "स्थिति सुधार या प्राप्त परिणाम दर्ज करें (नागरिक स्व-रिपोर्ट)",
+    "eventTypeLabel": "अपडेट प्रकार",
+    "nextStatusLabel": "नई दर्ज स्थिति",
+    "newRefLabel": "संशोधित संदर्भ संख्या (वैकल्पिक, स्वतः मास्क होगी)",
+    "submitUpdateBtn": "स्व-रिपोर्ट स्थिति सहेजें",
+    "backToReview": "← तैयारी समीक्षा पर लौटें",
+    "eventTypes": {
+      "CORRECTION_REPORTED": "सुधार रिपोर्ट किया गया",
+      "OUTCOME_REPORTED": "परिणाम प्राप्त / रिपोर्ट",
+      "SUBMISSION_REPORTED": "आवेदन जमा रिपोर्ट"
+    },
+    "planStatuses": {
+      "SUBMISSION_REPORTED": "आवेदन जमा (नागरिक रिपोर्ट)",
+      "CORRECTION_REPORTED": "सुधार रिपोर्ट (नागरिक रिपोर्ट)",
+      "OUTCOME_REPORTED": "परिणाम रिपोर्ट (नागरिक रिपोर्ट)",
+      "CLOSED": "बंद"
+    }
   }
 }

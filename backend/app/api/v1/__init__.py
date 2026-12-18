@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from app.api.v1.application import router as application_router
 from app.api.v1.conversation import router as conversation_router
 from app.api.v1.discovery import router as discovery_router
 from app.api.v1.documents import router as documents_router
@@ -22,3 +23,4 @@ api_v1_router.include_router(schemes_router, tags=["schemes"])
 api_v1_router.include_router(documents_router, tags=["documents"])
 api_v1_router.include_router(plans_router, tags=["plans"])
 api_v1_router.include_router(conversation_router, tags=["conversation"])
+api_v1_router.include_router(application_router, tags=["application"])

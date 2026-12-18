@@ -675,5 +675,66 @@
       "application_guide": "Explain my active step and what portal I should open.",
       "document_resolution": "How do I obtain my missing prerequisite certificates?"
     }
+  },
+  "readinessScreen": {
+    "badge": "STAGE 06 // PRE-SUBMISSION READINESS REVIEW",
+    "sessionRequiredNotice": "Start a guest session first to inspect readiness and record submission confirmation.",
+    "categories": {
+      "ready": "READY TO SUBMIT",
+      "action_required": "ACTION REQUIRED",
+      "unable_to_assess": "UNABLE TO ASSESS"
+    },
+    "voiceSummaryHeading": "Spoken Readiness Assessment Summary",
+    "issuesHeading": "Items Needing Attention (Preserves Existing Progress)",
+    "eligibilityPanelTitle": "Confirmed Eligibility",
+    "docsPanelTitle": "Document Group Checklist",
+    "tasksPanelTitle": "Completed & Pending Tasks",
+    "freshnessPanelTitle": "Source Freshness & Version",
+    "completedLabel": "Completed",
+    "pendingLabel": "Pending / Blocked",
+    "submissionPanelTitle": "Verified Official Submission Handoff & Confirmation",
+    "openOfficialPortal": "Submit on Official Portal in New Tab ↗",
+    "confirmCheckboxLabel": "I confirm I personally submitted the application on the verified official portal or authorized desk (JANSETU AI never auto-submits).",
+    "refInputLabel": "Application / Acknowledgement Reference (Optional — Automatically Masked)",
+    "refInputPlaceholder": "e.g., MH2026123456 (Never enter Aadhaar, bank PINs, or OTPs)",
+    "recordSubmissionBtn": "Confirm Citizen Submission & View Timeline →",
+    "lockedNotice": "Resolve all action-required items above to unlock submission confirmation.",
+    "backToDocs": "← Back to Document Resolution",
+    "backToApply": "← Edit Application Tasks",
+    "goToFollowUp": "View Submission Timeline (/follow-up) →"
+  },
+  "followUpScreen": {
+    "badge": "STAGE 07 // SUBMISSION & FOLLOW-UP TIMELINE",
+    "sessionRequiredNotice": "Start or resume your guest session to view your submission timeline.",
+    "noPlanTitle": "No Active or Submitted Application Found",
+    "noPlanBody": "Complete Stage 4 (/apply) and confirm submission in Stage 6 (/review) first.",
+    "goToReviewBtn": "Go to Readiness Review (/review)",
+    "statusHeading": "Recorded Application Status & Provenance",
+    "submittedAtLabel": "Submission Reported At",
+    "maskedRefLabel": "Masked Reference Number",
+    "provenanceDisclaimer": "Statuses labeled CITIZEN-REPORTED reflect self-declared confirmation only. Official government status requires an authorized portal integration.",
+    "voiceSummaryHeading": "Spoken Follow-Up Overview",
+    "timelineEventsHeading": "Persisted Application Event Timeline",
+    "trackingChannelsHeading": "Follow-Up Instructions, Processing Timelines & Official Grievance Links",
+    "processingTimelineLabel": "Published Processing Timeline",
+    "trackingLinksLabel": "Official Tracking / Portal Links",
+    "grievanceLabel": "Official Grievance & Helpdesk Channels",
+    "updateFormHeading": "Report Status Correction or Official Outcome (Citizen Self-Reported)",
+    "eventTypeLabel": "Update Type",
+    "nextStatusLabel": "New Recorded Status",
+    "newRefLabel": "Updated Reference / Grievance ID (Optional, Auto-Masked)",
+    "submitUpdateBtn": "Record Self-Reported Status Event",
+    "backToReview": "← Back to Readiness Review",
+    "eventTypes": {
+      "CORRECTION_REPORTED": "Correction Reported",
+      "OUTCOME_REPORTED": "Outcome Received / Reported",
+      "SUBMISSION_REPORTED": "Submission Confirmed"
+    },
+    "planStatuses": {
+      "SUBMISSION_REPORTED": "Submission Reported (Citizen)",
+      "CORRECTION_REPORTED": "Correction Reported (Citizen)",
+      "OUTCOME_REPORTED": "Outcome Reported (Citizen)",
+      "CLOSED": "Closed"
+    }
   }
 }

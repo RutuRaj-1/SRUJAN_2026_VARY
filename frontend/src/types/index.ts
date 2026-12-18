@@ -1,3 +1,4 @@
+export * from "./application";
 export * from "./catalogue";
 export * from "./conversation";
 export * from "./dependencyGraph";

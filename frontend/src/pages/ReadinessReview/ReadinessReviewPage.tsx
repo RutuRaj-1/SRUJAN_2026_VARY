@@ -1,5 +1,471 @@
-import { StagePlaceholder } from "../StagePlaceholder";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import {
+  ApplicationApiError,
+  fetchApplicationReadiness,
+  submitApplicationConfirmation,
+} from "../../api/application";
+import { AudioPlayer } from "../../components/AudioPlayer/AudioPlayer";
+import { EvidenceLink } from "../../components/EvidenceLink/EvidenceLink";
+import { Button } from "../../components/ui/Button";
+import { Card } from "../../components/ui/Card";
+import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { LoadingState } from "../../components/ui/LoadingState";
+import { PageHeader } from "../../components/ui/PageHeader";
+import { StatusBadge, type StatusTone } from "../../components/ui/StatusBadge";
+import { useSession } from "../../state/SessionContext";
+import type {
+  ApplicationReadinessResponse,
+  ReadinessCategory,
+} from "../../types/application";
+
+function categoryTone(cat: ReadinessCategory): StatusTone {
+  if (cat === "ready") return "active";
+  if (cat === "action_required") return "prototype";
+  return "error";
+}
 
 export function ReadinessReviewPage() {
-  return <StagePlaceholder stage="readiness_review" />;
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const {
+    session,
+    guestToken,
+    locale,
+    initializing,
+    syncing,
+    startSession,
+    refreshSession,
+    syncSessionPreferences,
+  } = useSession();
+
+  const [readiness, setReadiness] = useState<ApplicationReadinessResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [confirmedCheck, setConfirmedCheck] = useState<boolean>(false);
+  const [referenceInput, setReferenceInput] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const syncedStageRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!session || !guestToken) return;
+    if (
+      session.active_stage !== "readiness_review" &&
+      syncedStageRef.current !== session.id
+    ) {
+      syncedStageRef.current = session.id;
+      void syncSessionPreferences({ activeStage: "readiness_review" });
+    }
+  }, [guestToken, session, syncSessionPreferences]);
+
+  const loadReadiness = useCallback(async () => {
+    if (!session || !guestToken) return;
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetchApplicationReadiness({
+        sessionId: session.id,
+        guestToken,
+        schemeId: session.selected_scheme_id ?? undefined,
+        locale,
+      });
+      setReadiness(res);
+    } catch (err) {
+      if (err instanceof ApplicationApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [guestToken, locale, session, t]);
+
+  useEffect(() => {
+    if (initializing) return;
+    if (!session || !guestToken) {
+      setReadiness(null);
+      return;
+    }
+    void loadReadiness();
+  }, [guestToken, initializing, loadReadiness, locale, session?.id, session?.selected_scheme_id]);
+
+  const handleConfirmSubmission = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!session || !guestToken || !readiness || !confirmedCheck) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      await submitApplicationConfirmation({
+        sessionId: session.id,
+        guestToken,
+        payload: {
+          explicit_confirmation: true,
+          expected_plan_revision: readiness.plan_revision ?? undefined,
+          submission_channel: readiness.submission_instructions?.channel ?? undefined,
+          reference_number: referenceInput.trim() || null,
+          locale,
+        },
+      });
+      await refreshSession();
+      navigate("/follow-up");
+    } catch (err) {
+      if (err instanceof ApplicationApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleQuickStartGuest = async () => {
+    await startSession({
+      locale,
+      voiceOutputEnabled: false,
+      consentAccepted: true,
+      initialStage: "readiness_review",
+    });
+  };
+
+  if (initializing) {
+    return <LoadingState label={t("common.loading")} />;
+  }
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        breadcrumb={[t("app.name"), t("nav.stages.readiness_review.nav")]}
+        badge={t("readinessScreen.badge")}
+        title={t("nav.stages.readiness_review.title")}
+        description={t("nav.stages.readiness_review.description")}
+        action={
+          readiness ? (
+            <StatusBadge tone={categoryTone(readiness.readiness_category)} size="md">
+              {t(`readinessScreen.categories.${readiness.readiness_category}`)}
+            </StatusBadge>
+          ) : (
+            <StatusBadge tone="prototype" size="md">
+              {`${t("nav.stages.readiness_review.code")} // ${t("common.active")}`}
+            </StatusBadge>
+          )
+        }
+      />
+
+      {!session || !guestToken ? (
+        <Card variant="cream" padding="md" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+              ■ {t("session.requiredNoticeTitle")}
+            </h2>
+            <StatusBadge tone="prototype" size="sm">
+              {t("session.badgeNone")}
+            </StatusBadge>
+          </div>
+          <p className="font-sans text-sm text-[#222222]">
+            {t("readinessScreen.sessionRequiredNotice")}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void handleQuickStartGuest()}
+              isLoading={syncing}
+            >
+              {t("session.quickStartButton")}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate("/")}>
+              {t("session.goToLanguageButton")}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {errorMsg ? (
+        <ErrorBanner
+          message={errorMsg}
+          onRetry={() => void loadReadiness()}
+          retryLabel={t("common.retry")}
+        />
+      ) : null}
+
+      {loading && !readiness ? <LoadingState label={t("common.loading")} /> : null}
+
+      {readiness && session && guestToken ? (
+        <>
+          {/* Spoken Readiness Summary */}
+          <Card variant="cream" padding="md" className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs font-black uppercase text-black">
+                ■ {t("readinessScreen.voiceSummaryHeading")}
+              </p>
+              {readiness.scheme_title ? (
+                <span className="font-mono text-xs font-bold text-[#0D6862]">
+                  {readiness.scheme_title} · {readiness.scheme_version_id}
+                </span>
+              ) : null}
+            </div>
+            <p className="font-sans text-sm sm:text-base text-black">
+              {readiness.voice_summary_text}
+            </p>
+            <AudioPlayer
+              text={readiness.voice_summary_text}
+              locale={locale}
+              autoPlay={Boolean(session.voice_output_enabled)}
+            />
+          </Card>
+
+          {/* Corrective Issues List (preserves all progress cleanly) */}
+          {readiness.issues.length > 0 ? (
+            <Card variant="surface" padding="md" className="border-red-800 space-y-3">
+              <h2 className="font-mono text-sm font-black uppercase text-[#991B1B]">
+                ! {t("readinessScreen.issuesHeading")}
+              </h2>
+              <div className="space-y-2">
+                {readiness.issues.map((issue) => (
+                  <div
+                    key={issue.issue_id}
+                    className="bg-[#FEF08A] border-2 border-black p-3 flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-mono text-[10px] font-black uppercase bg-white border border-black px-1.5 py-0.5 mr-2">
+                        {issue.category}
+                      </span>
+                      <span className="font-sans text-sm font-medium text-black">
+                        {issue.message}
+                      </span>
+                    </div>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => navigate(issue.recommended_route)}
+                    >
+                      {issue.recommended_action_label}
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ) : null}
+
+          {/* Four Consolidated Verification Panels */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card variant="surface" padding="md" className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-mono text-xs font-black uppercase text-black">
+                  {t("readinessScreen.eligibilityPanelTitle")}
+                </h3>
+                <StatusBadge
+                  tone={
+                    readiness.eligibility_status === "PASS"
+                      ? "active"
+                      : readiness.eligibility_status === "FAIL"
+                        ? "error"
+                        : "prototype"
+                  }
+                  size="sm"
+                >
+                  {readiness.eligibility_status ?? "UNASSESSED"}
+                </StatusBadge>
+              </div>
+              {readiness.missing_eligibility_fields.length > 0 ? (
+                <p className="font-mono text-xs text-[#991B1B]">
+                  Missing: {readiness.missing_eligibility_fields.join(", ")}
+                </p>
+              ) : null}
+              <Button variant="outline" size="sm" onClick={() => navigate("/eligibility")}>
+                Edit Eligibility (/eligibility)
+              </Button>
+            </Card>
+
+            <Card variant="surface" padding="md" className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-mono text-xs font-black uppercase text-black">
+                  {t("readinessScreen.docsPanelTitle")}
+                </h3>
+                <StatusBadge
+                  tone={readiness.document_summary?.overall_ready ? "active" : "prototype"}
+                  size="sm"
+                >
+                  {readiness.document_summary
+                    ? `${Math.round(readiness.document_summary.readiness_percent)}% (${readiness.document_summary.satisfied_groups_count}/${readiness.document_summary.applicable_groups_total})`
+                    : "N/A"}
+                </StatusBadge>
+              </div>
+              <p className="font-mono text-xs text-[#555555]">
+                Unresolved Prerequisites: {readiness.unresolved_prerequisite_count}
+              </p>
+              <Button variant="outline" size="sm" onClick={() => navigate("/documents")}>
+                Update Documents (/documents)
+              </Button>
+            </Card>
+
+            <Card variant="surface" padding="md" className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-mono text-xs font-black uppercase text-black">
+                  {t("readinessScreen.tasksPanelTitle")}
+                </h3>
+                <StatusBadge
+                  tone={
+                    readiness.mandatory_tasks_completed >= readiness.mandatory_tasks_total &&
+                    readiness.mandatory_tasks_total > 0
+                      ? "active"
+                      : "prototype"
+                  }
+                  size="sm"
+                >
+                  {readiness.mandatory_tasks_completed}/{readiness.mandatory_tasks_total}
+                </StatusBadge>
+              </div>
+              {readiness.completed_task_titles.length > 0 ? (
+                <p className="font-mono text-xs text-[#0D6862]">
+                  {t("readinessScreen.completedLabel")}:{" "}
+                  {readiness.completed_task_titles.join(" · ")}
+                </p>
+              ) : null}
+              {readiness.pending_or_blocked_task_titles.length > 0 ? (
+                <p className="font-mono text-xs text-[#991B1B]">
+                  {t("readinessScreen.pendingLabel")}:{" "}
+                  {readiness.pending_or_blocked_task_titles.join(" · ")}
+                </p>
+              ) : null}
+              <Button variant="outline" size="sm" onClick={() => navigate("/apply")}>
+                {t("readinessScreen.backToApply")}
+              </Button>
+            </Card>
+
+            <Card variant="surface" padding="md" className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-mono text-xs font-black uppercase text-black">
+                  {t("readinessScreen.freshnessPanelTitle")}
+                </h3>
+                <StatusBadge
+                  tone={
+                    readiness.source_freshness === "fresh" ||
+                    readiness.source_freshness === "unverified_date"
+                      ? "active"
+                      : readiness.source_freshness === "expiring_soon"
+                        ? "prototype"
+                        : "error"
+                  }
+                  size="sm"
+                >
+                  {readiness.source_freshness ?? "UNKNOWN"}
+                </StatusBadge>
+              </div>
+              {readiness.source_references.slice(0, 2).map((src) => (
+                <EvidenceLink
+                  key={src.source_version_id}
+                  sourceVersionId={src.source_version_id}
+                  publisher={src.publisher}
+                  url={src.source_url}
+                  retrievedAt={src.retrieved_at ?? undefined}
+                />
+              ))}
+            </Card>
+          </div>
+
+          {/* Official Submission Handoff & Explicit Citizen Confirmation */}
+          <Card variant="surface" padding="lg" className="space-y-4">
+            <h2 className="font-mono text-base font-black uppercase text-black">
+              ■ {t("readinessScreen.submissionPanelTitle")}
+            </h2>
+
+            {readiness.submission_instructions ? (
+              <div className="bg-[#F4F3EE] border-2 border-black p-3 space-y-2 font-mono text-xs">
+                <p>
+                  <span className="font-bold uppercase text-[#555555]">Authority:</span>{" "}
+                  {readiness.submission_instructions.issuing_authority} (
+                  {readiness.submission_instructions.channel})
+                </p>
+                {readiness.submission_instructions.processing_timeline_text ? (
+                  <p>
+                    <span className="font-bold uppercase text-[#555555]">Timeline:</span>{" "}
+                    {readiness.submission_instructions.processing_timeline_text}
+                  </p>
+                ) : null}
+                {readiness.submission_instructions.official_url ? (
+                  <a
+                    href={readiness.submission_instructions.official_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-brutal inline-flex items-center px-3 py-1.5 bg-black text-white font-mono text-xs font-bold uppercase"
+                  >
+                    {t("readinessScreen.openOfficialPortal")}
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+
+            <form onSubmit={(e) => void handleConfirmSubmission(e)} className="space-y-3">
+              <div>
+                <label
+                  htmlFor="submission-ref-input"
+                  className="block font-mono text-xs font-bold uppercase text-black mb-1"
+                >
+                  {t("readinessScreen.refInputLabel")}
+                </label>
+                <input
+                  id="submission-ref-input"
+                  type="text"
+                  value={referenceInput}
+                  onChange={(e) => setReferenceInput(e.target.value)}
+                  disabled={!readiness.can_record_submission || submitting}
+                  placeholder={t("readinessScreen.refInputPlaceholder")}
+                  className="w-full px-3 py-2 border-2 border-black bg-[#F4F3EE] text-black font-mono text-sm rounded-none disabled:opacity-60"
+                />
+              </div>
+
+              <label className="flex items-start gap-2.5 cursor-pointer bg-[#E8E5DA] border-2 border-black p-3">
+                <input
+                  type="checkbox"
+                  checked={confirmedCheck}
+                  disabled={!readiness.can_record_submission || submitting}
+                  onChange={(e) => setConfirmedCheck(e.target.checked)}
+                  className="mt-1 w-4 h-4 accent-black"
+                />
+                <span className="font-sans text-sm font-medium text-black">
+                  {t("readinessScreen.confirmCheckboxLabel")}
+                </span>
+              </label>
+
+              {!readiness.can_record_submission ? (
+                <p className="font-mono text-xs font-bold text-[#991B1B]">
+                  ! {t("readinessScreen.lockedNotice")}
+                </p>
+              ) : null}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="outline" size="md" onClick={() => navigate("/documents")}>
+                    {t("readinessScreen.backToDocs")}
+                  </Button>
+                  <Button variant="outline" size="md" onClick={() => navigate("/follow-up")}>
+                    {t("readinessScreen.goToFollowUp")}
+                  </Button>
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  isLoading={submitting}
+                  disabled={!readiness.can_record_submission || !confirmedCheck || submitting}
+                >
+                  {t("readinessScreen.recordSubmissionBtn")}
+                </Button>
+              </div>
+            </form>
+          </Card>
+
+          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+            ■ {readiness.disclaimer}
+          </p>
+        </>
+      ) : null}
+    </div>
+  );
 }

@@ -675,5 +675,66 @@
       "application_guide": "माझी सध्याची अर्जाची पायरी समजावून सांगा.",
       "document_resolution": "माझी प्रलंबित कागदपत्रे कुठे व कशी काढावीत?"
     }
+  },
+  "readinessScreen": {
+    "badge": "टप्पा ०६ // अर्ज सादरीकरणपूर्व सज्जता तपासणी",
+    "sessionRequiredNotice": "सज्जता तपासण्यासाठी आणि अर्ज सादरीकरण नोंदवण्यासाठी प्रथम अतिथी सत्र सुरू करा.",
+    "categories": {
+      "ready": "अर्ज करण्यासाठी सज्ज",
+      "action_required": "सुधारणा आवश्यक",
+      "unable_to_assess": "तपासणी अशक्य"
+    },
+    "voiceSummaryHeading": "आवाजातून सज्जता सारांश",
+    "issuesHeading": "सुधारणा आवश्यक मुद्दे (तुमची प्रगती जतन राहील)",
+    "eligibilityPanelTitle": "पुष्टी केलेली पात्रता",
+    "docsPanelTitle": "कागदपत्र गट तपासणी",
+    "tasksPanelTitle": "पूर्ण व प्रलंबित कामे",
+    "freshnessPanelTitle": "स्रोत अद्ययावतपणा व आवृत्ती",
+    "completedLabel": "पूर्ण झालेली",
+    "pendingLabel": "प्रलंबित / अवरोधित",
+    "submissionPanelTitle": "अधिकृत पोर्टल सादरीकरण व स्वयं-पुष्टी",
+    "openOfficialPortal": "अधिकृत पोर्टल नवीन टॅबमध्ये उघडा ↗",
+    "confirmCheckboxLabel": "मी स्वतः अधिकृत पोर्टल किंवा केंद्रावर अर्ज सादर केला असल्याची पुष्टी करतो/करते (JANSETU AI स्वयंचलित अर्ज पाठवत नाही).",
+    "refInputLabel": "अर्ज / पोचपावती क्रमांक (ऐच्छिक — आपोआप मास्क होईल)",
+    "refInputPlaceholder": "उदा. MH2026123456 (आधार/PIN/OTP टाकू नका)",
+    "recordSubmissionBtn": "अर्ज सादरीकरण नोंदवा व टाइमलाइन पहा →",
+    "lockedNotice": "सादरीकरण पुष्टी अनलॉक करण्यासाठी वरील सुधारणा पूर्ण करा.",
+    "backToDocs": "← कागदपत्र सोडवणूककडे परत जा",
+    "backToApply": "← अर्ज कामे दुरुस्त करा",
+    "goToFollowUp": "अर्ज टाइमलाइन पहा (/follow-up) →"
+  },
+  "followUpScreen": {
+    "badge": "टप्पा ०७ // अर्ज सादरीकरण व पाठपुरावा टाइमलाइन",
+    "sessionRequiredNotice": "तुमचा अर्ज इतिहास पाहण्यासाठी प्रथम अतिथी सत्र सुरू करा.",
+    "noPlanTitle": "कोणताही सादर केलेला अर्ज आढळला नाही",
+    "noPlanBody": "प्रथम टप्पा ४ (/apply) पूर्ण करून टप्पा ६ (/review) मध्ये सादरीकरणाची पुष्टी करा.",
+    "goToReviewBtn": "सज्जता तपासणीवर जा (/review)",
+    "statusHeading": "नोंदवलेली अर्ज स्थिती आणि स्रोत प्रकार",
+    "submittedAtLabel": "सादरीकरण दिनांक",
+    "maskedRefLabel": "मास्क केलेला संदर्भ क्रमांक",
+    "provenanceDisclaimer": "CITIZEN-REPORTED नोंदी केवळ नागरिकाच्या स्वयं-घोषणेवर आधारित आहेत. अधिकृत सरकारी स्थितीसाठी अधिकृत पोर्टल एकत्रीकरण आवश्यक असते.",
+    "voiceSummaryHeading": "आवाजातून पाठपुरावा माहिती",
+    "timelineEventsHeading": "अर्ज स्थिती नोंदींची टाइमलाइन",
+    "trackingChannelsHeading": "पाठपुरावा सूचना, प्रक्रिया कालावधी व अधिकृत तक्रार दुवे",
+    "processingTimelineLabel": "प्रकाशित प्रक्रिया कालावधी",
+    "trackingLinksLabel": "अधिकृत स्थिती तपासणी लिंक",
+    "grievanceLabel": "अधिकृत तक्रार व मदत कक्ष",
+    "updateFormHeading": "स्थिती दुरुस्ती किंवा निकाल नोंदवा (नागरिक स्वयं-नोंद)",
+    "eventTypeLabel": "नोंदीचा प्रकार",
+    "nextStatusLabel": "नवीन स्थिती",
+    "newRefLabel": "सुधारित संदर्भ / तक्रार क्रमांक (ऐच्छिक, मास्क होईल)",
+    "submitUpdateBtn": "स्वयं-घोषित स्थिती नोंदवा",
+    "backToReview": "← सज्जता तपासणीकडे परत जा",
+    "eventTypes": {
+      "CORRECTION_REPORTED": "दुरुस्ती नोंदवली",
+      "OUTCOME_REPORTED": "निकाल प्राप्त / नोंदवला",
+      "SUBMISSION_REPORTED": "अर्ज सादर केला"
+    },
+    "planStatuses": {
+      "SUBMISSION_REPORTED": "अर्ज सादर (नागरिक नोंद)",
+      "CORRECTION_REPORTED": "दुरुस्ती नोंद (नागरिक नोंद)",
+      "OUTCOME_REPORTED": "निकाल नोंद (नागरिक नोंद)",
+      "CLOSED": "बंद"
+    }
   }
 }
