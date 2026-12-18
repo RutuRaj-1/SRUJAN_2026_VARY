@@ -139,6 +139,22 @@
     "startFreshButton": "સાફ કરો અને નવું સત્ર શરૂ કરો",
     "clearConfirmHint": "સર્વર પર તમારું વર્તમાન બ્રાઉઝર સત્ર સાફ કરે છે અને સ્થાનિક પ્રાથમિકતાઓ રીસેટ કરે છે."
   },
+  "languageModal": {
+    "badge": "JANSETU AI માં આપનું સ્વાગત છે",
+    "chooseHeading": "તમારી ભાષા પસંદ કરો",
+    "subtitle": "આગળ વધવા માટે એક ભાષા પસંદ કરો. તમારી પ્રગતિ ગુમાવ્યા વિના તમે ગમે ત્યારે તેને બદલી શકો છો.",
+    "pauseRotation": "શીર્ષક ફેરફાર રોકો",
+    "resumeRotation": "શીર્ષક ફેરફાર ફરી શરૂ કરો",
+    "rotationPaused": "ફેરફાર થોભાવ્યો છે",
+    "rotationStopped": "ભાષા પસંદ થઈ",
+    "rotatingNote": "દર 3 સેકન્ડે 7 ભાષાઓમાં બદલાઈ રહ્યું છે",
+    "continueButton": "{{language}} માં આગળ વધો",
+    "closeAriaLabel": "ભાષા પસંદગી સંવાદ બંધ કરો",
+    "dialogAriaLabel": "તમારી ભાષા પસંદ કરો",
+    "reopenButton": "બધી ભાષાઓ",
+    "reopenAriaLabel": "ભાષા પસંદગી મોડલ ખોલો",
+    "selectedHint": "પસંદ કરેલ — બધી સ્ક્રીન પર તરત જ લાગુ થઈ ગયું."
+  },
   "session": {
     "badgeGuest": "સક્રિય સત્ર",
     "badgeNone": "કોઈ સત્ર નથી",

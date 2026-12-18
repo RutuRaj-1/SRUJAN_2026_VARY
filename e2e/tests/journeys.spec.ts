@@ -9,11 +9,33 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
 
     const tStart = Date.now();
     await page.goto("/");
+    const welcomeDialog = page.locator('[role="dialog"]');
+    await expect(welcomeDialog).toBeVisible();
+    for (const langLabel of ["मराठी", "हिन्दी", "English", "বাংলা", "తెలుగు", "தமிழ்", "ગુજરાતી"]) {
+      await expect(welcomeDialog).toContainText(langLabel);
+    }
+    const firstLoadMs = Date.now() - tStart;
+
+    // Verify modal responsive layout on mobile (375x812), tablet (768x1024), desktop (1280x800)
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+    ).toBe(false);
+    await page.setViewportSize({ width: 768, height: 1024 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+    ).toBe(false);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Pick Marathi in welcome modal -> Continue reveals Screen 0 without creating a session yet
+    await welcomeDialog.locator('button[lang="mr-IN"]').click();
+    await welcomeDialog.getByRole("button", { name: /पुढे जा/ }).click();
+    await expect(welcomeDialog).toBeHidden();
+
     await expect(page.locator("h1")).toBeVisible();
     for (const langLabel of ["मराठी", "हिन्दी", "English", "বাংলা", "తెలుగు", "தமிழ்", "ગુજરાતી"]) {
       await expect(page.locator("main")).toContainText(langLabel);
     }
-    const firstLoadMs = Date.now() - tStart;
 
     // Accessibility & keyboard sanity checks on Screen 0
     await expect(page.locator("main#main-content")).toBeVisible();
@@ -153,9 +175,15 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     await expect(page.locator("main")).toContainText(/नागरिकाने नोंदवलेले|CITIZEN-REPORTED/i);
 
     await page.reload();
+    await expect(page.locator('[role="dialog"]')).toHaveCount(0);
     await expect(page.locator("main")).toContainText("XXXX-XXXX-9012");
 
-    await page.getByRole("button", { name: "English" }).first().click();
+    // Reopen welcome modal from header mid-session, switch to English, close via Escape cleanly
+    await page.locator('button:visible', { hasText: /सर्व भाषा|सभी भाषाएँ|All languages/i }).first().click();
+    await expect(page.locator('[role="dialog"]')).toBeVisible();
+    await page.locator('[role="dialog"] button[lang="en-IN"]').click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator('[role="dialog"]')).toBeHidden();
     await expect(page.locator("main")).toContainText("E2E Shravan Bal Senior Citizen Pension");
 
     // Verify switching into a newly added regional script preserves confirmed status + machine-translation banner
@@ -175,6 +203,13 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     await page.goto("/");
     await page.evaluate(() => window.localStorage.clear());
     await page.reload();
+
+    // First-visit welcome modal -> choose English & Continue
+    const j2Dialog = page.locator('[role="dialog"]');
+    await expect(j2Dialog).toBeVisible();
+    await j2Dialog.locator('button[lang="en-IN"]').click();
+    await j2Dialog.getByRole("button", { name: /Continue/i }).click();
+    await expect(j2Dialog).toBeHidden();
 
     // Start in English
     await page.getByRole("button", { name: "English" }).first().click();

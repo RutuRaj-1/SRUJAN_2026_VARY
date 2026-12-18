@@ -139,6 +139,22 @@
     "startFreshButton": "Clear & Start New Session",
     "clearConfirmHint": "Clears your current browser session on the server and resets local preferences."
   },
+  "languageModal": {
+    "badge": "Welcome to JANSETU AI",
+    "chooseHeading": "Choose your language",
+    "subtitle": "Select a language to continue. You can change this anytime without losing your progress.",
+    "pauseRotation": "Pause rotation",
+    "resumeRotation": "Resume rotation",
+    "rotationPaused": "Rotation paused",
+    "rotationStopped": "Language selected",
+    "rotatingNote": "Rotating every 3 seconds across 7 languages",
+    "continueButton": "Continue in {{language}}",
+    "closeAriaLabel": "Close language selection dialog",
+    "dialogAriaLabel": "Choose your language",
+    "reopenButton": "All languages",
+    "reopenAriaLabel": "Open language selection modal",
+    "selectedHint": "Selected — applied immediately across all screens."
+  },
   "session": {
     "badgeGuest": "Active Session",
     "badgeNone": "No Active Session",

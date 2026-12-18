@@ -139,6 +139,22 @@
     "startFreshButton": "सत्र हटाएं और नया शुरू करें",
     "clearConfirmHint": "सर्वर से वर्तमान ब्राउज़र सत्र हटाता है और स्थानीय प्राथमिकताएं रीसेट करता है।"
   },
+  "languageModal": {
+    "badge": "जनसेतु AI में आपका स्वागत है",
+    "chooseHeading": "अपनी भाषा चुनें",
+    "subtitle": "आगे बढ़ने के लिए भाषा चुनें। आप बिना अपनी प्रगति खोए कभी भी भाषा बदल सकते हैं।",
+    "pauseRotation": "शीर्षक रोटेशन रोकें",
+    "resumeRotation": "शीर्षक रोटेशन शुरू करें",
+    "rotationPaused": "रोटेशन रुका हुआ है",
+    "rotationStopped": "भाषा चुनी गई",
+    "rotatingNote": "हर 3 सेकंड में 7 भाषाओं में बदल रहा है",
+    "continueButton": "{{language}} में आगे बढ़ें",
+    "closeAriaLabel": "भाषा चयन संवाद बंद करें",
+    "dialogAriaLabel": "अपनी भाषा चुनें",
+    "reopenButton": "सभी भाषाएं",
+    "reopenAriaLabel": "भाषा चयन मोडल खोलें",
+    "selectedHint": "चयनित — सभी स्क्रीन पर तुरंत लागू हो गया।"
+  },
   "session": {
     "badgeGuest": "सक्रिय सत्र",
     "badgeNone": "कोई सत्र नहीं",

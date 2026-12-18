@@ -1,10 +1,16 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { SUPPORTED_LOCALES, type SupportedLocale } from "../../i18n";
+import {
+  persistLocalePreference,
+  readStoredLocale,
+  SUPPORTED_LOCALES,
+  type SupportedLocale,
+} from "../../i18n";
 import { getStageByPath, JOURNEY_STAGES } from "../../state/routes";
 import { useSession } from "../../state/SessionContext";
+import { LanguageSelectionModal } from "../LanguageSelectionModal/LanguageSelectionModal";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { DisclaimerBanner } from "../ui/DisclaimerBanner";
@@ -32,6 +38,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const {
     session,
     locale,
+    initializing,
     syncing,
     localePreservedNotice,
     sessionError,
@@ -46,8 +53,28 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const activeRoute = getStageByPath(location.pathname);
 
+  const [languageModalOpen, setLanguageModalOpen] = useState(false);
+  const firstVisitCheckedRef = useRef(false);
+
+  useEffect(() => {
+    if (initializing || firstVisitCheckedRef.current) {
+      return;
+    }
+    firstVisitCheckedRef.current = true;
+    if (!session && readStoredLocale() === null) {
+      setLanguageModalOpen(true);
+    }
+  }, [initializing, session]);
+
   const handleLocaleSwitch = (nextLocale: SupportedLocale) => {
     void changeLocale(nextLocale);
+  };
+
+  const handleCloseLanguageModal = () => {
+    if (readStoredLocale() === null) {
+      persistLocalePreference(locale);
+    }
+    setLanguageModalOpen(false);
   };
 
   const handleResetSession = async () => {
@@ -97,6 +124,15 @@ export function AppLayout({ children }: AppLayoutProps) {
           </button>
         );
       })}
+      <button
+        type="button"
+        onClick={() => setLanguageModalOpen(true)}
+        aria-label={t("languageModal.reopenAriaLabel")}
+        className="px-2.5 py-1 text-xs sm:text-sm font-sans font-semibold rounded-[8px] border border-[#0D6862]/30 bg-[#A8E6DB]/25 text-[#0D6862] hover:bg-[#A8E6DB]/45 transition-colors inline-flex items-center gap-1"
+      >
+        <span aria-hidden="true">🌐</span>
+        <span>{t("languageModal.reopenButton")}</span>
+      </button>
     </div>
   );
 
@@ -383,6 +419,13 @@ export function AppLayout({ children }: AppLayoutProps) {
           </div>
         </footer>
       </div>
+
+      <LanguageSelectionModal
+        isOpen={languageModalOpen}
+        currentLocale={locale}
+        onSelectLocale={handleLocaleSwitch}
+        onClose={handleCloseLanguageModal}
+      />
     </div>
   );
 }
