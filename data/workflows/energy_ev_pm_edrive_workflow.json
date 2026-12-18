@@ -1,0 +1,751 @@
+{
+  "workflow_id": "wf_pm_edrive_ev_incentive",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "bundle": {
+    "domains": [],
+    "source_versions": [
+      {
+        "id": "mhi_pm_edrive_vehicles__v1",
+        "source_id": "mhi_pm_edrive_vehicles",
+        "version": 1,
+        "url": "https://pmedrive.heavyindustries.gov.in/",
+        "publisher": "Ministry of Heavy Industries (MHI), Government of India",
+        "document_title": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+        "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+        "retrieved_at": "2026-12-18T09:00:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": "2024-10-01",
+        "effective_to": "2028-03-31",
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "mh_rto_vahan_ev__v1",
+        "source_id": "mh_rto_vahan_ev",
+        "version": 1,
+        "url": "https://maharashtra.gov.in/",
+        "publisher": "Transport Department, Government of Maharashtra / MoRTH Vahan",
+        "document_title": "Maharashtra RTO EV Registration, Road Tax Exemption & Commercial Permit",
+        "evidence_locator": "Maharashtra EV Policy 2025 & Parivahan Vahan [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "3759a3bed6e68813db6122368575e6a3a7ab2f22af32817e7af6b58f322328fa",
+        "retrieved_at": "2026-12-18T09:00:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "schemes": [
+      {
+        "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3",
+        "canonical_slug": "pm-e-drive-scheme-ev-purchase-demand-incentives-7f37e6",
+        "primary_domain_id": "energy_ev",
+        "secondary_tags": [
+          "ev",
+          "e-2w",
+          "e-rickshaw",
+          "e-truck",
+          "e-ambulance",
+          "e-voucher"
+        ],
+        "beneficiary_type": "individual",
+        "active_version_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_versions": [
+      {
+        "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "scheme_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3",
+        "revision": 1,
+        "official_name": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+        "aliases": {
+          "en-IN": [
+            "PM E-DRIVE",
+            "PM Electric Drive Revolution in Innovative Vehicle Enhancement"
+          ],
+          "hi-IN": [
+            "पीएम ई-ड्राइव (PM E-DRIVE) ईवी खरीद प्रोत्साहन योजना"
+          ],
+          "mr-IN": [
+            "पीएम ई-ड्राइव्ह (PM E-DRIVE) इलेक्ट्रिक वाहन खरेदी अनुदान योजना"
+          ]
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "beneficiary_type": "individual",
+        "coverage_status": "DRAFT",
+        "coverage_level": "incomplete",
+        "application_channel": "dealer",
+        "official_url": "https://pmedrive.heavyindustries.gov.in/",
+        "benefit": {
+          "benefit_type": "upfront_dealer_e_voucher",
+          "amount_inr": 5000.0,
+          "amount_description": {
+            "en-IN": "e-2W: INR 2,500/kWh capped at INR 5,000 (ex-factory <= INR 1.5L); e-rickshaw/e-cart: INR 2,500/kWh capped at INR 12,500 (ex-factory <= INR 2.5L); e-Ambulance: lower of 35% ex-factory or INR 30,000/kWh; e-Trucks (N2/N3): linked to RVSF scrapping certificate. Note: L5 e-auto cap closed Dec 26, 2025; private 4-wheelers excluded.",
+            "hi-IN": "e-2W: ₹2,500/kWh (अधिकतम ₹5,000, एक्स-फैक्ट्री <= ₹1.5 लाख); ई-रिक्शा/ई-कार्ट: अधिकतम ₹12,500; ई-एम्बुलेंस व ई-ट्रक (RVSF स्क्रैपिंग प्रमाणपत्र सहित) हेतु अलग मानदंड। नोट: L5 ई-ऑटो कोटा 26 दिसम्बर 2025 को बंद हो चुका है; निजी ई-कारें बाहर हैं।",
+            "mr-IN": "e-2W: ₹2,500/kWh (कमाल ₹5,000, एक्स-फॅक्टरी <= ₹1.5 लाख); ई-रिक्षा/ई-कार्ट: कमाल ₹12,500; ई-ॲम्ब्युलन्स व ई-ट्रक (RVSF स्क्रॅपिंग प्रमाणपत्रासह) स्वतंत्र तरतूद. टीप: L5 ई-ऑटो कोटा 26 डिसेंबर 2025 रोजी बंद झाला आहे; खाजगी ई-कार्स पात्र नाहीत."
+          },
+          "recurring": false
+        },
+        "effective_from": "2024-10-01",
+        "effective_to": "2028-03-31",
+        "application_deadline": "2028-03-31",
+        "processing_time_text": {},
+        "issuing_authority": "Ministry of Heavy Industries (MHI), Government of India",
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "published_at": null,
+        "is_immutable": false,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_localizations": [
+      {
+        "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1__mr_IN",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "locale": "mr-IN",
+        "title": "पीएम ई-ड्राइव्ह (PM E-DRIVE) इलेक्ट्रिक वाहन खरेदी अनुदान योजना",
+        "summary": "31 मार्च 2028 पर्यंत मुदतवाढ असलेली केंद्रीय ईव्ही अनुदान योजना (निधी मर्यादेच्या अधीन), जी डीलर ई-व्हाउचरद्वारे पात्र e-2W, ई-रिक्षा, ई-ॲम्ब्युलन्स व ई-ट्रकवर सवलत देते.",
+        "eligibility_overview": "31 मार्च 2028 पर्यंत लागू (निधी मर्यादा; L5 ई-ऑटो 26 डिसेंबर 2025 रोजी बंद; खाजगी ई-कार अपात्र). प्रगत बॅटरी अनिवार्य, प्रति प्रवर्ग 1 वाहन मर्यादा, आधार ई-व्हाउचर व ई-रिक्षा/ट्रकसाठी व्यावसायिक नोंदणी आवश्यक.",
+        "important_notes": [
+          "Beneficiary scope: individual",
+          "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+        ],
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1__hi_IN",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "locale": "hi-IN",
+        "title": "पीएम ई-ड्राइव (PM E-DRIVE) ईवी खरीद प्रोत्साहन योजना",
+        "summary": "31 मार्च 2028 तक विस्तारित केंद्रीय ईवी प्रोत्साहन योजना (फंड सीमा अधीन) जो पात्र e-2W, ई-रिक्शा/कार्ट, ई-एम्बुलेंस व ई-ट्रकों पर डीलर ई-वाउचर द्वारा छूट देती है।",
+        "eligibility_overview": "31 मार्च 2028 तक मान्य (निधि समाप्ति के अधीन; L5 ई-ऑटो 26 दिसम्बर 2025 को बंद; निजी ई-कारें अपात्र)। उन्नत बैटरी अनिवार्य, प्रति श्रेणी 1 वाहन सीमा, आधार ई-वाउचर एवं व्यावसायिक श्रेणी हेतु वाणिज्यिक पंजीकरण।",
+        "important_notes": [
+          "Beneficiary scope: individual",
+          "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+        ],
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1__en_IN",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "locale": "en-IN",
+        "title": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+        "summary": "Central EV demand incentive extended through March 31, 2028 (fund-limited) via Aadhaar e-vouchers at dealerships for eligible advanced-battery e-2Ws, e-rickshaws/e-carts, e-ambulances, and e-trucks.",
+        "eligibility_overview": "Valid through 31 Mar 2028 (subject to category fund exhaustion; L5 e-autos closed Dec 26, 2025; private e-cars ineligible). Requires advanced battery chemistry, 1 EV per category per individual buyer, Aadhaar e-voucher, and commercial registration for e-3W/e-trucks.",
+        "important_notes": [
+          "Beneficiary scope: individual",
+          "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+        ],
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      }
+    ],
+    "fields": [
+      {
+        "id": "ev_vehicle_category",
+        "fact_key": "ev_vehicle_category",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुम्ही कोणती इलेक्ट्रिक वाहन श्रेणी खरेदी करू इच्छिता?",
+          "hi-IN": "आप कौन सी इलेक्ट्रिक वाहन श्रेणी खरीदना चाहते हैं?",
+          "en-IN": "Which electric vehicle category are you planning to purchase?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "e_2w",
+            "labels": {
+              "mr-IN": "इलेक्ट्रिक दुचाकी (e-2W)",
+              "hi-IN": "इलेक्ट्रिक दोपहिया (e-2W)",
+              "en-IN": "Electric Two-Wheeler (e-2W)"
+            }
+          },
+          {
+            "value": "e_rickshaw_e_cart",
+            "labels": {
+              "mr-IN": "ई-रिक्षा / ई-कार्ट (व्यावसायिक)",
+              "hi-IN": "ई-रिक्शा / ई-कार्ट (वाणिज्यिक)",
+              "en-IN": "E-Rickshaw / E-Cart (Commercial)"
+            }
+          },
+          {
+            "value": "l5_e_auto",
+            "labels": {
+              "mr-IN": "L5 ई-ऑटो (PM E-DRIVE कोटा बंद)",
+              "hi-IN": "L5 ई-ऑटो (PM E-DRIVE कोटा बंद)",
+              "en-IN": "L5 E-Auto (PM E-DRIVE quota closed Dec 2025)"
+            }
+          },
+          {
+            "value": "private_e_4w",
+            "labels": {
+              "mr-IN": "खाजगी इलेक्ट्रिक कार (4-चाकी)",
+              "hi-IN": "निजी इलेक्ट्रिक कार (4-पहिया)",
+              "en-IN": "Private Electric Car (4-Wheeler)"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "has_advanced_chemistry_battery",
+        "fact_key": "has_advanced_chemistry_battery",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "या वाहनामध्ये प्रगत बॅटरी तंत्रज्ञान (Lead-acid नाही) आहे का?",
+          "hi-IN": "क्या वाहन में उन्नत बैटरी (लेड-एसिड नहीं) लगी है?",
+          "en-IN": "Does the EV use advanced battery chemistry (excluding lead-acid)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "ev_ex_factory_price_inr",
+        "fact_key": "ev_ex_factory_price_inr",
+        "value_type": "integer",
+        "units": "INR",
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "वाहनाची एक्स-फॅक्टरी किंमत (रुपये) किती आहे?",
+          "hi-IN": "वाहन की एक्स-फैक्ट्री कीमत (रुपये) कितनी है?",
+          "en-IN": "What is the EV's ex-factory price in INR?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": 0.0,
+        "max_value": 50000000.0,
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "is_commercial_registration",
+        "fact_key": "is_commercial_registration",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "वाहनाची नोंदणी व्यावसायिक (Commercial) प्रवर्गात होणार आहे का?",
+          "hi-IN": "क्या वाहन का पंजीकरण वाणिज्यिक (Commercial) श्रेणी में होगा?",
+          "en-IN": "Will the vehicle be registered for commercial use?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "prior_pm_edrive_claim_in_category",
+        "fact_key": "prior_pm_edrive_claim_in_category",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुम्ही यापूर्वी याच वाहन श्रेणीत PM E-DRIVE अनुदान घेतले आहे का?",
+          "hi-IN": "क्या आपने पहले इसी वाहन श्रेणी में PM E-DRIVE सब्सिडी ली है?",
+          "en-IN": "Have you previously claimed a PM E-DRIVE incentive in this same vehicle category?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "eligibility_rules": [
+      {
+        "id": "rule_pm_edrive_personal_or_e3w_v1",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "expression": {
+          "node_type": "logical",
+          "op": "AND",
+          "children": [
+            {
+              "node_type": "comparison",
+              "rule_id": "ev_adv_battery",
+              "field_key": "has_advanced_chemistry_battery",
+              "op": "EQ",
+              "value": true,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mhi_pm_edrive_vehicles__v1",
+              "reason_code": "ADVANCED_BATTERY_REQUIRED"
+            },
+            {
+              "node_type": "logical",
+              "op": "NOT",
+              "children": [
+                {
+                  "node_type": "comparison",
+                  "rule_id": "ev_one_per_cat",
+                  "field_key": "prior_pm_edrive_claim_in_category",
+                  "op": "EQ",
+                  "value": true,
+                  "max_value": null,
+                  "units": null,
+                  "source_version_id": "mhi_pm_edrive_vehicles__v1",
+                  "reason_code": "ONE_EV_PER_CATEGORY_CAP"
+                }
+              ]
+            },
+            {
+              "node_type": "logical",
+              "op": "OR",
+              "children": [
+                {
+                  "node_type": "logical",
+                  "op": "AND",
+                  "children": [
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "ev_is_e2w",
+                      "field_key": "ev_vehicle_category",
+                      "op": "EQ",
+                      "value": "e_2w",
+                      "max_value": null,
+                      "units": null,
+                      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+                      "reason_code": "CAT_E2W"
+                    },
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "ev_e2w_price",
+                      "field_key": "ev_ex_factory_price_inr",
+                      "op": "LTE",
+                      "value": 150000,
+                      "max_value": null,
+                      "units": "INR",
+                      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+                      "reason_code": "E2W_PRICE_CAP_150K"
+                    }
+                  ]
+                },
+                {
+                  "node_type": "logical",
+                  "op": "AND",
+                  "children": [
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "ev_is_e3w_cart",
+                      "field_key": "ev_vehicle_category",
+                      "op": "EQ",
+                      "value": "e_rickshaw_e_cart",
+                      "max_value": null,
+                      "units": null,
+                      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+                      "reason_code": "CAT_ERICKSHAW_ECART"
+                    },
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "ev_e3w_price",
+                      "field_key": "ev_ex_factory_price_inr",
+                      "op": "LTE",
+                      "value": 250000,
+                      "max_value": null,
+                      "units": "INR",
+                      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+                      "reason_code": "E3W_PRICE_CAP_250K"
+                    },
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "ev_e3w_comm",
+                      "field_key": "is_commercial_registration",
+                      "op": "EQ",
+                      "value": true,
+                      "max_value": null,
+                      "units": null,
+                      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+                      "reason_code": "COMMERCIAL_REG_REQUIRED"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "coverage_level": "complete",
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "reason_code": "PM_EDRIVE_EV_ELIGIBLE",
+        "is_synthetic": false
+      }
+    ],
+    "document_types": [
+      {
+        "id": "doc_aadhaar_mobile_linked",
+        "code": "aadhaar_mobile_linked",
+        "labels": {
+          "mr-IN": "मोबाईल संलग्न आधार कार्ड (ई-व्हाउचर OTP साठी)",
+          "hi-IN": "मोबाइल लिंक्ड आधार कार्ड (ई-वाउचर OTP हेतु)",
+          "en-IN": "Aadhaar Card with Linked Mobile (for e-Voucher OTP / Face Auth)"
+        },
+        "issuer": "UIDAI",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_ev_dealer_invoice",
+        "code": "ev_dealer_invoice",
+        "labels": {
+          "mr-IN": "अधिकृत डीलर वाहन खरेदी बिल",
+          "hi-IN": "अधिकृत डीलर वाहन खरीद चालान",
+          "en-IN": "Authorized EV Dealer Invoice & Model Certificate"
+        },
+        "issuer": "PM E-DRIVE Registered OEM / Dealer",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_commercial_rto_rc",
+        "code": "commercial_rto_rc",
+        "labels": {
+          "mr-IN": "RTO व्यावसायिक वाहन नोंदणी प्रमाणपत्र (RC)",
+          "hi-IN": "RTO वाणिज्यिक वाहन पंजीकरण प्रमाणपत्र (RC)",
+          "en-IN": "RTO Commercial EV Registration Certificate (RC)"
+        },
+        "issuer": "Maharashtra RTO / Parivahan Vahan",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mh_rto_vahan_ev__v1",
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "document_groups": [
+      {
+        "id": "grp_ev_aadhaar_evoucher",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "title": {
+          "mr-IN": "आधार ई-व्हाउचरसाठी मोबाईल-संलग्न आधार कार्ड",
+          "hi-IN": "आधार ई-वाउचर हेतु मोबाइल-लिंक्ड आधार कार्ड",
+          "en-IN": "Mobile-Linked Aadhaar for PM E-DRIVE e-Voucher"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_ev_dealer_invoice",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "title": {
+          "mr-IN": "अधिकृत डीलर खरेदी बिल व मॉडेल प्रमाणपत्र",
+          "hi-IN": "अधिकृत डीलर खरीद चालान व मॉडल प्रमाणपत्र",
+          "en-IN": "Authorized Dealer Invoice & Registered EV Model Proof"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_ev_commercial_rto_rc",
+        "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "title": {
+          "mr-IN": "व्यावसायिक RTO नोंदणी प्रमाणपत्र (ई-रिक्षा/ई-कार्टसाठी)",
+          "hi-IN": "वाणिज्यिक RTO पंजीकरण प्रमाणपत्र (ई-रिक्शा/कार्ट हेतु)",
+          "en-IN": "Commercial RTO Vehicle Registration (for e-Rickshaw / e-Cart)"
+        },
+        "min_required": 1,
+        "condition_expression": {
+          "node_type": "comparison",
+          "rule_id": "ev_cond_comm",
+          "field_key": "ev_vehicle_category",
+          "op": "EQ",
+          "value": "e_rickshaw_e_cart",
+          "max_value": null,
+          "units": null,
+          "source_version_id": "mhi_pm_edrive_vehicles__v1",
+          "reason_code": "E3W_COMMERCIAL_RC_COND"
+        },
+        "source_version_id": "mh_rto_vahan_ev__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      }
+    ],
+    "document_group_members": [
+      {
+        "id": "grp_ev_aadhaar_evoucher__doc_aadhaar_mobile_linked",
+        "group_id": "grp_ev_aadhaar_evoucher",
+        "document_type_id": "doc_aadhaar_mobile_linked",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_ev_dealer_invoice__doc_ev_dealer_invoice",
+        "group_id": "grp_ev_dealer_invoice",
+        "document_type_id": "doc_ev_dealer_invoice",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_ev_commercial_rto_rc__doc_commercial_rto_rc",
+        "group_id": "grp_ev_commercial_rto_rc",
+        "document_type_id": "doc_commercial_rto_rc",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      }
+    ],
+    "prerequisite_services": [
+      {
+        "id": "svc_uidai_aadhaar_mobile_update",
+        "title": {
+          "mr-IN": "आधार मोबाईल क्रमांक जोडणी / अद्ययावत सेवा",
+          "hi-IN": "आधार मोबाइल नंबर लिंकिंग / अपडेट सेवा",
+          "en-IN": "Aadhaar Mobile Number Linking / Update (UIDAI Seva Kendra)"
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "issuer": "UIDAI / Aadhaar Seva Kendra",
+        "official_url": "https://uidai.gov.in/",
+        "offline_channel": {
+          "mr-IN": "जवळचे आधार सेवा केंद्र / पोस्ट ऑफिस",
+          "hi-IN": "निकटतम आधार सेवा केंद्र / डाकघर",
+          "en-IN": "Nearest Aadhaar Seva Kendra / India Post Office"
+        },
+        "known_fee_inr": 50.0,
+        "known_timeline_text": {
+          "en-IN": "Typically up to 30 days (often 7-15 days)"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "mhi_pm_edrive_vehicles__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "svc_mh_rto_commercial_ev_rc",
+        "title": {
+          "mr-IN": "महाराष्ट्र RTO व्यावसायिक EV नोंदणी व करमाफी",
+          "hi-IN": "महाराष्ट्र RTO वाणिज्यिक EV पंजीकरण व कर छूट",
+          "en-IN": "Maharashtra RTO Commercial EV Registration & Road Tax Waiver"
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": [
+            "MH"
+          ],
+          "district_codes": []
+        },
+        "issuer": "Motor Vehicles Department, Government of Maharashtra",
+        "official_url": "https://parivahan.gov.in/",
+        "offline_channel": {
+          "mr-IN": "प्रादेशिक परिवहन कार्यालय (RTO) / डीलर Vahan पोर्टल",
+          "hi-IN": "क्षेत्रीय परिवहन कार्यालय (RTO) / डीलर वाहन पोर्टल",
+          "en-IN": "Regional Transport Office (RTO) / Dealer Vahan Portal"
+        },
+        "known_fee_inr": 0.0,
+        "known_timeline_text": {
+          "en-IN": "100% Maharashtra Road Tax & Registration fee waiver applies"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "mh_rto_vahan_ev__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "dependency_edges": [
+      {
+        "id": "edge_ev_aadhaar_to_uidai",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_aadhaar_mobile_linked",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_uidai_aadhaar_mobile_update",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "edge_ev_rc_to_rto",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_commercial_rto_rc",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_mh_rto_commercial_ev_rc",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "mh_rto_vahan_ev__v1",
+        "is_synthetic": false
+      }
+    ],
+    "application_steps": [
+      {
+        "id": "step_ev_1_verify_model",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "PM E-DRIVE पोर्टलवर पात्र मॉडेल व कोटा तपासा",
+          "hi-IN": "PM E-DRIVE पोर्टल पर पात्र मॉडल व कोटा जांचें",
+          "en-IN": "Verify Registered EV Model & Active Quota"
+        },
+        "description": {
+          "mr-IN": "pmedrive.heavyindustries.gov.in वर निवडलेले EV मॉडेल व श्रेणीचा निधी उपलब्ध आहे का तपासा (L5 ई-ऑटो कोटा बंद आहे).",
+          "hi-IN": "pmedrive.heavyindustries.gov.in पर चयनित ईवी मॉडल व श्रेणी कोटा जांचें (L5 ई-ऑटो बंद है)।",
+          "en-IN": "Confirm chosen EV model is registered on pmedrive.heavyindustries.gov.in and category quota is open."
+        },
+        "completion_criteria": {
+          "mr-IN": "पात्र मॉडेल निश्चित केले",
+          "hi-IN": "पात्र मॉडल सत्यापित",
+          "en-IN": "Eligible EV model verified"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://pmedrive.heavyindustries.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_ev_2_dealer_evoucher",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "step_number": 2,
+        "title": {
+          "mr-IN": "डीलरकडे आधार ई-व्हाउचर तयार करा",
+          "hi-IN": "डीलर के पास आधार ई-वाउचर जनरेट करें",
+          "en-IN": "Generate Aadhaar e-Voucher at Dealership"
+        },
+        "description": {
+          "mr-IN": "डीलरच्या माध्यमातून आधार OTP / फेस ऑथेंटिकेशन करून PM E-DRIVE ई-व्हाउचर व महाराष्ट्र राज्य करमाफीचा लाभ घ्या.",
+          "hi-IN": "डीलर पर आधार OTP/फेस ऑथेंटिकेशन से PM E-DRIVE ई-वाउचर जनरेट कर छूट प्राप्त करें।",
+          "en-IN": "Complete Aadhaar OTP/face auth at authorized dealer to generate e-Voucher; dealer deducts incentive upfront."
+        },
+        "completion_criteria": {
+          "mr-IN": "ई-व्हाउचर व सवलत प्राप्त",
+          "hi-IN": "ई-वाउचर जनरेट हुआ",
+          "en-IN": "Signed e-Voucher generated & upfront discount applied"
+        },
+        "depends_on_step_ids": [
+          "step_ev_1_verify_model"
+        ],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": null,
+        "illustration_ref": null,
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_ev_3_rto_vahan",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+        "step_number": 3,
+        "title": {
+          "mr-IN": "Vahan / महाराष्ट्र RTO नोंदणी व 100% करमाफी",
+          "hi-IN": "Vahan / महाराष्ट्र RTO पंजीकरण व 100% कर छूट",
+          "en-IN": "Complete Vahan / Maharashtra RTO Registration"
+        },
+        "description": {
+          "mr-IN": "RTO नोंदणी पूर्ण करा (महाराष्ट्र ईव्ही धोरण 2025 अंतर्गत सर्व EV ना 100% रोड टॅक्स व नोंदणी शुल्क माफी लागू).",
+          "hi-IN": "RTO पंजीकरण पूर्ण करें (महाराष्ट्र EV नीति 2025 के तहत 100% रोड टैक्स व पंजीकरण शुल्क माफी)।",
+          "en-IN": "Complete RTO registration via Vahan (eligible for 100% Maharashtra Road Tax & registration fee waiver)."
+        },
+        "completion_criteria": {
+          "mr-IN": "वाहन नोंदणी क्रमांक प्राप्त",
+          "hi-IN": "RC पंजीकरण पूर्ण",
+          "en-IN": "Vehicle RC issued"
+        },
+        "depends_on_step_ids": [
+          "step_ev_2_dealer_evoucher"
+        ],
+        "expected_input_type": "document_check",
+        "official_deep_link": "https://parivahan.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mh_rto_vahan_ev__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_uidai_mobile_1",
+        "parent_type": "prerequisite_service",
+        "parent_id": "svc_uidai_aadhaar_mobile_update",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "आधार सेवा केंद्रात मोबाईल क्रमांक अद्ययावत करा",
+          "hi-IN": "आधार सेवा केंद्र पर मोबाइल नंबर अपडेट कराएं",
+          "en-IN": "Update Mobile Number at Aadhaar Seva Kendra"
+        },
+        "description": {
+          "mr-IN": "जवळच्या आधार केंद्रात जाऊन बायोमेट्रिक पडताळणीसह मोबाईल क्रमांक जोडा (अंदाजे शुल्क ₹50).",
+          "hi-IN": "निकटतम आधार केंद्र पर बायोमेट्रिक सत्यापन के साथ मोबाइल नंबर लिंक कराएं (शुल्क ~₹50)।",
+          "en-IN": "Visit Aadhaar Seva Kendra / Post Office with Aadhaar card to link mobile number (~INR 50 fee)."
+        },
+        "completion_criteria": {
+          "mr-IN": "आधार-मोबाईल जोडणी पूर्ण",
+          "hi-IN": "मोबाइल लिंकिंग पूर्ण",
+          "en-IN": "Aadhaar mobile link confirmed"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://uidai.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mhi_pm_edrive_vehicles__v1",
+        "is_synthetic": false
+      }
+    ]
+  }
+}

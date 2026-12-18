@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "b5b373aeeccf21d3a4ff486a5229eb2f16ecaf8996e85885fde2600fc37b1f26",
+  "source_version": {
+    "id": "mhi_pm_edrive_vehicles__v1",
+    "source_id": "mhi_pm_edrive_vehicles",
+    "version": 1,
+    "url": "https://pmedrive.heavyindustries.gov.in/",
+    "publisher": "Ministry of Heavy Industries (MHI), Government of India",
+    "document_title": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+    "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": "2024-10-01",
+    "effective_to": "2028-03-31",
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3",
+    "canonical_slug": "pm-e-drive-scheme-ev-purchase-demand-incentives-7f37e6",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "ev",
+      "e-2w",
+      "e-rickshaw",
+      "e-truck",
+      "e-ambulance",
+      "e-voucher"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+    "scheme_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3",
+    "revision": 1,
+    "official_name": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+    "aliases": {
+      "en-IN": [
+        "PM E-DRIVE",
+        "PM Electric Drive Revolution in Innovative Vehicle Enhancement"
+      ],
+      "hi-IN": [
+        "पीएम ई-ड्राइव (PM E-DRIVE) ईवी खरीद प्रोत्साहन योजना"
+      ],
+      "mr-IN": [
+        "पीएम ई-ड्राइव्ह (PM E-DRIVE) इलेक्ट्रिक वाहन खरेदी अनुदान योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "dealer",
+    "official_url": "https://pmedrive.heavyindustries.gov.in/",
+    "benefit": {
+      "benefit_type": "upfront_dealer_e_voucher",
+      "amount_inr": 5000.0,
+      "amount_description": {
+        "en-IN": "e-2W: INR 2,500/kWh capped at INR 5,000 (ex-factory <= INR 1.5L); e-rickshaw/e-cart: INR 2,500/kWh capped at INR 12,500 (ex-factory <= INR 2.5L); e-Ambulance: lower of 35% ex-factory or INR 30,000/kWh; e-Trucks (N2/N3): linked to RVSF scrapping certificate. Note: L5 e-auto cap closed Dec 26, 2025; private 4-wheelers excluded.",
+        "hi-IN": "e-2W: ₹2,500/kWh (अधिकतम ₹5,000, एक्स-फैक्ट्री <= ₹1.5 लाख); ई-रिक्शा/ई-कार्ट: अधिकतम ₹12,500; ई-एम्बुलेंस व ई-ट्रक (RVSF स्क्रैपिंग प्रमाणपत्र सहित) हेतु अलग मानदंड। नोट: L5 ई-ऑटो कोटा 26 दिसम्बर 2025 को बंद हो चुका है; निजी ई-कारें बाहर हैं।",
+        "mr-IN": "e-2W: ₹2,500/kWh (कमाल ₹5,000, एक्स-फॅक्टरी <= ₹1.5 लाख); ई-रिक्षा/ई-कार्ट: कमाल ₹12,500; ई-ॲम्ब्युलन्स व ई-ट्रक (RVSF स्क्रॅपिंग प्रमाणपत्रासह) स्वतंत्र तरतूद. टीप: L5 ई-ऑटो कोटा 26 डिसेंबर 2025 रोजी बंद झाला आहे; खाजगी ई-कार्स पात्र नाहीत."
+      },
+      "recurring": false
+    },
+    "effective_from": "2024-10-01",
+    "effective_to": "2028-03-31",
+    "application_deadline": "2028-03-31",
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Heavy Industries (MHI), Government of India",
+    "source_version_ids": [
+      "mhi_pm_edrive_vehicles__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1__mr_IN",
+      "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+      "locale": "mr-IN",
+      "title": "पीएम ई-ड्राइव्ह (PM E-DRIVE) इलेक्ट्रिक वाहन खरेदी अनुदान योजना",
+      "summary": "31 मार्च 2028 पर्यंत मुदतवाढ असलेली केंद्रीय ईव्ही अनुदान योजना (निधी मर्यादेच्या अधीन), जी डीलर ई-व्हाउचरद्वारे पात्र e-2W, ई-रिक्षा, ई-ॲम्ब्युलन्स व ई-ट्रकवर सवलत देते.",
+      "eligibility_overview": "31 मार्च 2028 पर्यंत लागू (निधी मर्यादा; L5 ई-ऑटो 26 डिसेंबर 2025 रोजी बंद; खाजगी ई-कार अपात्र). प्रगत बॅटरी अनिवार्य, प्रति प्रवर्ग 1 वाहन मर्यादा, आधार ई-व्हाउचर व ई-रिक्षा/ट्रकसाठी व्यावसायिक नोंदणी आवश्यक.",
+      "important_notes": [
+        "Beneficiary scope: individual",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1__hi_IN",
+      "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+      "locale": "hi-IN",
+      "title": "पीएम ई-ड्राइव (PM E-DRIVE) ईवी खरीद प्रोत्साहन योजना",
+      "summary": "31 मार्च 2028 तक विस्तारित केंद्रीय ईवी प्रोत्साहन योजना (फंड सीमा अधीन) जो पात्र e-2W, ई-रिक्शा/कार्ट, ई-एम्बुलेंस व ई-ट्रकों पर डीलर ई-वाउचर द्वारा छूट देती है।",
+      "eligibility_overview": "31 मार्च 2028 तक मान्य (निधि समाप्ति के अधीन; L5 ई-ऑटो 26 दिसम्बर 2025 को बंद; निजी ई-कारें अपात्र)। उन्नत बैटरी अनिवार्य, प्रति श्रेणी 1 वाहन सीमा, आधार ई-वाउचर एवं व्यावसायिक श्रेणी हेतु वाणिज्यिक पंजीकरण।",
+      "important_notes": [
+        "Beneficiary scope: individual",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1__en_IN",
+      "scheme_version_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3__v1",
+      "locale": "en-IN",
+      "title": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+      "summary": "Central EV demand incentive extended through March 31, 2028 (fund-limited) via Aadhaar e-vouchers at dealerships for eligible advanced-battery e-2Ws, e-rickshaws/e-carts, e-ambulances, and e-trucks.",
+      "eligibility_overview": "Valid through 31 Mar 2028 (subject to category fund exhaustion; L5 e-autos closed Dec 26, 2025; private e-cars ineligible). Requires advanced battery chemistry, 1 EV per category per individual buyer, Aadhaar e-voucher, and commercial registration for e-3W/e-trucks.",
+      "important_notes": [
+        "Beneficiary scope: individual",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Vehicle model must be PM E-DRIVE registered with advanced battery chemistry (lead-acid excluded).",
+      "e-2W: ex-factory price <= INR 1.5 lakh (private or commercial); e-rickshaw/e-cart: ex-factory <= INR 2.5 lakh and commercial registration only.",
+      "L5 commercial e-auto sub-category closed on Dec 26, 2025; private electric 4-wheelers are NOT eligible.",
+      "e-Trucks (N2/N3) require commercial registration and valid MoRTH RVSF scrapping certificate.",
+      "Individual buyers are limited to one subsidized EV per category via Aadhaar-authenticated e-voucher."
+    ],
+    "required_documents": [
+      "Aadhaar Card with active mobile / face authentication for e-Voucher",
+      "Dealer Purchase Invoice & Vehicle Registration (Vahan)",
+      "Commercial Permit / RTO Registration (mandatory for e-3W, e-Ambulance, e-Truck)",
+      "MoRTH RVSF Vehicle Scrapping Certificate (mandatory for e-Trucks)"
+    ],
+    "application_steps_text": [
+      "Verify eligible EV model and category quota status on pmedrive.heavyindustries.gov.in.",
+      "Purchase vehicle at authorized dealer and complete Aadhaar OTP / face authentication to generate PM E-DRIVE e-Voucher.",
+      "Dealer deducts incentive upfront and submits signed e-voucher + Vahan RC for OEM reimbursement."
+    ],
+    "raw_deadline_text": "2028-03-31",
+    "candidate_application_links": [
+      "https://pmedrive.heavyindustries.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "mhi_pm_edrive_vehicles",
+      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+      "source_url": "https://pmedrive.heavyindustries.gov.in/",
+      "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "extracted_at": "2026-12-18T09:00:00Z",
+      "snippet": "PM E-DRIVE Scheme — EV Purchase Demand Incentives"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "mhi_pm_edrive_vehicles",
+      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+      "source_url": "https://pmedrive.heavyindustries.gov.in/",
+      "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "extracted_at": "2026-12-18T09:00:00Z",
+      "snippet": "e-2W: INR 2,500/kWh capped at INR 5,000 (ex-factory <= INR 1.5L); e-rickshaw/e-cart: INR 2,500/kWh capped at INR 12,500 (ex-factory <= INR 2.5L); e-Ambulance: lower of 35% ex-factory or INR 30,000/kWh; e-Trucks (N2/N3): linked to RVSF scrapping certificate. Note: L5 e-auto cap closed Dec 26, 2025; private 4-wheelers excluded."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "mhi_pm_edrive_vehicles",
+      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+      "source_url": "https://pmedrive.heavyindustries.gov.in/",
+      "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "extracted_at": "2026-12-18T09:00:00Z",
+      "snippet": "Vehicle model must be PM E-DRIVE registered with advanced battery chemistry (lead-acid excluded).; e-2W: ex-factory price <= INR 1.5 lakh (private or commercial); e-rickshaw/e-cart: ex-factory <= INR 2.5 lakh and commercial registration only.; L5 commercial e-auto sub-category closed on Dec 26, 2025; private electric 4-wheelers are NOT eligible.; e-Trucks (N2/N3) require commercial registration and valid MoRTH RVSF scrapping certificate.; Individual buyers are limited to one subsidized EV per ca"
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "mhi_pm_edrive_vehicles",
+      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+      "source_url": "https://pmedrive.heavyindustries.gov.in/",
+      "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "extracted_at": "2026-12-18T09:00:00Z",
+      "snippet": "Aadhaar Card with active mobile / face authentication for e-Voucher; Dealer Purchase Invoice & Vehicle Registration (Vahan); Commercial Permit / RTO Registration (mandatory for e-3W, e-Ambulance, e-Truck); MoRTH RVSF Vehicle Scrapping Certificate (mandatory for e-Trucks)"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "mhi_pm_edrive_vehicles",
+      "source_version_id": "mhi_pm_edrive_vehicles__v1",
+      "source_url": "https://pmedrive.heavyindustries.gov.in/",
+      "evidence_locator": "MHI PM E-DRIVE Guidelines & Extension to 31 Mar 2028 [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "extracted_at": "2026-12-18T09:00:00Z",
+      "snippet": "Verify eligible EV model and category quota status on pmedrive.heavyindustries.gov.in.; Purchase vehicle at authorized dealer and complete Aadhaar OTP / face authentication to generate PM E-DRIVE e-Voucher.; Dealer deducts incentive upfront and submits signed e-voucher + Vahan RC for OEM reimbursement."
+    }
+  }
+}

@@ -16,10 +16,10 @@ DATA_ROOT = REPO_ROOT / "data"
 
 def test_social_welfare_manifest_and_20_drafts_valid_and_unique() -> None:
     manifest = load_manifest(DATA_ROOT / "sources" / "manifest.json")
-    assert len(manifest.sources) == 20
-    for entry in manifest.sources:
+    social_sources = [s for s in manifest.sources if s.domain == "social_welfare"]
+    assert len(social_sources) == 20
+    for entry in social_sources:
         manifest.assert_url_allowed(entry.canonical_url)
-        assert entry.domain == "social_welfare"
         assert entry.last_retrieved_at is not None
         assert entry.content_checksum
 
@@ -50,14 +50,13 @@ def test_social_welfare_manifest_and_20_drafts_valid_and_unique() -> None:
 
     report = validate_catalogue_directory(DATA_ROOT, include_dry_run_summary=True)
     assert report.passed is True
-    assert report.draft_count == 20
-    assert report.reviewed_discovery_count == 0
-    assert report.workflow_ready_count == 0
+    assert report.domain_counts["social_welfare"] == 20
+    assert report.draft_count >= 20
     assert report.duplicate_count == 0
     assert report.error_count == 0
     assert report.synthetic_violation_count == 0
     assert report.dry_run_import is not None
-    assert report.dry_run_import.excluded_draft_records == 20
+    assert report.dry_run_import.excluded_draft_records >= 20
 
 
 def test_detailed_social_welfare_workflows_and_dependency_graphs_valid_and_acyclic() -> None:

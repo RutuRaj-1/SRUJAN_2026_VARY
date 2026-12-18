@@ -1,12 +1,20 @@
 {
   "schema_version": "1.1",
   "project": "jansetu-ai",
-  "description": "Authoritative source manifest for controlled scheme ingestion (Prompt 06 social_welfare sources populated).",
+  "description": "Authoritative source manifest for controlled scheme ingestion (social_welfare + energy_ev populated).",
   "allowed_host_suffixes": [
     ".gov.in",
     ".nic.in"
   ],
-  "allowed_hosts": [],
+  "allowed_hosts": [
+    "eeslindia.org",
+    "mahadiscom.in",
+    "mahaurja.com",
+    "www.eeslindia.org",
+    "www.mahadiscom.in",
+    "www.mahaurja.com",
+    "www.msme.gov.in"
+  ],
   "sources": [
     {
       "source_id": "sjsa_mh_shravanbal",
@@ -648,6 +656,660 @@
       "source_version": 1,
       "last_retrieved_at": "2026-12-18T08:30:00Z",
       "content_checksum": "4db5d4352de807c65b869d72d845511f026e14f514c762c7c37e0f39f3f6082a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_surya_ghar",
+      "canonical_url": "https://pmsuryaghar.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM Surya Ghar: Muft Bijli Yojana",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "a6c78cd7c384f0b7adfb1e3f9308251ea045b14cad5ae6d86ed19ead07b1b912",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_smart_solar",
+      "canonical_url": "https://www.mahadiscom.in/",
+      "issuing_authority": "Maharashtra State Electricity Distribution Company Ltd. (MSEDCL / Mahavitaran), Government of Maharashtra",
+      "document_title": "SMART (Swayampurna Maharashtra Aawasiya Roof Top) Solar Scheme",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "41984fddf8825c63dabe91c2d864269798a226e9a491c0b796a5c3b0f80f21c9",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mhi_pm_edrive_vehicles",
+      "canonical_url": "https://pmedrive.heavyindustries.gov.in/",
+      "issuing_authority": "Ministry of Heavy Industries (MHI), Government of India",
+      "document_title": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "dealer",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_ev_policy_2025_purchase",
+      "canonical_url": "https://maharashtra.gov.in/",
+      "issuing_authority": "Transport Department & Industries/Energy Dept, Government of Maharashtra",
+      "document_title": "Maharashtra Electric Vehicle Policy (2025-2030) — Purchase, Road Tax & Toll Incentives",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "dealer",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "82177659fb443fa5e22a86707a90f45edc67492cea8425d08cbb3a769405f1af",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_ev_charging_vgf",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_ev_charging_vgf",
+      "issuing_authority": "MSEDCL & Energy/Transport Dept, Government of Maharashtra",
+      "document_title": "Maharashtra EV Policy (2025-2030) — Charging Station VGF & Special EV Tariff",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "f105ecaaa310383febf4ccb0339a6ed9fec57126a67a9dc2a398fa335d852b9f",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_magel_tyala_pump",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_magel_tyala_pump",
+      "issuing_authority": "MSEDCL (Mahavitaran), Government of Maharashtra",
+      "document_title": "Magel Tyala Saur Krushi Pump Yojana (Maharashtra)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "27116e96e41235ee1e776d6708658c9334d623a5a2d9a02ae8505e182db733ad",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_kusum_comp_a",
+      "canonical_url": "https://pmkusum.mnre.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM-KUSUM Component A — Decentralized Solar Power Plants (500 kW to 2 MW)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "d6f51bd739d9a75ef05db39e1cb69b9efc97b67242808dbaa293f7b582ed630a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_kusum_comp_c",
+      "canonical_url": "https://pmkusum.mnre.gov.in/#mnre_pm_kusum_comp_c",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM-KUSUM Component C — Solarisation of Grid-Connected Agri Pumps & Feeders",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "519136b7c3dacf9b3459dd21c6189d6256406519f3191bc04a6fcec83e922598",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_mskvy_2",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_mskvy_2",
+      "issuing_authority": "MSEDCL & Energy Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Saur Krishi Vahini Yojana 2.0 (MSKVY 2.0)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "4ce1bc176ee3701e932a68b0d8521da84c7e6b15b68bf475aa2b9e930b189255",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_baliraja_free_power",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_baliraja_free_power",
+      "issuing_authority": "MSEDCL (Mahavitaran) & Energy Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Baliraja Mofat Veej Yojana (Maharashtra)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "85f13169aeaee194c71b065b71980e9d19fb3b81699068ec528bb81a069fe8be",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_janman_solar",
+      "canonical_url": "https://mnre.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM-JANMAN New Solar Power Scheme (PVTG & Tribal Habitations)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "8a78e94c9271095312663db024d2037f35a7e410078544e097d62ffc08ffc01e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_national_biogas",
+      "canonical_url": "https://biogas.mnre.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "National Biogas Programme (Family & Medium Size Biogas Plants)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "16d5ba1090d132661ed77f590729dff1a5df7e94b869df201b10d871bd3b97b8",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "ddws_gobardhan",
+      "canonical_url": "https://gobardhan.sbm.gov.in/",
+      "issuing_authority": "Dept. of Drinking Water & Sanitation (MoJS) / MoPNG / MNRE, Government of India",
+      "document_title": "GOBARdhan Initiative (Community Biogas & CBG Plants)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "22e20d6242bb4863858657c9f6ec0a8611df3fe5b5675d3eff74b24a5a9be8cb",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mopng_pmuy",
+      "canonical_url": "https://pmuy.gov.in/",
+      "issuing_authority": "Ministry of Petroleum and Natural Gas (MoPNG), Government of India",
+      "document_title": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "e77f24bab7ddf9771f5387e1dc963d36b9d0304262f8b89dee3bb252696cfa19",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "eesl_ujala",
+      "canonical_url": "https://www.pib.gov.in/",
+      "issuing_authority": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+      "document_title": "UJALA (Unnat Jyoti by Affordable LEDs for All)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "19ef9c87413e48644a96939ab50c01685ef2bf05be2e8bd494b76a80bd842c7a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "eesl_necp",
+      "canonical_url": "https://www.eeslindia.org/",
+      "issuing_authority": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+      "document_title": "National Efficient Cooking Programme (NECP)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "05c83651836b124594e7055e9d57faf349b1d4f674ef159a789912f44ddef92b",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "bee_adeetie",
+      "canonical_url": "https://adeetie.beeindia.gov.in/",
+      "issuing_authority": "Bureau of Energy Efficiency (BEE), Ministry of Power, Government of India",
+      "document_title": "ADEETIE Scheme (Energy Efficient Technologies in MSMEs)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "f86e5e2ad6546ca99ed86f2b4d8dc29cd38aae342a14be5307b99078a1b2d921",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "meda_mh_energy_audit",
+      "canonical_url": "https://www.mahaurja.com/",
+      "issuing_authority": "Maharashtra Energy Development Agency (MEDA), Government of Maharashtra",
+      "document_title": "MEDA Save Energy Programme — Financial Assistance for Energy Audits",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "492d2dbb68b74fa677ba2160f1a5ca7f64205721bb35011235547ac5833a56b8",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_solar_cold_storage",
+      "canonical_url": "https://mnre.gov.in/#mnre_solar_cold_storage",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "MNRE Distributed Renewable Energy (DRE) — Solar Cold Storage Support",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "8d5e8ad80d886ade24a14ebd91fd0a18fc5ce5808dc2232e0c221229ead00c82",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msme_mse_gift",
+      "canonical_url": "https://www.pib.gov.in/#msme_mse_gift",
+      "issuing_authority": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+      "document_title": "MSE-GIFT Scheme (MSME Green Investment & Financing for Transformation)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "bank",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "2956605c100b7138cf6310af2025f6072084019c4cc65e1a2cc3e7dd916d77fa",
       "reviewer_id": null,
       "language": "en-IN",
       "license_terms": "Public government portal",

@@ -1,0 +1,713 @@
+{
+  "workflow_id": "wf_pm_surya_ghar_rooftop_solar",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "bundle": {
+    "domains": [],
+    "source_versions": [
+      {
+        "id": "mnre_pm_surya_ghar__v1",
+        "source_id": "mnre_pm_surya_ghar",
+        "version": 1,
+        "url": "https://pmsuryaghar.gov.in/",
+        "publisher": "Ministry of New and Renewable Energy (MNRE), Government of India",
+        "document_title": "PM Surya Ghar: Muft Bijli Yojana",
+        "evidence_locator": "MNRE PM Surya Ghar Portal & PIB Release ID 2290402 [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "a6c78cd7c384f0b7adfb1e3f9308251ea045b14cad5ae6d86ed19ead07b1b912",
+        "retrieved_at": "2026-12-18T09:00:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "msedcl_net_metering__v1",
+        "source_id": "msedcl_net_metering",
+        "version": 1,
+        "url": "https://www.mahadiscom.in/",
+        "publisher": "MSEDCL (Mahavitaran), Government of Maharashtra",
+        "document_title": "MSEDCL Rooftop Solar Technical Feasibility & Net-Metering Approval",
+        "evidence_locator": "MSEDCL Net-Metering Portal [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "addfe8be0511e35d84aa743da7bdddc7bd4ab2457b201cb3301cbb8af631ded2",
+        "retrieved_at": "2026-12-18T09:00:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "schemes": [
+      {
+        "id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff",
+        "canonical_slug": "pm-surya-ghar-muft-bijli-yojana-bedfff",
+        "primary_domain_id": "energy_ev",
+        "secondary_tags": [
+          "rooftop-solar",
+          "household",
+          "cfa",
+          "net-metering"
+        ],
+        "beneficiary_type": "household",
+        "active_version_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_versions": [
+      {
+        "id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "scheme_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff",
+        "revision": 1,
+        "official_name": "PM Surya Ghar: Muft Bijli Yojana",
+        "aliases": {
+          "en-IN": [
+            "PM Surya Ghar Rooftop Solar",
+            "Muft Bijli Yojana"
+          ],
+          "hi-IN": [
+            "पीएम सूर्य घर: मुफ्त बिजली योजना"
+          ],
+          "mr-IN": [
+            "पीएम सूर्य घर: मोफत वीज योजना"
+          ]
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "beneficiary_type": "household",
+        "coverage_status": "DRAFT",
+        "coverage_level": "incomplete",
+        "application_channel": "official_portal",
+        "official_url": "https://pmsuryaghar.gov.in/",
+        "benefit": {
+          "benefit_type": "capital_subsidy_dbt",
+          "amount_inr": 78000.0,
+          "amount_description": {
+            "en-IN": "Central Financial Assistance: INR 30,000 for 1 kW, INR 60,000 for 2 kW, capped at INR 78,000 for 3 kW+ residential systems; RWA common facilities INR 18,000/kW up to 500 kWp; concessional bank loans available.",
+            "hi-IN": "केंद्रीय सब्सिडी: 1 kW हेतु ₹30,000, 2 kW हेतु ₹60,000, 3 kW+ आवासीय प्रणाली पर अधिकतम ₹78,000; RWA सामान्य सुविधाओं हेतु ₹18,000/kW (500 kWp तक)।",
+            "mr-IN": "केंद्रीय अनुदान: 1 kW साठी ₹30,000, 2 kW साठी ₹60,000, 3 kW+ घरगुती प्रणालीसाठी कमाल ₹78,000; RWA सामान्य सुविधांसाठी ₹18,000/kW (500 kWp पर्यंत)."
+          },
+          "recurring": false
+        },
+        "effective_from": null,
+        "effective_to": null,
+        "application_deadline": null,
+        "processing_time_text": {},
+        "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "published_at": null,
+        "is_immutable": false,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_localizations": [
+      {
+        "id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1__mr_IN",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "locale": "mr-IN",
+        "title": "पीएम सूर्य घर: मोफत वीज योजना",
+        "summary": "DISCOM व्यवहार्यता व नेट-मीटरिंगद्वारे घरगुती छतावरील सौर ऊर्जेसाठी ₹78,000 पर्यंत DBT अनुदान देणारी केंद्रीय योजना.",
+        "eligibility_overview": "भारतीय नागरिक (18+), सौर पॅनेलसाठी योग्य घरगुती छत (किंवा घरमालकाचे NOC), स्थानिक DISCOM चे वैध घरगुती वीज कनेक्शन आणि पूर्वी रूफटॉप सोलर अनुदान घेतलेले नसावे.",
+        "important_notes": [
+          "Beneficiary scope: household",
+          "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+        ],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1__hi_IN",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "locale": "hi-IN",
+        "title": "पीएम सूर्य घर: मुफ्त बिजली योजना",
+        "summary": "केंद्रीय आवासीय रूफटॉप सोलर सब्सिडी योजना जो DISCOM फिजिबिलिटी और नेट-मीटरिंग के माध्यम से ₹78,000 तक DBT प्रदान करती है।",
+        "eligibility_overview": "भारतीय नागरिक (18+), उपयुक्त छत वाला आवासीय घर (या मालिक की NOC), स्थानीय DISCOM का वैध घरेलू बिजली कनेक्शन, तथा पूर्व रूफटॉप सोलर सब्सिडी न ली हो।",
+        "important_notes": [
+          "Beneficiary scope: household",
+          "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+        ],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1__en_IN",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "locale": "en-IN",
+        "title": "PM Surya Ghar: Muft Bijli Yojana",
+        "summary": "Central residential rooftop solar subsidy scheme offering up to INR 78,000 DBT via DISCOM feasibility and net-metering integration.",
+        "eligibility_overview": "Indian citizen (18+) with a residential house/suitable roof (or tenant with owner NOC), valid domestic grid electricity connection from local DISCOM, and no prior rooftop solar subsidy.",
+        "important_notes": [
+          "Beneficiary scope: household",
+          "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+        ],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      }
+    ],
+    "fields": [
+      {
+        "id": "is_indian_citizen",
+        "fact_key": "is_indian_citizen",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "अर्जदार भारतीय नागरिक आहेत का?",
+          "hi-IN": "क्या आवेदक भारतीय नागरिक हैं?",
+          "en-IN": "Is the applicant an Indian citizen?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "has_domestic_grid_connection",
+        "fact_key": "has_domestic_grid_connection",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुमच्या घरी वैध घरगुती (Domestic) वीज जोडणी आहे का?",
+          "hi-IN": "क्या आपके घर में वैध घरेलू (Domestic) बिजली कनेक्शन है?",
+          "en-IN": "Does your household have an active domestic grid electricity connection?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "owns_residential_roof_or_noc",
+        "fact_key": "owns_residential_roof_or_noc",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुमच्याकडे सोलर पॅनेलसाठी स्वतःचे घरगुती छत किंवा घरमालकाचे NOC आहे का?",
+          "hi-IN": "क्या आपके पास सोलर पैनल लगाने के लिए आवासीय छत या मकान मालिक की NOC है?",
+          "en-IN": "Do you own a suitable residential roof or have the property owner's NOC?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "prior_rooftop_solar_subsidy",
+        "fact_key": "prior_rooftop_solar_subsidy",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुम्ही यापूर्वी या वीज जोडणीवर रूफटॉप सोलर अनुदान घेतले आहे का?",
+          "hi-IN": "क्या आपने पहले इस कनेक्शन पर कोई रूफटॉप सोलर सब्सिडी प्राप्त की है?",
+          "en-IN": "Have you previously availed any government rooftop solar subsidy on this connection?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "eligibility_rules": [
+      {
+        "id": "rule_pm_surya_ghar_v1",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "expression": {
+          "node_type": "logical",
+          "op": "AND",
+          "children": [
+            {
+              "node_type": "comparison",
+              "rule_id": "psg_citizen",
+              "field_key": "is_indian_citizen",
+              "op": "EQ",
+              "value": true,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mnre_pm_surya_ghar__v1",
+              "reason_code": "INDIAN_CITIZEN"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "psg_domestic_conn",
+              "field_key": "has_domestic_grid_connection",
+              "op": "EQ",
+              "value": true,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mnre_pm_surya_ghar__v1",
+              "reason_code": "DOMESTIC_GRID_REQUIRED"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "psg_roof",
+              "field_key": "owns_residential_roof_or_noc",
+              "op": "EQ",
+              "value": true,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mnre_pm_surya_ghar__v1",
+              "reason_code": "RESIDENTIAL_ROOF_REQUIRED"
+            },
+            {
+              "node_type": "logical",
+              "op": "NOT",
+              "children": [
+                {
+                  "node_type": "comparison",
+                  "rule_id": "psg_no_prior_subsidy",
+                  "field_key": "prior_rooftop_solar_subsidy",
+                  "op": "EQ",
+                  "value": true,
+                  "max_value": null,
+                  "units": null,
+                  "source_version_id": "mnre_pm_surya_ghar__v1",
+                  "reason_code": "NO_PRIOR_ROOFTOP_SUBSIDY"
+                }
+              ]
+            }
+          ]
+        },
+        "coverage_level": "complete",
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "reason_code": "PM_SURYA_GHAR_ELIGIBLE",
+        "is_synthetic": false
+      }
+    ],
+    "document_types": [
+      {
+        "id": "doc_domestic_electricity_bill",
+        "code": "domestic_electricity_bill",
+        "labels": {
+          "mr-IN": "घरगुती वीज बिल (MSEDCL/DISCOM)",
+          "hi-IN": "घरेलू बिजली बिल (DISCOM)",
+          "en-IN": "Domestic Electricity Bill (DISCOM)"
+        },
+        "issuer": "MSEDCL / Local Power Distribution Company",
+        "validity_days": 90,
+        "metadata_fields": [
+          "consumer_number",
+          "billing_date"
+        ],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_discom_consumer_statement",
+        "code": "discom_consumer_statement",
+        "labels": {
+          "mr-IN": "DISCOM ग्राहक खाते तपशील",
+          "hi-IN": "DISCOM उपभोक्ता खाता विवरण",
+          "en-IN": "DISCOM Consumer Account Statement"
+        },
+        "issuer": "MSEDCL / Local Power Distribution Company",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_residential_roof_ownership",
+        "code": "residential_roof_ownership",
+        "labels": {
+          "mr-IN": "मालकी हक्क कागदपत्र (मालमत्ता कर / Index-II)",
+          "hi-IN": "संपत्ति स्वामित्व दस्तावेज़ (प्रॉपर्टी टैक्स / रजिस्ट्री)",
+          "en-IN": "Residential Property Ownership Proof (Tax Receipt / Index-II)"
+        },
+        "issuer": "Municipal Corporation / Gram Panchayat / Sub-Registrar",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_landlord_roof_noc",
+        "code": "landlord_roof_noc",
+        "labels": {
+          "mr-IN": "मालकाचे छत वापर ना-हरकत प्रमाणपत्र (NOC)",
+          "hi-IN": "मकान मालिक छत उपयोग अनापत्ति प्रमाणपत्र (NOC)",
+          "en-IN": "Property Owner Roof Installation NOC"
+        },
+        "issuer": "Residential Property Owner",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_discom_feasibility_approval",
+        "code": "discom_feasibility_approval",
+        "labels": {
+          "mr-IN": "DISCOM तांत्रिक व्यवहार्यता व नेट-मीटर मंजुरी",
+          "hi-IN": "DISCOM तकनीकी व्यवहार्यता एवं नेट-मीटर स्वीकृति",
+          "en-IN": "DISCOM Technical Feasibility & Net-Metering Approval"
+        },
+        "issuer": "MSEDCL / Local DISCOM",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "msedcl_net_metering__v1",
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_bank_passbook_solar_dbt",
+        "code": "bank_passbook_solar_dbt",
+        "labels": {
+          "mr-IN": "वीज ग्राहकाच्या नावावरील बँक पासबुक / रद्द चेक",
+          "hi-IN": "बिजली उपभोक्ता के नाम बैंक पासबुक / कैंसिल चेक",
+          "en-IN": "Bank Passbook / Cancelled Cheque (Matching Consumer Name)"
+        },
+        "issuer": "Scheduled Bank",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mnre_pm_surya_ghar__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "document_groups": [
+      {
+        "id": "grp_psg_electricity_proof",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "title": {
+          "mr-IN": "घरगुती वीज जोडणी पुरावा (कोणताही एक)",
+          "hi-IN": "घरेलू बिजली कनेक्शन प्रमाण (कोई एक)",
+          "en-IN": "Domestic Electricity Connection Proof (Any 1)"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_roof_permission",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "title": {
+          "mr-IN": "घराचे मालकी हक्क किंवा घरमालक NOC (कोणतेही एक)",
+          "hi-IN": "घर स्वामित्व या मकान मालिक NOC (कोई एक)",
+          "en-IN": "Residential Ownership or Tenant NOC (Any 1)"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_discom_feasibility",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "title": {
+          "mr-IN": "DISCOM तांत्रिक व्यवहार्यता व नेट-मीटरिंग मंजुरी",
+          "hi-IN": "DISCOM तकनीकी व्यवहार्यता व नेट-मीटरिंग स्वीकृति",
+          "en-IN": "DISCOM Technical Feasibility & Net-Metering Approval"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "msedcl_net_metering__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_bank_dbt",
+        "scheme_version_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "title": {
+          "mr-IN": "DBT अनुदानासाठी बँक खाते पुरावा",
+          "hi-IN": "DBT सब्सिडी हेतु बैंक खाता प्रमाण",
+          "en-IN": "Bank Account Proof for DBT Subsidy"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      }
+    ],
+    "document_group_members": [
+      {
+        "id": "grp_psg_electricity_proof__doc_domestic_electricity_bill",
+        "group_id": "grp_psg_electricity_proof",
+        "document_type_id": "doc_domestic_electricity_bill",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_electricity_proof__doc_discom_consumer_statement",
+        "group_id": "grp_psg_electricity_proof",
+        "document_type_id": "doc_discom_consumer_statement",
+        "is_preferred": false,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_roof_permission__doc_residential_roof_ownership",
+        "group_id": "grp_psg_roof_permission",
+        "document_type_id": "doc_residential_roof_ownership",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_roof_permission__doc_landlord_roof_noc",
+        "group_id": "grp_psg_roof_permission",
+        "document_type_id": "doc_landlord_roof_noc",
+        "is_preferred": false,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_discom_feasibility__doc_discom_feasibility_approval",
+        "group_id": "grp_psg_discom_feasibility",
+        "document_type_id": "doc_discom_feasibility_approval",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_psg_bank_dbt__doc_bank_passbook_solar_dbt",
+        "group_id": "grp_psg_bank_dbt",
+        "document_type_id": "doc_bank_passbook_solar_dbt",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      }
+    ],
+    "prerequisite_services": [
+      {
+        "id": "svc_msedcl_solar_feasibility_net_meter",
+        "title": {
+          "mr-IN": "MSEDCL / DISCOM रूफटॉप सोलर व्यवहार्यता व नेट-मीटरिंग मंजुरी",
+          "hi-IN": "MSEDCL / DISCOM रूफटॉप सोलर व्यवहार्यता व नेट-मीटरिंग स्वीकृति",
+          "en-IN": "MSEDCL / DISCOM Solar Feasibility & Net-Metering Approval"
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": [
+            "MH"
+          ],
+          "district_codes": []
+        },
+        "issuer": "MSEDCL (Mahavitaran) / Local DISCOM",
+        "official_url": "https://www.mahadiscom.in/",
+        "offline_channel": {
+          "mr-IN": "स्थानिक MSEDCL उपविभाग कार्यालय",
+          "hi-IN": "स्थानीय MSEDCL उप-संभाग कार्यालय",
+          "en-IN": "Local MSEDCL Sub-Division Office"
+        },
+        "known_fee_inr": null,
+        "known_timeline_text": {
+          "en-IN": "Depends on DISCOM inspection & meter availability"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "msedcl_net_metering__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "dependency_edges": [
+      {
+        "id": "edge_psg_feasibility_to_msedcl",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_discom_feasibility_approval",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_msedcl_solar_feasibility_net_meter",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "msedcl_net_metering__v1",
+        "is_synthetic": false
+      }
+    ],
+    "application_steps": [
+      {
+        "id": "step_psg_1_register",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "PM सूर्य घर पोर्टलवर नोंदणी करा",
+          "hi-IN": "PM सूर्य घर पोर्टल पर पंजीकरण करें",
+          "en-IN": "Register on PM Surya Ghar Portal"
+        },
+        "description": {
+          "mr-IN": "pmsuryaghar.gov.in वर राज्य, DISCOM (उदा. MSEDCL) आणि वीज ग्राहक क्रमांक वापरून नोंदणी करा.",
+          "hi-IN": "pmsuryaghar.gov.in पर राज्य, DISCOM व बिजली उपभोक्ता संख्या से पंजीकरण करें।",
+          "en-IN": "Register on pmsuryaghar.gov.in using State, DISCOM, consumer account number, and mobile OTP."
+        },
+        "completion_criteria": {
+          "mr-IN": "पोर्टल नोंदणी पूर्ण",
+          "hi-IN": "पोर्टल पंजीकरण पूर्ण",
+          "en-IN": "Portal registration completed"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://pmsuryaghar.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_psg_2_feasibility",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "step_number": 2,
+        "title": {
+          "mr-IN": "रूफटॉप सोलर अर्ज व DISCOM व्यवहार्यता मंजुरी",
+          "hi-IN": "रूफटॉप सोलर आवेदन व DISCOM व्यवहार्यता स्वीकृति",
+          "en-IN": "Apply & Await DISCOM Feasibility Approval"
+        },
+        "description": {
+          "mr-IN": "ऑनलाइन अर्ज सादर करून MSEDCL / DISCOM कडून तांत्रिक व्यवहार्यता मंजुरीची प्रतीक्षा करा.",
+          "hi-IN": "ऑनलाइन आवेदन जमा करें और DISCOM की तकनीकी व्यवहार्यता स्वीकृति की प्रतीक्षा करें।",
+          "en-IN": "Submit rooftop solar application form and wait for DISCOM technical feasibility clearance."
+        },
+        "completion_criteria": {
+          "mr-IN": "व्यवहार्यता मंजुरी प्राप्त",
+          "hi-IN": "व्यवहार्यता स्वीकृति प्राप्त",
+          "en-IN": "Feasibility approval granted"
+        },
+        "depends_on_step_ids": [
+          "step_psg_1_register"
+        ],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://pmsuryaghar.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_psg_3_install_meter",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "step_number": 3,
+        "title": {
+          "mr-IN": "नोंदणीकृत विक्रेत्यामार्फत स्थापना व नेट-मीटर तपासणी",
+          "hi-IN": "पंजीकृत विक्रेता द्वारा स्थापना व नेट-मीटर जांच",
+          "en-IN": "Install via Registered Vendor & Net-Meter Inspection"
+        },
+        "description": {
+          "mr-IN": "पोर्टलवरील नोंदणीकृत विक्रेत्याकडून सोलर पॅनेल बसवून प्रकल्प तपशील व नेट-मीटर विनंती सादर करा.",
+          "hi-IN": "पंजीकृत विक्रेता से सोलर सिस्टम लगवाकर संयंत्र विवरण व नेट-मीटर अनुरोध सबमिट करें।",
+          "en-IN": "Install rooftop plant via portal-registered vendor, submit plant details, and complete DISCOM net-meter inspection."
+        },
+        "completion_criteria": {
+          "mr-IN": "नेट-मीटर व कमिशनिंग प्रमाणपत्र प्राप्त",
+          "hi-IN": "नेट-मीटर व कमीशनिंग प्रमाणपत्र प्राप्त",
+          "en-IN": "Net-meter installed & commissioning certificate issued"
+        },
+        "depends_on_step_ids": [
+          "step_psg_2_feasibility"
+        ],
+        "expected_input_type": "document_check",
+        "official_deep_link": null,
+        "illustration_ref": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_psg_4_bank_dbt",
+        "parent_type": "scheme_version",
+        "parent_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff__v1",
+        "step_number": 4,
+        "title": {
+          "mr-IN": "बँक तपशील सादर करून DBT अनुदान मिळवा",
+          "hi-IN": "बैंक विवरण जमा कर DBT सब्सिडी प्राप्त करें",
+          "en-IN": "Submit Bank Details & Claim CFA Subsidy"
+        },
+        "description": {
+          "mr-IN": "कमिशनिंग प्रमाणपत्रानंतर पोर्टलवर बँक खाते तपशील / रद्द चेक अपलोड करून ₹30,000 ते ₹78,000 DBT मिळवा.",
+          "hi-IN": "कमीशनिंग के बाद पोर्टल पर बैंक पासबुक/कैंसिल चेक अपलोड करें; सब्सिडी सीधे बैंक खाते में आएगी।",
+          "en-IN": "Submit bank account details/cancelled cheque on portal to receive INR 30,000–78,000 CFA directly in bank account."
+        },
+        "completion_criteria": {
+          "mr-IN": "बँक तपशील सादर केले",
+          "hi-IN": "बैंक विवरण जमा किए",
+          "en-IN": "Bank details submitted for DBT"
+        },
+        "depends_on_step_ids": [
+          "step_psg_3_install_meter"
+        ],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://pmsuryaghar.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mnre_pm_surya_ghar__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_msedcl_feas_1",
+        "parent_type": "prerequisite_service",
+        "parent_id": "svc_msedcl_solar_feasibility_net_meter",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "MSEDCL व्यवहार्यता व नेट-मीटरिंग पडताळणी",
+          "hi-IN": "MSEDCL व्यवहार्यता व नेट-मीटरिंग सत्यापन",
+          "en-IN": "Complete MSEDCL Technical Feasibility & Net-Metering"
+        },
+        "description": {
+          "mr-IN": "मंजूर वीज भाराशी जुळणारी kW क्षमता तपासून MSEDCL उपविभागामार्फत नेट-मीटर मंजुरी घ्या.",
+          "hi-IN": "स्वीकृत लोड के अनुरूप kW क्षमता जांचें और MSEDCL उप-संभाग से नेट-मीटर स्वीकृति प्राप्त करें।",
+          "en-IN": "Ensure requested solar kW fits sanctioned load and obtain MSEDCL sub-division net-metering inspection."
+        },
+        "completion_criteria": {
+          "mr-IN": "MSEDCL मंजुरी पूर्ण",
+          "hi-IN": "MSEDCL स्वीकृति पूर्ण",
+          "en-IN": "MSEDCL feasibility & net-meter clearance obtained"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://www.mahadiscom.in/",
+        "illustration_ref": null,
+        "source_version_id": "msedcl_net_metering__v1",
+        "is_synthetic": false
+      }
+    ]
+  }
+}

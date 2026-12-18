@@ -1,0 +1,286 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "source_versions": [
+    {
+      "id": "msedcl_net_metering__v1",
+      "source_id": "msedcl_net_metering",
+      "version": 1,
+      "url": "https://www.mahadiscom.in/",
+      "publisher": "MSEDCL (Mahavitaran), Government of Maharashtra",
+      "document_title": "MSEDCL Rooftop Solar Technical Feasibility & Net-Metering Approval",
+      "evidence_locator": "MSEDCL Net-Metering Portal [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "addfe8be0511e35d84aa743da7bdddc7bd4ab2457b201cb3301cbb8af631ded2",
+      "retrieved_at": "2026-12-18T09:00:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "mh_rto_vahan_ev__v1",
+      "source_id": "mh_rto_vahan_ev",
+      "version": 1,
+      "url": "https://maharashtra.gov.in/",
+      "publisher": "Transport Department, Government of Maharashtra / MoRTH Vahan",
+      "document_title": "Maharashtra RTO EV Registration, Road Tax Exemption & Commercial Permit",
+      "evidence_locator": "Maharashtra EV Policy 2025 & Parivahan Vahan [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "3759a3bed6e68813db6122368575e6a3a7ab2f22af32817e7af6b58f322328fa",
+      "retrieved_at": "2026-12-18T09:00:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_domestic_electricity_bill",
+      "code": "domestic_electricity_bill",
+      "labels": {
+        "mr-IN": "घरगुती वीज बिल (MSEDCL/DISCOM)",
+        "hi-IN": "घरेलू बिजली बिल (DISCOM)",
+        "en-IN": "Domestic Electricity Bill (DISCOM)"
+      },
+      "issuer": "MSEDCL / Local Power Distribution Company",
+      "validity_days": 90,
+      "metadata_fields": [
+        "consumer_number",
+        "billing_date"
+      ],
+      "source_version_ids": [
+        "mnre_pm_surya_ghar__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_discom_consumer_statement",
+      "code": "discom_consumer_statement",
+      "labels": {
+        "mr-IN": "DISCOM ग्राहक खाते तपशील",
+        "hi-IN": "DISCOM उपभोक्ता खाता विवरण",
+        "en-IN": "DISCOM Consumer Account Statement"
+      },
+      "issuer": "MSEDCL / Local Power Distribution Company",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mnre_pm_surya_ghar__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_residential_roof_ownership",
+      "code": "residential_roof_ownership",
+      "labels": {
+        "mr-IN": "मालकी हक्क कागदपत्र (मालमत्ता कर / Index-II)",
+        "hi-IN": "संपत्ति स्वामित्व दस्तावेज़ (प्रॉपर्टी टैक्स / रजिस्ट्री)",
+        "en-IN": "Residential Property Ownership Proof (Tax Receipt / Index-II)"
+      },
+      "issuer": "Municipal Corporation / Gram Panchayat / Sub-Registrar",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mnre_pm_surya_ghar__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_landlord_roof_noc",
+      "code": "landlord_roof_noc",
+      "labels": {
+        "mr-IN": "मालकाचे छत वापर ना-हरकत प्रमाणपत्र (NOC)",
+        "hi-IN": "मकान मालिक छत उपयोग अनापत्ति प्रमाणपत्र (NOC)",
+        "en-IN": "Property Owner Roof Installation NOC"
+      },
+      "issuer": "Residential Property Owner",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mnre_pm_surya_ghar__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_discom_feasibility_approval",
+      "code": "discom_feasibility_approval",
+      "labels": {
+        "mr-IN": "DISCOM तांत्रिक व्यवहार्यता व नेट-मीटर मंजुरी",
+        "hi-IN": "DISCOM तकनीकी व्यवहार्यता एवं नेट-मीटर स्वीकृति",
+        "en-IN": "DISCOM Technical Feasibility & Net-Metering Approval"
+      },
+      "issuer": "MSEDCL / Local DISCOM",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "msedcl_net_metering__v1",
+        "mnre_pm_surya_ghar__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_bank_passbook_solar_dbt",
+      "code": "bank_passbook_solar_dbt",
+      "labels": {
+        "mr-IN": "वीज ग्राहकाच्या नावावरील बँक पासबुक / रद्द चेक",
+        "hi-IN": "बिजली उपभोक्ता के नाम बैंक पासबुक / कैंसिल चेक",
+        "en-IN": "Bank Passbook / Cancelled Cheque (Matching Consumer Name)"
+      },
+      "issuer": "Scheduled Bank",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mnre_pm_surya_ghar__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_aadhaar_mobile_linked",
+      "code": "aadhaar_mobile_linked",
+      "labels": {
+        "mr-IN": "मोबाईल संलग्न आधार कार्ड (ई-व्हाउचर OTP साठी)",
+        "hi-IN": "मोबाइल लिंक्ड आधार कार्ड (ई-वाउचर OTP हेतु)",
+        "en-IN": "Aadhaar Card with Linked Mobile (for e-Voucher OTP / Face Auth)"
+      },
+      "issuer": "UIDAI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_ev_dealer_invoice",
+      "code": "ev_dealer_invoice",
+      "labels": {
+        "mr-IN": "अधिकृत डीलर वाहन खरेदी बिल",
+        "hi-IN": "अधिकृत डीलर वाहन खरीद चालान",
+        "en-IN": "Authorized EV Dealer Invoice & Model Certificate"
+      },
+      "issuer": "PM E-DRIVE Registered OEM / Dealer",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_commercial_rto_rc",
+      "code": "commercial_rto_rc",
+      "labels": {
+        "mr-IN": "RTO व्यावसायिक वाहन नोंदणी प्रमाणपत्र (RC)",
+        "hi-IN": "RTO वाणिज्यिक वाहन पंजीकरण प्रमाणपत्र (RC)",
+        "en-IN": "RTO Commercial EV Registration Certificate (RC)"
+      },
+      "issuer": "Maharashtra RTO / Parivahan Vahan",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_rto_vahan_ev__v1",
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_msedcl_solar_feasibility_net_meter",
+      "title": {
+        "mr-IN": "MSEDCL / DISCOM रूफटॉप सोलर व्यवहार्यता व नेट-मीटरिंग मंजुरी",
+        "hi-IN": "MSEDCL / DISCOM रूफटॉप सोलर व्यवहार्यता व नेट-मीटरिंग स्वीकृति",
+        "en-IN": "MSEDCL / DISCOM Solar Feasibility & Net-Metering Approval"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "MSEDCL (Mahavitaran) / Local DISCOM",
+      "official_url": "https://www.mahadiscom.in/",
+      "offline_channel": {
+        "mr-IN": "स्थानिक MSEDCL उपविभाग कार्यालय",
+        "hi-IN": "स्थानीय MSEDCL उप-संभाग कार्यालय",
+        "en-IN": "Local MSEDCL Sub-Division Office"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "en-IN": "Depends on DISCOM inspection & meter availability"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "msedcl_net_metering__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_uidai_aadhaar_mobile_update",
+      "title": {
+        "mr-IN": "आधार मोबाईल क्रमांक जोडणी / अद्ययावत सेवा",
+        "hi-IN": "आधार मोबाइल नंबर लिंकिंग / अपडेट सेवा",
+        "en-IN": "Aadhaar Mobile Number Linking / Update (UIDAI Seva Kendra)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "UIDAI / Aadhaar Seva Kendra",
+      "official_url": "https://uidai.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे आधार सेवा केंद्र / पोस्ट ऑफिस",
+        "hi-IN": "निकटतम आधार सेवा केंद्र / डाकघर",
+        "en-IN": "Nearest Aadhaar Seva Kendra / India Post Office"
+      },
+      "known_fee_inr": 50.0,
+      "known_timeline_text": {
+        "en-IN": "Typically up to 30 days (often 7-15 days)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mhi_pm_edrive_vehicles__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_mh_rto_commercial_ev_rc",
+      "title": {
+        "mr-IN": "महाराष्ट्र RTO व्यावसायिक EV नोंदणी व करमाफी",
+        "hi-IN": "महाराष्ट्र RTO वाणिज्यिक EV पंजीकरण व कर छूट",
+        "en-IN": "Maharashtra RTO Commercial EV Registration & Road Tax Waiver"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Motor Vehicles Department, Government of Maharashtra",
+      "official_url": "https://parivahan.gov.in/",
+      "offline_channel": {
+        "mr-IN": "प्रादेशिक परिवहन कार्यालय (RTO) / डीलर Vahan पोर्टल",
+        "hi-IN": "क्षेत्रीय परिवहन कार्यालय (RTO) / डीलर वाहन पोर्टल",
+        "en-IN": "Regional Transport Office (RTO) / Dealer Vahan Portal"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "en-IN": "100% Maharashtra Road Tax & Registration fee waiver applies"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_rto_vahan_ev__v1"
+      ],
+      "is_synthetic": false
+    }
+  ]
+}
