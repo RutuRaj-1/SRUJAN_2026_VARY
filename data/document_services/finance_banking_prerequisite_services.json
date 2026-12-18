@@ -1,0 +1,236 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "source_versions": [
+    {
+      "id": "uidai_aadhaar_ovd__v1",
+      "source_id": "uidai_aadhaar_ovd",
+      "version": 1,
+      "url": "https://uidai.gov.in/",
+      "publisher": "Unique Identification Authority of India (UIDAI)",
+      "document_title": "Aadhaar Enrolment / Address Update (Officially Valid Document)",
+      "evidence_locator": "UIDAI Enrolment & Update Services [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "549a99f79df39a60e632a9e3e1d951b0958799b9d8912bb0a0148bb73c60986d",
+      "retrieved_at": "2026-12-18T09:45:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "msme_udyam_reg__v1",
+      "source_id": "msme_udyam_reg",
+      "version": 1,
+      "url": "https://udyamregistration.gov.in/",
+      "publisher": "Ministry of MSME, Government of India",
+      "document_title": "Udyam MSME Registration Portal",
+      "evidence_locator": "Udyam Registration Zero-Fee Online Portal [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "6abe471ffa76fe96aed49135f9fa9b6985282604872774771f354f185fb7e9c1",
+      "retrieved_at": "2026-12-18T09:45:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_ovd_aadhaar",
+      "code": "ovd_aadhaar",
+      "labels": {
+        "mr-IN": "आधार कार्ड (OVD ओळख व पत्ता पुरावा)",
+        "hi-IN": "आधार कार्ड (OVD पहचान व पता प्रमाण)",
+        "en-IN": "Aadhaar Card (OVD Identity & Address Proof)"
+      },
+      "issuer": "UIDAI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_aadhaar_ovd__v1",
+        "dfs_pmjdy__v1",
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_ovd_voter_id",
+      "code": "ovd_voter_id",
+      "labels": {
+        "mr-IN": "मतदार ओळखपत्र (पर्यायी OVD)",
+        "hi-IN": "मतदाता पहचान पत्र (वैकल्पिक OVD)",
+        "en-IN": "Voter ID Card (Alternative OVD)"
+      },
+      "issuer": "Election Commission of India",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmjdy__v1",
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_pan_card",
+      "code": "pan_card",
+      "labels": {
+        "mr-IN": "पॅन कार्ड (PAN)",
+        "hi-IN": "पैन कार्ड (PAN)",
+        "en-IN": "PAN Card"
+      },
+      "issuer": "Income Tax Department",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_pmjdy_opening_form_photos",
+      "code": "pmjdy_opening_form_photos",
+      "labels": {
+        "mr-IN": "PMJDY खाते फॉर्म व 2 पासपोर्ट फोटो",
+        "hi-IN": "PMJDY खाता फॉर्म व 2 पासपोर्ट फोटो",
+        "en-IN": "PMJDY Account Opening Form & 2 Passport Photos"
+      },
+      "issuer": "Participating Bank / Bank Mitra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_udyam_registration",
+      "code": "udyam_registration",
+      "labels": {
+        "mr-IN": "उद्यम (Udyam) MSME नोंदणी प्रमाणपत्र",
+        "hi-IN": "उद्यम (Udyam) MSME पंजीकरण प्रमाणपत्र",
+        "en-IN": "Udyam MSME Registration Certificate"
+      },
+      "issuer": "Ministry of MSME",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "msme_udyam_reg__v1",
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_shop_act_or_trade_license",
+      "code": "shop_act_or_trade_license",
+      "labels": {
+        "mr-IN": "शॉप ॲक्ट / व्यवसाय परवाना (पर्याय)",
+        "hi-IN": "शॉप एक्ट / व्यापार लाइसेंस (विकल्प)",
+        "en-IN": "Shop & Establishment / Trade License (Alternative)"
+      },
+      "issuer": "State Labour Dept / Municipal Authority",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mudra_business_plan",
+      "code": "mudra_business_plan",
+      "labels": {
+        "mr-IN": "व्यवसाय प्रकल्प अहवाल व कोटेशन",
+        "hi-IN": "व्यवसाय परियोजना रिपोर्ट व कोटेशन",
+        "en-IN": "Business Plan / Project Report & Equipment Quotation"
+      },
+      "issuer": "Applicant / Enterprise",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_tarun_loan_closure_cert",
+      "code": "tarun_loan_closure_cert",
+      "labels": {
+        "mr-IN": "मागील तरुण कर्ज पूर्ण परतफेड प्रमाणपत्र",
+        "hi-IN": "पिछले तरुण ऋण की पूर्ण चुकौती प्रमाणपत्र",
+        "en-IN": "Previous Tarun Loan Full Repayment / Closure Certificate"
+      },
+      "issuer": "Previous Lending Bank / MLI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_uidai_aadhaar_ovd",
+      "title": {
+        "mr-IN": "आधार नोंदणी / पत्ता अद्ययावत सेवा (UIDAI)",
+        "hi-IN": "आधार नामांकन / पता अपडेट सेवा (UIDAI)",
+        "en-IN": "Aadhaar Enrolment / Address Update (UIDAI)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "UIDAI / Aadhaar Seva Kendra",
+      "official_url": "https://uidai.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आधार सेवा केंद्र / बँक किंवा पोस्ट ऑफिस केंद्र",
+        "hi-IN": "आधार सेवा केंद्र / बैंक या डाकघर केंद्र",
+        "en-IN": "Aadhaar Seva Kendra / Designated Bank or Post Office"
+      },
+      "known_fee_inr": 50.0,
+      "known_timeline_text": {
+        "en-IN": "Enrolment free; demographic update INR 50 (~7-30 days)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "uidai_aadhaar_ovd__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_udyam_msme_registration",
+      "title": {
+        "mr-IN": "उद्यम (Udyam) MSME ऑनलाइन नोंदणी",
+        "hi-IN": "उद्यम (Udyam) MSME ऑनलाइन पंजीकरण",
+        "en-IN": "Udyam MSME Online Registration (Free Official Portal)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "Ministry of MSME, Government of India",
+      "official_url": "https://udyamregistration.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जिल्हा उद्योग केंद्र (DIC) / CSC केंद्र",
+        "hi-IN": "जिला उद्योग केंद्र (DIC) / CSC केंद्र",
+        "en-IN": "District Industries Centre (DIC) / CSC"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "en-IN": "Free of cost; instant online certificate on official portal"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "msme_udyam_reg__v1"
+      ],
+      "is_synthetic": false
+    }
+  ]
+}

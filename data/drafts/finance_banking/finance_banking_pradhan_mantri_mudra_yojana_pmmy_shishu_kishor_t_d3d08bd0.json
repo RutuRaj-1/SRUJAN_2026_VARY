@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "8b39e98104401ba0974169a35ea5f5174152c64b382951c573454f0c57e6db58",
+  "source_version": {
+    "id": "dfs_pmmy_mudra__v1",
+    "source_id": "dfs_pmmy_mudra",
+    "version": 1,
+    "url": "https://www.mudra.org.in/",
+    "publisher": "Department of Financial Services (DFS) / MUDRA Ltd., Government of India",
+    "document_title": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+    "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0",
+    "canonical_slug": "pradhan-mantri-mudra-yojana-pmmy-shishu-kishor-tarun-tarun-plus-acb36b",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "micro-enterprise",
+      "msme",
+      "collateral-free-credit",
+      "jansamarth",
+      "tarun-plus"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+    "scheme_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0",
+    "revision": 1,
+    "official_name": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+    "aliases": {
+      "en-IN": [
+        "PM MUDRA Loan",
+        "PMMY Tarun Plus",
+        "MUDRA Micro Enterprise Credit"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री मुद्रा योजना (PMMY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री मुद्रा योजना (PMMY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.jansamarth.in/",
+    "benefit": {
+      "benefit_type": "collateral_free_credit_framework",
+      "amount_inr": 2000000.0,
+      "amount_description": {
+        "en-IN": "Collateral-free institutional business credit tiers: Shishu (up to INR 50,000), Kishor (INR 50,001 to 5 lakh), Tarun (INR 5 lakh to 10 lakh), and Tarun Plus (INR 10 lakh to 20 lakh for entrepreneurs who repaid a prior Tarun loan). Loan sanction is solely at the participating bank/MLI's credit discretion.",
+        "hi-IN": "बिना गारंटी व्यावसायिक ऋण श्रेणियां: शिशु (₹50,000 तक), किशोर (₹50,001 से ₹5 लाख), तरुण (₹5 लाख से ₹10 लाख) व तरुण प्लस (₹10 लाख से ₹20 लाख — पूर्व तरुण ऋण चुकता करने वालों हेतु)। ऋण स्वीकृति बैंक मूल्यांकन के अधीन है।",
+        "mr-IN": "तारणमुक्त व्यवसाय कर्ज श्रेणी: शिशु (₹50,000 पर्यंत), किशोर (₹50,001 ते ₹5 लाख), तरुण (₹5 लाख ते ₹10 लाख) व तरुण प्लस (₹10 लाख ते ₹20 लाख — मागील तरुण कर्ज पूर्ण फेडलेल्यांसाठी). कर्ज मंजुरी बँकेच्या मूल्यमापनावर अवलंबून असते."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS) / MUDRA Ltd., Government of India",
+    "source_version_ids": [
+      "dfs_pmmy_mudra__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री मुद्रा योजना (PMMY)",
+      "summary": "बिगर-कॉर्पोरेट व बिगर-शेती सूक्ष्म उद्योगांसाठी बँका व JanSamarth पोर्टलद्वारे ₹20 लाखांपर्यंत तारणमुक्त कर्ज देणारी केंद्रीय योजना.",
+      "eligibility_overview": "बिगर-कॉर्पोरेट उत्पादन/व्यापार/सेवा किंवा पूरक कृषी व्यवसाय, थकबाकीदार नसावा; तरुण प्लससाठी पूर्वीचे तरुण कर्ज परतफेड केलेले आवश्यक.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री मुद्रा योजना (PMMY)",
+      "summary": "गैर-कॉर्पोरेट, गैर-कृषि आय-सृजन उद्यमों हेतु बैंकों व JanSamarth के माध्यम से ₹20 लाख तक बिना गारंटी ऋण की केंद्रीय योजना।",
+      "eligibility_overview": "गैर-कॉर्पोरेट गैर-कृषि विनिर्माण/व्यापार/सेवा या संबद्ध कृषि उद्यम, बैंक डिफॉल्टर न हो; तरुण प्लस हेतु पूर्व तरुण ऋण चुकता होना आवश्यक।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1__en_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+      "summary": "Central micro-enterprise credit programme facilitating collateral-free loans up to INR 20 lakh for non-corporate, non-farm income-generating activities via banks, RRBs, SFBs, and JanSamarth.",
+      "eligibility_overview": "Indian citizen/proprietorship/partnership/enterprise in non-corporate, non-farm manufacturing, trading, services, or allied agri activities, with non-defaulter credit history; Tarun Plus requires full repayment of prior Tarun loan.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Non-corporate, non-farm income-generating micro/small enterprise (manufacturing, trading, services, or allied agriculture).",
+      "Applicant must not be a defaulter to any bank or financial institution.",
+      "For Tarun Plus (INR 10 lakh to 20 lakh): entrepreneur must have availed and successfully repaid a previous Tarun loan."
+    ],
+    "required_documents": [
+      "Identity & Address Proof (Aadhaar, PAN, Voter ID, or Utility Bill)",
+      "Business Registration / Udyam Certificate / Shop & Trade License",
+      "Business Plan / Equipment Quotation & Bank Statements (ITR if applicable for higher slabs)",
+      "Previous Tarun Loan Closure / Repayment Proof (only for Tarun Plus)"
+    ],
+    "application_steps_text": [
+      "Check tentative eligibility on JanSamarth (jansamarth.in) or prepare business project report for bank branch.",
+      "Submit loan application directly to participating bank, RRB, SFB, or NBFC-MFI without unauthorized agents.",
+      "Await lender credit appraisal and sanction (no automatic approval guarantee)."
+    ],
+    "raw_deadline_text": "Ongoing / subject to bank appraisal or seasonal enrollment windows",
+    "candidate_application_links": [
+      "https://www.jansamarth.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "dfs_pmmy_mudra",
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "source_url": "https://www.mudra.org.in/",
+      "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+      "extracted_at": "2026-12-18T09:45:00Z",
+      "snippet": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "dfs_pmmy_mudra",
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "source_url": "https://www.mudra.org.in/",
+      "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+      "extracted_at": "2026-12-18T09:45:00Z",
+      "snippet": "Collateral-free institutional business credit tiers: Shishu (up to INR 50,000), Kishor (INR 50,001 to 5 lakh), Tarun (INR 5 lakh to 10 lakh), and Tarun Plus (INR 10 lakh to 20 lakh for entrepreneurs who repaid a prior Tarun loan). Loan sanction is solely at the participating bank/MLI's credit discretion."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "dfs_pmmy_mudra",
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "source_url": "https://www.mudra.org.in/",
+      "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+      "extracted_at": "2026-12-18T09:45:00Z",
+      "snippet": "Non-corporate, non-farm income-generating micro/small enterprise (manufacturing, trading, services, or allied agriculture).; Applicant must not be a defaulter to any bank or financial institution.; For Tarun Plus (INR 10 lakh to 20 lakh): entrepreneur must have availed and successfully repaid a previous Tarun loan."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "dfs_pmmy_mudra",
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "source_url": "https://www.mudra.org.in/",
+      "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+      "extracted_at": "2026-12-18T09:45:00Z",
+      "snippet": "Identity & Address Proof (Aadhaar, PAN, Voter ID, or Utility Bill); Business Registration / Udyam Certificate / Shop & Trade License; Business Plan / Equipment Quotation & Bank Statements (ITR if applicable for higher slabs); Previous Tarun Loan Closure / Repayment Proof (only for Tarun Plus)"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "dfs_pmmy_mudra",
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "source_url": "https://www.mudra.org.in/",
+      "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+      "extracted_at": "2026-12-18T09:45:00Z",
+      "snippet": "Check tentative eligibility on JanSamarth (jansamarth.in) or prepare business project report for bank branch.; Submit loan application directly to participating bank, RRB, SFB, or NBFC-MFI without unauthorized agents.; Await lender credit appraisal and sanction (no automatic approval guarantee)."
+    }
+  }
+}
