@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     supported_locales: tuple[str, ...] = ("mr-IN", "hi-IN", "en-IN")
     voice_enabled: bool = True
     ocr_enabled: bool = False
+    max_document_upload_bytes: int = 5 * 1024 * 1024
 
     frontend_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 

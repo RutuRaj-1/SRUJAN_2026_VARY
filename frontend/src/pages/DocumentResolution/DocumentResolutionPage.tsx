@@ -1,5 +1,300 @@
-import { StagePlaceholder } from "../StagePlaceholder";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import {
+  DocumentsApiError,
+  fetchDocumentRequirements,
+  submitDocumentCheck,
+} from "../../api/documents";
+import { AudioPlayer } from "../../components/AudioPlayer/AudioPlayer";
+import { DocumentChecklist } from "../../components/DocumentChecklist/DocumentChecklist";
+import { Button } from "../../components/ui/Button";
+import { Card } from "../../components/ui/Card";
+import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { LoadingState } from "../../components/ui/LoadingState";
+import { PageHeader } from "../../components/ui/PageHeader";
+import { StatusBadge } from "../../components/ui/StatusBadge";
+import { useSession } from "../../state/SessionContext";
+import type {
+  DocumentCheckSubmitRequest,
+  DocumentRequirementsResponse,
+} from "../../types/documentChecks";
 
 export function DocumentResolutionPage() {
-  return <StagePlaceholder stage="document_resolution" />;
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const {
+    session,
+    guestToken,
+    locale,
+    initializing,
+    syncing,
+    startSession,
+    syncSessionPreferences,
+  } = useSession();
+
+  const [reqs, setReqs] = useState<DocumentRequirementsResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const syncedStageRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!session || !guestToken) return;
+    if (
+      session.active_stage !== "document_resolution" &&
+      syncedStageRef.current !== session.id
+    ) {
+      syncedStageRef.current = session.id;
+      void syncSessionPreferences({ activeStage: "document_resolution" });
+    }
+  }, [guestToken, session, syncSessionPreferences]);
+
+  const loadRequirements = useCallback(async () => {
+    if (!session || !guestToken) return;
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const data = await fetchDocumentRequirements({
+        sessionId: session.id,
+        guestToken,
+        schemeId: session.selected_scheme_id ?? undefined,
+        locale,
+      });
+      setReqs(data);
+    } catch (err) {
+      if (err instanceof DocumentsApiError) {
+        setErrorMsg(err.status === 404 ? null : err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+      if (err instanceof DocumentsApiError && err.status === 404) {
+        setReqs(null);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [guestToken, locale, session, t]);
+
+  useEffect(() => {
+    if (initializing) return;
+    if (!session || !guestToken) {
+      setReqs(null);
+      return;
+    }
+    void loadRequirements();
+  }, [guestToken, initializing, loadRequirements, session?.id, locale]);
+
+  const handleSubmitCheck = async (payload: DocumentCheckSubmitRequest) => {
+    if (!session || !guestToken) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const updated = await submitDocumentCheck({
+        sessionId: session.id,
+        guestToken,
+        payload,
+      });
+      setReqs(updated);
+    } catch (err) {
+      if (err instanceof DocumentsApiError) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg(t("session.errors.unavailable"));
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleQuickStartGuest = async () => {
+    await startSession({
+      locale,
+      voiceOutputEnabled: false,
+      consentAccepted: true,
+      initialStage: "document_resolution",
+    });
+  };
+
+  if (initializing) {
+    return <LoadingState label={t("common.loading")} />;
+  }
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        breadcrumb={[t("app.name"), t("nav.stages.document_resolution.nav")]}
+        badge={t("docChecklist.badge")}
+        title={t("nav.stages.document_resolution.title")}
+        description={t("nav.stages.document_resolution.description")}
+        action={
+          <StatusBadge
+            tone={reqs?.summary.overall_ready ? "active" : "prototype"}
+            size="md"
+          >
+            {reqs
+              ? reqs.summary.overall_ready
+                ? t("docChecklist.overallReadyBadge")
+                : t("docChecklist.needsAttentionBadge", {
+                    count: reqs.summary.missing_or_incomplete_groups,
+                  })
+              : `${t("nav.stages.document_resolution.code")} // ${t("common.active")}`}
+          </StatusBadge>
+        }
+      />
+
+      {!session || !guestToken ? (
+        <Card variant="cream" padding="md" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+              ■ {t("session.requiredNoticeTitle")}
+            </h2>
+            <StatusBadge tone="prototype" size="sm">
+              {t("session.badgeNone")}
+            </StatusBadge>
+          </div>
+          <p className="font-sans text-sm text-[#222222]">
+            {t("docChecklist.sessionRequiredNotice")}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void handleQuickStartGuest()}
+              isLoading={syncing}
+            >
+              {t("session.quickStartButton")}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate("/")}>
+              {t("session.goToLanguageButton")}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {errorMsg ? (
+        <ErrorBanner
+          message={errorMsg}
+          onRetry={() => void loadRequirements()}
+          retryLabel={t("common.retry")}
+        />
+      ) : null}
+
+      {loading && !reqs ? <LoadingState label={t("common.loading")} /> : null}
+
+      {session && guestToken && !loading && !reqs ? (
+        <Card variant="cream" padding="lg" className="space-y-4">
+          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-black">
+            ■ {t("docChecklist.noSchemeTitle")}
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-[#222222]">
+            {t("docChecklist.noSchemeBody")}
+          </p>
+          <Button variant="primary" size="md" onClick={() => navigate("/schemes")}>
+            {t("docChecklist.goToSchemesBtn")}
+          </Button>
+        </Card>
+      ) : null}
+
+      {reqs && session && guestToken ? (
+        <>
+          {/* Group-Based Readiness Bar */}
+          <Card variant="surface" padding="md" className="border-3 border-black space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase text-[#555555]">
+                  {reqs.scheme_title} · {reqs.scheme_version_id}
+                </p>
+                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-black">
+                  {t("docChecklist.readinessHeading")}
+                </h2>
+              </div>
+              <span className="font-mono text-sm font-black text-[#0D6862]">
+                {t("docChecklist.groupsSummary", {
+                  satisfied: reqs.summary.satisfied_groups_count,
+                  total: reqs.summary.applicable_groups_total,
+                  percent: reqs.summary.readiness_percent,
+                })}
+              </span>
+            </div>
+
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(reqs.summary.readiness_percent)}
+              aria-label={t("docChecklist.readinessHeading")}
+              className="w-full h-3.5 bg-[#E8E5DA] border-2 border-black"
+            >
+              <div
+                className="h-full bg-[#0D6862] transition-all duration-200"
+                style={{ width: `${reqs.summary.readiness_percent}%` }}
+              />
+            </div>
+
+            <p className="font-mono text-xs text-[#555555] bg-[#FEF08A] border border-black p-2">
+              ■ {t("docChecklist.separateEligibilityBanner")}
+            </p>
+          </Card>
+
+          {/* Spoken Missing/Incomplete Document Readiness Summary */}
+          <Card variant="cream" padding="md" className="space-y-2">
+            <p className="font-mono text-xs font-black uppercase tracking-wider text-black">
+              ■ {t("docChecklist.voiceSummaryHeading")}
+            </p>
+            <p className="font-sans text-sm sm:text-base text-black">
+              {reqs.voice_summary_text}
+            </p>
+            <AudioPlayer
+              text={reqs.voice_summary_text}
+              locale={locale}
+              autoPlay={Boolean(session.voice_output_enabled)}
+            />
+          </Card>
+
+          <DocumentChecklist
+            requirements={reqs}
+            sessionId={session.id}
+            guestToken={guestToken}
+            locale={locale}
+            submitting={submitting}
+            onSubmitCheck={handleSubmitCheck}
+          />
+
+          {/* Prerequisite Obstacle Resolution Queued Next (Prompt 20) */}
+          <Card variant="cream" padding="sm" className="space-y-1">
+            <p className="font-mono text-xs font-bold uppercase text-black">
+              ■ {t("docChecklist.prereqPlaceholderTitle")}
+            </p>
+            <p className="font-sans text-xs text-[#222222]">
+              {t("docChecklist.prereqPlaceholderBody")}
+            </p>
+          </Card>
+
+          <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
+            ■ {reqs.disclaimer}
+          </p>
+        </>
+      ) : null}
+
+      <Card
+        variant="surface"
+        padding="md"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <Button variant="outline" size="md" onClick={() => navigate("/apply")}>
+          {t("docChecklist.backToApply")}
+        </Button>
+
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={() => navigate("/review")}
+        >
+          {t("docChecklist.proceedReview")}
+        </Button>
+      </Card>
+    </div>
+  );
 }
