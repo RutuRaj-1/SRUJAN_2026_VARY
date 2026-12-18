@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -162,8 +162,8 @@ export function ReadinessReviewPage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
-              ■ {t("session.requiredNoticeTitle")}
+            <h2 className="font-sans text-base font-bold text-[#1B365D]">
+              {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
@@ -201,10 +201,10 @@ export function ReadinessReviewPage() {
       {readiness && session && guestToken ? (
         <>
           {/* Spoken Readiness Summary */}
-          <Card variant="cream" padding="md" className="space-y-2">
+          <Card variant="cream" padding="md" className="rounded-[12px] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs font-black uppercase text-[#1B365D]">
-                ■ {t("readinessScreen.voiceSummaryHeading")}
+              <p className="font-sans text-sm font-bold text-[#1B365D]">
+                {t("readinessScreen.voiceSummaryHeading")}
               </p>
               {readiness.scheme_title ? (
                 <span className="font-mono text-xs font-bold text-[#0D6862]">
@@ -373,21 +373,21 @@ export function ReadinessReviewPage() {
           </div>
 
           {/* Official Submission Handoff & Explicit Citizen Confirmation */}
-          <Card variant="surface" padding="lg" className="space-y-4">
-            <h2 className="font-mono text-base font-black uppercase text-[#1B365D]">
-              ■ {t("readinessScreen.submissionPanelTitle")}
+          <Card variant="surface" padding="lg" className="rounded-[16px] space-y-4">
+            <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+              {t("readinessScreen.submissionPanelTitle")}
             </h2>
 
             {readiness.submission_instructions ? (
-              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 space-y-2 font-mono text-xs">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-2.5 font-sans text-xs sm:text-sm">
                 <p>
-                  <span className="font-bold uppercase text-[#475569]">Authority:</span>{" "}
+                  <span className="font-semibold text-[#475569]">Authority:</span>{" "}
                   {readiness.submission_instructions.issuing_authority} (
                   {readiness.submission_instructions.channel})
                 </p>
                 {readiness.submission_instructions.processing_timeline_text ? (
                   <p>
-                    <span className="font-bold uppercase text-[#475569]">Timeline:</span>{" "}
+                    <span className="font-semibold text-[#475569]">Timeline:</span>{" "}
                     {readiness.submission_instructions.processing_timeline_text}
                   </p>
                 ) : null}
@@ -396,9 +396,9 @@ export function ReadinessReviewPage() {
                     href={safeExternalHttpUrl(readiness.submission_instructions.official_url)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-brutal inline-flex items-center px-3 py-1.5 bg-[#1B365D] text-white font-mono text-xs font-bold uppercase"
+                    className="btn-civic px-3.5 py-2 bg-[#1B365D] text-white font-sans text-sm font-semibold rounded-[10px] hover:bg-[#075A92]"
                   >
-                    {t("readinessScreen.openOfficialPortal")}
+                    {t("readinessScreen.openOfficialPortal")} ↗
                   </a>
                 ) : null}
               </div>
@@ -408,7 +408,7 @@ export function ReadinessReviewPage() {
               <div>
                 <label
                   htmlFor="submission-ref-input"
-                  className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
+                  className="block font-sans text-xs sm:text-sm font-semibold text-[#1B365D] mb-1.5"
                 >
                   {t("readinessScreen.refInputLabel")}
                 </label>
@@ -419,17 +419,17 @@ export function ReadinessReviewPage() {
                   onChange={(e) => setReferenceInput(e.target.value)}
                   disabled={!readiness.can_record_submission || submitting}
                   placeholder={t("readinessScreen.refInputPlaceholder")}
-                  className="w-full px-3 py-2 border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] font-mono text-sm rounded-[12px] disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 border border-[#CAD9E4] bg-[#F5F9FC] focus:bg-white focus:border-[#075A92] text-[#1B365D] font-mono text-sm rounded-[10px] disabled:opacity-60"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 cursor-pointer bg-[#E3F2FD] border border-[#CAD9E4] p-3">
+              <label className="flex items-start gap-2.5 cursor-pointer bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3.5">
                 <input
                   type="checkbox"
                   checked={confirmedCheck}
                   disabled={!readiness.can_record_submission || submitting}
                   onChange={(e) => setConfirmedCheck(e.target.checked)}
-                  className="mt-1 w-4 h-4 accent-black"
+                  className="mt-1 w-4 h-4 accent-[#075A92] rounded-[4px]"
                 />
                 <span className="font-sans text-sm font-medium text-[#1B365D]">
                   {t("readinessScreen.confirmCheckboxLabel")}
@@ -437,7 +437,7 @@ export function ReadinessReviewPage() {
               </label>
 
               {!readiness.can_record_submission ? (
-                <p className="font-mono text-xs font-bold text-[#991B1B]">
+                <p className="font-sans text-xs sm:text-sm font-semibold text-[#B91C1C]">
                   ! {t("readinessScreen.lockedNotice")}
                 </p>
               ) : null}
@@ -465,8 +465,8 @@ export function ReadinessReviewPage() {
             </form>
           </Card>
 
-          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
-            ■ {readiness.disclaimer}
+          <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
+            ℹ {readiness.disclaimer}
           </p>
         </>
       ) : null}

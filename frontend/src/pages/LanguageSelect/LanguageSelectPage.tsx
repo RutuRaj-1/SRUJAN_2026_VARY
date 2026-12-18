@@ -122,19 +122,19 @@ export function LanguageSelectPage() {
         <Card
           variant="surface"
           padding="lg"
-          className="border-[3px] border-[#CAD9E4] space-y-4"
+          className="rounded-[16px] border border-[#94CAF0] bg-[#E3F2FD]/45 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <StatusBadge tone="active" size="md">
               {t("languageScreen.resumingBadge")}
             </StatusBadge>
-            <span className="font-mono text-xs font-bold uppercase text-[#475569]">
+            <span className="font-mono text-xs font-semibold text-[#475569]">
               {t("session.sessionIdLabel")}: {session.id}
             </span>
           </div>
 
           <div className="space-y-2">
-            <h2 className="font-mono text-xl sm:text-2xl font-black uppercase text-[#1B365D]">
+            <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#1B365D]">
               {t("languageScreen.resumingTitle")}
             </h2>
             <p className="font-sans text-base text-[#1B365D] leading-relaxed">
@@ -162,22 +162,22 @@ export function LanguageSelectPage() {
         </Card>
       ) : null}
 
-      {/* Hero Heading + 3 Language Tiles */}
+      {/* Hero Heading + 7 Language Tiles */}
       <section aria-labelledby="language-cards-heading" className="space-y-4">
         <div className="space-y-1.5">
           <h2
             id="language-cards-heading"
-            className="font-mono text-xl sm:text-2xl font-black uppercase text-[#1B365D]"
+            className="font-sans text-xl sm:text-2xl font-bold text-[#1B365D]"
           >
             {t("languageScreen.heroHeading")}
           </h2>
-          <p className="font-sans text-base text-[#1B365D] leading-relaxed">
+          <p className="font-sans text-base text-[#475569] leading-relaxed">
             {t("languageScreen.heroBody")}
           </p>
         </div>
 
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
           role="group"
           aria-label={t("languageScreen.selectCardsLabel")}
         >
@@ -190,19 +190,19 @@ export function LanguageSelectPage() {
                 type="button"
                 onClick={() => handleLanguagePick(loc)}
                 aria-pressed={selected}
-                className={`text-left border border-[#CAD9E4] rounded-[12px] p-6 flex flex-col justify-between gap-4 transition-all cursor-pointer ${
+                className={`text-left rounded-[12px] p-5 flex flex-col justify-between gap-4 transition-all cursor-pointer ${
                   selected
-                    ? "bg-[#1B365D] text-white shadow-md"
-                    : "bg-white text-[#1B365D] shadow-sm hover:shadow-sm hover:-translate-x-0.5 hover:-translate-y-0.5"
+                    ? "bg-[#E3F2FD] text-[#1B365D] border-2 border-[#075A92] shadow-md ring-2 ring-[#94CAF0]/50"
+                    : "bg-white text-[#1B365D] border border-[#CAD9E4] shadow-sm hover:border-[#94CAF0] hover:bg-[#F5F9FC]"
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`w-10 h-10 rounded-[10px] border border-[#CAD9E4] flex items-center justify-center font-mono font-black text-sm shadow-sm ${
+                      className={`w-10 h-10 rounded-[10px] flex items-center justify-center font-mono font-bold text-sm ${
                         selected
-                          ? "bg-[#0D6862] text-white border-white"
-                          : "bg-[#1B365D] text-white"
+                          ? "bg-[#075A92] text-white"
+                          : "bg-[#F5F9FC] text-[#1B365D] border border-[#CAD9E4]"
                       }`}
                     >
                       {accentCodes[idx]}
@@ -211,17 +211,17 @@ export function LanguageSelectPage() {
                       tone={selected ? "active" : "neutral"}
                       size="sm"
                     >
-                      {selected ? t("common.active") : loc}
+                      {selected ? `✓ ${t("common.active")}` : loc}
                     </StatusBadge>
                   </div>
 
                   <div>
-                    <p className="font-sans text-2xl sm:text-3xl font-black tracking-tight">
+                    <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#1B365D]">
                       {t(`locales.native.${loc}`)}
                     </p>
                     <p
-                      className={`font-mono text-xs font-bold uppercase tracking-wider mt-1 ${
-                        selected ? "text-[#94CAF0]" : "text-[#475569]"
+                      className={`font-sans text-xs font-semibold mt-1 ${
+                        selected ? "text-[#075A92]" : "text-[#475569]"
                       }`}
                     >
                       {t(`locales.englishHint.${loc}`)}
@@ -233,8 +233,8 @@ export function LanguageSelectPage() {
                   lang={loc}
                   className={`font-sans text-sm sm:text-base pt-3 border-t leading-relaxed ${
                     selected
-                      ? "border-white/30 text-[#E3F2FD]"
-                      : "border-[#CAD9E4] text-[#1B365D]"
+                      ? "border-[#94CAF0]/60 text-[#1B365D]"
+                      : "border-[#CAD9E4] text-[#475569]"
                   }`}
                 >
                   {t(`locales.samplePhrase.${loc}`)}
@@ -247,15 +247,15 @@ export function LanguageSelectPage() {
 
       {/* Preferences, Consent & Submit Form */}
       <form onSubmit={(e) => void handleStartOrSave(e)} noValidate>
-        <Card variant="cream" padding="lg" className="space-y-6">
-          <h2 className="font-mono text-lg sm:text-xl font-black uppercase text-[#1B365D] border-b-2 border-[#CAD9E4] pb-3">
+        <Card variant="surface" padding="lg" className="rounded-[16px] space-y-5">
+          <h2 className="font-sans text-lg sm:text-xl font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-3">
             {t("languageScreen.preferencesHeading")}
           </h2>
 
           {submitError ? <ErrorBanner message={submitError} /> : null}
 
-          <div className="space-y-4">
-            <div className="bg-white border border-[#CAD9E4] rounded-[12px] p-4 shadow-sm">
+          <div className="space-y-3.5">
+            <div className="bg-[#F2FAF8] border border-[#0D6862]/25 rounded-[12px] p-4 shadow-sm">
               <label
                 htmlFor={voiceCheckboxId}
                 className="flex items-start gap-3 cursor-pointer"
@@ -265,20 +265,20 @@ export function LanguageSelectPage() {
                   type="checkbox"
                   checked={voiceOutput}
                   onChange={(e) => setVoiceOutput(e.target.checked)}
-                  className="mt-1 w-5 h-5 accent-[#0D6862] border border-[#CAD9E4] rounded-[12px] shrink-0"
+                  className="mt-1 w-5 h-5 accent-[#0D6862] border border-[#CAD9E4] rounded-[6px] shrink-0"
                 />
                 <span className="space-y-1">
-                  <span className="block font-sans text-base font-bold text-[#1B365D]">
+                  <span className="block font-sans text-base font-semibold text-[#1B365D]">
                     {t("languageScreen.voiceToggleLabel")}
                   </span>
-                  <span className="block font-sans text-xs sm:text-sm text-[#475569]">
+                  <span className="block font-sans text-sm text-[#475569]">
                     {t("languageScreen.voiceToggleHint")}
                   </span>
                 </span>
               </label>
             </div>
 
-            <div className="bg-white border border-[#CAD9E4] p-4 shadow-sm space-y-2">
+            <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-4 shadow-sm space-y-2">
               <label
                 htmlFor={consentCheckboxId}
                 className="flex items-start gap-3 cursor-pointer"
@@ -294,11 +294,11 @@ export function LanguageSelectPage() {
                     setConsentAccepted(e.target.checked);
                     if (e.target.checked) setValidationError(null);
                   }}
-                  className="mt-1 w-5 h-5 accent-[#0D6862] border border-[#CAD9E4] rounded-[12px] shrink-0"
+                  className="mt-1 w-5 h-5 accent-[#075A92] border border-[#CAD9E4] rounded-[6px] shrink-0"
                 />
                 <span className="font-sans text-base font-semibold text-[#1B365D]">
                   {t("languageScreen.consentLabel")}{" "}
-                  <span className="text-[#DC2626] font-mono text-xs uppercase font-bold">
+                  <span className="text-[#B91C1C] font-sans text-xs font-semibold">
                     ({t("common.required")})
                   </span>
                 </span>
@@ -308,17 +308,18 @@ export function LanguageSelectPage() {
                 <div
                   id={consentErrorId}
                   role="alert"
-                  className="text-xs sm:text-sm font-mono font-bold text-[#991B1B] bg-red-100 border border-[#CAD9E4] p-2"
+                  className="text-sm font-sans font-semibold text-[#B91C1C] bg-[#FEE2E2] border border-[#B91C1C]/35 rounded-[10px] p-2.5"
                 >
-                  ■ {validationError}
+                  ! {validationError}
                 </div>
               ) : null}
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p className="font-mono text-xs text-[#475569] uppercase tracking-wider">
-              {t("locales.label")}: {t(`locales.native.${locale}`)}
+            <p className="font-sans text-sm font-medium text-[#475569]">
+              {t("locales.label")}:{" "}
+              <span className="font-semibold text-[#1B365D]">{t(`locales.native.${locale}`)}</span>
             </p>
             <Button
               type="submit"

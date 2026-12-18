@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -164,68 +164,108 @@ export function AudioPlayer({
 
   return (
     <div
-      className="pt-2 mt-2 border-t border-[#CAD9E4]/30 space-y-2"
+      className="pt-2.5 mt-2.5 border-t border-[#CAD9E4]/60 space-y-2"
       aria-label={t("speech.audioPlayerLabel")}
     >
-      <div className="flex flex-wrap items-center gap-2">
-        {(state === "idle" || state === "ended") && (
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!hasSession}
-            onClick={() => void synthesizeAndPlay()}
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F2FAF8] border border-[#0D6862]/25 rounded-[12px] px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {(state === "idle" || state === "ended") && (
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={!hasSession}
+              onClick={() => void synthesizeAndPlay()}
+              className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
+            >
+              ▶ {state === "ended" ? t("speech.replayAudio") : t("speech.playAudio")}
+            </Button>
+          )}
+
+          {state === "loading" && (
+            <Button variant="secondary" size="sm" isLoading disabled>
+              {t("speech.synthesizing")}
+            </Button>
+          )}
+
+          {state === "playing" && (
+            <>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handlePause}
+                className="!border-[#0D6862]/40 !text-[#0D6862] hover:!bg-[#A8E6DB]/40"
+              >
+                ❚❚ {t("speech.pauseAudio")}
+              </Button>
+              <Button variant="secondary" size="sm" onClick={handleStop}>
+                <span aria-hidden="true">■</span> {t("speech.stopAudio")}
+              </Button>
+            </>
+          )}
+
+          {state === "paused" && (
+            <>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleResume}
+                className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
+              >
+                ▶ {t("speech.resumeAudio")}
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => void synthesizeAndPlay()}>
+                ↺ {t("speech.replayAudio")}
+              </Button>
+              <Button variant="secondary" size="sm" onClick={handleStop}>
+                <span aria-hidden="true">■</span> {t("speech.stopAudio")}
+              </Button>
+            </>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span
+            role="status"
+            className={`inline-flex items-center gap-1.5 text-xs font-sans font-semibold px-2.5 py-0.5 rounded-full ${
+              state === "playing"
+                ? "bg-[#A8E6DB]/70 text-[#0D6862]"
+                : state === "paused"
+                  ? "bg-[#FFF4B5] text-[#785300]"
+                  : "bg-white text-[#475569] border border-[#CAD9E4]"
+            }`}
           >
-            ▶ {state === "ended" ? t("speech.replayAudio") : t("speech.playAudio")}
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                state === "playing" ? "bg-[#0D6862] animate-pulse" : "bg-current"
+              }`}
+              aria-hidden="true"
+            />
+            {state === "playing"
+              ? t("speech.pauseAudio")
+              : state === "paused"
+                ? t("speech.resumeAudio")
+                : state === "ended"
+                  ? t("speech.replayAudio")
+                  : t("speech.playAudio")}
+          </span>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={toggleSpeed}
+            aria-label={`${t("speech.speedLabel")}: ${speed}x`}
+          >
+            {speed}x
           </Button>
-        )}
-
-        {state === "loading" && (
-          <Button variant="secondary" size="sm" isLoading disabled>
-            {t("speech.synthesizing")}
-          </Button>
-        )}
-
-        {state === "playing" && (
-          <>
-            <Button variant="outline" size="sm" onClick={handlePause}>
-              ❚❚ {t("speech.pauseAudio")}
-            </Button>
-            <Button variant="secondary" size="sm" onClick={handleStop}>
-              ■ {t("speech.stopAudio")}
-            </Button>
-          </>
-        )}
-
-        {state === "paused" && (
-          <>
-            <Button variant="primary" size="sm" onClick={handleResume}>
-              ▶ {t("speech.resumeAudio")}
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => void synthesizeAndPlay()}>
-              ↺ {t("speech.replayAudio")}
-            </Button>
-            <Button variant="secondary" size="sm" onClick={handleStop}>
-              ■ {t("speech.stopAudio")}
-            </Button>
-          </>
-        )}
-
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={toggleSpeed}
-          aria-label={`${t("speech.speedLabel")}: ${speed}x`}
-        >
-          {speed}x
-        </Button>
+        </div>
       </div>
 
       {state === "error" && errorText ? (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 bg-amber-100 border border-[#CAD9E4] px-2.5 py-1.5 text-xs font-mono"
+          className="flex flex-wrap items-center justify-between gap-2 bg-[#FFF4B5] border border-[#785300]/30 rounded-[10px] px-3 py-2 text-xs sm:text-sm font-sans"
         >
-          <span className="text-[#1B365D] font-bold">■ {errorText}</span>
+          <span className="text-[#785300] font-semibold">! {errorText}</span>
           <Button
             variant="outline"
             size="sm"

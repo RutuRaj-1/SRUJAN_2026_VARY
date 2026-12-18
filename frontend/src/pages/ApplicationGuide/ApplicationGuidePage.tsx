@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -205,8 +205,8 @@ export function ApplicationGuidePage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
-              ■ {t("session.requiredNoticeTitle")}
+            <h2 className="font-sans text-base font-bold text-[#1B365D]">
+              {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
@@ -242,18 +242,18 @@ export function ApplicationGuidePage() {
       {conflictNotice ? (
         <div
           role="status"
-          className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-mono text-xs font-bold text-[#1B365D]"
+          className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[12px] p-3.5 font-sans text-xs sm:text-sm font-semibold text-[#785300]"
         >
-          ■ {t("applyPlanner.conflictNotice")}
+          ! {t("applyPlanner.conflictNotice")}
         </div>
       ) : null}
 
       {loading && !planData ? <LoadingState label={t("common.loading")} /> : null}
 
       {session && guestToken && !loading && !planData ? (
-        <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
-            ■ {t("applyPlanner.noSchemeTitle")}
+        <Card variant="cream" padding="lg" className="rounded-[12px] space-y-4">
+          <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+            {t("applyPlanner.noSchemeTitle")}
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("applyPlanner.noSchemeBody")}
@@ -269,9 +269,9 @@ export function ApplicationGuidePage() {
           {planData.recomputed ? (
             <div
               role="status"
-              className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-mono text-xs font-bold text-[#1B365D]"
+              className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[12px] p-3.5 font-sans text-xs sm:text-sm font-semibold text-[#785300]"
             >
-              ■{" "}
+              ℹ{" "}
               {t("applyPlanner.recomputedNotice", {
                 reasons: planData.recompute_reasons.join(", ") || "updated",
                 preserved: planData.preserved_completed_count,
@@ -402,9 +402,9 @@ export function ApplicationGuidePage() {
           ) : null}
 
           {/* Spoken Overview + Scheme Official Portal New Tab */}
-          <Card variant="cream" padding="md" className="space-y-3">
-            <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
-              ■ {t("applyPlanner.voiceSummaryHeading")}
+          <Card variant="cream" padding="md" className="rounded-[12px] space-y-3">
+            <p className="font-sans text-sm font-bold text-[#1B365D]">
+              {t("applyPlanner.voiceSummaryHeading")}
             </p>
             <p className="font-sans text-sm sm:text-base text-[#1B365D]">
               {planData.voice_summary_text}
@@ -415,17 +415,17 @@ export function ApplicationGuidePage() {
               autoPlay={Boolean(session.voice_output_enabled)}
             />
             {safeExternalHttpUrl(planData.application_portal_url) ? (
-              <div className="pt-2 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs text-[#475569]">
+              <div className="pt-2.5 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
+                <span className="font-sans text-xs sm:text-sm text-[#475569]">
                   {t("applyPlanner.portalReturnNote")}
                 </span>
                 <a
                   href={safeExternalHttpUrl(planData.application_portal_url)!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-brutal inline-flex items-center px-3 py-1.5 bg-[#1B365D] text-white font-mono text-xs font-bold uppercase"
+                  className="btn-civic px-3.5 py-2 bg-[#1B365D] text-white font-sans text-sm font-semibold rounded-[10px] hover:bg-[#075A92]"
                 >
-                  {t("applyPlanner.officialPortalBtn")}
+                  {t("applyPlanner.officialPortalBtn")} ↗
                 </a>
               </div>
             ) : null}
@@ -434,9 +434,9 @@ export function ApplicationGuidePage() {
           {!planData.steps_published ? (
             <div
               role="note"
-              className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 font-mono text-xs text-[#1B365D]"
+              className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[12px] p-3.5 font-sans text-sm text-[#1B365D]"
             >
-              ■ {t("applyPlanner.noStepsPublishedNotice")}
+              ! {t("applyPlanner.noStepsPublishedNotice")}
             </div>
           ) : null}
 
@@ -450,14 +450,14 @@ export function ApplicationGuidePage() {
             onGoToDocuments={() => navigate("/documents")}
           />
 
-          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
-            ■ {planData.disclaimer}
+          <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
+            ℹ {planData.disclaimer}
           </p>
         </>
       ) : null}
 
       {/* Navigation Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-[#CAD9E4]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#CAD9E4]">
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="md" onClick={() => navigate("/schemes")}>
             {t("applyPlanner.backToSchemes")}
@@ -492,8 +492,8 @@ export function ApplicationGuidePage() {
         </div>
       </div>
       {planData && !planData.can_proceed_to_review ? (
-        <p className="font-mono text-xs text-[#475569] text-right">
-          ■ {t("applyPlanner.reviewLockedHint")}
+        <p className="font-sans text-xs sm:text-sm text-[#475569] text-right">
+          ℹ {t("applyPlanner.reviewLockedHint")}
         </p>
       ) : null}
     </div>

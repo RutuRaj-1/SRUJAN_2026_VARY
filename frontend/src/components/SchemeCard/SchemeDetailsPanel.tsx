@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 import type { SupportedLocale } from "../../types/enums";
 import type { SchemeDetailsResponse } from "../../types/schemeDetails";
@@ -43,10 +43,10 @@ export function SchemeDetailsPanel({
     <Card
       variant="surface"
       padding="md"
-      className="border-2 border-[#075A92] shadow-sm space-y-6"
+      className="rounded-[16px] border border-[#94CAF0] shadow-md space-y-6"
     >
       {/* Header Controls & Badges */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b-2 border-[#CAD9E4]">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[#CAD9E4]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone="neutral" size="sm">
@@ -93,11 +93,11 @@ export function SchemeDetailsPanel({
       />
 
       {/* Spoken Scheme Explanation */}
-      <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-4 space-y-2">
-        <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
-          ■ {t("schemeDetails.spokenExplanationHeading")}
+      <div className="bg-[#F2FAF8] border border-[#0D6862]/25 rounded-[12px] p-4 space-y-2">
+        <p className="font-sans text-sm font-bold text-[#0D6862]">
+          {t("schemeDetails.spokenExplanationHeading")}
         </p>
-        <p className="font-sans text-sm text-[#1B365D]">{details.spoken_explanation}</p>
+        <p className="font-sans text-sm sm:text-base text-[#1B365D]">{details.spoken_explanation}</p>
         <AudioPlayer
           text={details.spoken_explanation}
           locale={locale}
@@ -107,17 +107,17 @@ export function SchemeDetailsPanel({
 
       {/* 1. Overview, Objectives & Benefits */}
       <section className="space-y-2">
-        <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-1.5">
+        <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-1.5">
           {t("schemeDetails.overviewHeading")}
         </h3>
         <p className="font-sans text-sm sm:text-base text-[#1B365D] leading-relaxed">
           {details.overview_summary}
         </p>
-        <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs font-bold uppercase text-[#1B365D]">
+        <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-sans text-xs sm:text-sm font-semibold text-[#1B365D]">
             {details.benefit_summary.benefit_type}
           </span>
-          <span className="font-mono text-sm font-black text-[#0D6862]">
+          <span className="font-mono text-sm font-bold text-[#0D6862]">
             {details.availability.has_amount_inr &&
             details.benefit_summary.amount_inr !== null &&
             details.benefit_summary.amount_inr !== undefined
@@ -131,8 +131,8 @@ export function SchemeDetailsPanel({
 
       {/* 2. Eligibility Criteria & Exclusions */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-white border border-[#CAD9E4] p-3 space-y-2">
-          <h3 className="font-mono text-xs font-black uppercase text-[#1B365D] border-b border-[#CAD9E4] pb-1">
+        <div className="bg-white border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-2">
+          <h3 className="font-sans text-sm font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-1.5">
             {t("schemeDetails.criteriaHeading")}
           </h3>
           {details.eligibility_overview ? (
@@ -141,34 +141,34 @@ export function SchemeDetailsPanel({
             </p>
           ) : null}
           {details.criteria.length > 0 ? (
-            <ul className="space-y-1 font-mono text-xs">
+            <ul className="space-y-1.5 font-mono text-xs">
               {details.criteria.map((c) => (
-                <li key={c.rule_id} className="bg-[#F5F9FC] border border-[#CAD9E4] p-1.5">
-                  ■ {c.expected_summary} ({c.reason_code})
+                <li key={c.rule_id} className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[8px] p-2">
+                  ✓ {c.expected_summary} ({c.reason_code})
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="font-mono text-xs text-[#475569]">
+            <p className="font-sans text-xs sm:text-sm text-[#475569]">
               {t("schemeDetails.noRulesStructured")}
             </p>
           )}
         </div>
 
-        <div className="bg-white border border-[#CAD9E4] p-3 space-y-2">
-          <h3 className="font-mono text-xs font-black uppercase text-[#991B1B] border-b border-[#CAD9E4] pb-1">
+        <div className="bg-white border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-2">
+          <h3 className="font-sans text-sm font-bold text-[#B91C1C] border-b border-[#CAD9E4] pb-1.5">
             {t("schemeDetails.exclusionsHeading")}
           </h3>
           {details.exclusions.length > 0 ? (
-            <ul className="space-y-1 font-mono text-xs text-[#991B1B]">
+            <ul className="space-y-1.5 font-mono text-xs text-[#B91C1C]">
               {details.exclusions.map((ex) => (
-                <li key={ex.rule_id} className="bg-red-50 border border-[#CAD9E4] p-1.5">
+                <li key={ex.rule_id} className="bg-[#FEE2E2]/70 border border-[#B91C1C]/25 rounded-[8px] p-2">
                   × {ex.expected_summary} ({ex.reason_code})
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="font-mono text-xs text-[#475569]">
+            <p className="font-sans text-xs sm:text-sm text-[#475569]">
               {t("shortlistScreen.noItemsInList")}
             </p>
           )}
@@ -177,9 +177,9 @@ export function SchemeDetailsPanel({
 
       {/* 3. Personalized Eligibility Assessment */}
       {details.personalized_assessment ? (
-        <section className="bg-[#F5F9FC] border border-[#CAD9E4] p-3.5 space-y-2">
+        <section className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
+            <h3 className="font-sans text-sm font-bold text-[#1B365D]">
               {t("schemeDetails.assessmentHeading")}
             </h3>
             <StatusBadge
@@ -197,18 +197,18 @@ export function SchemeDetailsPanel({
               )}
             </StatusBadge>
           </div>
-          <div className="flex flex-wrap gap-2 font-mono text-xs">
-            <span className="px-2 py-0.5 bg-white border border-[#CAD9E4]">
+          <div className="flex flex-wrap gap-2 font-sans text-xs font-medium">
+            <span className="px-2.5 py-1 rounded-[8px] bg-white border border-[#CAD9E4]">
               {t("eligibilityScreen.satisfiedConditionsCount", {
                 count: details.personalized_assessment.satisfied_conditions.length,
               })}
             </span>
-            <span className="px-2 py-0.5 bg-white border border-[#CAD9E4]">
+            <span className="px-2.5 py-1 rounded-[8px] bg-white border border-[#CAD9E4]">
               {t("eligibilityScreen.missingFieldsCount", {
                 count: details.personalized_assessment.missing_facts.length,
               })}
             </span>
-            <span className="px-2 py-0.5 bg-white border border-[#CAD9E4]">
+            <span className="px-2.5 py-1 rounded-[8px] bg-white border border-[#CAD9E4]">
               {t("eligibilityScreen.failedConditionsCount", {
                 count: details.personalized_assessment.failed_conditions.length,
               })}
@@ -219,7 +219,7 @@ export function SchemeDetailsPanel({
 
       {/* 4. Conditional Document Requirements (Never Assumes Availability) */}
       <section className="space-y-3">
-        <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-1.5">
+        <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-1.5">
           {t("schemeDetails.docsHeading")}
         </h3>
 
@@ -297,7 +297,7 @@ export function SchemeDetailsPanel({
 
       {/* 5. Application Channels, Official Portals, Deadlines, Processing & Contact */}
       <section className="space-y-3">
-        <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-1.5">
+        <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-1.5">
           {t("schemeDetails.channelsHeading")}
         </h3>
 
@@ -389,7 +389,7 @@ export function SchemeDetailsPanel({
 
       {/* 6. Source References via Reusable EvidenceLink */}
       <section className="space-y-2">
-        <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D]">
+        <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
           {t("schemeDetails.sourcesHeading")}
         </h3>
         <div className="space-y-2">
@@ -410,8 +410,8 @@ export function SchemeDetailsPanel({
       </section>
 
       {/* Footer Actions inside Details View */}
-      <div className="pt-4 border-t-2 border-[#CAD9E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="font-mono text-xs text-[#475569]">■ {details.disclaimer}</p>
+      <div className="pt-4 border-t border-[#CAD9E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="font-sans text-xs sm:text-sm text-[#475569]">ℹ {details.disclaimer}</p>
         <div className="flex flex-wrap gap-2 shrink-0">
           {needsClarification ? (
             <Button variant="primary" size="md" onClick={onGoEligibility}>

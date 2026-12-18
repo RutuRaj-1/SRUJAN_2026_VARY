@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -329,8 +329,8 @@ export function NeedIntakePage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
-              ■ {t("session.requiredNoticeTitle")}
+            <h2 className="font-sans text-base font-bold text-[#1B365D]">
+              {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
@@ -359,8 +359,8 @@ export function NeedIntakePage() {
       {session?.confirmed_need_query && discoveryResult === null ? (
         <Card variant="cream" padding="sm" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
-            <p className="font-mono text-xs font-bold uppercase text-[#1B365D]">
-              ■ {t("needIntake.resumedBannerTitle")}
+            <p className="font-sans text-sm font-bold text-[#1B365D]">
+              {t("needIntake.resumedBannerTitle")}
             </p>
             <p className="font-sans text-xs sm:text-sm text-[#1B365D]">
               {t("needIntake.resumedBannerBody", {
@@ -387,30 +387,30 @@ export function NeedIntakePage() {
           <div>
             <h2
               id="domains-heading"
-              className="font-mono text-sm sm:text-base font-black uppercase tracking-wider text-[#1B365D]"
+              className="font-sans text-lg font-bold text-[#1B365D]"
             >
               {t("needIntake.domainsHeading")}
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#475569]">
+            <p className="font-sans text-sm text-[#475569]">
               {t("needIntake.domainsSubheading")}
             </p>
           </div>
 
           {/* Explicit Residency Scope Toggle */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-bold uppercase text-[#475569]">
+            <span className="font-sans text-xs font-semibold text-[#475569]">
               {t("needIntake.stateToggleLabel")}:
             </span>
             <Button
               size="sm"
-              variant={volunteeredState === null ? "dark" : "outline"}
+              variant={volunteeredState === null ? "primary" : "outline"}
               onClick={() => setVolunteeredState(null)}
             >
               {t("needIntake.stateAny")}
             </Button>
             <Button
               size="sm"
-              variant={volunteeredState === "MH" ? "dark" : "outline"}
+              variant={volunteeredState === "MH" ? "primary" : "outline"}
               onClick={() => setVolunteeredState("MH")}
             >
               {t("needIntake.stateMH")}
@@ -429,15 +429,15 @@ export function NeedIntakePage() {
                 key={slug}
                 variant={isSelected ? "cream" : "surface"}
                 padding="sm"
-                className={`flex flex-col justify-between gap-3 ${
+                className={`rounded-[12px] flex flex-col justify-between gap-3 ${
                   isSelected
-                    ? "border-3 border-[#0D6862] shadow-md"
+                    ? "border-2 border-[#075A92] shadow-md ring-2 ring-[#94CAF0]/40"
                     : ""
                 }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-black px-1.5 py-0.5 bg-[#1B365D] text-white">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-[8px] bg-[#E3F2FD] text-[#075A92] border border-[#CAD9E4]">
                       0{index + 1}
                     </span>
                     <button
@@ -446,7 +446,7 @@ export function NeedIntakePage() {
                         setSelectedDomain((prev) => (prev === slug ? null : slug))
                       }
                       aria-pressed={isSelected}
-                      className="font-mono text-xs font-bold uppercase underline text-[#0D6862] hover:text-[#1B365D]"
+                      className="font-sans text-xs font-semibold underline text-[#075A92] hover:text-[#1B365D]"
                     >
                       {t(`domains.${slug}.shortLabel`)}
                     </button>
@@ -552,9 +552,9 @@ export function NeedIntakePage() {
         {discoveryResult?.fallback_used ? (
           <div
             role="status"
-            className="bg-[#E3F2FD] border border-[#CAD9E4] p-3 font-mono text-xs text-[#1B365D]"
+            className="bg-[#E3F2FD] border border-[#CAD9E4] rounded-[10px] p-3 font-sans text-xs sm:text-sm text-[#1B365D]"
           >
-            ■{" "}
+            ℹ{" "}
             {t("needIntake.fallbackNotice", {
               provider: discoveryResult.intent.provider_used,
             })}
@@ -566,22 +566,22 @@ export function NeedIntakePage() {
       {discoveryResult || session?.confirmed_need_query ? (
         <section aria-labelledby="context-persistence-heading" className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Confirmed Session Requirements */}
-          <Card variant="surface" padding="md" className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
+          <Card variant="surface" padding="md" className="rounded-[12px] space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
               <h2
                 id="context-persistence-heading"
-                className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D]"
+                className="font-sans text-sm sm:text-base font-bold text-[#1B365D]"
               >
                 {t("needIntake.confirmedSavedLabel")}
               </h2>
               <StatusBadge tone="active" size="sm">
-                FIRESTORE
+                ✓ {t("common.active")}
               </StatusBadge>
             </div>
 
             <dl className="space-y-2 text-sm">
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 bg-[#F5F9FC] border border-[#CAD9E4] p-2">
-                <dt className="font-mono text-xs font-bold uppercase text-[#475569]">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-2.5">
+                <dt className="font-sans text-xs font-semibold text-[#475569]">
                   {t("needIntake.confirmedQueryLabel")}
                 </dt>
                 <dd className="font-sans font-medium text-[#1B365D]">
@@ -590,11 +590,11 @@ export function NeedIntakePage() {
                     "—"}
                 </dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 bg-[#F5F9FC] border border-[#CAD9E4] p-2">
-                <dt className="font-mono text-xs font-bold uppercase text-[#475569]">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-2.5">
+                <dt className="font-sans text-xs font-semibold text-[#475569]">
                   {t("needIntake.confirmedDomainLabel")}
                 </dt>
-                <dd className="font-mono text-xs font-bold text-[#1B365D] uppercase">
+                <dd className="font-sans text-xs sm:text-sm font-semibold text-[#1B365D]">
                   {session?.confirmed_domain_id
                     ? t(`domains.${session.confirmed_domain_id}.shortLabel`)
                     : discoveryResult?.intent.primary_domain
@@ -602,18 +602,18 @@ export function NeedIntakePage() {
                     : "—"}
                 </dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 bg-[#F5F9FC] border border-[#CAD9E4] p-2">
-                <dt className="font-mono text-xs font-bold uppercase text-[#475569]">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-2.5">
+                <dt className="font-sans text-xs font-semibold text-[#475569]">
                   {t("needIntake.confirmedStateLabel")}
                 </dt>
-                <dd className="font-mono text-xs font-bold text-[#1B365D]">
+                <dd className="font-sans text-xs sm:text-sm font-semibold text-[#1B365D]">
                   {session?.confirmed_state_code ||
                     discoveryResult?.intent.state_code ||
                     t("needIntake.stateAny")}
                 </dd>
               </div>
-              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2 space-y-1">
-                <dt className="font-mono text-xs font-bold uppercase text-[#475569]">
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-2.5 space-y-1">
+                <dt className="font-sans text-xs font-semibold text-[#475569]">
                   {t("needIntake.confirmedCandidatesLabel")}
                 </dt>
                 <dd className="font-mono text-xs text-[#1B365D] break-words">
@@ -627,9 +627,9 @@ export function NeedIntakePage() {
           </Card>
 
           {/* Unconfirmed Inferred Attributes */}
-          <Card variant="cream" padding="md" className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
-              <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D]">
+          <Card variant="cream" padding="md" className="rounded-[12px] space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
+              <h2 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
                 {t("needIntake.inferredHeading")}
               </h2>
               <StatusBadge tone="prototype" size="sm">
@@ -644,10 +644,10 @@ export function NeedIntakePage() {
                 {discoveryResult.intent.inferred_facts.map((fact) => (
                   <li
                     key={`${fact.fact_key}_${String(fact.value)}`}
-                    className="bg-white border border-[#CAD9E4] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="bg-white border border-[#CAD9E4] rounded-[10px] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div className="space-y-0.5">
-                      <span className="font-mono font-bold uppercase text-[#1B365D]">
+                      <span className="font-mono font-bold text-[#1B365D]">
                         {fact.fact_key}: {String(fact.value)}
                       </span>
                       {fact.source_phrase ? (
@@ -655,13 +655,13 @@ export function NeedIntakePage() {
                       ) : null}
                     </div>
                     <StatusBadge tone="prototype" size="sm">
-                      CONFIRMED: FALSE
+                      {t("needIntake.inferredBadge")}
                     </StatusBadge>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="font-mono text-xs text-[#475569] bg-white border border-[#CAD9E4] p-2.5">
+              <p className="font-sans text-xs sm:text-sm text-[#475569] bg-white border border-[#CAD9E4] rounded-[10px] p-3">
                 {t("needIntake.confirmedFactsEmpty")}
               </p>
             )}
@@ -672,10 +672,10 @@ export function NeedIntakePage() {
       {/* Retrieved Reviewed Candidate Schemes or Empty / No-Match States */}
       {discoveryResult ? (
         <section aria-labelledby="candidates-heading" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
             <h2
               id="candidates-heading"
-              className="font-mono text-base sm:text-lg font-black uppercase tracking-wider text-[#1B365D]"
+              className="font-sans text-base sm:text-lg font-bold text-[#1B365D]"
             >
               {t("needIntake.candidatesHeading")}
             </h2>
@@ -695,7 +695,7 @@ export function NeedIntakePage() {
           </div>
 
           {discoveryResult.catalogue_empty ? (
-            <div className="border-2 border-dashed border-[#CAD9E4] bg-[#F5F9FC] p-6 sm:p-8 text-center shadow-sm space-y-2">
+            <div className="border border-dashed border-[#CAD9E4] rounded-[12px] bg-white p-6 sm:p-8 text-center shadow-sm space-y-2">
               <StatusBadge tone="prototype" size="sm">
                 {t("needIntake.emptyCatalogueHeading")}
               </StatusBadge>
@@ -704,7 +704,7 @@ export function NeedIntakePage() {
               </p>
             </div>
           ) : safeCandidates.length === 0 ? (
-            <div className="border-2 border-dashed border-[#CAD9E4] bg-[#F5F9FC] p-6 sm:p-8 text-center shadow-sm space-y-3">
+            <div className="border border-dashed border-[#CAD9E4] rounded-[12px] bg-white p-6 sm:p-8 text-center shadow-sm space-y-3">
               <StatusBadge tone="prototype" size="sm">
                 {t("needIntake.noMatchHeading")}
               </StatusBadge>
@@ -727,8 +727,8 @@ export function NeedIntakePage() {
           )}
 
           {/* Honest discovery disclaimer from backend */}
-          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
-            ■ {discoveryResult.disclaimer}
+          <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
+            ℹ {discoveryResult.disclaimer}
           </p>
         </section>
       ) : null}

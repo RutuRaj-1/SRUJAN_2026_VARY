@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -194,8 +194,8 @@ export function DocumentResolutionPage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
-              ■ {t("session.requiredNoticeTitle")}
+            <h2 className="font-sans text-base font-bold text-[#1B365D]">
+              {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
@@ -232,8 +232,8 @@ export function DocumentResolutionPage() {
 
       {session && guestToken && !loading && !reqs ? (
         <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
-            ■ {t("docChecklist.noSchemeTitle")}
+          <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+            {t("docChecklist.noSchemeTitle")}
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("docChecklist.noSchemeBody")}
@@ -246,17 +246,17 @@ export function DocumentResolutionPage() {
 
       {reqs && session && guestToken ? (
         <>
-          <Card variant="surface" padding="md" className="border-2 border-[#075A92] space-y-3">
+          <Card variant="surface" padding="md" className="rounded-[16px] border border-[#94CAF0] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
+                <p className="font-sans text-xs sm:text-sm font-semibold text-[#475569]">
                   {reqs.scheme_title} · {reqs.scheme_version_id}
                 </p>
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
+                <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {t("docChecklist.readinessHeading")}
                 </h2>
               </div>
-              <span className="font-mono text-sm font-black text-[#0D6862]">
+              <span className="font-sans text-sm sm:text-base font-bold text-[#0D6862]">
                 {t("docChecklist.groupsSummary", {
                   satisfied: reqs.summary.satisfied_groups_count,
                   total: reqs.summary.applicable_groups_total,
@@ -271,22 +271,22 @@ export function DocumentResolutionPage() {
               aria-valuemax={100}
               aria-valuenow={Math.round(reqs.summary.readiness_percent)}
               aria-label={t("docChecklist.readinessHeading")}
-              className="w-full h-3.5 bg-[#E3F2FD] border border-[#CAD9E4]"
+              className="w-full h-3.5 rounded-full overflow-hidden bg-[#E3F2FD] border border-[#CAD9E4]"
             >
               <div
-                className="h-full bg-[#0D6862] transition-all duration-200"
+                className="h-full rounded-full bg-[#0D6862] transition-all duration-200"
                 style={{ width: `${reqs.summary.readiness_percent}%` }}
               />
             </div>
 
-            <p className="font-mono text-xs text-[#475569] bg-[#FFF4B5] border border-[#CAD9E4] p-2">
-              ■ {t("docChecklist.separateEligibilityBanner")}
+            <p className="font-sans text-xs sm:text-sm text-[#785300] bg-[#FFF4B5] border border-[#785300]/25 rounded-[10px] p-2.5">
+              ℹ {t("docChecklist.separateEligibilityBanner")}
             </p>
           </Card>
 
-          <Card variant="cream" padding="md" className="space-y-2">
-            <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
-              ■ {t("docChecklist.voiceSummaryHeading")}
+          <Card variant="cream" padding="md" className="rounded-[12px] space-y-2">
+            <p className="font-sans text-sm font-bold text-[#1B365D]">
+              {t("docChecklist.voiceSummaryHeading")}
             </p>
             <p className="font-sans text-sm sm:text-base text-[#1B365D]">
               {reqs.voice_summary_text}
@@ -316,8 +316,8 @@ export function DocumentResolutionPage() {
             />
           ) : null}
 
-          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
-            ■ {reqs.disclaimer}
+          <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
+            ℹ {reqs.disclaimer}
           </p>
         </>
       ) : null}

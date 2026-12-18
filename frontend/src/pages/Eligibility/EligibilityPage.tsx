@@ -282,8 +282,8 @@ export function EligibilityPage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
-              ■ {t("session.requiredNoticeTitle")}
+            <h2 className="font-sans text-base font-bold text-[#1B365D]">
+              {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
@@ -324,8 +324,8 @@ export function EligibilityPage() {
       qState.evaluation.assessments.length === 0 &&
       qState.evaluation.skipped_candidates.length === 0 ? (
         <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
-            ■ {t("eligibilityScreen.noCandidatesTitle")}
+          <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+            {t("eligibilityScreen.noCandidatesTitle")}
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("eligibilityScreen.noCandidatesBody")}
@@ -438,16 +438,16 @@ export function EligibilityPage() {
               hasNext={activeIndex < qState.questions.length - 1}
             />
           ) : (
-            <Card variant="cream" padding="md" className="space-y-3 border-2 border-[#075A92]">
+            <Card variant="cream" padding="md" className="rounded-[12px] space-y-3 border border-[#94CAF0]">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge tone="active" size="sm">
                   {t("eligibilityScreen.allResolvedBadge")}
                 </StatusBadge>
               </div>
-              <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
+              <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                 {t("eligibilityScreen.completedTitle")}
               </h2>
-              <p className="font-sans text-sm text-[#1B365D]">
+              <p className="font-sans text-sm sm:text-base text-[#1B365D]">
                 {t("eligibilityScreen.completedBody")}
               </p>
             </Card>
@@ -455,8 +455,8 @@ export function EligibilityPage() {
 
           {/* Confirmed & Skipped Facts Review / Correction Panel */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <Card variant="surface" padding="md" className="space-y-3">
-              <h2 className="font-mono text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-2">
+            <Card variant="surface" padding="md" className="rounded-[12px] space-y-3">
+              <h2 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-2">
                 {t("eligibilityScreen.answeredHeading")}
               </h2>
 
@@ -532,8 +532,8 @@ export function EligibilityPage() {
             </Card>
 
             {/* Per-Scheme Live Deterministic Status */}
-            <Card variant="surface" padding="md" className="space-y-3">
-              <h2 className="font-mono text-sm font-black uppercase tracking-wider text-[#1B365D] border-b-2 border-[#CAD9E4] pb-2">
+            <Card variant="surface" padding="md" className="rounded-[12px] space-y-3">
+              <h2 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-2">
                 {t("eligibilityScreen.liveResultsHeading")}
               </h2>
 
@@ -548,7 +548,7 @@ export function EligibilityPage() {
                   return (
                     <li
                       key={ev.evaluation_id}
-                      className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 space-y-2"
+                      className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-3.5 space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-sans text-sm font-bold text-[#1B365D]">
@@ -558,18 +558,18 @@ export function EligibilityPage() {
                           {t(`eligibilityScreen.status${ev.overall_status}`)}
                         </StatusBadge>
                       </div>
-                      <div className="flex flex-wrap gap-2 font-mono text-xs">
-                        <span className="px-2 py-0.5 bg-white border border-[#CAD9E4]">
+                      <div className="flex flex-wrap gap-2 font-sans text-xs font-medium">
+                        <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#CAD9E4]">
                           {t("eligibilityScreen.satisfiedConditionsCount", {
                             count: ev.satisfied_conditions.length,
                           })}
                         </span>
-                        <span className="px-2 py-0.5 bg-white border border-[#CAD9E4]">
+                        <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#CAD9E4]">
                           {t("eligibilityScreen.missingFieldsCount", {
                             count: ev.missing_facts.length,
                           })}
                         </span>
-                        <span className="px-2 py-0.5 bg-white border border-[#CAD9E4]">
+                        <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#CAD9E4]">
                           {t("eligibilityScreen.failedConditionsCount", {
                             count: ev.failed_conditions.length,
                           })}
@@ -580,8 +580,8 @@ export function EligibilityPage() {
                 })}
               </ul>
 
-              <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-2.5">
-                ■ {qState.disclaimer}
+              <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[10px] p-3">
+                ℹ {qState.disclaimer}
               </p>
             </Card>
           </div>

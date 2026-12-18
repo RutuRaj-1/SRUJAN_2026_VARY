@@ -19,14 +19,29 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     await expect(page.locator("main#main-content")).toBeVisible();
     await expect(page.locator('[role="progressbar"]').first()).toBeVisible();
 
-    // Check mobile viewport responsiveness (375x812) briefly on landing screen
+    // Check mobile (375x812), tablet (768x1024) & desktop (1280x800) zero-overflow responsiveness on Screen 0
     await page.setViewportSize({ width: 375, height: 812 });
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(mobileOverflow).toBe(false);
     const mobileMenu = page.locator('button[aria-controls="mobile-nav-drawer"]');
     await expect(mobileMenu).toBeVisible();
     await mobileMenu.click();
     await expect(page.locator("#mobile-nav-drawer")).toBeVisible();
     await mobileMenu.click();
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    const tabletOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(tabletOverflow).toBe(false);
+
     await page.setViewportSize({ width: 1280, height: 800 });
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(desktopOverflow).toBe(false);
 
     // Start session in Marathi
     await page.getByRole("button", { name: /मराठी/ }).first().click();

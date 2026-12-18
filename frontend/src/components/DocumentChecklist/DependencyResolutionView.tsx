@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type {
@@ -103,15 +103,15 @@ export function DependencyResolutionView({
 
       {/* Interactive Directed Dependency Graph Visualization */}
       {resolution.graph_nodes.length > 0 ? (
-        <Card variant="surface" padding="md" className="border border-[#CAD9E4] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-[#CAD9E4]">
-            <h3 className="font-mono text-xs sm:text-sm font-black uppercase text-[#1B365D]">
+        <Card variant="surface" padding="md" className="rounded-[12px] border border-[#CAD9E4] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#CAD9E4]">
+            <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
               {t("depGraph.graphTitle")}
             </h3>
             <div className="flex flex-wrap gap-2">
               <Button
                 size="sm"
-                variant={graphFilter === "all" ? "dark" : "outline"}
+                variant={graphFilter === "all" ? "primary" : "outline"}
                 onClick={() => setGraphFilter("all")}
               >
                 {t("depGraph.filterAll", { count: resolution.graph_nodes.length })}
@@ -140,20 +140,20 @@ export function DependencyResolutionView({
                       prev === node.node_id ? null : node.node_id
                     )
                   }
-                  className={`text-left p-3 border border-[#CAD9E4] transition-all cursor-pointer space-y-1.5 ${
+                  className={`text-left p-3.5 rounded-[12px] transition-all cursor-pointer space-y-1.5 ${
                     isSelected
-                      ? "bg-[#0D6862] text-white shadow-sm"
+                      ? "bg-[#E3F2FD] text-[#1B365D] border-2 border-[#075A92] shadow-sm ring-2 ring-[#94CAF0]/40"
                       : node.status === "resolved"
-                      ? "bg-emerald-50 text-[#1B365D] hover:bg-white shadow-sm"
+                      ? "bg-[#A8E6DB]/35 text-[#1B365D] border border-[#0D6862]/25 hover:bg-white shadow-sm"
                       : node.status === "blocked"
-                      ? "bg-red-50 text-[#1B365D] hover:bg-white shadow-sm"
-                      : "bg-[#F5F9FC] text-[#1B365D] hover:bg-white shadow-sm"
+                      ? "bg-[#FEE2E2]/65 text-[#1B365D] border border-[#B91C1C]/25 hover:bg-white shadow-sm"
+                      : "bg-[#F5F9FC] text-[#1B365D] border border-[#CAD9E4] hover:bg-white shadow-sm"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span
-                      className={`font-mono text-xs font-bold uppercase ${
-                        isSelected ? "text-[#DCD8CD]" : "text-[#475569]"
+                      className={`font-sans text-xs font-semibold ${
+                        isSelected ? "text-[#075A92]" : "text-[#475569]"
                       }`}
                     >
                       {node.node_type.replace("_", " ")}
@@ -162,13 +162,13 @@ export function DependencyResolutionView({
                       {t(`depGraph.status.${node.status}`)}
                     </StatusBadge>
                   </div>
-                  <p className="font-sans text-xs sm:text-sm font-bold leading-snug">
+                  <p className="font-sans text-sm font-bold leading-snug">
                     {node.label}
                   </p>
                   {node.node_type === "document_type" ? (
                     <span
-                      className={`inline-block font-mono text-xs uppercase ${
-                        isSelected ? "text-white" : "text-[#475569]"
+                      className={`inline-block font-sans text-xs ${
+                        isSelected ? "text-[#1B365D]" : "text-[#475569]"
                       }`}
                     >
                       {node.generated_during_application
@@ -183,26 +183,26 @@ export function DependencyResolutionView({
 
           {/* Directed Edges List */}
           {visibleEdges.length > 0 ? (
-            <ul className="space-y-1.5 pt-2 border-t-2 border-[#CAD9E4] font-mono text-xs">
+            <ul className="space-y-2 pt-3 border-t border-[#CAD9E4] font-sans text-xs sm:text-sm">
               {visibleEdges.map((edge) => {
                 const fromLabel = nodesById.get(edge.from_node_id)?.label ?? edge.from_node_id;
                 const toLabel = nodesById.get(edge.to_node_id)?.label ?? edge.to_node_id;
                 return (
                   <li
                     key={edge.edge_id}
-                    className={`p-2 border border-[#CAD9E4] flex flex-wrap items-center gap-2 ${
+                    className={`p-2.5 rounded-[10px] border flex flex-wrap items-center gap-2 ${
                       edge.is_cycle_edge
-                        ? "bg-red-100 text-[#991B1B]"
+                        ? "bg-[#FEE2E2] border-[#B91C1C]/30 text-[#B91C1C]"
                         : edge.in_recommended_path
-                        ? "bg-[#FFF4B5] text-[#1B365D]"
-                        : "bg-white text-[#1B365D]"
+                        ? "bg-[#FFF4B5] border-[#785300]/25 text-[#1B365D]"
+                        : "bg-white border-[#CAD9E4] text-[#1B365D]"
                     }`}
                   >
-                    <span className="font-bold">{fromLabel}</span>
-                    <span className="px-1.5 py-0.5 bg-[#1B365D] text-white text-xs">
-                      —[{edge.relation}]→
+                    <span className="font-semibold">{fromLabel}</span>
+                    <span className="px-2 py-0.5 rounded-[6px] bg-[#E3F2FD] text-[#075A92] border border-[#CAD9E4] font-mono text-xs">
+                      {edge.relation} →
                     </span>
-                    <span className="font-bold">{toLabel}</span>
+                    <span className="font-semibold">{toLabel}</span>
                   </li>
                 );
               })}
@@ -213,8 +213,8 @@ export function DependencyResolutionView({
 
       {/* Shortest Path Alternatives Summary */}
       {resolution.alternative_recommendations.length > 0 ? (
-        <Card variant="surface" padding="md" className="space-y-3">
-          <h3 className="font-mono text-xs sm:text-sm font-black uppercase text-[#1B365D] border-b-2 border-[#CAD9E4] pb-2">
+        <Card variant="surface" padding="md" className="rounded-[12px] space-y-3">
+          <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-2">
             {t("depGraph.alternativesHeading")}
           </h3>
           <div className="space-y-3">
@@ -248,9 +248,9 @@ export function DependencyResolutionView({
       ) : null}
 
       {/* Topologically Ordered Prioritized Resolution Tasks */}
-      <Card variant="surface" padding="md" className="border-2 border-[#075A92] space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
-          <h3 className="font-mono text-xs sm:text-sm font-black uppercase text-[#1B365D]">
+      <Card variant="surface" padding="md" className="rounded-[16px] border border-[#94CAF0] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
+          <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
             {t("depGraph.tasksHeading", {
               count: resolution.tasks.length,
               skipped: resolution.completed_tasks_skipped_count,
@@ -259,7 +259,7 @@ export function DependencyResolutionView({
         </div>
 
         {resolution.tasks.length === 0 ? (
-          <div className="bg-emerald-100 border border-[#CAD9E4] p-4 font-sans text-sm font-medium text-[#1B365D]">
+          <div className="bg-[#A8E6DB]/40 border border-[#0D6862]/25 rounded-[12px] p-4 font-sans text-sm font-medium text-[#1B365D]">
             ✓ {t("depGraph.noPendingTasks")}
           </div>
         ) : (
@@ -270,7 +270,7 @@ export function DependencyResolutionView({
               return (
                 <li
                   key={task.task_id}
-                  className="bg-[#F5F9FC] border border-[#CAD9E4] p-4 shadow-sm space-y-3"
+                  className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-4 shadow-sm space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -303,20 +303,20 @@ export function DependencyResolutionView({
                   </div>
 
                   {!task.service_available && !task.generated_during_application ? (
-                    <div className="bg-[#FFF4B5] border border-[#CAD9E4] p-2 font-sans text-xs text-[#1B365D]">
-                      ■ {t("depGraph.unavailableServiceWarn")}
+                    <div className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[10px] p-2.5 font-sans text-xs sm:text-sm text-[#1B365D]">
+                      ! {t("depGraph.unavailableServiceWarn")}
                     </div>
                   ) : null}
 
                   {task.unblocked_target_ids.length > 0 ? (
-                    <p className="font-mono text-xs font-bold text-[#0D6862]">
+                    <p className="font-sans text-xs sm:text-sm font-semibold text-[#0D6862]">
                       → {t("depGraph.unblocksLabel", { targets: task.unblocked_target_ids.join(", ") })}
                     </p>
                   ) : null}
 
                   {task.prerequisite_document_labels.length > 0 ? (
-                    <div className="bg-white border border-[#CAD9E4] p-2 text-xs">
-                      <span className="font-mono font-bold uppercase text-[#475569]">
+                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5 text-xs sm:text-sm">
+                      <span className="font-sans font-semibold text-[#475569]">
                         {t("depGraph.prereqsLabel")}:{" "}
                       </span>
                       <span className="font-sans text-[#1B365D]">
@@ -325,18 +325,18 @@ export function DependencyResolutionView({
                     </div>
                   ) : null}
 
-                  <dl className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                    <div className="bg-white border border-[#CAD9E4] p-2">
-                      <dt className="font-mono font-bold uppercase text-[#475569]">
+                  <dl className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5">
+                      <dt className="font-sans font-semibold text-[#475569]">
                         {t("depGraph.authorityLabel")}
                       </dt>
-                      <dd className="font-sans text-[#1B365D] mt-0.5">{task.issuing_authority}</dd>
+                      <dd className="font-sans text-[#1B365D] font-medium mt-0.5">{task.issuing_authority}</dd>
                     </div>
-                    <div className="bg-white border border-[#CAD9E4] p-2">
-                      <dt className="font-mono font-bold uppercase text-[#475569]">
+                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5">
+                      <dt className="font-sans font-semibold text-[#475569]">
                         {t("depGraph.feeLabel")} / {t("depGraph.timelineLabel")}
                       </dt>
-                      <dd className="font-sans text-[#1B365D] mt-0.5">
+                      <dd className="font-sans text-[#1B365D] font-medium mt-0.5">
                         {task.known_fee_inr !== null && task.known_fee_inr !== undefined
                           ? `₹${task.known_fee_inr} · `
                           : ""}
@@ -344,18 +344,18 @@ export function DependencyResolutionView({
                       </dd>
                     </div>
                     {task.offline_channel ? (
-                      <div className="bg-white border border-[#CAD9E4] p-2 md:col-span-2">
-                        <dt className="font-mono font-bold uppercase text-[#475569]">
+                      <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5 md:col-span-2">
+                        <dt className="font-sans font-semibold text-[#475569]">
                           {t("depGraph.offlineLabel")}
                         </dt>
-                        <dd className="font-sans text-[#1B365D] mt-0.5">{task.offline_channel}</dd>
+                        <dd className="font-sans text-[#1B365D] font-medium mt-0.5">{task.offline_channel}</dd>
                       </div>
                     ) : null}
                   </dl>
 
                   {task.application_procedure.length > 0 ? (
-                    <div className="bg-white border border-[#CAD9E4] p-2.5 space-y-1 text-xs">
-                      <p className="font-mono font-bold uppercase text-[#1B365D]">
+                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-3 space-y-1.5 text-xs sm:text-sm">
+                      <p className="font-sans font-semibold text-[#1B365D]">
                         {t("depGraph.procedureLabel")}
                       </p>
                       <ol className="list-decimal pl-5 space-y-1 font-sans text-[#1B365D]">
@@ -368,18 +368,18 @@ export function DependencyResolutionView({
 
                   <AudioPlayer text={task.voice_explanation} locale={locale} />
 
-                  <div className="pt-2 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
+                  <div className="pt-2.5 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
                     {task.official_url ? (
                       <a
                         href={task.official_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-xs font-bold underline px-3 py-1.5 bg-white border border-[#CAD9E4] text-[#0D6862] hover:bg-[#0D6862] hover:text-white"
+                        className="btn-civic font-sans text-xs sm:text-sm font-semibold px-3.5 py-2 bg-white border border-[#CAD9E4] rounded-[10px] text-[#075A92] hover:bg-[#075A92] hover:text-white"
                       >
-                        {t("depGraph.openPortalBtn")}
+                        {t("depGraph.openPortalBtn")} ↗
                       </a>
                     ) : (
-                      <span className="font-mono text-xs text-[#475569]">
+                      <span className="font-sans text-xs text-[#475569]">
                         {t("evidence.urlUnavailable")}
                       </span>
                     )}
@@ -409,8 +409,8 @@ export function DependencyResolutionView({
         )}
       </Card>
 
-      <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
-        ■ {resolution.disclaimer}
+      <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
+        ℹ {resolution.disclaimer}
       </p>
     </section>
   );

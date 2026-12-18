@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -315,8 +315,8 @@ export function SchemeDetailPage() {
       {!session || !guestToken ? (
         <Card variant="cream" padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
-              ■ {t("session.requiredNoticeTitle")}
+            <h2 className="font-sans text-base font-bold text-[#1B365D]">
+              {t("session.requiredNoticeTitle")}
             </h2>
             <StatusBadge tone="prototype" size="sm">
               {t("session.badgeNone")}
@@ -380,9 +380,9 @@ export function SchemeDetailPage() {
       ) : null}
 
       {shortlist && shortlist.counts.total === 0 ? (
-        <Card variant="cream" padding="lg" className="space-y-4">
-          <h2 className="font-mono text-base sm:text-lg font-black uppercase text-[#1B365D]">
-            ■ {t("shortlistScreen.emptyTitle")}
+        <Card variant="cream" padding="lg" className="rounded-[12px] space-y-4">
+          <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+            {t("shortlistScreen.emptyTitle")}
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#1B365D]">
             {t("shortlistScreen.emptyBody")}
@@ -408,17 +408,17 @@ export function SchemeDetailPage() {
           {shortlist.refreshed_due_to_stale ? (
             <div
               role="status"
-              className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 shadow-sm font-sans text-xs sm:text-sm font-medium text-[#1B365D]"
+              className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[12px] p-3.5 shadow-sm font-sans text-sm font-medium text-[#1B365D]"
             >
-              ■ {t("shortlistScreen.refreshedBanner")}
+              ℹ {t("shortlistScreen.refreshedBanner")}
             </div>
           ) : null}
 
           {/* Localized Spoken Shortlist Summary */}
-          <Card variant="cream" padding="md" className="space-y-2">
+          <Card variant="cream" padding="md" className="rounded-[12px] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs font-black uppercase tracking-wider text-[#1B365D]">
-                ■ {t("shortlistScreen.voiceSummaryHeading")}
+              <p className="font-sans text-sm font-bold text-[#1B365D]">
+                {t("shortlistScreen.voiceSummaryHeading")}
               </p>
               <Button
                 variant="outline"
@@ -521,9 +521,9 @@ export function SchemeDetailPage() {
 
           {/* Side-by-Side Comparison Matrix (Up to 3 Schemes) */}
           {compareItems.length > 0 ? (
-            <Card variant="surface" padding="md" className="border-2 border-[#075A92] space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
+            <Card variant="surface" padding="md" className="rounded-[16px] border border-[#94CAF0] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
+                <h2 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
                   {t("shortlistScreen.compareHeading", { count: compareItems.length })}
                 </h2>
                 <Button
@@ -659,8 +659,8 @@ export function SchemeDetailPage() {
                   : "prototype";
               return (
                 <section key={grp.status} className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
-                    <h2 className="font-mono text-sm sm:text-base font-black uppercase tracking-wider text-[#1B365D]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
+                    <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                       {grp.title}
                     </h2>
                     <StatusBadge tone={badgeTone} size="sm">
@@ -669,7 +669,7 @@ export function SchemeDetailPage() {
                   </div>
 
                   {grp.items.length === 0 ? (
-                    <p className="font-mono text-xs text-[#475569] bg-[#F5F9FC] border-2 border-dashed border-[#CAD9E4] p-4">
+                    <p className="font-sans text-sm text-[#475569] bg-[#F5F9FC] border border-dashed border-[#CAD9E4] rounded-[12px] p-4">
                       {t("shortlistScreen.noItemsInList")}
                     </p>
                   ) : (
@@ -683,15 +683,15 @@ export function SchemeDetailPage() {
                             key={item.scheme_version_id}
                             variant="surface"
                             padding="md"
-                            className={`flex flex-col justify-between gap-4 ${
+                            className={`rounded-[12px] flex flex-col justify-between gap-4 ${
                               isSelected
-                                ? "border-3 border-[#0D6862] shadow-md"
+                                ? "border-2 border-[#075A92] bg-[#E3F2FD]/35 shadow-md ring-2 ring-[#94CAF0]/40"
                                 : ""
                             }`}
                           >
                             <div className="space-y-3">
                               {/* Top Badges */}
-                              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
+                              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
                                 <div className="flex flex-wrap items-center gap-2">
                                   <StatusBadge tone={badgeTone} size="sm">
                                     {t(`eligibilityScreen.status${item.overall_status}`)}
@@ -790,23 +790,23 @@ export function SchemeDetailPage() {
                                   {t("shortlistScreen.docsSummaryHeading")}
                                 </p>
                                 {item.document_requirements.length > 0 ? (
-                                  <ul className="space-y-0.5 font-sans">
+                                  <ul className="space-y-1 font-sans">
                                     {item.document_requirements.map((dg) => (
                                       <li key={dg.group_id}>
-                                        ■ {dg.title}: {dg.document_labels.join(" / ")}
+                                        ✓ {dg.title}: {dg.document_labels.join(" / ")}
                                       </li>
                                     ))}
                                   </ul>
                                 ) : (
-                                  <p className="font-mono text-xs text-[#475569]">
+                                  <p className="font-sans text-xs text-[#475569]">
                                     {t("shortlistScreen.noDocGroupsPublished")}
                                   </p>
                                 )}
                               </div>
 
                               {/* Official Evidence References */}
-                              <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-2.5 space-y-1 text-xs">
-                                <p className="font-mono text-xs font-bold uppercase text-[#1B365D]">
+                              <div className="bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3 space-y-1 text-xs">
+                                <p className="font-sans text-xs font-semibold text-[#1B365D]">
                                   {t("schemeCard.sourcesHeading")}
                                 </p>
                                 <ul className="space-y-1">
@@ -823,7 +823,7 @@ export function SchemeDetailPage() {
                                           href={src.source_url}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="font-mono font-bold underline text-[#0D6862] hover:text-[#1B365D]"
+                                          className="font-sans font-semibold underline text-[#075A92] hover:text-[#1B365D]"
                                         >
                                           {t("schemeCard.officialSourceLink")} ↗
                                         </a>
@@ -835,7 +835,7 @@ export function SchemeDetailPage() {
                             </div>
 
                             {/* Card Footer Actions */}
-                            <div className="pt-3 border-t-2 border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
+                            <div className="pt-3 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap gap-2">
                                 <Button
                                   size="sm"
@@ -899,8 +899,8 @@ export function SchemeDetailPage() {
             </Card>
           ) : null}
 
-          <p className="font-mono text-xs text-[#475569] bg-[#E3F2FD] border border-[#CAD9E4] p-3">
-            ■ {shortlist.disclaimer}
+          <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
+            ℹ {shortlist.disclaimer}
           </p>
         </>
       ) : null}

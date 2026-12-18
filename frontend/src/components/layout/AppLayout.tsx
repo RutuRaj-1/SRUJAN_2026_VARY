@@ -102,7 +102,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const renderNavLinks = (onNavigate?: () => void) => (
     <nav aria-label={t("nav.journeyGroup")} className="space-y-1.5">
-      <p className="px-2 pb-1 font-mono text-xs font-bold uppercase tracking-widest text-[#475569]">
+      <p className="px-2 pb-1 font-sans text-xs font-semibold text-[#475569]">
         {t("nav.journeyGroup")}
       </p>
       {JOURNEY_STAGES.map((item) => (
@@ -297,15 +297,14 @@ export function AppLayout({ children }: AppLayoutProps) {
         {/* Desktop Top Sticky Utilities Bar (>= lg) */}
         <div className="hidden lg:flex items-center justify-between gap-4 px-8 py-3.5 border-b border-[#CAD9E4] bg-white/90 backdrop-blur sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="font-mono text-sm font-semibold text-[#1B365D] bg-[#E3F2FD] px-3 py-1 rounded-[10px] border border-[#CAD9E4]">
-              {t(`nav.stages.${activeRoute.i18nKey}.code`)} //{" "}
+            <span className="font-sans text-sm font-semibold text-[#1B365D] bg-[#E3F2FD] px-3 py-1 rounded-[10px] border border-[#CAD9E4] truncate">
               {t(`nav.stages.${activeRoute.i18nKey}.nav`)}
             </span>
             <StatusBadge tone={session ? "active" : "neutral"} size="sm">
               {syncing
                 ? t("session.badgeSyncing")
                 : session
-                  ? `${t("session.badgeGuest")} · ${session.id}`
+                  ? t("session.badgeGuest")
                   : t("session.badgeNone")}
             </StatusBadge>
           </div>
@@ -338,10 +337,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             <div
               role="status"
               aria-live="polite"
-              className="rounded-[12px] border border-[#0D6862]/40 bg-[#A8E6DB]/45 text-[#0D6862] shadow-sm px-4 py-3 flex items-center justify-between gap-3"
+              className="rounded-[12px] border border-[#0D6862]/30 bg-[#A8E6DB]/45 text-[#0D6862] shadow-sm px-4 py-3 flex items-center justify-between gap-3"
             >
               <p className="font-sans text-sm sm:text-base font-semibold text-[#1B365D]">
-                ■ {t("session.localePreservedNote")}
+                ✓ {t("session.localePreservedNote")}
               </p>
               <Button variant="outline" size="sm" onClick={dismissNotices}>
                 {t("common.close")}
@@ -352,9 +351,12 @@ export function AppLayout({ children }: AppLayoutProps) {
           {isMachineTranslatedLocale ? (
             <div
               role="note"
-              className="rounded-[12px] border border-[#785300]/30 bg-[#FFF4B5] px-4 py-3 text-sm font-sans font-medium text-[#1B365D] shadow-sm"
+              className="rounded-[12px] border border-[#785300]/25 bg-[#FFF4B5] px-4 py-3 text-sm font-sans font-medium text-[#1B365D] shadow-sm"
             >
-              ■ {t("locales.machineTranslationBanner")}
+              <span className="font-semibold text-[#785300] mr-1.5" aria-hidden="true">
+                ℹ
+              </span>
+              {t("locales.machineTranslationBanner")}
             </div>
           ) : null}
 

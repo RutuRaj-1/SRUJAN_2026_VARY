@@ -137,9 +137,9 @@ export function ConversationLayout({
             <p className="font-sans text-sm text-[#475569] leading-relaxed">{contextSubtitle}</p>
           </div>
 
-          <div className="bg-[#FFF4B5] border border-[#785300]/30 rounded-[12px] p-3.5 shadow-sm space-y-1">
-            <p className="font-sans text-xs font-bold uppercase tracking-wider text-[#785300]">
-              ■ {t("conversation.reviewGateBadge")}
+          <div className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[12px] p-3.5 shadow-sm space-y-1">
+            <p className="font-sans text-xs font-bold text-[#785300]">
+              {t("conversation.reviewGateBadge")}
             </p>
             <p className="font-sans text-sm text-[#1B365D] leading-snug">
               {t("conversation.reviewGateText")}
@@ -273,7 +273,7 @@ export function ConversationLayout({
           <div className="flex-1 min-w-0">
             <label
               htmlFor={composerInputId}
-              className="block font-sans text-xs font-bold uppercase tracking-wider text-[#475569] mb-1.5"
+              className="block font-sans text-xs font-semibold text-[#475569] mb-1.5"
             >
               {t("speech.textComposerLabel")}
             </label>

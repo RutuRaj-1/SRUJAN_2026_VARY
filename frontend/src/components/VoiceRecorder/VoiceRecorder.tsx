@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -258,39 +258,44 @@ export function VoiceRecorder({
   const noSession = !session || !guestToken || disabled;
 
   return (
-    <Card variant="cream" padding="sm" className="space-y-3">
+    <Card
+      variant="flat"
+      padding="sm"
+      className="rounded-[16px] border border-[#0D6862]/30 bg-[#F2FAF8] shadow-sm space-y-3"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <span
-            className={`w-3 h-3 border border-[#CAD9E4] ${
+            className={`w-3 h-3 rounded-full ${
               phase === "recording" ? "bg-[#B91C1C] animate-pulse" : "bg-[#0D6862]"
             }`}
             aria-hidden="true"
           />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]">
-            {t("speech.voiceInputHeading")} ({locale})
+          <span className="font-sans text-sm font-semibold text-[#1B365D]">
+            {t("speech.voiceInputHeading")} ({t(`locales.native.${locale}`)})
           </span>
         </div>
 
-        <span className="font-mono text-xs text-[#475569]">
+        <span className="font-sans text-xs text-[#475569]">
           {t("speech.ephemeralNotice")}
         </span>
       </div>
 
       {noSession ? (
-        <p className="font-sans text-xs sm:text-sm text-[#1B365D] bg-white border border-[#CAD9E4] p-2.5">
+        <p className="font-sans text-sm text-[#1B365D] bg-white border border-[#CAD9E4] rounded-[10px] p-3">
           {t("speech.sessionRequiredHint")}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2.5">
         {phase === "idle" || phase === "requesting_mic" ? (
           <Button
-            variant="dark"
-            size="sm"
+            variant="secondary"
+            size="md"
             disabled={noSession}
             isLoading={phase === "requesting_mic"}
             onClick={() => void startRecording()}
+            className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
           >
             ● {t("speech.startRecording")}
           </Button>
@@ -301,15 +306,20 @@ export function VoiceRecorder({
             <span
               role="status"
               aria-live="polite"
-              className="px-2.5 py-1 border border-[#CAD9E4] bg-[#FFF4B5] font-mono text-xs font-bold text-[#1B365D]"
+              className="px-3 py-1.5 rounded-full border border-[#785300]/30 bg-[#FFF4B5] font-sans text-xs sm:text-sm font-semibold text-[#785300]"
             >
               {t("speech.recordingLive", {
                 seconds: elapsedSeconds,
                 max: MAX_RECORDING_SECONDS,
               })}
             </span>
-            <Button variant="primary" size="sm" onClick={stopRecording}>
-              ■ {t("speech.stopAndTranscribe")}
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={stopRecording}
+              className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
+            >
+              <span aria-hidden="true">■</span> {t("speech.stopAndTranscribe")}
             </Button>
             <Button variant="danger" size="sm" onClick={cancelRecording}>
               ✕ {t("speech.cancelRecording")}
@@ -329,10 +339,10 @@ export function VoiceRecorder({
       {phase === "error" && errorMessage ? (
         <div
           role="alert"
-          className="bg-red-100 border border-[#CAD9E4] p-3 space-y-2 shadow-sm"
+          className="bg-[#FEE2E2] border border-[#B91C1C]/35 rounded-[12px] p-3 space-y-2 shadow-sm"
         >
-          <p className="font-mono text-xs font-bold text-[#991B1B]">
-            ■ {errorMessage}
+          <p className="font-sans text-sm font-semibold text-[#B91C1C]">
+            ! {errorMessage}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button variant="danger" size="sm" onClick={handleRetry}>
@@ -349,15 +359,15 @@ export function VoiceRecorder({
         <div
           role="region"
           aria-label={t("speech.editTranscriptLabel")}
-          className="bg-white border border-[#CAD9E4] p-3 space-y-2.5 shadow-sm"
+          className="bg-white border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-2.5 shadow-sm"
         >
           <label
             htmlFor={transcriptBoxId}
-            className="block font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]"
+            className="block font-sans text-sm font-semibold text-[#1B365D]"
           >
             {t("speech.editTranscriptLabel")}
           </label>
-          <p className="font-sans text-xs text-[#475569]">
+          <p className="font-sans text-xs sm:text-sm text-[#475569]">
             {t("speech.editTranscriptHint")}
           </p>
           <textarea
@@ -365,14 +375,15 @@ export function VoiceRecorder({
             rows={2}
             value={draftTranscript}
             onChange={(e) => setDraftTranscript(e.target.value)}
-            className="w-full px-3 py-2 text-sm border border-[#CAD9E4] bg-[#F5F9FC] focus:bg-white text-[#1B365D] rounded-[12px] font-sans"
+            className="w-full px-3.5 py-2.5 text-base border border-[#CAD9E4] bg-[#F5F9FC] focus:bg-white focus:border-[#0D6862] text-[#1B365D] rounded-[10px] font-sans"
           />
           <div className="flex flex-wrap items-center gap-2">
             <Button
-              variant="primary"
+              variant="secondary"
               size="sm"
               disabled={!draftTranscript.trim()}
               onClick={handleConfirm}
+              className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
             >
               {t("speech.useTranscript")}
             </Button>

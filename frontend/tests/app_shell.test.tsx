@@ -214,7 +214,7 @@ describe("JANSETU AI Frontend Foundation Shell", () => {
       await vi.dynamicImportSettled();
     });
 
-    expect(container.textContent).toContain("Welcome Back");
+    expect(container.textContent).toContain("Welcome back");
     expect(container.textContent).toContain("sess_resumed_999");
 
     // Verify invalid 403 session token wipes credentials safely

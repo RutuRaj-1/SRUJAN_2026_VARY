@@ -25,7 +25,7 @@ export function DisclaimerBanner({
         {icon ?? "!"}
       </div>
       <div className="min-w-0 space-y-1">
-        <p className="font-sans text-sm sm:text-base font-bold uppercase tracking-wide text-[#785300]">
+        <p className="font-sans text-sm sm:text-base font-bold text-[#785300]">
           {title}
         </p>
         <p className="font-sans text-sm sm:text-base text-[#1B365D] leading-relaxed">{body}</p>

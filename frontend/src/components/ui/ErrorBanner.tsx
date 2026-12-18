@@ -22,10 +22,10 @@ export function ErrorBanner({
     >
       <div className="flex items-start gap-2.5 min-w-0">
         <span
-          className="font-mono font-black text-[#B91C1C] shrink-0"
+          className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#B91C1C] text-white text-xs font-bold shrink-0 mt-0.5"
           aria-hidden="true"
         >
-          ■
+          !
         </span>
         <p className="font-sans text-sm sm:text-base font-semibold text-[#B91C1C] break-words">
           {message}

@@ -275,7 +275,7 @@ describe("Stage 1 /need Need Identification Page", () => {
     expect(container.textContent).not.toContain("Unreviewed Draft Scheme Should Never Appear");
 
     // Verify inferred personal facts stay strictly unconfirmed
-    expect(container.textContent).toContain("CONFIRMED: FALSE");
+    expect(container.textContent).toContain("UNCONFIRMED — VERIFY AT STAGE 2");
     expect(container.textContent).toContain("residency_state: MH");
 
     // Verify Firestore session PATCH persisted confirmed requirements & candidate scheme IDs

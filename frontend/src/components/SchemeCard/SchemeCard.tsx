@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 import type { DiscoveryCandidateItem } from "../../types/discovery";
 import type { SupportedLocale } from "../../types/enums";
@@ -48,13 +48,13 @@ export function SchemeCard({
     <Card
       variant="surface"
       padding="md"
-      className={`flex flex-col justify-between gap-4 ${
-        selected ? "border-3 border-[#0D6862] shadow-md" : ""
+      className={`flex flex-col justify-between gap-4 rounded-[12px] transition-all ${
+        selected ? "border-2 border-[#075A92] bg-[#E3F2FD]/35 shadow-md ring-2 ring-[#94CAF0]/40" : ""
       }`}
     >
       <div className="space-y-3">
         {/* Badges row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[#CAD9E4]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone={isWorkflowReady ? "active" : "prototype"} size="sm">
               {t(`schemeCard.coverage.${candidate.coverage_status}`)}
@@ -63,7 +63,7 @@ export function SchemeCard({
               {t(`domains.${candidate.primary_domain_id}.shortLabel`)}
             </StatusBadge>
           </div>
-          <span className="font-mono text-xs font-bold uppercase px-2 py-0.5 bg-[#E3F2FD] border border-[#CAD9E4] text-[#1B365D]">
+          <span className="font-sans text-xs font-semibold px-2.5 py-0.5 rounded-[8px] bg-[#E3F2FD] border border-[#CAD9E4] text-[#1B365D]">
             {jurisdictionLabel}
           </span>
         </div>
@@ -82,36 +82,36 @@ export function SchemeCard({
         </div>
 
         {/* Benefit Summary */}
-        <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 space-y-1.5">
+        <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]">
+            <span className="font-sans text-xs font-semibold text-[#475569]">
               {t("schemeCard.benefitHeading")}
             </span>
             {candidate.benefit_summary.amount_inr !== null &&
             candidate.benefit_summary.amount_inr !== undefined ? (
-              <span className="font-mono text-xs font-black px-2 py-0.5 bg-white border border-[#CAD9E4] text-[#0D6862]">
+              <span className="font-mono text-sm font-bold px-2.5 py-0.5 rounded-[8px] bg-[#A8E6DB]/45 border border-[#0D6862]/25 text-[#0D6862]">
                 ₹{candidate.benefit_summary.amount_inr.toLocaleString("en-IN")}
               </span>
             ) : null}
           </div>
-          <p className="font-sans text-sm font-medium text-[#1B365D] leading-relaxed">
+          <p className="font-sans text-sm font-semibold text-[#1B365D] leading-relaxed">
             {benefitDesc}
           </p>
-          <p className="font-sans text-sm text-[#1B365D] leading-relaxed">
+          <p className="font-sans text-sm text-[#475569] leading-relaxed">
             {candidate.localized_summary}
           </p>
         </div>
 
         {/* Matching Reasons */}
         <div className="space-y-1.5">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]">
+          <p className="font-sans text-xs font-semibold text-[#475569]">
             {t("schemeCard.matchReasonsHeading")}
           </p>
-          <ul className="space-y-1 font-sans text-xs sm:text-sm text-[#1B365D]">
+          <ul className="space-y-1 font-sans text-sm text-[#1B365D]">
             {candidate.match_reasons.map((reason) => (
               <li key={reason} className="flex items-start gap-2">
-                <span aria-hidden="true" className="font-mono text-xs text-[#0D6862]">
-                  ■
+                <span aria-hidden="true" className="text-[#0D6862] font-bold">
+                  ✓
                 </span>
                 <span>{reason}</span>
               </li>
@@ -120,27 +120,27 @@ export function SchemeCard({
         </div>
 
         {/* Metadata chips */}
-        <div className="flex flex-wrap gap-2 font-mono text-xs uppercase">
-          <span className="px-2 py-0.5 bg-white border border-[#CAD9E4] text-[#1B365D]">
+        <div className="flex flex-wrap gap-2 font-sans text-xs font-medium">
+          <span className="px-2.5 py-1 rounded-[8px] bg-[#F5F9FC] border border-[#CAD9E4] text-[#1B365D]">
             {t("schemeCard.audienceLabel")}: {candidate.beneficiary_type}
           </span>
-          <span className="px-2 py-0.5 bg-white border border-[#CAD9E4] text-[#1B365D]">
+          <span className="px-2.5 py-1 rounded-[8px] bg-[#F5F9FC] border border-[#CAD9E4] text-[#1B365D]">
             {t("schemeCard.channelLabel")}: {candidate.application_channel}
           </span>
         </div>
 
         {/* Official Source References */}
-        <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-2.5 space-y-1.5">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B365D]">
+        <div className="bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3 space-y-1.5">
+          <p className="font-sans text-xs font-semibold text-[#1B365D]">
             {t("schemeCard.sourcesHeading")}
           </p>
           <ul className="space-y-1 text-xs">
             {candidate.source_references.map((src) => (
               <li
                 key={src.source_version_id}
-                className="flex flex-wrap items-center justify-between gap-2 font-mono"
+                className="flex flex-wrap items-center justify-between gap-2 font-sans"
               >
-                <span className="font-sans font-medium text-[#1B365D]">
+                <span className="font-medium text-[#1B365D]">
                   {src.publisher} ({src.source_version_id})
                 </span>
                 {src.source_url ? (
@@ -148,7 +148,7 @@ export function SchemeCard({
                     href={src.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline font-bold text-[#0D6862] hover:text-[#1B365D]"
+                    className="underline font-semibold text-[#075A92] hover:text-[#1B365D]"
                   >
                     {t("schemeCard.officialSourceLink")} ↗
                   </a>
@@ -157,12 +157,12 @@ export function SchemeCard({
             ))}
             {candidate.official_url &&
             !candidate.source_references.some((s) => s.source_url === candidate.official_url) ? (
-              <li className="font-mono">
+              <li className="font-sans">
                 <a
                   href={candidate.official_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline font-bold text-[#0D6862] hover:text-[#1B365D]"
+                  className="underline font-semibold text-[#075A92] hover:text-[#1B365D]"
                 >
                   {t("schemeCard.officialPortalLink")} ↗
                 </a>
@@ -173,8 +173,8 @@ export function SchemeCard({
       </div>
 
       {/* Footer disclaimer & selection action */}
-      <div className="pt-3 border-t-2 border-[#CAD9E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="font-mono text-xs text-[#475569] leading-snug">
+      <div className="pt-3 border-t border-[#CAD9E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="font-sans text-xs text-[#475569] leading-snug">
           {t("schemeCard.preliminaryMatchNote")}
         </p>
         {onSelectCandidate ? (

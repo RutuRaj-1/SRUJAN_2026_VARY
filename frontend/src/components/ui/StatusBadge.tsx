@@ -34,11 +34,9 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-sans font-semibold rounded-[10px] tracking-wide select-none whitespace-nowrap ${TONE_CLASSES[tone]} ${sizeClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 font-sans font-semibold rounded-[10px] tracking-normal select-none whitespace-nowrap ${TONE_CLASSES[tone]} ${sizeClass} ${className}`}
     >
-      <span aria-hidden="true" className="text-[0.65em] leading-none">
-        ■
-      </span>
+      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-current shrink-0" />
       <span>{children}</span>
     </span>
   );

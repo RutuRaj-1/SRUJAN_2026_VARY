@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DocumentsApiError, extractDocumentOcrPreview } from "../../api/documents";
@@ -108,11 +108,11 @@ export function DocumentChecklist({
         <Card
           variant="cream"
           padding="md"
-          className="border-2 border-[#075A92] bg-[#FFF4B5] space-y-3"
+          className="rounded-[12px] border border-[#785300]/30 bg-[#FFF4B5] space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-mono text-xs sm:text-sm font-black uppercase text-[#1B365D]">
-              ■ {t("docChecklist.ocrPreviewTitle")} — {ocrPreview.filename}
+            <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
+              {t("docChecklist.ocrPreviewTitle")} — {ocrPreview.filename}
             </h3>
             <StatusBadge tone="prototype" size="sm">
               {t("docChecklist.ocrEngineLabel", {
@@ -122,20 +122,20 @@ export function DocumentChecklist({
             </StatusBadge>
           </div>
 
-          <p className="font-sans text-xs sm:text-sm font-medium text-[#1B365D]">
+          <p className="font-sans text-sm font-medium text-[#1B365D]">
             {ocrPreview.disclaimer}
           </p>
 
           {ocrPreview.warnings.length > 0 ? (
-            <ul className="space-y-1 font-mono text-xs text-[#991B1B]">
+            <ul className="space-y-1 font-sans text-xs sm:text-sm text-[#B91C1C]">
               {ocrPreview.warnings.map((w) => (
-                <li key={w}>■ {w}</li>
+                <li key={w}>! {w}</li>
               ))}
             </ul>
           ) : null}
 
           {Object.keys(ocrPreview.extracted_fields).length > 0 ? (
-            <pre className="bg-white border border-[#CAD9E4] p-2.5 font-mono text-xs text-[#1B365D] overflow-x-auto">
+            <pre className="bg-white border border-[#CAD9E4] rounded-[10px] p-3 font-mono text-xs text-[#1B365D] overflow-x-auto">
               {JSON.stringify(ocrPreview.extracted_fields, null, 2)}
             </pre>
           ) : null}
@@ -171,9 +171,9 @@ export function DocumentChecklist({
             : "prototype";
 
         return (
-          <Card key={grp.group_id} variant="surface" padding="md" className="space-y-4">
+          <Card key={grp.group_id} variant="surface" padding="md" className="rounded-[12px] space-y-4">
             {/* Group Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-[#CAD9E4]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#CAD9E4]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge tone={groupBadgeTone} size="sm">
@@ -190,12 +190,12 @@ export function DocumentChecklist({
                 <h3 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {grp.title}
                 </h3>
-                <p className="font-mono text-xs text-[#475569]">
+                <p className="font-sans text-xs sm:text-sm text-[#475569]">
                   {t("docChecklist.groupMinRequired", { min: grp.min_required })} · (
                   {grp.satisfied_count}/{grp.min_required})
                 </p>
                 {grp.condition_description ? (
-                  <p className="font-mono text-xs text-[#475569]">
+                  <p className="font-sans text-xs sm:text-sm text-[#475569]">
                     {grp.condition_description}
                   </p>
                 ) : null}
