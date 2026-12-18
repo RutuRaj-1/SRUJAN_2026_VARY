@@ -1,11 +1,23 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
+import bnIN from "./bn-IN.json";
 import enIN from "./en-IN.json";
+import guIN from "./gu-IN.json";
 import hiIN from "./hi-IN.json";
 import mrIN from "./mr-IN.json";
+import taIN from "./ta-IN.json";
+import teIN from "./te-IN.json";
 
-export const SUPPORTED_LOCALES = ["mr-IN", "hi-IN", "en-IN"] as const;
+export const SUPPORTED_LOCALES = [
+  "mr-IN",
+  "hi-IN",
+  "en-IN",
+  "bn-IN",
+  "te-IN",
+  "ta-IN",
+  "gu-IN",
+] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 export const LOCALE_STORAGE_KEY = "jansetu.locale.v1";
 
@@ -39,6 +51,10 @@ void i18n.use(initReactI18next).init({
     "en-IN": { translation: enIN },
     "hi-IN": { translation: hiIN },
     "mr-IN": { translation: mrIN },
+    "bn-IN": { translation: bnIN },
+    "te-IN": { translation: teIN },
+    "ta-IN": { translation: taIN },
+    "gu-IN": { translation: guIN },
   },
   lng: initialLocale,
   fallbackLng: "en-IN",

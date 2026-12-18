@@ -1,4 +1,4 @@
-"""Live Sarvam AI STT/TTS round-trip integration test across mr-IN, hi-IN, en-IN."""
+"""Live Sarvam AI STT/TTS round-trip integration test across all 7 supported locales."""
 
 import base64
 import os
@@ -66,7 +66,7 @@ class _EphemeralSessionRepo(DocumentRepository):
     not _LIVE_SETTINGS.sarvam_configured or os.getenv("RUN_LIVE_SARVAM_TESTS") != "1",
     reason="Set SARVAM_API_KEY and RUN_LIVE_SARVAM_TESTS=1 to run live Sarvam API tests.",
 )
-def test_live_sarvam_tts_and_stt_across_all_three_locales() -> None:
+def test_live_sarvam_tts_and_stt_across_all_seven_locales() -> None:
     app = create_app(_LIVE_SETTINGS)
     sess_svc = GuestSessionService(_EphemeralSessionRepo())
     app.dependency_overrides[get_session_service] = lambda: sess_svc
@@ -76,6 +76,10 @@ def test_live_sarvam_tts_and_stt_across_all_three_locales() -> None:
         "mr-IN": "नमस्कार, जनसेतू एआय मध्ये आपले स्वागत आहे.",
         "hi-IN": "नमस्ते, जनसेतु एआई में आपका स्वागत है।",
         "en-IN": "Welcome to JANSETU AI.",
+        "bn-IN": "নমস্কার, জনসেতু এআই-তে আপনাকে স্বাগতম।",
+        "te-IN": "నమస్కారం, జనసేతు ఏఐకి స్వాగతం.",
+        "ta-IN": "வணக்கம், ஜனசேது ஏஐக்கு வரவேற்கிறோம்.",
+        "gu-IN": "નમસ્તે, જનસેતુ એઆઈમાં આપનું સ્વાગત છે.",
     }
 
     for locale, sample_text in prompts.items():

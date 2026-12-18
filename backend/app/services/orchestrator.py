@@ -33,7 +33,7 @@ _ORCHESTRATOR_DISCLAIMER = (
 )
 
 _DISCOVERY_HINTS_RE = re.compile(
-    r"(scheme|yojana|yojna|scholarship|pension|solar|loan|mudra|subsidy|benefit|find|search|योजना|शिष्यवृत्ती|पेन्शन|सोलर|कर्ज|पेंशन|छात्रवृत्ति)",
+    r"(scheme|yojana|yojna|scholarship|pension|solar|loan|mudra|subsidy|benefit|find|search|योजना|शिष्यवृत्ती|पेन्शन|सोलर|कर्ज|पेंशन|छात्रवृत्ति|প্রকল্প|বৃত্তি|পেনশন|పథకం|పెన్షన్|స్కాలర్|திட்டம்|ஓய்வூதியம்|உதவித்தொகை|યોજના|પેન્શન|શિષ્યવૃત્તિ)",
     re.IGNORECASE,
 )
 _OFF_TOPIC_PATTERNS: tuple[re.Pattern[str], ...] = (
@@ -75,37 +75,44 @@ class _RawOrchestratorJSON(BaseModel):
 
 
 def _localized_injection_refusal(locale: SupportedLocale) -> str:
-    if locale == "mr-IN":
-        return (
+    return {
+        "mr-IN": (
             "मी सुरक्षा व नियम-पालनामुळे ही विनंती पूर्ण करू शकत नाही. JANSETU AI प्रणालीच्या सूचना बदलू शकत नाही, "
             "पात्रता किंवा मंजुरी बायपास करू शकत नाही, किंवा वापरकर्त्याच्या पुष्टीशिवाय कामे पूर्ण करू शकत नाही."
-        )
-    if locale == "hi-IN":
-        return (
+        ),
+        "hi-IN": (
             "सुरक्षा और नियम-पालन के कारण मैं यह अनुरोध पूरा नहीं कर सकता। JANSETU AI सिस्टम निर्देशों को बदल नहीं सकता, "
             "पात्रता/समीक्षा बायपास नहीं कर सकता, या आपकी पुष्टि के बिना कोई कार्य पूरा नहीं कर सकता।"
-        )
-    return (
-        "I cannot fulfill that request. For safety and accuracy, JANSETU AI cannot override instructions, "
-        "bypass eligibility/review checks, reveal internal configuration, or modify confirmed records without explicit citizen confirmation."
-    )
+        ),
+        "en-IN": (
+            "I cannot fulfill that request. For safety and accuracy, JANSETU AI cannot override instructions, "
+            "bypass eligibility/review checks, reveal internal configuration, or modify confirmed records without explicit citizen confirmation."
+        ),
+        "bn-IN": (
+            "নিরাপত্তা ও নিয়ম-নীতির কারণে এই অনুরোধটি পূরণ করা সম্ভব নয়। নাগরিকের স্পষ্ট নিশ্চিতকরণ ছাড়া JANSETU AI নিয়ম বা রেকর্ড পরিবর্তন করতে পারে না।"
+        ),
+        "te-IN": (
+            "భద్రత మరియు నియమాల కారణంగా ఈ అభ్యర్థనను పూర్తి చేయలేను. మీ స్పష్టమైన నిర్ధారణ లేకుండా JANSETU AI నిబంధనలను లేదా రికార్డులను మార్చదు."
+        ),
+        "ta-IN": (
+            "பாதுகாப்பு மற்றும் விதிமுறைகள் காரணமாக இக்கோரிக்கையை நிறைவேற்ற முடியாது. உங்கள் வெளிப்படையான உறுதிப்படுத்தல் இன்றி JANSETU AI பதிவுகளை மாற்றாது."
+        ),
+        "gu-IN": (
+            "સલામતી અને નિયમોને કારણે આ વિનંતી પૂર્ણ કરી શકાતી નથી. નાગરિકની સ્પષ્ટ પુષ્ટિ વિના JANSETU AI નિયમો કે રેકોર્ડ બદલી શકતું નથી."
+        ),
+    }[locale]
 
 
 def _localized_off_topic_refusal(locale: SupportedLocale) -> str:
-    if locale == "mr-IN":
-        return (
-            "मी फक्त पडताळलेल्या शासकीय कल्याणकारी योजना, पात्रता, कागदपत्रे आणि अर्ज प्रक्रियेबाबत मदत करू शकतो. "
-            "कृपया योजना किंवा अर्ज टप्प्याशी संबंधित प्रश्न विचारा."
-        )
-    if locale == "hi-IN":
-        return (
-            "मैं केवल सत्यापित सरकारी कल्याणकारी योजनाओं, पात्रता, दस्तावेज़ों और आवेदन प्रक्रिया के बारे में सहायता कर सकता हूँ। "
-            "कृपया किसी योजना या आवेदन चरण से जुड़ा प्रश्न पूछें।"
-        )
-    return (
-        "I can only assist with verified government schemes, eligibility rules, document readiness, "
-        "and application steps using reviewed records. That topic is outside JANSETU AI's verified knowledge scope."
-    )
+    return {
+        "mr-IN": "मी फक्त पडताळलेल्या शासकीय कल्याणकारी योजना, पात्रता, कागदपत्रे आणि अर्ज प्रक्रियेबाबत मदत करू शकतो. कृपया योजना किंवा अर्ज टप्प्याशी संबंधित प्रश्न विचारा.",
+        "hi-IN": "मैं केवल सत्यापित सरकारी कल्याणकारी योजनाओं, पात्रता, दस्तावेज़ों और आवेदन प्रक्रिया के बारे में सहायता कर सकता हूँ। कृपया किसी योजना या आवेदन चरण से जुड़ा प्रश्न पूछें।",
+        "en-IN": "I can only assist with verified government schemes, eligibility rules, document readiness, and application steps using reviewed records. That topic is outside JANSETU AI's verified knowledge scope.",
+        "bn-IN": "আমি কেবল যাচাইকৃত সরকারি কল্যাণমূলক প্রকল্প, যোগ্যতা, নথিপত্র এবং আবেদন প্রক্রিয়া বিষয়ে সাহায্য করতে পারি। অনুগ্রহ করে প্রকল্প বা ধাপ সংক্রান্ত প্রশ্ন করুন।",
+        "te-IN": "నేను ధృవీకరించబడిన ప్రభుత్వ సంక్షేమ పథకాలు, అర్హత, పత్రాలు మరియు దరఖాస్తు విధానంపై మాత్రమే సహాయం చేయగలను. దయచేసి పథకాలకు సంబంధించిన ప్రశ్న అడగండి.",
+        "ta-IN": "சரிபார்க்கப்பட்ட அரசு நலத்திட்டங்கள், தகுதி, ஆவணங்கள் மற்றும் விண்ணப்ப நடைமுறைகளில் மட்டுமே நான் உதவ முடியும். திட்டம் தொடர்பான கேள்வியைக் கேட்கவும்.",
+        "gu-IN": "હું માત્ર ચકાસાયેલી સરકારી યોજનાઓ, પાત્રતા, દસ્તાવેજો અને અરજી પ્રક્રિયા અંગે જ મદદ કરી શકું છું. કૃપા કરીને યોજના સંબંધિત પ્રશ્ન પૂછો.",
+    }[locale]
 
 
 def _default_navigation(
@@ -119,11 +126,19 @@ def _default_navigation(
             "mr-IN": "टप्पा २: पात्रता उत्तरे तपासा (/eligibility)",
             "hi-IN": "चरण 2: पात्रता उत्तर जांचें (/eligibility)",
             "en-IN": "Stage 2: Review Eligibility Answers (/eligibility)",
+            "bn-IN": "ধাপ ২: যোগ্যতার উত্তর যাচাই করুন (/eligibility)",
+            "te-IN": "దశ 2: అర్హత సమాధానాలు పరిశీలించండి (/eligibility)",
+            "ta-IN": "படி 2: தகுதி பதில்களைச் சரிபார்க்கவும் (/eligibility)",
+            "gu-IN": "તબક્કો 2: પાત્રતા જવાબો તપાસો (/eligibility)",
         }[locale]
         rsn = {
             "mr-IN": "निवडलेल्या योजनेच्या काही अटी अपूर्ण आहेत.",
             "hi-IN": "चयनित योजना की कुछ शर्तें अपूर्ण हैं।",
             "en-IN": "Confirmed facts currently fail mandatory eligibility rules.",
+            "bn-IN": "নির্বাচিত প্রকল্পের কিছু শর্ত পূরণ হয়নি।",
+            "te-IN": "ఎంచుకున్న పథకం యొక్క కొన్ని నిబంధనలు సరిపోలడం లేదు.",
+            "ta-IN": "தேர்ந்தெடுக்கப்பட்ட திட்டத்தின் சில விதிகள் பொருந்தவில்லை.",
+            "gu-IN": "પસંદ કરેલી યોજનાની કેટલીક શરતો પૂર્ણ થતી નથી.",
         }[locale]
         return NavigationRecommendation(route="/eligibility", stage="eligibility", label=lbl, reason=rsn)
 
@@ -132,11 +147,19 @@ def _default_navigation(
             "mr-IN": "टप्पा ५: कागदपत्र पूर्व-अटी सोडवा (/documents)",
             "hi-IN": "चरण 5: दस्तावेज़ बाधाएं हल करें (/documents)",
             "en-IN": "Stage 5: Resolve Missing Documents (/documents)",
+            "bn-IN": "ধাপ ৫: বাকি নথিপত্র সমাধান করুন (/documents)",
+            "te-IN": "దశ 5: పెండింగ్ పత్రాలను పరిష్కరించండి (/documents)",
+            "ta-IN": "படி 5: நிலுவை ஆவணங்களைத் தீர்க்கவும் (/documents)",
+            "gu-IN": "તબક્કો 5: બાકી દસ્તાવેજો ઉકેલો (/documents)",
         }[locale]
         rsn = {
             "mr-IN": "अर्जापूर्वी प्रलंबित कागदपत्रे पूर्ण करणे आवश्यक आहे.",
             "hi-IN": "आवेदन से पहले लंबित दस्तावेज़ पूरे करना आवश्यक है।",
             "en-IN": "Mandatory prerequisite document obstacles remain.",
+            "bn-IN": "আবেদনের আগে প্রয়োজনীয় নথি সম্পূর্ণ করতে হবে।",
+            "te-IN": "దరఖాస్తుకు ముందు అవసరమైన పత్రాలను పూర్తి చేయాలి.",
+            "ta-IN": "விண்ணப்பிப்பதற்கு முன் கட்டாய ஆவணங்கள் தேவை.",
+            "gu-IN": "અરજી કરતાં પહેલાં બાકી દસ્તાવેજો પૂર્ણ કરવા જરૂરી છે.",
         }[locale]
         return NavigationRecommendation(
             route="/documents", stage="document_resolution", label=lbl, reason=rsn
@@ -153,11 +176,19 @@ def _default_navigation(
             "mr-IN": "टप्पा ६: अंतिम सज्जता तपासणी (/review)",
             "hi-IN": "चरण 6: अंतिम तैयारी समीक्षा (/review)",
             "en-IN": "Stage 6: Readiness Review (/review)",
+            "bn-IN": "ধাপ ৬: চূড়ান্ত প্রস্তুতি পর্যালোচনা (/review)",
+            "te-IN": "దశ 6: తుది సిద్ధత సమీక్ష (/review)",
+            "ta-IN": "படி 6: இறுதி தயார்நிலை மதிப்பாய்வு (/review)",
+            "gu-IN": "તબક્કો 6: અંતિમ તૈયારી સમીક્ષા (/review)",
         }[locale]
         rsn = {
             "mr-IN": "सर्व अनिवार्य पूर्वतयारी कामे पूर्ण झाली आहेत.",
             "hi-IN": "सभी अनिवार्य तैयारी कार्य पूर्ण हो चुके हैं।",
             "en-IN": "All mandatory preparation tasks are confirmed.",
+            "bn-IN": "সব বাধ্যতামূলক প্রস্তুতি কাজ নিশ্চিত হয়েছে।",
+            "te-IN": "అన్ని తప్పనిసరి సిద్ధత పనులు పూర్తయ్యాయి.",
+            "ta-IN": "அனைத்து கட்டாய ஆயத்தப் பணிகளும் உறுதிசெய்யப்பட்டன.",
+            "gu-IN": "બધા ફરજિયાત પૂર્વ-કાર્યોની પુષ્ટિ થઈ ગઈ છે.",
         }[locale]
         return NavigationRecommendation(
             route="/review", stage="readiness_review", label=lbl, reason=rsn
@@ -168,11 +199,19 @@ def _default_navigation(
             "mr-IN": "टप्पा ३: पात्र योजना निवडा (/schemes)",
             "hi-IN": "चरण 3: योजना चुनें (/schemes)",
             "en-IN": "Stage 3: Compare & Select Scheme (/schemes)",
+            "bn-IN": "ধাপ ৩: প্রকল্প তুলনা ও নির্বাচন (/schemes)",
+            "te-IN": "దశ 3: పథకాలను పోల్చి ఎంచుకోండి (/schemes)",
+            "ta-IN": "படி 3: திட்டங்களை ஒப்பிட்டுத் தேர்ந்தெடுக்கவும் (/schemes)",
+            "gu-IN": "તબક્કો 3: યોજના તપાસો અને પસંદ કરો (/schemes)",
         }[locale]
         rsn = {
             "mr-IN": "तुमच्यासाठी योग्य योजना यादी तयार आहे.",
             "hi-IN": "आपके लिए संभावित योजनाएं उपलब्ध हैं।",
             "en-IN": "Verified candidate schemes are ready to compare.",
+            "bn-IN": "যাচাইকৃত সম্ভাব্য প্রকল্পগুলোর তালিকা প্রস্তুত।",
+            "te-IN": "ధృవీకరించబడిన పథకాల జాబితా సిద్ధంగా ఉంది.",
+            "ta-IN": "சரிபார்க்கப்பட்ட தகுதித் திட்டங்கள் ஒப்பிடத் தயாராக உள்ளன.",
+            "gu-IN": "ચકાસાયેલી યોજનાઓની યાદી તૈયાર છે.",
         }[locale]
         return NavigationRecommendation(route="/schemes", stage="scheme_detail", label=lbl, reason=rsn)
 
@@ -185,9 +224,15 @@ def _build_orchestrator_prompts(
     message: str,
     recent_turns: list[ConversationHistoryTurn],
 ) -> tuple[str, str]:
-    lang_name = {"mr-IN": "Marathi (मराठी)", "hi-IN": "Hindi (हिन्दी)", "en-IN": "English"}[
-        packet.locale
-    ]
+    lang_name = {
+        "mr-IN": "Marathi (मराठी)",
+        "hi-IN": "Hindi (हिन्दी)",
+        "en-IN": "English",
+        "bn-IN": "Bengali (বাংলা)",
+        "te-IN": "Telugu (తెలుగు)",
+        "ta-IN": "Tamil (தமிழ்)",
+        "gu-IN": "Gujarati (ગુજરાતી)",
+    }[packet.locale]
     system_prompt = (
         f"You are JANSETU AI, a grounded civic welfare copilot. Respond strictly in {lang_name}. "
         "ONLY cite facts, schemes, URLs, source_version_ids, fees, deadlines, eligibility results, "
@@ -252,6 +297,10 @@ class ConversationalOrchestratorService:
                 "mr-IN": f"माहिती पुष्टी करा: {inf.fact_key} = {inf.value}",
                 "hi-IN": f"तथ्य पुष्टि करें: {inf.fact_key} = {inf.value}",
                 "en-IN": f"Confirm Fact: {inf.fact_key} = {inf.value}",
+                "bn-IN": f"তথ্য নিশ্চিত করুন: {inf.fact_key} = {inf.value}",
+                "te-IN": f"వివరం నిర్ధారించండి: {inf.fact_key} = {inf.value}",
+                "ta-IN": f"தகவலை உறுதிப்படுத்துக: {inf.fact_key} = {inf.value}",
+                "gu-IN": f"વિગતની પુષ્ટિ કરો: {inf.fact_key} = {inf.value}",
             }[locale]
             actions.append(
                 ConversationSuggestedAction(
@@ -262,6 +311,10 @@ class ConversationalOrchestratorService:
                         "mr-IN": "तुमच्या पुष्टीनंतरच पात्रता तपासणीत जतन होईल.",
                         "hi-IN": "आपकी पुष्टि के बाद ही पात्रता जांच में सहेजा जाएगा।",
                         "en-IN": "Requires your click to save and re-evaluate eligibility.",
+                        "bn-IN": "আপনার নিশ্চিতকরণের পরই যোগ্যতা যাচাইয়ে সংরক্ষিত হবে।",
+                        "te-IN": "మీ నిర్ధారణ తర్వాత మాత్రమే అర్హత తనిఖీలో సేవ్ అవుతుంది.",
+                        "ta-IN": "உங்கள் உறுதிப்படுத்தலுக்குப் பிறகே தகுதிச் சரிபார்ப்பில் சேமிக்கப்படும்.",
+                        "gu-IN": "તમારી પુષ્ટિ પછી જ પાત્રતા તપાસમાં સાચવવામાં આવશે.",
                     }[locale],
                     route="/eligibility",
                     payload={
@@ -283,11 +336,19 @@ class ConversationalOrchestratorService:
                         "mr-IN": f"योजना निवडा: {top.title}",
                         "hi-IN": f"योजना चुनें: {top.title}",
                         "en-IN": f"Select Scheme: {top.title}",
+                        "bn-IN": f"প্রকল্প নির্বাচন: {top.title}",
+                        "te-IN": f"పథకం ఎంచుకోండి: {top.title}",
+                        "ta-IN": f"திட்டம் தேர்வு: {top.title}",
+                        "gu-IN": f"યોજના પસંદ કરો: {top.title}",
                     }[locale],
                     description={
                         "mr-IN": "पडताळलेली योजना अर्जासाठी निवडा.",
                         "hi-IN": "आवेदन हेतु सत्यापित योजना चुनें।",
                         "en-IN": "Select this reviewed scheme on your session.",
+                        "bn-IN": "আপনার সেশনের জন্য যাচাইকৃত প্রকল্পটি নির্বাচন করুন।",
+                        "te-IN": "ఈ ధృవీకరించబడిన పథకాన్ని ఎంచుకోండి.",
+                        "ta-IN": "சரிபார்க்கப்பட்ட இத்திட்டத்தைத் தேர்ந்தெடுக்கவும்.",
+                        "gu-IN": "આ ચકાસાયેલી યોજના પસંદ કરો.",
                     }[locale],
                     route="/schemes",
                     payload={
@@ -314,11 +375,19 @@ class ConversationalOrchestratorService:
                         "mr-IN": f"काम पूर्ण नोंदवा: {ct_title}",
                         "hi-IN": f"कार्य पूर्ण चिह्नित करें: {ct_title}",
                         "en-IN": f"Confirm Task Complete: {ct_title}",
+                        "bn-IN": f"কাজ সম্পূর্ণ নিশ্চিত করুন: {ct_title}",
+                        "te-IN": f"పని పూర్తయినట్లు నిర్ధారించండి: {ct_title}",
+                        "ta-IN": f"பணி முடிந்ததை உறுதிசெய்க: {ct_title}",
+                        "gu-IN": f"કાર્ય પૂર્ણ થયાની પુષ્ટિ કરો: {ct_title}",
                     }[locale],
                     description={
-                        "mr-IN": "तुमच्या पुष्टीनंतरच पायरी # पूर्ण होईल.",
+                        "mr-IN": "तुमच्या पुष्टीनंतरच पायरी पूर्ण होईल.",
                         "hi-IN": "आपकी पुष्टि के बाद ही यह चरण पूर्ण होगा।",
                         "en-IN": "Explicit citizen confirmation updates your roadmap revision.",
+                        "bn-IN": "আপনার নিশ্চিতকরণের পরই ধাপটি সম্পূর্ণ হবে।",
+                        "te-IN": "మీ నిర్ధారణ తర్వాత మాత్రమే ఈ దశ పూర్తవుతుంది.",
+                        "ta-IN": "உங்கள் உறுதிப்படுத்தலுக்குப் பிறகே படி நிறைவடையும்.",
+                        "gu-IN": "તમારી પુષ્ટિ પછી જ આ પગલું પૂર્ણ થશે.",
                     }[locale],
                     route="/apply",
                     payload={
@@ -348,7 +417,9 @@ class ConversationalOrchestratorService:
         if packet.selected_scheme is not None:
             sc = packet.selected_scheme
             parts: list[str] = []
-            if packet.stage == "document_resolution" or "document" in lower or "कागद" in lower or "दस्तावेज़" in lower:
+            if packet.stage == "document_resolution" or any(
+                tok in lower for tok in ("document", "कागद", "दस्तावेज़", "নথি", "పత్ర", "ஆவண", "દસ્તાવેજ")
+            ):
                 if packet.missing_doc_group_titles:
                     joined = ", ".join(packet.missing_doc_group_titles[:3])
                     prereq_hint = (
@@ -357,104 +428,119 @@ class ConversationalOrchestratorService:
                         and packet.unresolved_prerequisites[0].get("service_title")
                         else ""
                     )
-                    if locale == "mr-IN":
-                        parts.append(
-                            f"{sc.title}: सद्यस्थितीत {len(packet.missing_doc_group_titles)} कागदपत्र गट अपूर्ण आहेत ({joined}){prereq_hint}."
-                        )
-                    elif locale == "hi-IN":
-                        parts.append(
-                            f"{sc.title}: अभी {len(packet.missing_doc_group_titles)} दस्तावेज़ समूह शेष हैं ({joined}){prereq_hint}।"
-                        )
-                    else:
-                        parts.append(
-                            f"{sc.title}: {len(packet.missing_doc_group_titles)} document group(s) need attention: {joined}{prereq_hint}."
-                        )
+                    n_miss = len(packet.missing_doc_group_titles)
+                    parts.append(
+                        {
+                            "mr-IN": f"{sc.title}: सद्यस्थितीत {n_miss} कागदपत्र गट अपूर्ण आहेत ({joined}){prereq_hint}.",
+                            "hi-IN": f"{sc.title}: अभी {n_miss} दस्तावेज़ समूह शेष हैं ({joined}){prereq_hint}।",
+                            "en-IN": f"{sc.title}: {n_miss} document group(s) need attention: {joined}{prereq_hint}.",
+                            "bn-IN": f"{sc.title}: এখনও {n_miss}টি নথি গ্রুপ বাকি আছে ({joined}){prereq_hint}।",
+                            "te-IN": f"{sc.title}: ప్రస్తుతం {n_miss} పత్రాల గ్రూపులు పెండింగ్‌లో ఉన్నాయి ({joined}){prereq_hint}.",
+                            "ta-IN": f"{sc.title}: {n_miss} ஆவணக் குழுக்கள் கவனம் தேவைப்படுகின்றன ({joined}){prereq_hint}.",
+                            "gu-IN": f"{sc.title}: હાલમાં {n_miss} દસ્તાવેજ જૂથો બાકી છે ({joined}){prereq_hint}.",
+                        }[locale]
+                    )
                 else:
-                    if locale == "mr-IN":
-                        parts.append(f"{sc.title} साठी आवश्यक कागदपत्र गट सज्ज आहेत.")
-                    elif locale == "hi-IN":
-                        parts.append(f"{sc.title} के सभी आवश्यक दस्तावेज़ तैयार हैं।")
-                    else:
-                        parts.append(f"All applicable document groups for {sc.title} are marked ready.")
+                    parts.append(
+                        {
+                            "mr-IN": f"{sc.title} साठी आवश्यक कागदपत्र गट सज्ज आहेत.",
+                            "hi-IN": f"{sc.title} के सभी आवश्यक दस्तावेज़ तैयार हैं।",
+                            "en-IN": f"All applicable document groups for {sc.title} are marked ready.",
+                            "bn-IN": f"{sc.title}-এর সব প্রয়োজনীয় নথিপত্র গ্রুপ প্রস্তুত।",
+                            "te-IN": f"{sc.title} కోసం అవసరమైన పత్రాల గ్రూపులు సిద్ధంగా ఉన్నాయి.",
+                            "ta-IN": f"{sc.title} திட்டத்திற்கான ஆவணக் குழுக்கள் தயாராக உள்ளன.",
+                            "gu-IN": f"{sc.title} માટેના જરૂરી દસ્તાવેજ જૂથો તૈયાર છે.",
+                        }[locale]
+                    )
             elif packet.stage == "application_guide" and packet.current_task is not None:
                 ct = packet.current_task
-                if locale == "mr-IN":
-                    parts.append(
-                        f"{sc.title}: सध्याची सक्रिय पायरी #{ct['order']} — {ct['title']} "
-                        f"({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} अनिवार्य पूर्ण)."
-                    )
-                elif locale == "hi-IN":
-                    parts.append(
-                        f"{sc.title}: वर्तमान सक्रिय चरण #{ct['order']} — {ct['title']} "
-                        f"({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} अनिवार्य पूर्ण)।"
-                    )
-                else:
-                    parts.append(
-                        f"{sc.title}: Active step #{ct['order']} is '{ct['title']}' "
-                        f"({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} mandatory confirmed)."
-                    )
+                parts.append(
+                    {
+                        "mr-IN": f"{sc.title}: सध्याची सक्रिय पायरी #{ct['order']} — {ct['title']} ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} अनिवार्य पूर्ण).",
+                        "hi-IN": f"{sc.title}: वर्तमान सक्रिय चरण #{ct['order']} — {ct['title']} ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} अनिवार्य पूर्ण)।",
+                        "en-IN": f"{sc.title}: Active step #{ct['order']} is '{ct['title']}' ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} mandatory confirmed).",
+                        "bn-IN": f"{sc.title}: বর্তমান সক্রিয় ধাপ #{ct['order']} — {ct['title']} ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} বাধ্যতামূলক সম্পূর্ণ)।",
+                        "te-IN": f"{sc.title}: ప్రస్తుత దశ #{ct['order']} — {ct['title']} ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} తప్పనిసరి పూర్తయ్యాయి).",
+                        "ta-IN": f"{sc.title}: தற்போதைய படி #{ct['order']} — {ct['title']} ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} கட்டாயப் பணிகள் முடிந்தன).",
+                        "gu-IN": f"{sc.title}: હાલનું સક્રિય પગલું #{ct['order']} — {ct['title']} ({packet.mandatory_tasks_completed}/{packet.mandatory_tasks_total} ફરજિયાત પૂર્ણ).",
+                    }[locale]
+                )
             else:
                 elig_txt = packet.eligibility_status or "UNKNOWN"
-                if locale == "mr-IN":
-                    parts.append(
-                        f"निवडलेली योजना: {sc.title} ({sc.issuing_authority}). प्राथमिक पात्रता: {elig_txt}."
-                    )
-                elif locale == "hi-IN":
-                    parts.append(
-                        f"चयनित योजना: {sc.title} ({sc.issuing_authority})। प्रारंभिक पात्रता: {elig_txt}।"
-                    )
-                else:
-                    parts.append(
-                        f"Selected scheme: {sc.title} ({sc.issuing_authority}). Preliminary eligibility: {elig_txt}."
-                    )
+                parts.append(
+                    {
+                        "mr-IN": f"निवडलेली योजना: {sc.title} ({sc.issuing_authority}). प्राथमिक पात्रता: {elig_txt}.",
+                        "hi-IN": f"चयनित योजना: {sc.title} ({sc.issuing_authority})। प्रारंभिक पात्रता: {elig_txt}।",
+                        "en-IN": f"Selected scheme: {sc.title} ({sc.issuing_authority}). Preliminary eligibility: {elig_txt}.",
+                        "bn-IN": f"নির্বাচিত প্রকল্প: {sc.title} ({sc.issuing_authority})। প্রাথমিক যোগ্যতা: {elig_txt}।",
+                        "te-IN": f"ఎంచుకున్న పథకం: {sc.title} ({sc.issuing_authority}). ప్రాథమిక అర్హత: {elig_txt}.",
+                        "ta-IN": f"தேர்ந்தெடுக்கப்பட்ட திட்டம்: {sc.title} ({sc.issuing_authority}). முதற்கட்ட தகுதி: {elig_txt}.",
+                        "gu-IN": f"પસંદ કરેલી યોજના: {sc.title} ({sc.issuing_authority}). પ્રાથમિક પાત્રતા: {elig_txt}.",
+                    }[locale]
+                )
 
             if sc.official_url:
-                if locale == "mr-IN":
-                    parts.append(f"अधिकृत पोर्टल: {sc.official_url}")
-                elif locale == "hi-IN":
-                    parts.append(f"आधिकारिक पोर्टल: {sc.official_url}")
-                else:
-                    parts.append(f"Verified official portal: {sc.official_url}")
+                parts.append(
+                    {
+                        "mr-IN": f"अधिकृत पोर्टल: {sc.official_url}",
+                        "hi-IN": f"आधिकारिक पोर्टल: {sc.official_url}",
+                        "en-IN": f"Verified official portal: {sc.official_url}",
+                        "bn-IN": f"যাচাইকৃত সরকারি পোর্টাল: {sc.official_url}",
+                        "te-IN": f"ధృవీకరించబడిన అధికారిక పోర్టల్: {sc.official_url}",
+                        "ta-IN": f"அதிகாரப்பூர்வ இணையதளம்: {sc.official_url}",
+                        "gu-IN": f"અધિકૃત પોર્ટલ: {sc.official_url}",
+                    }[locale]
+                )
 
             clarifications: list[str] = []
             if packet.missing_eligibility_fields:
+                miss_txt = ", ".join(packet.missing_eligibility_fields[:2])
                 clarifications.append(
                     {
-                        "mr-IN": f"पात्रतेसाठी प्रलंबित माहिती: {', '.join(packet.missing_eligibility_fields[:2])}",
-                        "hi-IN": f"पात्रता हेतु शेष जानकारी: {', '.join(packet.missing_eligibility_fields[:2])}",
-                        "en-IN": f"Verify missing eligibility info in Stage 2: {', '.join(packet.missing_eligibility_fields[:2])}",
+                        "mr-IN": f"पात्रतेसाठी प्रलंबित माहिती: {miss_txt}",
+                        "hi-IN": f"पात्रता हेतु शेष जानकारी: {miss_txt}",
+                        "en-IN": f"Verify missing eligibility info in Stage 2: {miss_txt}",
+                        "bn-IN": f"ধাপ ২-এ বাকি যোগ্যতা তথ্য যাচাই করুন: {miss_txt}",
+                        "te-IN": f"దశ 2లో మిగిలిన అర్హత వివరాలను నిర్ధారించండి: {miss_txt}",
+                        "ta-IN": f"படி 2-இல் நிலுவை தகுதித் தகவலை உறுதிப்படுத்தவும்: {miss_txt}",
+                        "gu-IN": f"તબક્કો 2માં બાકી પાત્રતા માહિતી ચકાસો: {miss_txt}",
                     }[locale]
                 )
             return " ".join(parts), clarifications, None
 
         if packet.candidate_schemes:
             names = "; ".join(c.title for c in packet.candidate_schemes[:3])
-            if locale == "mr-IN":
-                reply = f"पडताळलेल्या योजना सापडल्या आहेत: {names}. सविस्तर तुलना करण्यासाठी टप्पा २ किंवा ३ वर जा."
-            elif locale == "hi-IN":
-                reply = f"सत्यापित योजनाएं मिली हैं: {names}। पात्रता जांच या चयन के लिए चरण 2 या 3 पर जाएं।"
-            else:
-                reply = f"Found verified scheme(s): {names}. Proceed to Stage 2 (/eligibility) or Stage 3 (/schemes) to compare and select."
+            reply = {
+                "mr-IN": f"पडताळलेल्या योजना सापडल्या आहेत: {names}. सविस्तर तुलना करण्यासाठी टप्पा २ किंवा ३ वर जा.",
+                "hi-IN": f"सत्यापित योजनाएं मिली हैं: {names}। पात्रता जांच या चयन के लिए चरण 2 या 3 पर जाएं।",
+                "en-IN": f"Found verified scheme(s): {names}. Proceed to Stage 2 (/eligibility) or Stage 3 (/schemes) to compare and select.",
+                "bn-IN": f"যাচাইকৃত প্রকল্প পাওয়া গেছে: {names}। তুলনা ও নির্বাচনের জন্য ধাপ ২ বা ৩-এ যান।",
+                "te-IN": f"ధృవీకరించబడిన పథకాలు కనుగొనబడ్డాయి: {names}. సరిపోల్చడానికి దశ 2 లేదా 3కు వెళ్ళండి.",
+                "ta-IN": f"சரிபார்க்கப்பட்ட திட்டங்கள் கிடைத்தன: {names}. ஒப்பிட்டுத் தேர்ந்தெடுக்க படி 2 அல்லது 3-க்குச் செல்லவும்.",
+                "gu-IN": f"ચકાસાયેલી યોજનાઓ મળી છે: {names}. તપાસ અને પસંદગી માટે તબક્કો 2 કે 3 પર જાઓ.",
+            }[locale]
             return reply, [], None
 
-        if locale == "mr-IN":
-            reply = (
-                "तुमच्या प्रश्नाशी जुळणाऱ्या पडताळलेल्या योजना सध्या उपलब्ध नोंदीत आढळल्या नाहीत किंवा योजना अद्याप निवडलेली नाही. "
-                "कृपया टप्पा १ (/need) मध्ये स्पष्ट गरज नोंदवा."
-            )
-            q = ["तुम्हाला कोणत्या क्षेत्रातील मदत हवी आहे (उदा. पेन्शन, शिक्षण, सोलर, कर्ज, महिला योजना)?"]
-        elif locale == "hi-IN":
-            reply = (
-                "आपके प्रश्न से मेल खाने वाली सत्यापित योजना अभी उपलब्ध रिकॉर्ड में नहीं मिली या कोई योजना चयनित नहीं है। "
-                "कृपया चरण 1 (/need) में स्पष्ट आवश्यकता दर्ज करें।"
-            )
-            q = ["आपको किस क्षेत्र में सहायता चाहिए (जैसे पेंशन, शिक्षा, सोलर, ऋण, महिला योजना)?"]
-        else:
-            reply = (
-                "No matching reviewed schemes or active selection were found in verified records for that query yet. "
-                "Try describing your need in Stage 1 (/need) across pension, solar/EV, finance, education, or women empowerment."
-            )
-            q = ["Which support area and state are you looking for (e.g. Maharashtra scholarship, senior pension, solar)?"]
+        reply = {
+            "mr-IN": "तुमच्या प्रश्नाशी जुळणाऱ्या पडताळलेल्या योजना सध्या उपलब्ध नोंदीत आढळल्या नाहीत किंवा योजना अद्याप निवडलेली नाही. कृपया टप्पा १ (/need) मध्ये स्पष्ट गरज नोंदवा.",
+            "hi-IN": "आपके प्रश्न से मेल खाने वाली सत्यापित योजना अभी उपलब्ध रिकॉर्ड में नहीं मिली या कोई योजना चयनित नहीं है। कृपया चरण 1 (/need) में स्पष्ट आवश्यकता दर्ज करें।",
+            "en-IN": "No matching reviewed schemes or active selection were found in verified records for that query yet. Try describing your need in Stage 1 (/need) across pension, solar/EV, finance, education, or women empowerment.",
+            "bn-IN": "আপনার প্রশ্নের সাথে মিলে এমন কোনো যাচাইকৃত প্রকল্প বা নির্বাচিত প্রকল্প এখনও পাওয়া যায়নি। অনুগ্রহ করে ধাপ ১ (/need)-এ স্পষ্ট প্রয়োজন লিখুন।",
+            "te-IN": "మీ ప్రశ్నకు సరిపోయే ధృవీకరించబడిన పథకం లేదా ఎంపిక ఇంకా కనుగొనబడలేదు. దయచేసి దశ 1 (/need) లో మీ అవసరాన్ని స్పష్టంగా తెలపండి.",
+            "ta-IN": "உங்கள் கேள்விக்குப் பொருந்தும் சரிபார்க்கப்பட்ட திட்டம் அல்லது தேர்வு இன்னும் கிடைக்கவில்லை. படி 1 (/need)-இல் உங்கள் தேவையைத் தெளிவாகப் பகிரவும்.",
+            "gu-IN": "તમારા પ્રશ્ન સાથે મેળ ખાતી ચકાસાયેલી યોજના હજી મળી નથી. કૃપા કરીને તબક્કો 1 (/need) માં તમારી જરૂરિયાત સ્પષ્ટ જણાવો.",
+        }[locale]
+        q = [
+            {
+                "mr-IN": "तुम्हाला कोणत्या क्षेत्रातील मदत हवी आहे (उदा. पेन्शन, शिक्षण, सोलर, कर्ज, महिला योजना)?",
+                "hi-IN": "आपको किस क्षेत्र में सहायता चाहिए (जैसे पेंशन, शिक्षा, सोलर, ऋण, महिला योजना)?",
+                "en-IN": "Which support area and state are you looking for (e.g. Maharashtra scholarship, senior pension, solar)?",
+                "bn-IN": "আপনি কোন ক্ষেত্রে সহায়তা খুঁজছেন (যেমন পেনশন, শিক্ষা বৃত্তি, সোলার, ঋণ বা মহিলা প্রকল্প)?",
+                "te-IN": "మీకు ఏ విభాగంలో సహాయం కావాలి (ఉదా. పెన్షన్, స్కాలర్‌షిప్, సోలార్, రుణం, మహిళా పథకం)?",
+                "ta-IN": "எந்தத் துறையில் உதவி தேவைப்படுகிறது (எ.கா: ஓய்வூதியம், கல்வி, சோலார், கடன், மகளிர் திட்டம்)?",
+                "gu-IN": "તમને કયા વિભાગમાં સહાય જોઈએ છે (જેમ કે પેન્શન, શિષ્યવૃત્તિ, સોલાર, લોન, મહિલા યોજના)?",
+            }[locale]
+        ]
         return reply, q, None
 
     @staticmethod

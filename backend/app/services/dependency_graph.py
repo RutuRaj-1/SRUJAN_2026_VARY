@@ -51,41 +51,37 @@ def _task_voice_text(
     timeline: str | None,
 ) -> str:
     if generated_in_app:
-        if locale == "mr-IN":
-            return f"पायरी {order}: '{doc_label}' हे दस्तऐवज अर्ज भरताना ऑनलाइन किंवा अर्जासोबत तयार होते."
-        if locale == "hi-IN":
-            return f"चरण {order}: '{doc_label}' आवेदन के दौरान ही तैयार होता है।"
-        return f"Step {order}: '{doc_label}' is generated during the scheme application process."
+        return {
+            "mr-IN": f"पायरी {order}: '{doc_label}' हे दस्तऐवज अर्ज भरताना ऑनलाइन किंवा अर्जासोबत तयार होते.",
+            "hi-IN": f"चरण {order}: '{doc_label}' आवेदन के दौरान ही तैयार होता है।",
+            "en-IN": f"Step {order}: '{doc_label}' is generated during the scheme application process.",
+            "bn-IN": f"ধাপ {order}: '{doc_label}' আবেদনের সময়ই তৈরি হয়।",
+            "te-IN": f"దశ {order}: '{doc_label}' దరఖాస్తు ప్రక్రియలో భాగంగా రూపొందించబడుతుంది.",
+            "ta-IN": f"படி {order}: '{doc_label}' விண்ணப்பச் செயல்முறையின் போது உருவாக்கப்படும்.",
+            "gu-IN": f"પગલું {order}: '{doc_label}' અરજી પ્રક્રિયા દરમિયાન જ તૈયાર થાય છે.",
+        }[locale]
 
     if not service_available:
-        if locale == "mr-IN":
-            return (
-                f"पायरी {order}: '{doc_label}' आवश्यक आहे, परंतु स्वयंचलित पूर्व-अट सेवा डेटाबेसमध्ये नाही. "
-                "कृपया संबंधित कार्यालयाशी संपर्क साधा."
-            )
-        if locale == "hi-IN":
-            return (
-                f"चरण {order}: '{doc_label}' आवश्यक है, पर इसकी सत्यापित पूर्व-सेवा उपलब्ध नहीं है। "
-                "कृपया जारीकर्ता कार्यालय से जांचें।"
-            )
-        return (
-            f"Step {order}: '{doc_label}' is required, but no verified prerequisite portal is published. "
-            "Check with the listed issuing authority."
-        )
+        return {
+            "mr-IN": f"पायरी {order}: '{doc_label}' आवश्यक आहे, परंतु स्वयंचलित पूर्व-अट सेवा डेटाबेसमध्ये नाही. कृपया संबंधित कार्यालयाशी संपर्क साधा.",
+            "hi-IN": f"चरण {order}: '{doc_label}' आवश्यक है, पर इसकी सत्यापित पूर्व-सेवा उपलब्ध नहीं है। कृपया जारीकर्ता कार्यालय से जांचें।",
+            "en-IN": f"Step {order}: '{doc_label}' is required, but no verified prerequisite portal is published. Check with the listed issuing authority.",
+            "bn-IN": f"ধাপ {order}: '{doc_label}' প্রয়োজন, তবে যাচাইকৃত পূর্ব-সেবা উপলব্ধ নেই। সংশ্লিষ্ট অফিসে যোগাযোগ করুন।",
+            "te-IN": f"దశ {order}: '{doc_label}' అవసరం, కానీ ధృవీకరించబడిన సేవా లింక్ లేదు. సంబంధిత కార్యాలయాన్ని సంప్రదించండి.",
+            "ta-IN": f"படி {order}: '{doc_label}' தேவை, ஆனால் சரிபார்க்கப்பட்ட முன்கூட்டிய சேவை இல்லை. வழங்கும் அலுவலகத்தைத் தொடர்பு கொள்ளவும்.",
+            "gu-IN": f"પગલું {order}: '{doc_label}' જરૂરી છે, પરંતુ ચકાસાયેલ પૂર્વ-સેવા ઉપલબ્ધ નથી. જારી કરનાર કચેરીનો સંપર્ક કરો.",
+        }[locale]
 
-    prereq_part = (
-        f" Prereqs: {', '.join(prereq_labels)}."
-        if prereq_labels and locale == "en-IN"
-        else (
-            f" आवश्यक पूर्व-कागदपत्रे: {', '.join(prereq_labels)}."
-            if prereq_labels and locale == "mr-IN"
-            else (
-                f" आवश्यक पूर्व दस्तावेज़: {', '.join(prereq_labels)}."
-                if prereq_labels
-                else ""
-            )
-        )
-    )
+    prereq_prefix = {
+        "mr-IN": " आवश्यक पूर्व-कागदपत्रे: ",
+        "hi-IN": " आवश्यक पूर्व दस्तावेज़: ",
+        "en-IN": " Prereqs: ",
+        "bn-IN": " পূর্ববর্তী নথি: ",
+        "te-IN": " ముందస్తు పత్రాలు: ",
+        "ta-IN": " முந்தைய ஆவணங்கள்: ",
+        "gu-IN": " પૂર્વ-દસ્તાવેજો: ",
+    }[locale]
+    prereq_part = f"{prereq_prefix}{', '.join(prereq_labels)}." if prereq_labels else ""
     time_part = f" ({timeline})" if timeline else ""
     if locale == "mr-IN":
         verb = "नूतनीकरण करा" if relation == "RENEWED_BY" else ("दुरुस्त करा" if relation == "CORRECTED_BY" else "मिळवा")
@@ -93,6 +89,14 @@ def _task_voice_text(
     if locale == "hi-IN":
         verb = "नवीनीकृत करें" if relation == "RENEWED_BY" else ("संशोधित करें" if relation == "CORRECTED_BY" else "प्राप्त करें")
         return f"चरण {order}: '{service_title}' से '{doc_label}' {verb}।{prereq_part}{time_part}"
+    if locale == "bn-IN":
+        return f"ধাপ {order}: '{service_title}'-এর মাধ্যমে '{doc_label}' সংগ্রহ/সংশোধন করুন।{prereq_part}{time_part}"
+    if locale == "te-IN":
+        return f"దశ {order}: '{service_title}' ద్వారా '{doc_label}' పొందండి లేదా నవీకరించండి.{prereq_part}{time_part}"
+    if locale == "ta-IN":
+        return f"படி {order}: '{service_title}' வழியாக '{doc_label}' பெறவும் அல்லது புதுப்பிக்கவும்.{prereq_part}{time_part}"
+    if locale == "gu-IN":
+        return f"પગલું {order}: '{service_title}' દ્વારા '{doc_label}' મેળવો અથવા સુધારો.{prereq_part}{time_part}"
     verb = "renew" if relation == "RENEWED_BY" else ("correct" if relation == "CORRECTED_BY" else "obtain")
     return f"Step {order}: {verb.capitalize()} '{doc_label}' via '{service_title}'.{prereq_part}{time_part}"
 
@@ -106,25 +110,24 @@ def _overall_voice_summary(
     unavailable_count: int,
 ) -> str:
     if pending_count == 0:
-        if locale == "mr-IN":
-            return f"{scheme_title} साठी सर्व आवश्यक कागदपत्र गट पूर्ण आहेत. कोणतीही पूर्व-अट अडचण नाही."
-        if locale == "hi-IN":
-            return f"{scheme_title} के सभी आवश्यक दस्तावेज़ पूरे हैं। कोई बाधा शेष नहीं है।"
-        return f"All applicable document groups for {scheme_title} are satisfied with no pending obstacles."
-    if locale == "mr-IN":
-        return (
-            f"{scheme_title}: कागदपत्र अडचणी सोडवण्यासाठी {pending_count} क्रमबद्ध कामे आहेत "
-            f"({blocked_count} इतर कागदपत्रांवर अवलंबून, {unavailable_count} सत्यापित सेवेशिवाय)."
-        )
-    if locale == "hi-IN":
-        return (
-            f"{scheme_title}: दस्तावेज़ तैयार करने के {pending_count} क्रमबद्ध चरण हैं "
-            f"({blocked_count} अन्य दस्तावेज़ों पर निर्भर, {unavailable_count} बिना ऑनलाइन सेवा)।"
-        )
-    return (
-        f"{scheme_title}: {pending_count} ordered resolution step(s) identified "
-        f"({blocked_count} awaiting prerequisite documents, {unavailable_count} without verified service records)."
-    )
+        return {
+            "mr-IN": f"{scheme_title} साठी सर्व आवश्यक कागदपत्र गट पूर्ण आहेत. कोणतीही पूर्व-अट अडचण नाही.",
+            "hi-IN": f"{scheme_title} के सभी आवश्यक दस्तावेज़ पूरे हैं। कोई बाधा शेष नहीं है।",
+            "en-IN": f"All applicable document groups for {scheme_title} are satisfied with no pending obstacles.",
+            "bn-IN": f"{scheme_title}-এর সব প্রযোজ্য নথিপত্র গ্রুপ সম্পূর্ণ হয়েছে এবং কোনো বাধা বাকি নেই।",
+            "te-IN": f"{scheme_title} కోసం అన్ని డాక్యుమెంట్ గ్రూపులు పూర్తయ్యాయి; ఎటువంటి ఆటంకాలు లేవు.",
+            "ta-IN": f"{scheme_title} திட்டத்திற்கான அனைத்து ஆவணக் குழுக்களும் பூர்த்தியாகிவிட்டன; தடைகள் இல்லை.",
+            "gu-IN": f"{scheme_title} માટેના બધા જરૂરી દસ્તાવેજ જૂથો પૂર્ણ છે; કોઈ અવરોધ બાકી નથી.",
+        }[locale]
+    return {
+        "mr-IN": f"{scheme_title}: कागदपत्र अडचणी सोडवण्यासाठी {pending_count} क्रमबद्ध कामे आहेत ({blocked_count} इतर कागदपत्रांवर अवलंबून, {unavailable_count} सत्यापित सेवेशिवाय).",
+        "hi-IN": f"{scheme_title}: दस्तावेज़ तैयार करने के {pending_count} क्रमबद्ध चरण हैं ({blocked_count} अन्य दस्तावेज़ों पर निर्भर, {unavailable_count} बिना ऑनलाइन सेवा)।",
+        "en-IN": f"{scheme_title}: {pending_count} ordered resolution step(s) identified ({blocked_count} awaiting prerequisite documents, {unavailable_count} without verified service records).",
+        "bn-IN": f"{scheme_title}: নথির বাধা দূর করতে {pending_count}টি ক্রমবদ্ধ ধাপ রয়েছে ({blocked_count}টি পূর্ব-নথির ওপর নির্ভরশীল, {unavailable_count}টি যাচাইকৃত সেবা ছাড়া)।",
+        "te-IN": f"{scheme_title}: పత్రాల అడ్డంకులను పరిష్కరించడానికి {pending_count} క్రమబద్ధ దశలు ఉన్నాయి ({blocked_count} ముందస్తు పత్రాలపై ఆధారపడి, {unavailable_count} ధృవీకరించబడిన సేవ లేనివి).",
+        "ta-IN": f"{scheme_title}: ஆவணத் தடைகளைத் தீர்க்க {pending_count} வரிசைப்படுத்தப்பட்ட படிகள் உள்ளன ({blocked_count} முந்தைய ஆவணங்களுக்காகக் காத்திருக்கும், {unavailable_count} சரிபார்க்கப்பட்ட சேவை இல்லாதவை).",
+        "gu-IN": f"{scheme_title}: દસ્તાવેજ અવરોધો દૂર કરવા માટે {pending_count} ક્રમબદ્ધ પગલાં છે ({blocked_count} પૂર્વ-દસ્તાવેજો પર આધારિત, {unavailable_count} ચકાસાયેલ સેવા વિના).",
+    }[locale]
 
 
 class DependencyResolutionService:

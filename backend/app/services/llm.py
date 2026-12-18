@@ -1,5 +1,6 @@
 """Configurable Sarvam AI and Gemini structured intent extraction with deterministic fallback."""
 
+import asyncio
 import json
 import re
 from typing import Any, Callable
@@ -18,47 +19,74 @@ DEFAULT_LLM_TIMEOUT = httpx.Timeout(25.0, connect=6.0)
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE | re.DOTALL)
 _STATE_MH_RE = re.compile(
-    r"(maharashtra|महाराष्ट्र|मुंबई|पुणे|नागपूर|नाशिक|ठाणे|कोल्हापूर|औरंगाबाद|छत्रपती संभाजीनगर|सातारा|mh\b)",
+    r"(maharashtra|महाराष्ट्र|মহারাষ্ট্র|మహారాష్ట్ర|மகாராஷ்டிரா|મહારાષ્ટ્ર|mumbai|मुंबई|pune|पुणे|nagpur|नागपूर|nashik|नाशिक|thane|ठाणे|kolhapur|कोल्हापूर|mh\b)",
     re.IGNORECASE,
 )
-_AGE_RE = re.compile(r"\b(?:age|वय|उम्र)\s*[:=-]?\s*(\d{1,3})\b|\b(\d{2})\s*(?:years|yrs|वर्षे|साल)\b", re.IGNORECASE)
+_AGE_RE = re.compile(
+    r"\b(?:age|वय|उम्र|বয়স|వయస్సు|வயது|ઉંમર)\s*[:=-]?\s*(\d{1,3})\b|\b(\d{2})\s*(?:years|yrs|वर्षे|साल|বছর|సంవత్సరాలు|ஆண்டுகள்|વર્ષ)\b",
+    re.IGNORECASE,
+)
 _DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
+_BENGALI_RE = re.compile(r"[\u0980-\u09FF]")
+_TELUGU_RE = re.compile(r"[\u0C00-\u0C7F]")
+_TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")
+_GUJARATI_RE = re.compile(r"[\u0A80-\u0AFF]")
 
 _DOMAIN_KEYWORDS: dict[DomainSlug, tuple[str, ...]] = {
     "social_welfare": (
         "pension", "old age", "senior", "elderly", "widow", "disability", "divyang", "ration", "housing", "awas",
         "पेन्शन", "निवृत्तिवेतन", "वृद्ध", "ज्येष्ठ", "विधवा", "दिव्यांग", "निराधार", "रेशन", "घरकुल", "श्रावण बाळ",
         "पेंशन", "वृद्धावस्था", "निराश्रित", "राशन", "आवास", "shravan bal", "sanjay gandhi", "vridha", "udid",
+        "পেনশন", "বয়স্ক", "প্রবীণ", "বিধবা", "রেশন", "আবাস",
+        "పెన్షన్", "వృద్ధాప్య", "సీనియర్", "రేషన్", "గృహ", "వితంతు",
+        "ஓய்வூதியம்", "முதியோர்", "விதவை", "ரேஷன்", "வீடு",
+        "પેન્શન", "વૃદ્ધ", "વરિષ્ઠ", "વિધવા", "રેશન", "આવાસ",
     ),
     "energy_ev": (
         "solar", "rooftop", "electricity", "ev", "electric vehicle", "scooter", "rickshaw", "biogas", "lpg", "ujjwala", "pump", "led",
         "सोलर", "सौर", "वीज", "इलेक्ट्रिक", "बायोगॅस", "गॅस", "पंप", "सूर्य घर",
         "सोलर", "बिजली", "सूर्य घर", "उज्ज्वला", "ई-वाहन", "pmsurya", "surya ghar", "pm e-drive", "kusum", "msedcl",
+        "সোলার", "সৌর", "বিদ্যুৎ", "ইলেকট্রিক", "উজ্জ্বলা",
+        "సోలార్", "సౌర", "విద్యుత్", "ఎలక్ట్రిక్", "ఉజ్వల",
+        "சூரிய", "சோலார்", "மின்சாரம்", "மின்சார வாகனம்", "உஜ்வாலா",
+        "સોલાર", "સૌર", "વીજળી", "ઇલેક્ટ્રિક", "ઉજ્જ્વલા",
     ),
     "finance_banking": (
         "bank", "account", "loan", "mudra", "credit", "insurance", "jan dhan", "pension fund", "apy", "nps", "ppf", "svanidhi", "kcc", "fasal bima",
         "बँक", "खाते", "कर्ज", "विमा", "जन धन", "मुद्रा", "किसान क्रेडिट", "पीक विमा",
         "बैंक", "खाता", "ऋण", "बीमा", "जन धन", "मुद्रा", "स्वनिधि", "अटल पेंशन", "pmjdy", "pmjjby", "pmsby",
+        "ব্যাংক", "অ্যাকাউন্ট", "ঋণ", "বীমা", "জন ধন", "মুদ্রা",
+        "బ్యాంకు", "ఖాతా", "రుణం", "బీమా", "జన్ ధన్", "ముద్ర",
+        "வங்கி", "கணக்கு", "கடன்", "காப்பீடு", "ஜன் தன்", "முத்ரா",
+        "બેંક", "ખાતું", "લોન", "વીમો", "જન ધન", "મુદ્રા",
     ),
     "education": (
         "scholarship", "tuition", "fee", "college", "university", "student", "school", "hostel", "mahadbt", "nsp", "aicte", "education loan",
         "शिष्यवृत्ती", "शिक्षण शुल्क", "महाविद्यालय", "विद्यापीठ", "विद्यार्थी", "शाळा", "वसतिगृह", "महाडीबीटी", "परीक्षा शुल्क",
         "छात्रवृत्ति", "फीस", "कॉलेज", "विश्वविद्यालय", "छात्र", "छात्रावास", "विद्यालय", "shahu maharaj", "vidyalaxmi", "nmmss",
+        "বৃত্তি", "স্কলারশিপ", "ছাত্র", "কলেজ", "বিশ্ববিদ্যালয়", "টিউশন",
+        "స్కాలర్‌షిప్", "ఉపకారవేతనం", "విద్యార్థి", "కళాశాల", "ఫీజు",
+        "உதவித்தொகை", "மாணவர்", "கல்லூரி", "கல்வி", "கட்டணம்",
+        "શિષ્યવૃત્તિ", "વિદ્યાર્થી", "કોલેજ", "ફી", "શાળા",
     ),
     "women_empowerment": (
         "woman", "women", "girl", "maternity", "pregnant", "ladki bahin", "matru", "shg", "self help", "bima sakhi", "lek ladki", "sukanya",
         "महिला", "स्त्री", "मुलगी", "गर्भवती", "मातृ", "लाडकी बहीण", "लेक लाडकी", "बचत गट", "सुकन्या", "उमेद", "माविम",
         "महिला", "बालिका", "गर्भवती", "मातृत्व", "लाडकी बहिन", "मातृ वंदना", "स्वयं सहायता", "सुकन्या", "lakhpati didi", "pmmvy",
+        "মহিলা", "নারী", "গর্ভবতী", "মাতৃত্ব", "সুকন্যা", "স্বনির্ভর",
+        "మహిళ", "గర్భిణీ", "మాతృత్వ", "సుకన్య", "స్వయం సహాయక",
+        "பெண்", "மகளிர்", "கர்ப்பிணி", "மகப்பேறு", "சுய உதவிக் குழு",
+        "મહિલા", "સગર્ભા", "માતૃત્વ", "સુકન્યા", "સ્વસહાય",
     ),
 }
 
 _BENEFICIARY_PATTERNS: tuple[tuple[BeneficiaryType, tuple[str, ...]], ...] = (
-    ("senior_citizen", ("senior", "old age", "elderly", "60+", "65+", "ज्येष्ठ", "वृद्ध", "बुजुर्ग", "वयोवृद्ध", "shravan bal")),
-    ("student", ("student", "college", "school", "scholarship", "hostel", "विद्यार्थी", "छात्र", "शाळा", "महाविद्यालय", "कॉलेज")),
-    ("woman", ("woman", "women", "pregnant", "maternity", "widow", "girl", "महिला", "स्त्री", "विधवा", "गर्भवती", "माता", "लाडकी")),
-    ("farmer", ("farmer", "agriculture", "crop", "kisan", "irrigation", "pump", "शेतकरी", "कृषी", "किसान", "फसल", "पीक", "सिंचन")),
-    ("business", ("business", "startup", "msme", "enterprise", "mudra", "shg", "self help", "udyam", "व्यवसाय", "उद्योग", "स्टार्टअप", "बचत गट", "स्वयं सहायता")),
-    ("household", ("household", "family", "ration", "home", "house", "lpg", "solar rooftop", "कुटुंब", "रेशन", "घर", "परिवार")),
+    ("senior_citizen", ("senior", "old age", "elderly", "60+", "65+", "ज्येष्ठ", "वृद्ध", "बुजुर्ग", "वयोवृद्ध", "প্রবীণ", "বয়স্ক", "సీనియర్", "వృద్ధులు", "முதியோர்", "વરિષ્ઠ", "વૃદ્ધ", "shravan bal")),
+    ("student", ("student", "college", "school", "scholarship", "hostel", "विद्यार्थी", "छात्र", "शाळा", "महाविद्यालय", "कॉलेज", "ছাত্র", "শিক্ষার্থী", "విద్యార్థి", "மாணவர்", "વિદ્યાર્થી")),
+    ("woman", ("woman", "women", "pregnant", "maternity", "widow", "girl", "महिला", "स्त्री", "विधवा", "गर्भवती", "माता", "लाडकी", "মহিলা", "নারী", "మహిళ", "பெண்", "મહિલા")),
+    ("farmer", ("farmer", "agriculture", "crop", "kisan", "irrigation", "pump", "शेतकरी", "कृषी", "किसान", "फसल", "पीक", "सिंचन", "কৃষক", "রাইতু", "రైతు", "விவசாயி", "ખેડૂત")),
+    ("business", ("business", "startup", "msme", "enterprise", "mudra", "shg", "self help", "udyam", "व्यवसाय", "उद्योग", "स्टार्टअप", "बचत गट", "स्वयं सहायता", "ব্যবসা", "వ్యాపారం", "தொழில்", "વ્યવસાય")),
+    ("household", ("household", "family", "ration", "home", "house", "lpg", "solar rooftop", "कुटुंब", "रेशन", "घर", "परिवार", "পরিবার", "রেশন", "కుటుంబం", "குடும்பம்", "કુટુંબ")),
 )
 
 
@@ -114,11 +142,23 @@ def _clarifying_message(locale: SupportedLocale) -> str:
         "mr-IN": "कृपया तुमची गरज थोडी अधिक स्पष्ट करा (उदा. शिक्षण शिष्यवृत्ती, ज्येष्ठ पेन्शन, सोलर अनुदान, कर्ज किंवा महिला योजना).",
         "hi-IN": "कृपया अपनी आवश्यकता थोड़ा और स्पष्ट करें (जैसे शिक्षा छात्रवृत्ति, वृद्धावस्था पेंशन, सोलर सब्सिडी, ऋण या महिला योजना)।",
         "en-IN": "Please share a little more context about the help you need (for example: pension, rooftop solar, scholarship, business loan, or maternity/women support).",
+        "bn-IN": "আপনার প্রয়োজনীয় সহায়তা সম্পর্কে আরও একটু বিস্তারিত লিখুন (যেমন: পেনশন, সোলার ভর্তুকি, বৃত্তি, ঋণ বা মহিলা প্রকল্প)।",
+        "te-IN": "మీకు కావలసిన సహాయం గురించి మరికొంత వివరించండి (ఉదాహరణకు: పెన్షన్, సోలార్ సబ్సిడీ, స్కాలర్‌షిప్, రుణం లేదా మహిళా పథకం).",
+        "ta-IN": "உங்களுக்குத் தேவையான உதவி குறித்து சற்று தெளிவாகப் பகிரவும் (எ.கா: ஓய்வூதியம், சோலார் மானியம், கல்வி உதவித்தொகை, கடன் அல்லது மகளிர் திட்டம்).",
+        "gu-IN": "કૃપા કરીને તમારી જરૂરિયાત અંગે થોડી વધુ વિગત આપો (જેમ કે: પેન્શન, સોલાર સબસિડી, શિષ્યવૃત્તિ, લોન અથવા મહિલા સહાય).",
     }
     return messages[locale]
 
 
 def _detect_language(text: str, fallback: SupportedLocale) -> SupportedLocale:
+    if _BENGALI_RE.search(text):
+        return "bn-IN"
+    if _TELUGU_RE.search(text):
+        return "te-IN"
+    if _TAMIL_RE.search(text):
+        return "ta-IN"
+    if _GUJARATI_RE.search(text):
+        return "gu-IN"
     if _DEVANAGARI_RE.search(text):
         # Distinguish Marathi-specific characters/markers vs Hindi if user switched locale
         if any(marker in text for marker in ("आहे", "हवी", "साठी", "मला", "तुम्ही", "बहीण", "शिष्यवृत्ती", "ज्येष्ठ", "ळ")):
@@ -324,7 +364,7 @@ def _sanitize_raw_llm_output(
 
 def _build_system_prompt() -> str:
     return (
-        "You extract structured citizen welfare intent from Marathi, Hindi, or English text for JANSETU AI. "
+        "You extract structured citizen welfare intent from Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati text for JANSETU AI. "
         "Return ONLY valid JSON with keys: primary_domain (one of social_welfare, energy_ev, finance_banking, "
         "education, women_empowerment, or null), candidate_domains (array), assistance_required (short snake_case label), "
         "beneficiary_type (individual, household, student, senior_citizen, woman, farmer, business, or null), "
@@ -477,7 +517,11 @@ class LLMReasoningService:
         ) as client:
             for attempt in range(2):
                 try:
-                    return await client.post(url, headers=headers, json=payload)
+                    resp = await client.post(url, headers=headers, json=payload)
+                    if resp.status_code in (429, 503) and attempt == 0:
+                        await asyncio.sleep(0.75)
+                        continue
+                    return resp
                 except httpx.ConnectTimeout:
                     if attempt == 1:
                         raise

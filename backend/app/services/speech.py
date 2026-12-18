@@ -111,12 +111,14 @@ def validate_audio_upload(
 
 
 def select_compatible_speaker(tts_model: str, locale: SupportedLocale) -> str:
-    """Select a documented Sarvam speaker compatible with the configured Bulbul model."""
+    """Select a documented Sarvam speaker compatible with the configured Bulbul model across all 7 locales."""
     model_lower = tts_model.strip().lower()
     if model_lower.startswith("bulbul:v3"):
         return "shubh"
     if locale == "hi-IN":
         return "kavya_hi_conversational"
+    if locale == "bn-IN":
+        return "roopa_bn_conversational"
     return "simran_en_customer"
 
 

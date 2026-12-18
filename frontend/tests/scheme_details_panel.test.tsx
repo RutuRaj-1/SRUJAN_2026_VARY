@@ -13,7 +13,7 @@ const MOCK_HEALTH = {
   version: "0.1.0",
   environment: "test",
   default_locale: "mr-IN",
-  supported_locales: ["mr-IN", "hi-IN", "en-IN"],
+  supported_locales: ["mr-IN", "hi-IN", "en-IN", "bn-IN", "te-IN", "ta-IN", "gu-IN"],
   demo_mode: true,
   dependencies: {
     firestore_configured: true,

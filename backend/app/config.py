@@ -25,7 +25,15 @@ class Settings(BaseSettings):
     demo_mode: bool = True
 
     default_locale: str = "mr-IN"
-    supported_locales: tuple[str, ...] = ("mr-IN", "hi-IN", "en-IN")
+    supported_locales: tuple[str, ...] = (
+        "mr-IN",
+        "hi-IN",
+        "en-IN",
+        "bn-IN",
+        "te-IN",
+        "ta-IN",
+        "gu-IN",
+    )
     voice_enabled: bool = True
     ocr_enabled: bool = False
     max_document_upload_bytes: int = 5 * 1024 * 1024

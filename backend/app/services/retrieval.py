@@ -46,6 +46,34 @@ def _localize_domain(domain: DomainSlug, locale: SupportedLocale) -> str:
             "education": "Education",
             "women_empowerment": "Women Empowerment",
         },
+        "bn-IN": {
+            "social_welfare": "সামাজিক কল্যাণ",
+            "energy_ev": "শক্তি ও বৈদ্যুতিক যান",
+            "finance_banking": "অর্থ ও ব্যাংকিং",
+            "education": "শিক্ষা ও বৃত্তি",
+            "women_empowerment": "নারী ক্ষমতায়ন",
+        },
+        "te-IN": {
+            "social_welfare": "సామాజిక సంక్షేమం",
+            "energy_ev": "శక్తి & ఎలక్ట్రిక్ వాహనాలు",
+            "finance_banking": "ఆర్థిక & బ్యాంకింగ్",
+            "education": "విద్య & స్కాలర్‌షిప్‌లు",
+            "women_empowerment": "మహిళా సాధికారత",
+        },
+        "ta-IN": {
+            "social_welfare": "சமூக நலன்",
+            "energy_ev": "எரிசக்தி & மின்சார வாகனம்",
+            "finance_banking": "நிதி & வங்கி",
+            "education": "கல்வி & உதவித்தொகை",
+            "women_empowerment": "மகளிர் மேம்பாடு",
+        },
+        "gu-IN": {
+            "social_welfare": "સામાજિક કલ્યાણ",
+            "energy_ev": "ઊર્જા અને ઇ-વાહન",
+            "finance_banking": "નાણાં અને બેંકિંગ",
+            "education": "શિક્ષણ અને શિષ્યવૃત્તિ",
+            "women_empowerment": "મહિલા સશક્તિકરણ",
+        },
     }
     return labels[locale][domain]
 
@@ -56,21 +84,37 @@ def _localized_notice(kind: str, locale: SupportedLocale) -> str:
             "mr-IN": "सध्या कोणतीही परीक्षक-मंजूर (Reviewed) योजना प्रकाशित झालेली नाही. केवळ तपासलेल्या योजनाच येथे दाखवल्या जातात.",
             "hi-IN": "अभी कोई भी समीक्षक-स्वीकृत (Reviewed) योजना प्रकाशित नहीं हुई है। केवल सत्यापित योजनाएं ही दिखाई जाती हैं।",
             "en-IN": "No human-reviewed schemes are published in the catalogue yet. Unreviewed DRAFT schemes are excluded.",
+            "bn-IN": "এখনও কোনো পর্যালোচনা-অনুমোদিত (Reviewed) প্রকল্প প্রকাশিত হয়নি। কেবল যাচাইকৃত প্রকল্পই এখানে দেখানো হয়।",
+            "te-IN": "ఇంకా సమీక్షించబడిన (Reviewed) పథకాలు ఏవీ ప్రచురించబడలేదు. ధృవీకరించబడిన పథకాలు మాత్రమే ఇక్కడ చూపబడతాయి.",
+            "ta-IN": "மதிப்பாய்வு செய்யப்பட்டு அங்கீகரிக்கப்பட்ட திட்டங்கள் எதுவும் இன்னும் வெளியிடப்படவில்லை. சரிபார்க்கப்பட்ட திட்டங்கள் மட்டுமே காட்டப்படும்.",
+            "gu-IN": "હજી સુધી કોઈ સમીક્ષક-મંજૂર (Reviewed) યોજના પ્રકાશિત થઈ નથી. અહીં માત્ર ચકાસાયેલી યોજનાઓ જ બતાવવામાં આવે છે.",
         },
         "no_match": {
             "mr-IN": "तुमच्या शोध वाक्याशी जुळणारी प्रमाणित योजना सापडली नाही. कृपया थोडा अधिक तपशील देऊन पुन्हा शोधा.",
             "hi-IN": "आपकी खोज से मेल खाने वाली कोई समीक्षित योजना नहीं मिली। कृपया थोड़ा और विवरण देकर पुनः प्रयास करें।",
             "en-IN": "No reviewed schemes matched your query cleanly. Try describing the sector, state, or assistance needed in more detail.",
+            "bn-IN": "আপনার অনুসন্ধানের সাথে মিলে এমন কোনো যাচাইকৃত প্রকল্প পাওয়া যায়নি। অনুগ্রহ করে আরও বিবরণ দিয়ে আবার চেষ্টা করুন।",
+            "te-IN": "మీ శోధనకు సరిపోయే ధృవీకరించబడిన పథకం ఏదీ కనుగొనబడలేదు. దయచేసి మరిన్ని వివరాలతో మళ్ళీ ప్రయత్నించండి.",
+            "ta-IN": "உங்கள் தேடலுக்குப் பொருந்தும் சரிபார்க்கப்பட்ட திட்டங்கள் எதுவும் கிடைக்கவில்லை. மேலும் விவரங்களுடன் மீண்டும் முயற்சிக்கவும்.",
+            "gu-IN": "તમારી શોધ સાથે મેળ ખાતી કોઈ ચકાસાયેલી યોજના મળી નથી. કૃપા કરીને વધુ વિગતો સાથે ફરી પ્રયાસ કરો.",
         },
         "ambiguous": {
             "mr-IN": "गरज थोडी अस्पष्ट आहे; संभाव्य योजना दाखवल्या आहेत किंवा कृपया अधिक तपशील जोडा.",
             "hi-IN": "आवश्यकता थोड़ी अस्पष्ट है; कृपया बेहतर मिलान के लिए राज्य, श्रेणी या सहायता प्रकार बताएं।",
             "en-IN": "Query intent is broad; share more details such as assistance goal, state, or category for sharper matches.",
+            "bn-IN": "চাহিদাটি কিছুটা অস্পষ্ট; আরও সঠিক ফলের জন্য অনুগ্রহ করে রাজ্য, বিভাগ বা সহায়তার ধরন উল্লেখ করুন।",
+            "te-IN": "మీ అవసరం కొంత అస్పష్టంగా ఉంది; మెరుగైన సరిపోలిక కోసం దయచేసి రాష్ట్రం, వర్గం లేదా సహాయ వివరాలను తెలపండి.",
+            "ta-IN": "தேவை சற்று பொதுவாக உள்ளது; துல்லியமான திட்டங்களுக்கு மாநிலம், பிரிவு அல்லது உதவி விவரங்களைப் பகிரவும்.",
+            "gu-IN": "તમારી જરૂરિયાત થોડી અસ્પષ્ટ છે; વધુ ચોક્કસ પરિણામ માટે કૃપા કરીને રાજ્ય, શ્રેણી અથવા સહાયનો પ્રકાર જણાવો.",
         },
         "disclaimer": {
             "mr-IN": "प्रारंभिक शोध हा अंतिम पात्रता निर्णय नाही; अधिकृत अटी पुढील टप्प्यात तपासल्या जातात.",
             "hi-IN": "प्रारंभिक मिलान अंतिम पात्रता नहीं है; आधिकारिक शर्तों की जांच अगले चरण में की जाती है।",
             "en-IN": "Initial discovery match is not a final eligibility approval; verified criteria are checked in the next stage.",
+            "bn-IN": "প্রাথমিক অনুসন্ধান ফলাফল চূড়ান্ত যোগ্যতার নিশ্চয়তা নয়; পরবর্তী ধাপে যাচাইকৃত শর্তাবলী পরীক্ষা করা হয়।",
+            "te-IN": "ప్రాథమిక శోధన ఫలితం తుది అర్హత నిర్ధారణ కాదు; తదుపరి దశలో అధికారిక నిబంధనలు తనిఖీ చేయబడతాయి.",
+            "ta-IN": "தொடக்கத் தேடல் பொருத்தம் இறுதித் தகுதி ஒப்புதல் அல்ல; அடுத்த கட்டத்தில் அதிகாரப்பூர்வ விதிகள் சரிபார்க்கப்படும்.",
+            "gu-IN": "પ્રારંભિક શોધ પરિણામ એ અંતિમ પાત્રતા મંજૂરી નથી; અધિકૃત શરતો આગળના તબક્કામાં તપાસવામાં આવે છે.",
         },
     }
     return messages[kind][locale]
@@ -310,40 +354,60 @@ class CatalogueRetrievalService:
     @staticmethod
     def _reason_domain(domain: DomainSlug, locale: SupportedLocale) -> str:
         label = _localize_domain(domain, locale)
-        if locale == "mr-IN":
-            return f"संबंधित विभाग: {label}"
-        if locale == "hi-IN":
-            return f"संबंधित क्षेत्र: {label}"
-        return f"Matched domain: {label}"
+        return {
+            "mr-IN": f"संबंधित विभाग: {label}",
+            "hi-IN": f"संबंधित क्षेत्र: {label}",
+            "en-IN": f"Matched domain: {label}",
+            "bn-IN": f"সংশ্লিষ্ট বিভাগ: {label}",
+            "te-IN": f"సరిపోలిన విభాగం: {label}",
+            "ta-IN": f"பொருந்தும் துறை: {label}",
+            "gu-IN": f"સંબંધિત વિભાગ: {label}",
+        }[locale]
 
     @staticmethod
     def _reason_beneficiary(btype: str, locale: SupportedLocale) -> str:
-        if locale == "mr-IN":
-            return f"लक्ष्य लाभार्थी: {btype}"
-        if locale == "hi-IN":
-            return f"लक्षित लाभार्थी: {btype}"
-        return f"Beneficiary match: {btype}"
+        return {
+            "mr-IN": f"लक्ष्य लाभार्थी: {btype}",
+            "hi-IN": f"लक्षित लाभार्थी: {btype}",
+            "en-IN": f"Beneficiary match: {btype}",
+            "bn-IN": f"লক্ষ্য সুবিধাভোগী: {btype}",
+            "te-IN": f"లబ్ధిదారుల వర్గం: {btype}",
+            "ta-IN": f"பயனாளி வகை: {btype}",
+            "gu-IN": f"લક્ષિત લાભાર્થી: {btype}",
+        }[locale]
 
     @staticmethod
     def _reason_keywords(hits: list[str], locale: SupportedLocale) -> str:
         joined = ", ".join(hits)
-        if locale == "mr-IN":
-            return f"जुळणारे शब्द: {joined}"
-        if locale == "hi-IN":
-            return f"मिलान शब्द: {joined}"
-        return f"Keyword match: {joined}"
+        return {
+            "mr-IN": f"जुळणारे शब्द: {joined}",
+            "hi-IN": f"मिलान शब्द: {joined}",
+            "en-IN": f"Keyword match: {joined}",
+            "bn-IN": f"মিলে যাওয়া শব্দ: {joined}",
+            "te-IN": f"సరిపోలిన పదాలు: {joined}",
+            "ta-IN": f"பொருந்தும் சொற்கள்: {joined}",
+            "gu-IN": f"મેળ ખાતા શબ્દો: {joined}",
+        }[locale]
 
     @staticmethod
     def _reason_jurisdiction(jurisdiction: Any, locale: SupportedLocale) -> str:
         if jurisdiction.level == "central":
-            return (
-                "अखिल भारतीय / केंद्रीय योजना"
-                if locale == "mr-IN"
-                else ("केंद्रीय / अखिल भारतीय योजना" if locale == "hi-IN" else "Central Government (Pan-India)")
-            )
+            return {
+                "mr-IN": "अखिल भारतीय / केंद्रीय योजना",
+                "hi-IN": "केंद्रीय / अखिल भारतीय योजना",
+                "en-IN": "Central Government (Pan-India)",
+                "bn-IN": "কেন্দ্রীয় সরকারি প্রকল্প (সর্বভারতীয়)",
+                "te-IN": "కేంద్ర ప్రభుత్వ పథకం (అఖిల భారత)",
+                "ta-IN": "மத்திய அரசுத் திட்டம் (அனைத்திந்திய)",
+                "gu-IN": "કેન્દ્ર સરકારની યોજના (અખિલ ભારતીય)",
+            }[locale]
         codes = ", ".join(jurisdiction.state_codes)
-        if locale == "mr-IN":
-            return f"राज्य कार्यक्षेत्र: {codes}"
-        if locale == "hi-IN":
-            return f"राज्य अधिकार क्षेत्र: {codes}"
-        return f"State scope: {codes}"
+        return {
+            "mr-IN": f"राज्य कार्यक्षेत्र: {codes}",
+            "hi-IN": f"राज्य अधिकार क्षेत्र: {codes}",
+            "en-IN": f"State scope: {codes}",
+            "bn-IN": f"রাজ্য আওতা: {codes}",
+            "te-IN": f"రాష్ట్ర పరిధి: {codes}",
+            "ta-IN": f"மாநில வரம்பு: {codes}",
+            "gu-IN": f"રાજ્ય કાર્યક્ષેત્ર: {codes}",
+        }[locale]

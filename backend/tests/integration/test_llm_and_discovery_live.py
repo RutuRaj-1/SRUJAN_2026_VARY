@@ -45,6 +45,30 @@ async def test_live_sarvam_and_gemini_multilingual_intent_extraction() -> None:
     assert all(f.confirmed is False for f in hi_intent.inferred_facts)
 
 
+@pytest.mark.anyio
+@pytest.mark.skipif(
+    not _LIVE_SETTINGS.sarvam_configured or os.getenv("RUN_LIVE_AI_TESTS") != "1",
+    reason="Set SARVAM_API_KEY and RUN_LIVE_AI_TESTS=1 for live 7-language LLM tests.",
+)
+async def test_live_multilingual_intent_extraction_all_seven_locales() -> None:
+    sarvam_svc = LLMReasoningService(_LIVE_SETTINGS.model_copy(update={"llm_provider": "sarvam"}))
+    live_queries = {
+        "en-IN": ("I am a senior citizen in Maharashtra seeking pension", "social_welfare"),
+        "hi-IN": ("मुझे महाराष्ट्र में छात्रवृत्ति योजना चाहिए", "education"),
+        "mr-IN": ("मला छतावरील सौर ऊर्जा अनुदान योजना हवी आहे", "energy_ev"),
+        "bn-IN": ("আমি মহারাষ্ট্রের প্রবীণ নাগরিক পেনশন প্রকল্প চাই", "social_welfare"),
+        "te-IN": ("నాకు మహారాష్ట్ర విద్యార్థి స్కాలర్‌షిప్ కావాలి", "education"),
+        "ta-IN": ("எனக்கு மகாராஷ்டிரா முதியோர் ஓய்வூதியத் திட்டம் வேண்டும்", "social_welfare"),
+        "gu-IN": ("મને મહારાષ્ટ્રમાં વિદ્યાર્થી શિષ્યવૃત્તિ યોજના જોઈએ છે", "education"),
+    }
+    for loc, (q, expected_domain) in live_queries.items():
+        intent, fallback_used = await sarvam_svc.extract_intent(query=q, locale=loc)  # type: ignore[arg-type]
+        assert intent.primary_domain == expected_domain or expected_domain in intent.candidate_domains
+        assert intent.provider_used in ("sarvam", "gemini")
+        assert fallback_used is False
+        assert all(f.confirmed is False for f in intent.inferred_facts)
+
+
 @pytest.mark.skipif(
     not os.getenv("FIRESTORE_EMULATOR_HOST") or os.getenv("RUN_LIVE_AI_TESTS") != "1",
     reason="Requires FIRESTORE_EMULATOR_HOST and RUN_LIVE_AI_TESTS=1.",

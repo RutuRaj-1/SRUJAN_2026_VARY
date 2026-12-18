@@ -67,13 +67,19 @@ export function AppLayout({ children }: AppLayoutProps) {
             ? t("session.errors.generic")
             : null;
 
+  const isMachineTranslatedLocale =
+    locale === "bn-IN" ||
+    locale === "te-IN" ||
+    locale === "ta-IN" ||
+    locale === "gu-IN";
+
   const renderLanguagePills = () => (
     <div
-      className="inline-flex items-center rounded-[10px] border border-[#CAD9E4] bg-white shadow-sm overflow-hidden"
+      className="inline-flex flex-wrap items-center gap-1 rounded-[10px] border border-[#CAD9E4] bg-white p-1 shadow-sm max-w-full"
       role="group"
       aria-label={t("locales.label")}
     >
-      {SUPPORTED_LOCALES.map((loc, idx) => {
+      {SUPPORTED_LOCALES.map((loc) => {
         const isCurrent = locale === loc;
         return (
           <button
@@ -81,9 +87,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             type="button"
             onClick={() => handleLocaleSwitch(loc)}
             aria-pressed={isCurrent}
-            className={`px-3 py-1.5 text-sm font-sans font-semibold transition-colors ${
-              idx > 0 ? "border-l border-[#CAD9E4]" : ""
-            } ${
+            className={`px-2.5 py-1 text-xs sm:text-sm font-sans font-semibold rounded-[8px] transition-colors ${
               isCurrent
                 ? "bg-[#075A92] text-white"
                 : "bg-white text-[#1B365D] hover:bg-[#E3F2FD]"
@@ -342,6 +346,15 @@ export function AppLayout({ children }: AppLayoutProps) {
               <Button variant="outline" size="sm" onClick={dismissNotices}>
                 {t("common.close")}
               </Button>
+            </div>
+          ) : null}
+
+          {isMachineTranslatedLocale ? (
+            <div
+              role="note"
+              className="rounded-[12px] border border-[#785300]/30 bg-[#FFF4B5] px-4 py-3 text-sm font-sans font-medium text-[#1B365D] shadow-sm"
+            >
+              ■ {t("locales.machineTranslationBanner")}
             </div>
           ) : null}
 

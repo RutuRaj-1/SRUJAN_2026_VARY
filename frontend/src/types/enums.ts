@@ -5,7 +5,14 @@ export type DomainSlug =
   | "education"
   | "women_empowerment";
 
-export type SupportedLocale = "mr-IN" | "hi-IN" | "en-IN";
+export type SupportedLocale =
+  | "mr-IN"
+  | "hi-IN"
+  | "en-IN"
+  | "bn-IN"
+  | "te-IN"
+  | "ta-IN"
+  | "gu-IN";
 
 export type JurisdictionLevel = "central" | "state" | "district";
 

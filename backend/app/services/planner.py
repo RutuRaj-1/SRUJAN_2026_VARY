@@ -80,25 +80,24 @@ def _localized_prereq_title_map(
         doc_labels = {loc: item.target_document_label for loc in ALL_LOCALES}
 
     svc_titles = service_doc.title if service_doc is not None else None
+    prefixes: dict[SupportedLocale, tuple[str, str, str]] = {
+        "mr-IN": ("नूतनीकरण", "दुरुस्ती", "पूर्व-अट"),
+        "hi-IN": ("नवीनीकरण", "संशोधन", "पूर्व-आवश्यकता"),
+        "en-IN": ("Renew", "Correct", "Obtain"),
+        "bn-IN": ("নবায়ন", "সংশোধন", "পূর্ব-শর্ত"),
+        "te-IN": ("నవీకరణ", "సవరణ", "ముందస్తు అవసరం"),
+        "ta-IN": ("புதுப்பிப்பு", "திருத்தம்", "முன்னிபந்தனை"),
+        "gu-IN": ("નવીનીકરણ", "સુધારો", "પૂર્વ-જરૂરિયાત"),
+    }
     out: dict[SupportedLocale, str] = {}
     for loc in ALL_LOCALES:
         dl = doc_labels.get(loc) or item.target_document_label
-        st = svc_titles.get(loc) if svc_titles else None
-        if loc == "mr-IN":
-            prefix = "नूतनीकरण" if item.action_relation == "RENEWED_BY" else (
-                "दुरुस्ती" if item.action_relation == "CORRECTED_BY" else "पूर्व-अट"
-            )
-            out[loc] = f"{prefix}: {dl}" + (f" ({st})" if st else "")
-        elif loc == "hi-IN":
-            prefix = "नवीनीकरण" if item.action_relation == "RENEWED_BY" else (
-                "संशोधन" if item.action_relation == "CORRECTED_BY" else "पूर्व-आवश्यकता"
-            )
-            out[loc] = f"{prefix}: {dl}" + (f" ({st})" if st else "")
-        else:
-            prefix = "Renew" if item.action_relation == "RENEWED_BY" else (
-                "Correct" if item.action_relation == "CORRECTED_BY" else "Obtain"
-            )
-            out[loc] = f"{prefix}: {dl}" + (f" via {st}" if st else "")
+        st = (svc_titles.get(loc) or svc_titles.get("en-IN")) if svc_titles else None
+        p_renew, p_corr, p_obt = prefixes[loc]
+        prefix = p_renew if item.action_relation == "RENEWED_BY" else (
+            p_corr if item.action_relation == "CORRECTED_BY" else p_obt
+        )
+        out[loc] = f"{prefix}: {dl}" + (f" ({st})" if st else "")
     return out
 
 
@@ -137,32 +136,39 @@ def _localized_step_voice(
     blocker_reason: str | None,
 ) -> str:
     if blocker_reason:
-        if locale == "mr-IN":
-            return f"काम {order} ({title}) सध्या अवरोधित आहे: {blocker_reason}"
-        if locale == "hi-IN":
-            return f"कार्य {order} ({title}) अभी अवरुद्ध है: {blocker_reason}"
-        return f"Task {order} ({title}) is currently blocked: {blocker_reason}"
+        return {
+            "mr-IN": f"काम {order} ({title}) सध्या अवरोधित आहे: {blocker_reason}",
+            "hi-IN": f"कार्य {order} ({title}) अभी अवरुद्ध है: {blocker_reason}",
+            "en-IN": f"Task {order} ({title}) is currently blocked: {blocker_reason}",
+            "bn-IN": f"কাজ {order} ({title}) বর্তমানে অবরুদ্ধ: {blocker_reason}",
+            "te-IN": f"పని {order} ({title}) ప్రస్తుతం నిలిపివేయబడింది: {blocker_reason}",
+            "ta-IN": f"பணி {order} ({title}) தற்போது தடுக்கப்பட்டுள்ளது: {blocker_reason}",
+            "gu-IN": f"કાર્ય {order} ({title}) હાલમાં અવરોધિત છે: {blocker_reason}",
+        }[locale]
 
-    parts: list[str] = []
-    if locale == "mr-IN":
-        parts.append(f"पायरी {order}: {title}.")
-        if description:
-            parts.append(description)
-        if criteria:
-            parts.append(f"पूर्णता निकष: {criteria}.")
-        return " ".join(parts)
-    if locale == "hi-IN":
-        parts.append(f"चरण {order}: {title}।")
-        if description:
-            parts.append(description)
-        if criteria:
-            parts.append(f"पूर्णता मानदंड: {criteria}।")
-        return " ".join(parts)
-    parts.append(f"Step {order}: {title}.")
+    step_label = {
+        "mr-IN": "पायरी",
+        "hi-IN": "चरण",
+        "en-IN": "Step",
+        "bn-IN": "ধাপ",
+        "te-IN": "దశ",
+        "ta-IN": "படி",
+        "gu-IN": "પગલું",
+    }[locale]
+    crit_label = {
+        "mr-IN": "पूर्णता निकष",
+        "hi-IN": "पूर्णता मानदंड",
+        "en-IN": "Done when",
+        "bn-IN": "সম্পূর্ণতার শর্ত",
+        "te-IN": "పూర్తయ్యే ప్రమాణం",
+        "ta-IN": "முடிவு அளவுகோல்",
+        "gu-IN": "પૂર્ણતા માપદંડ",
+    }[locale]
+    parts: list[str] = [f"{step_label} {order}: {title}."]
     if description:
         parts.append(description)
     if criteria:
-        parts.append(f"Done when: {criteria}.")
+        parts.append(f"{crit_label}: {criteria}.")
     return " ".join(parts)
 
 
@@ -177,49 +183,47 @@ def _plan_voice_summary(
     can_review: bool,
 ) -> str:
     if eligibility_status == "FAIL":
-        if locale == "mr-IN":
-            return (
-                f"{scheme_title}: सध्याच्या माहितीनुसार अनिवार्य पात्रता अटी पूर्ण होत नाहीत. "
-                "टप्पा २ मध्ये उत्तरे तपासा."
-            )
-        if locale == "hi-IN":
-            return (
-                f"{scheme_title}: वर्तमान जानकारी के अनुसार अनिवार्य पात्रता शर्तें पूरी नहीं हैं। "
-                "चरण 2 में उत्तर जांचें।"
-            )
-        return (
-            f"{scheme_title}: Mandatory eligibility criteria are currently unmet. "
-            "Review or correct your answers in Stage 2 (/eligibility)."
-        )
+        return {
+            "mr-IN": f"{scheme_title}: सध्याच्या माहितीनुसार अनिवार्य पात्रता अटी पूर्ण होत नाहीत. टप्पा २ मध्ये उत्तरे तपासा.",
+            "hi-IN": f"{scheme_title}: वर्तमान जानकारी के अनुसार अनिवार्य पात्रता शर्तें पूरी नहीं हैं। चरण 2 में उत्तर जांचें।",
+            "en-IN": f"{scheme_title}: Mandatory eligibility criteria are currently unmet. Review or correct your answers in Stage 2 (/eligibility).",
+            "bn-IN": f"{scheme_title}: বর্তমান তথ্যে বাধ্যতামূলক যোগ্যতার শর্ত পূরণ হয়নি। ধাপ ২-এ উত্তর সংশোধন করুন।",
+            "te-IN": f"{scheme_title}: ప్రస్తుత సమాచారంతో తప్పనిసరి అర్హత నిబంధనలు సరిపోలడం లేదు. దశ 2లో సవరించండి.",
+            "ta-IN": f"{scheme_title}: தற்போதைய விவரங்களின்படி கட்டாயத் தகுதி விதிகள் பொருந்தவில்லை. படி 2-இல் திருத்தவும்.",
+            "gu-IN": f"{scheme_title}: હાલની વિગતો મુજબ ફરજિયાત પાત્રતા શરતો પૂર્ણ થતી નથી. તબક્કો 2માં સુધારો.",
+        }[locale]
 
     if unresolved_prereqs > 0:
-        if locale == "mr-IN":
-            return (
-                f"{scheme_title}: अर्ज पूर्ण करण्यापूर्वी {unresolved_prereqs} कागदपत्र/पूर्व-अट कामे बाकी आहेत. "
-                "टप्पा ५ (/documents) मध्ये ती पूर्ण करा."
-            )
-        if locale == "hi-IN":
-            return (
-                f"{scheme_title}: आवेदन से पहले {unresolved_prereqs} दस्तावेज़/पूर्व-आवश्यकता कार्य शेष हैं। "
-                "चरण 5 (/documents) में इन्हें पूरा करें।"
-            )
-        return (
-            f"{scheme_title}: {unresolved_prereqs} prerequisite document task(s) must be resolved in "
-            f"/documents before continuing application submission. ({mandatory_completed}/{mandatory_total} mandatory tasks confirmed.)"
-        )
+        return {
+            "mr-IN": f"{scheme_title}: अर्ज पूर्ण करण्यापूर्वी {unresolved_prereqs} कागदपत्र/पूर्व-अट कामे बाकी आहेत. टप्पा ५ (/documents) मध्ये ती पूर्ण करा.",
+            "hi-IN": f"{scheme_title}: आवेदन से पहले {unresolved_prereqs} दस्तावेज़/पूर्व-आवश्यकता कार्य शेष हैं। चरण 5 (/documents) में इन्हें पूरा करें।",
+            "en-IN": f"{scheme_title}: {unresolved_prereqs} prerequisite document task(s) must be resolved in /documents before continuing application submission. ({mandatory_completed}/{mandatory_total} mandatory tasks confirmed.)",
+            "bn-IN": f"{scheme_title}: আবেদন করার আগে {unresolved_prereqs}টি নথি/পূর্ব-শর্ত কাজ বাকি আছে। ধাপ ৫ (/documents)-এ সম্পূর্ণ করুন।",
+            "te-IN": f"{scheme_title}: దరఖాస్తు చేసే ముందు {unresolved_prereqs} డాక్యుమెంట్ పనులు పూర్తి చేయాలి. దశ 5 (/documents) లో పరిష్కరించండి.",
+            "ta-IN": f"{scheme_title}: விண்ணப்பிப்பதற்கு முன் {unresolved_prereqs} ஆவணப் பணிகள் நிலுவையில் உள்ளன. படி 5 (/documents)-இல் முடிக்கவும்.",
+            "gu-IN": f"{scheme_title}: અરજી કરતાં પહેલાં {unresolved_prereqs} દસ્તાવેજ/પૂર્વ-જરૂરિયાત કાર્યો બાકી છે. તબક્કો 5 (/documents) માં પૂર્ણ કરો.",
+        }[locale]
 
     if can_review:
-        if locale == "mr-IN":
-            return f"{scheme_title}: सर्व {mandatory_total} अनिवार्य पूर्वतयारी टप्पे पूर्ण झाले आहेत. तुम्ही अंतिम तपासणी (/review) कडे जाऊ शकता."
-        if locale == "hi-IN":
-            return f"{scheme_title}: सभी {mandatory_total} अनिवार्य तैयारी चरण पूरे हो गए हैं। आप समीक्षा (/review) के लिए आगे बढ़ सकते हैं।"
-        return f"{scheme_title}: All {mandatory_total} mandatory preparation tasks are confirmed. You may proceed to Readiness Review (/review)."
+        return {
+            "mr-IN": f"{scheme_title}: सर्व {mandatory_total} अनिवार्य पूर्वतयारी टप्पे पूर्ण झाले आहेत. तुम्ही अंतिम तपासणी (/review) कडे जाऊ शकता.",
+            "hi-IN": f"{scheme_title}: सभी {mandatory_total} अनिवार्य तैयारी चरण पूरे हो गए हैं। आप समीक्षा (/review) के लिए आगे बढ़ सकते हैं।",
+            "en-IN": f"{scheme_title}: All {mandatory_total} mandatory preparation tasks are confirmed. You may proceed to Readiness Review (/review).",
+            "bn-IN": f"{scheme_title}: সব {mandatory_total}টি বাধ্যতামূলক প্রস্তুতি কাজ নিশ্চিত হয়েছে। আপনি চূড়ান্ত পর্যালোচনায় (/review) যেতে পারেন।",
+            "te-IN": f"{scheme_title}: మొత్తం {mandatory_total} తప్పనిసరి పనులు పూర్తయ్యాయి. మీరు తుది సమీక్షకు (/review) వెళ్ళవచ్చు.",
+            "ta-IN": f"{scheme_title}: அனைத்து {mandatory_total} கட்டாயப் பணிகளும் முடிந்தன. தயார்நிலை மதிப்பாய்வுக்கு (/review) செல்லலாம்.",
+            "gu-IN": f"{scheme_title}: બધા {mandatory_total} ફરજિયાત પૂર્વ-કાર્યો પૂર્ણ થયા છે. તમે તૈયારી સમીક્ષા (/review) પર જઈ શકો છો.",
+        }[locale]
 
-    if locale == "mr-IN":
-        return f"{scheme_title}: {mandatory_total} पैकी {mandatory_completed} अनिवार्य कामे पूर्ण झाली आहेत."
-    if locale == "hi-IN":
-        return f"{scheme_title}: {mandatory_total} में से {mandatory_completed} अनिवार्य कार्य पूर्ण हुए हैं।"
-    return f"{scheme_title}: {mandatory_completed} of {mandatory_total} mandatory preparation tasks confirmed."
+    return {
+        "mr-IN": f"{scheme_title}: {mandatory_total} पैकी {mandatory_completed} अनिवार्य कामे पूर्ण झाली आहेत.",
+        "hi-IN": f"{scheme_title}: {mandatory_total} में से {mandatory_completed} अनिवार्य कार्य पूर्ण हुए हैं।",
+        "en-IN": f"{scheme_title}: {mandatory_completed} of {mandatory_total} mandatory preparation tasks confirmed.",
+        "bn-IN": f"{scheme_title}: {mandatory_total}টির মধ্যে {mandatory_completed}টি বাধ্যতামূলক কাজ নিশ্চিত হয়েছে।",
+        "te-IN": f"{scheme_title}: {mandatory_total} లో {mandatory_completed} తప్పనిసరి పనులు పూర్తయ్యాయి.",
+        "ta-IN": f"{scheme_title}: {mandatory_total} இல் {mandatory_completed} கட்டாயப் பணிகள் உறுதிசெய்யப்பட்டன.",
+        "gu-IN": f"{scheme_title}: {mandatory_total} માંથી {mandatory_completed} ફરજિયાત કાર્યો પૂર્ણ થયા છે.",
+    }[locale]
 
 
 def _is_dependency_finished(dep_task: PlanTaskDoc) -> bool:
@@ -473,14 +477,15 @@ class ApplicationPlannerService:
 
             if elig_blocked:
                 next_status = "BLOCKED"
-                if locale == "mr-IN":
-                    blocker_reason = "पात्रता अटी अपूर्ण आहेत — टप्पा २ (/eligibility) मध्ये माहिती सुधारा."
-                elif locale == "hi-IN":
-                    blocker_reason = "पात्रता शर्तें अपूर्ण हैं — चरण 2 (/eligibility) में उत्तर जांचें।"
-                else:
-                    blocker_reason = (
-                        "Blocked by unmet eligibility rules — review/correct facts in Stage 2 (/eligibility)."
-                    )
+                blocker_reason = {
+                    "mr-IN": "पात्रता अटी अपूर्ण आहेत — टप्पा २ (/eligibility) मध्ये माहिती सुधारा.",
+                    "hi-IN": "पात्रता शर्तें अपूर्ण हैं — चरण 2 (/eligibility) में उत्तर जांचें।",
+                    "en-IN": "Blocked by unmet eligibility rules — review/correct facts in Stage 2 (/eligibility).",
+                    "bn-IN": "যোগ্যতার শর্ত অপূর্ণ — ধাপ ২ (/eligibility)-এ তথ্য সংশোধন করুন।",
+                    "te-IN": "అర్హత నిబంధనలు సరిపోలలేదు — దశ 2 (/eligibility) లో సమాచారం సవరించండి.",
+                    "ta-IN": "தகுதி நிபந்தனைகள் பொருந்தவில்லை — படி 2 (/eligibility)-இல் தகவலைத் திருத்தவும்.",
+                    "gu-IN": "પાત્રતા શરતો પૂર્ણ નથી — તબક્કો 2 (/eligibility) માં વિગતો સુધારો.",
+                }[locale]
             elif not deps_satisfied:
                 next_status = "BLOCKED"
                 unmet_dep_titles = [
@@ -492,19 +497,25 @@ class ApplicationPlannerService:
                 if task.task_type == "application_step" and any(
                     d in unresolved_prereq_ids for d in task.depends_on_task_ids
                 ):
-                    if locale == "mr-IN":
-                        blocker_reason = f"प्रथम कागदपत्र पूर्व-अटी पूर्ण करा (/documents): {dep_text}"
-                    elif locale == "hi-IN":
-                        blocker_reason = f"पहले आवश्यक दस्तावेज़ पूरे करें (/documents): {dep_text}"
-                    else:
-                        blocker_reason = f"Resolve prerequisite document obstacles in /documents first: {dep_text}"
+                    blocker_reason = {
+                        "mr-IN": f"प्रथम कागदपत्र पूर्व-अटी पूर्ण करा (/documents): {dep_text}",
+                        "hi-IN": f"पहले आवश्यक दस्तावेज़ पूरे करें (/documents): {dep_text}",
+                        "en-IN": f"Resolve prerequisite document obstacles in /documents first: {dep_text}",
+                        "bn-IN": f"প্রথমে নথির পূর্ব-শর্ত পূরণ করুন (/documents): {dep_text}",
+                        "te-IN": f"ముందుగా పత్రాల అడ్డంకులను (/documents) పరిష్కరించండి: {dep_text}",
+                        "ta-IN": f"முதலில் ஆவணத் தடைகளை (/documents) தீர்க்கவும்: {dep_text}",
+                        "gu-IN": f"પહેલાં દસ્તાવેજ અવરોધો પૂર્ણ કરો (/documents): {dep_text}",
+                    }[locale]
                 else:
-                    if locale == "mr-IN":
-                        blocker_reason = f"अगोदर पूर्ण करा: {dep_text}"
-                    elif locale == "hi-IN":
-                        blocker_reason = f"पहले पूर्ण करें: {dep_text}"
-                    else:
-                        blocker_reason = f"Complete prerequisite step(s) first: {dep_text}"
+                    blocker_reason = {
+                        "mr-IN": f"अगोदर पूर्ण करा: {dep_text}",
+                        "hi-IN": f"पहले पूर्ण करें: {dep_text}",
+                        "en-IN": f"Complete prerequisite step(s) first: {dep_text}",
+                        "bn-IN": f"আগে সম্পূর্ণ করুন: {dep_text}",
+                        "te-IN": f"ముందుగా పూర్తి చేయండి: {dep_text}",
+                        "ta-IN": f"முதலில் முடிக்கவும்: {dep_text}",
+                        "gu-IN": f"પહેલાં પૂર્ણ કરો: {dep_text}",
+                    }[locale]
             elif prev is not None:
                 # Reconcile previously persisted citizen progress
                 is_doc_check_invalidated = (

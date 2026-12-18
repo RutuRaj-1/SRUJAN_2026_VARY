@@ -11,21 +11,38 @@
     "mr-IN": "मराठी",
     "hi-IN": "हिन्दी",
     "en-IN": "English",
+    "bn-IN": "বাংলা",
+    "te-IN": "తెలుగు",
+    "ta-IN": "தமிழ்",
+    "gu-IN": "ગુજરાતી",
     "native": {
       "mr-IN": "मराठी",
       "hi-IN": "हिन्दी",
-      "en-IN": "English"
+      "en-IN": "English",
+      "bn-IN": "বাংলা",
+      "te-IN": "తెలుగు",
+      "ta-IN": "தமிழ்",
+      "gu-IN": "ગુજરાતી"
     },
     "englishHint": {
       "mr-IN": "Marathi (Default — Maharashtra)",
       "hi-IN": "Hindi (National)",
-      "en-IN": "Indian English"
+      "en-IN": "Indian English",
+      "bn-IN": "Bengali (Machine-translated UI · Review pending)",
+      "te-IN": "Telugu (Machine-translated UI · Review pending)",
+      "ta-IN": "Tamil (Machine-translated UI · Review pending)",
+      "gu-IN": "Gujarati (Machine-translated UI · Review pending)"
     },
     "samplePhrase": {
       "mr-IN": "तुम्हाला आज कोणत्या शासकीय योजनेसाठी मदत हवी आहे?",
       "hi-IN": "आज हम किस सरकारी योजना में आपकी सहायता कर सकते हैं?",
-      "en-IN": "What government service or problem can we help you with today?"
-    }
+      "en-IN": "What government service or problem can we help you with today?",
+      "bn-IN": "আজ কোন সরকারি প্রকল্প বা পরিষেবায় আমরা আপনাকে সাহায্য করতে পারি?",
+      "te-IN": "ఈరోజు ఏ ప్రభుత్వ పథకం లేదా సేవలో మేము మీకు సహాయం చేయగలము?",
+      "ta-IN": "இன்று எந்த அரசுத் திட்டம் அல்லது சேவையில் நாங்கள் உங்களுக்கு உதவ முடியும்?",
+      "gu-IN": "આજે અમે કઈ સરકારી યોજના અથવા સેવામાં તમને મદદ કરી શકીએ?"
+    },
+    "machineTranslationBanner": "Machine-translated regional UI active — canonical rupee amounts, eligibility rules, and official portal records remain untouched and await native-speaker review."
   },
   "common": {
     "loading": "Loading...",
@@ -57,7 +74,7 @@
         "code": "00",
         "nav": "Language Selection",
         "title": "Select Language & Accessibility Preferences",
-        "description": "Choose Marathi, Hindi, or English, configure optional voice output, and begin or resume your scoped guest session."
+        "description": "Choose from 7 supported Indian languages, configure optional voice output, and begin or resume your scoped guest session."
       },
       "need_intake": {
         "code": "01",
@@ -106,7 +123,7 @@
   "languageScreen": {
     "badge": "SCREEN 0 // ACCESSIBILITY FIRST",
     "heroHeading": "CHOOSE YOUR PREFERRED LANGUAGE",
-    "heroBody": "Switch between Marathi, Hindi, and Indian English at any point without losing confirmed answers or session progress.",
+    "heroBody": "Switch between English, Hindi, Marathi, Bengali, Telugu, Tamil, and Gujarati at any point without losing confirmed answers or session progress.",
     "selectCardsLabel": "Supported languages",
     "preferencesHeading": "SESSION PREFERENCES & PRIVACY",
     "voiceToggleLabel": "Enable spoken audio summaries when voice playback becomes available",

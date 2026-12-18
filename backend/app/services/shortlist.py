@@ -45,23 +45,43 @@ def _localized_shortlist_voice_summary(
     potential_count: int,
     unmet_count: int,
 ) -> str:
-    if locale == "mr-IN":
-        return (
+    return {
+        "mr-IN": (
             f"तुमच्या पडताळलेल्या माहितीवर आधारित {eligible_count} प्राथमिक पात्र योजना, "
             f"{potential_count} अधिक माहिती आवश्यक असलेल्या संभाव्य योजना, आणि "
             f"{unmet_count} अटी पूर्ण न झालेल्या योजना आहेत. ही केवळ प्राथमिक तपासणी आहे."
-        )
-    if locale == "hi-IN":
-        return (
+        ),
+        "hi-IN": (
             f"आपकी सत्यापित जानकारी के आधार पर {eligible_count} प्रारंभिक पात्र योजनाएं, "
             f"{potential_count} अतिरिक्त जानकारी वाली संभावित योजनाएं, और "
             f"{unmet_count} अपूर्ण मानदंड वाली योजनाएं मिली हैं। यह केवल प्रारंभिक जांच है।"
-        )
-    return (
-        f"Based on your confirmed details, you have {eligible_count} preliminary eligible scheme(s), "
-        f"{potential_count} potentially eligible scheme(s) needing more information, and "
-        f"{unmet_count} scheme(s) with unmet criteria. This is a preliminary check, not approval."
-    )
+        ),
+        "en-IN": (
+            f"Based on your confirmed details, you have {eligible_count} preliminary eligible scheme(s), "
+            f"{potential_count} potentially eligible scheme(s) needing more information, and "
+            f"{unmet_count} scheme(s) with unmet criteria. This is a preliminary check, not approval."
+        ),
+        "bn-IN": (
+            f"আপনার নিশ্চিত তথ্যের ভিত্তিতে {eligible_count}টি প্রাথমিক যোগ্য প্রকল্প, "
+            f"{potential_count}টি আরও তথ্য প্রয়োজন এমন সম্ভাব্য প্রকল্প এবং "
+            f"{unmet_count}টি শর্ত পূরণ না হওয়া প্রকল্প রয়েছে। এটি কেবল প্রাথমিক যাচাই।"
+        ),
+        "te-IN": (
+            f"మీ నిర్ధారిత వివరాల ఆధారంగా {eligible_count} ప్రాథమిక అర్హత పథకాలు, "
+            f"మరింత సమాచారం అవసరమైన {potential_count} సంభావ్య పథకాలు మరియు "
+            f"నిబంధనలు సరిపోలని {unmet_count} పథకాలు ఉన్నాయి. ఇది ప్రాథమిక పరిశీలన మాత్రమే."
+        ),
+        "ta-IN": (
+            f"உங்கள் உறுதிப்படுத்தப்பட்ட விவரங்களின் அடிப்படையில் {eligible_count} முதற்கட்ட தகுதித் திட்டங்கள், "
+            f"கூடுதல் தகவல் தேவைப்படும் {potential_count} சாத்தியமான திட்டங்கள் மற்றும் "
+            f"நிபந்தனைகள் பொருந்தாத {unmet_count} திட்டங்கள் உள்ளன. இது முதற்கட்ட சரிபார்ப்பு மட்டுமே."
+        ),
+        "gu-IN": (
+            f"તમારી પુષ્ટિ થયેલી વિગતોના આધારે {eligible_count} પ્રાથમિક પાત્ર યોજનાઓ, "
+            f"વધુ માહિતી જરૂરી હોય તેવી {potential_count} સંભવિત યોજનાઓ અને "
+            f"શરતો પૂર્ણ ન થતી {unmet_count} યોજનાઓ છે. આ માત્ર પ્રાથમિક તપાસ છે."
+        ),
+    }[locale]
 
 
 def _localized_selection_message(
@@ -71,28 +91,40 @@ def _localized_selection_message(
     overall_status: TriStateResult,
 ) -> str:
     if overall_status == "PASS":
-        if locale == "mr-IN":
-            return f"'{title}' योजना निवडली आहे. अर्ज मार्गदर्शनासाठी पुढे जाऊ शकता."
-        if locale == "hi-IN":
-            return f"'{title}' योजना चुनी गई है। आप आवेदन मार्गदर्शन के लिए आगे बढ़ सकते हैं।"
-        return f"Selected '{title}'. You can proceed to application guidance."
+        return {
+            "mr-IN": f"'{title}' योजना निवडली आहे. अर्ज मार्गदर्शनासाठी पुढे जाऊ शकता.",
+            "hi-IN": f"'{title}' योजना चुनी गई है। आप आवेदन मार्गदर्शन के लिए आगे बढ़ सकते हैं।",
+            "en-IN": f"Selected '{title}'. You can proceed to application guidance.",
+            "bn-IN": f"'{title}' প্রকল্প নির্বাচিত হয়েছে। আপনি আবেদন নির্দেশনার জন্য এগিয়ে যেতে পারেন।",
+            "te-IN": f"'{title}' పథకం ఎంచుకోబడింది. మీరు దరఖాస్తు మార్గదర్శకత్వానికి ముందుకు వెళ్ళవచ్చు.",
+            "ta-IN": f"'{title}' திட்டம் தேர்ந்தெடுக்கப்பட்டது. விண்ணப்ப வழிகாட்டுதலுக்குத் தொடரலாம்.",
+            "gu-IN": f"'{title}' યોજના પસંદ કરી છે. તમે અરજી માર્ગદર્શન માટે આગળ વધી શકો છો.",
+        }[locale]
     if overall_status == "UNKNOWN":
-        if locale == "mr-IN":
-            return f"'{title}' योजनेसाठी अजून काही पात्रता माहिती बाकी आहे; कृपया टप्पा २ मध्ये प्रश्न पूर्ण करा."
-        if locale == "hi-IN":
-            return f"'{title}' योजना के लिए कुछ पात्रता जानकारी शेष है; कृपया चरण 2 में प्रश्न पूरे करें।"
-        return (
-            f"Selected '{title}'. Some eligibility rules are still unresolved; "
-            "complete the missing questions in Stage 2 before applying."
-        )
-    if locale == "mr-IN":
-        return f"'{title}' योजनेच्या अटी सध्याच्या माहितीनुसार पूर्ण होत नाहीत. तुम्ही टप्पा २ मध्ये उत्तरे तपासू शकता."
-    if locale == "hi-IN":
-        return f"'{title}' योजना की शर्तें वर्तमान जानकारी के अनुसार पूरी नहीं होतीं। आप चरण 2 में उत्तर जांच सकते हैं।"
-    return (
-        f"Selected '{title}'. Confirmed facts currently fail mandatory criteria; "
-        "review or correct your answers in Stage 2 if needed."
-    )
+        return {
+            "mr-IN": f"'{title}' योजनेसाठी अजून काही पात्रता माहिती बाकी आहे; कृपया टप्पा २ मध्ये प्रश्न पूर्ण करा.",
+            "hi-IN": f"'{title}' योजना के लिए कुछ पात्रता जानकारी शेष है; कृपया चरण 2 में प्रश्न पूरे करें।",
+            "en-IN": (
+                f"Selected '{title}'. Some eligibility rules are still unresolved; "
+                "complete the missing questions in Stage 2 before applying."
+            ),
+            "bn-IN": f"'{title}' প্রকল্পের কিছু যোগ্যতা তথ্য এখনও বাকি আছে; আবেদন করার আগে ধাপ ২ সম্পূর্ণ করুন।",
+            "te-IN": f"'{title}' పథకానికి కొన్ని అర్హత వివరాలు మిగిలి ఉన్నాయి; దరఖాస్తు చేసే ముందు దశ 2 ప్రశ్నలు పూర్తి చేయండి.",
+            "ta-IN": f"'{title}' திட்டத்திற்கான சில தகுதி விவரங்கள் நிலுவையில் உள்ளன; விண்ணப்பிப்பதற்கு முன் படி 2-ஐ முடிக்கவும்.",
+            "gu-IN": f"'{title}' યોજના માટે કેટલીક પાત્રતા માહિતી બાકી છે; અરજી કરતાં પહેલાં તબક્કો 2 પૂર્ણ કરો.",
+        }[locale]
+    return {
+        "mr-IN": f"'{title}' योजनेच्या अटी सध्याच्या माहितीनुसार पूर्ण होत नाहीत. तुम्ही टप्पा २ मध्ये उत्तरे तपासू शकता.",
+        "hi-IN": f"'{title}' योजना की शर्तें वर्तमान जानकारी के अनुसार पूरी नहीं होतीं। आप चरण 2 में उत्तर जांच सकते हैं।",
+        "en-IN": (
+            f"Selected '{title}'. Confirmed facts currently fail mandatory criteria; "
+            "review or correct your answers in Stage 2 if needed."
+        ),
+        "bn-IN": f"'{title}' প্রকল্পের বাধ্যতামূলক শর্ত বর্তমান তথ্যে পূরণ হয়নি; প্রয়োজনে ধাপ ২-এ উত্তর সংশোধন করুন।",
+        "te-IN": f"'{title}' పథకం తప్పనిసరి నిబంధనలు ప్రస్తుత వివరాలతో సరిపోలడం లేదు; అవసరమైతే దశ 2లో సవరించండి.",
+        "ta-IN": f"'{title}' திட்டத்தின் கட்டாய நிபந்தனைகள் தற்போதைய விவரங்களுடன் பொருந்தவில்லை; தேவைப்பட்டால் படி 2-இல் திருத்தவும்.",
+        "gu-IN": f"'{title}' યોજનાની ફરજિયાત શરતો હાલની વિગતો મુજબ પૂર્ણ થતી નથી; જરૂર હોય તો તબક્કો 2માં જવાબ સુધારો.",
+    }[locale]
 
 
 class SchemeShortlistService:

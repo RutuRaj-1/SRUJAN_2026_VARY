@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -229,6 +229,10 @@ export function EligibilityPage() {
         "mr-IN": promptText,
         "hi-IN": promptText,
         "en-IN": promptText,
+        "bn-IN": promptText,
+        "te-IN": promptText,
+        "ta-IN": promptText,
+        "gu-IN": promptText,
       },
       help_texts: {},
       options: editingFact.options,

@@ -18,6 +18,7 @@ const YES_TOKENS = [
   "yep",
   "true",
   "correct",
+  // Marathi / Hindi
   "होय",
   "हो",
   "आहे",
@@ -25,6 +26,21 @@ const YES_TOKENS = [
   "हां",
   "जी हाँ",
   "है",
+  // Bengali
+  "হ্যাঁ",
+  "হাঁ",
+  "ঠিক",
+  // Telugu
+  "అవును",
+  "ఉంది",
+  // Tamil
+  "ஆம்",
+  "ஆமாம்",
+  "சரி",
+  // Gujarati
+  "હા",
+  "છે",
+  "બરાબર",
 ];
 
 const NO_TOKENS = [
@@ -32,31 +48,51 @@ const NO_TOKENS = [
   "nope",
   "false",
   "not",
+  // Marathi / Hindi
   "नाही",
   "नही",
   "नहीं",
   "ना",
+  // Bengali
+  "না",
+  "নয়",
+  // Telugu
+  "కాదు",
+  "లేదు",
+  // Tamil
+  "இல்லை",
+  "வேண்டாம்",
+  // Gujarati
+  "ના",
+  "નથી",
 ];
 
-const DEVANAGARI_DIGITS: Record<string, string> = {
-  "०": "0",
-  "१": "1",
-  "२": "2",
-  "३": "3",
-  "४": "4",
-  "५": "5",
-  "६": "6",
-  "७": "7",
-  "८": "8",
-  "९": "9",
+const REGIONAL_DIGITS: Record<string, string> = {
+  // Devanagari (Marathi / Hindi)
+  "०": "0", "१": "1", "२": "2", "३": "3", "४": "4",
+  "५": "5", "६": "6", "७": "7", "८": "8", "९": "9",
+  // Bengali
+  "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
+  "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9",
+  // Telugu
+  "౦": "0", "౧": "1", "౨": "2", "౩": "3", "౪": "4",
+  "౫": "5", "౬": "6", "౭": "7", "౮": "8", "౯": "9",
+  // Tamil
+  "௦": "0", "௧": "1", "௨": "2", "௩": "3", "௪": "4",
+  "௫": "5", "௬": "6", "௭": "7", "௮": "8", "௯": "9",
+  // Gujarati
+  "૦": "0", "૧": "1", "૨": "2", "૩": "3", "૪": "4",
+  "૫": "5", "૬": "6", "૭": "7", "૮": "8", "૯": "9",
 };
 
-function normalizeDigits(input: string): string {
-  return input.replace(/[०-९]/g, (ch) => DEVANAGARI_DIGITS[ch] ?? ch);
+const REGIONAL_DIGIT_RE = /[०-९০-৯౦-౯௦-௯૦-૯]/g;
+
+export function normalizeDigits(input: string): string {
+  return input.replace(REGIONAL_DIGIT_RE, (ch) => REGIONAL_DIGITS[ch] ?? ch);
 }
 
 /**
- * Deterministically map an edited voice transcript into an UNCONFIRMED candidate value.
+ * Deterministically map an edited voice transcript across all 7 Indian locales into an UNCONFIRMED candidate value.
  * Callers MUST display this for explicit citizen verification before calling POST /answers.
  */
 export function parseVoiceTranscriptForQuestion(
@@ -67,7 +103,7 @@ export function parseVoiceTranscriptForQuestion(
   if (!cleaned) return null;
   const lowered = cleaned.toLowerCase();
 
-  // 1. Multiple-choice option matching across value + Marathi/Hindi/English option labels
+  // 1. Multiple-choice option matching across value + all localized option labels
   if (question.options.length > 0) {
     for (const opt of question.options) {
       if (
@@ -90,18 +126,19 @@ export function parseVoiceTranscriptForQuestion(
     return null;
   }
 
-  // 2. Boolean matching across mr-IN / hi-IN / en-IN
+  // 2. Boolean matching across en-IN / mr-IN / hi-IN / bn-IN / te-IN / ta-IN / gu-IN
   if (question.value_type === "boolean") {
-    if (NO_TOKENS.some((tok) => lowered === tok || lowered.split(/\s+/).includes(tok))) {
+    const words = lowered.split(/\s+/);
+    if (NO_TOKENS.some((tok) => lowered === tok || words.includes(tok))) {
       return { value: false, displayLabel: "false", matched: true };
     }
-    if (YES_TOKENS.some((tok) => lowered === tok || lowered.split(/\s+/).includes(tok))) {
+    if (YES_TOKENS.some((tok) => lowered === tok || words.includes(tok))) {
       return { value: true, displayLabel: "true", matched: true };
     }
     return null;
   }
 
-  // 3. Numeric normalization including Indian lakh/crore multipliers
+  // 3. Numeric normalization including pan-Indian thousand/lakh/crore multipliers
   if (question.value_type === "integer" || question.value_type === "number") {
     const compact = lowered.replace(/,/g, "");
     const match = compact.match(/(\d+(?:\.\d+)?)/);
@@ -109,11 +146,11 @@ export function parseVoiceTranscriptForQuestion(
     let num = Number.parseFloat(match[1]);
     if (!Number.isFinite(num)) return null;
 
-    if (/(lakh|लाख)/.test(compact)) {
+    if (/(lakh|लाख|লক্ষ|লাখ|లక్ష|லட்சம்|લાખ)/.test(compact)) {
       num *= 100000;
-    } else if (/(crore|करोड|करोड़)/.test(compact)) {
+    } else if (/(crore|करोड|करोड़|কোটি|కోటి|கோடி|કરોડ)/.test(compact)) {
       num *= 10000000;
-    } else if (/(thousand|हजार|हज़ार)/.test(compact)) {
+    } else if (/(thousand|हजार|हज़ार|হাজার|వేల|ஆயிரம்|હજાર)/.test(compact)) {
       num *= 1000;
     }
 
@@ -125,14 +162,25 @@ export function parseVoiceTranscriptForQuestion(
     };
   }
 
-  // 4. Date YYYY-MM-DD extraction
+  // 4. Date YYYY-MM-DD or DD/MM/YYYY -> normalized YYYY-MM-DD
   if (question.value_type === "date") {
     const isoMatch = cleaned.match(/\b(\d{4}-\d{2}-\d{2})\b/);
-    const dateVal = isoMatch?.[1];
-    if (dateVal) {
+    if (isoMatch?.[1]) {
       return {
-        value: dateVal,
-        displayLabel: dateVal,
+        value: isoMatch[1],
+        displayLabel: isoMatch[1],
+        matched: true,
+      };
+    }
+    const dmyMatch = cleaned.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/);
+    if (dmyMatch?.[1] && dmyMatch?.[2] && dmyMatch?.[3]) {
+      const dd = dmyMatch[1].padStart(2, "0");
+      const mm = dmyMatch[2].padStart(2, "0");
+      const yyyy = dmyMatch[3];
+      const normalized = `${yyyy}-${mm}-${dd}`;
+      return {
+        value: normalized,
+        displayLabel: normalized,
         matched: true,
       };
     }

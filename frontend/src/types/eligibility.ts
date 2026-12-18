@@ -96,7 +96,7 @@ export interface PrioritizedQuestionItem {
   sensitivity: SensitivityLevel;
   prompt: string;
   help_text?: string | null;
-  prompts: Record<SupportedLocale, string>;
+  prompts: Partial<Record<SupportedLocale, string>>;
   help_texts: Partial<Record<SupportedLocale, string>>;
   options: QuestionOption[];
   min_value?: number | null;

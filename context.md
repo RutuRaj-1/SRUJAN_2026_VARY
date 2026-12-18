@@ -18,7 +18,7 @@ The product is not another scheme catalogue or a generic chat interface. It is a
 - Target catalogue: 100 distinct schemes, 20 per primary domain across five domains. Each record must have verifiable official source metadata; do not claim 100 fully supported schemes until they actually pass review. Do not invent missing schemes to reach the quota.
 - Five domains: (1) social welfare with senior-citizen focus, (2) energy and electric mobility, (3) finance and banking government programmes, (4) student education and scholarships, (5) women empowerment.
 - Initial geography: Maharashtra and selected centrally applicable programmes; a state filter and explicit jurisdiction must be present. Other state-specific schemes may be listed only if validated. Birthplace, residence, domicile and nationality are different facts and must not be conflated.
-- Initial end-to-end voice/text locales: Marathi (`mr-IN`), Hindi (`hi-IN`), Indian English (`en-IN`). Enable additional languages only after testing both speech directions, translations and accessibility.
+- Supported end-to-end voice/text locales (expanded post-Prompt 25): Marathi (`mr-IN`), Hindi (`hi-IN`), Indian English (`en-IN`), Bengali (`bn-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), and Gujarati (`gu-IN`). Marathi, Hindi, and English dictionaries are verified; regional-script dictionaries (`bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) and machine-translated fallback scheme copy are clearly labelled in-app as machine-translated and awaiting native-speaker review.
 - Eight citizen screens: language selection plus seven workflow stages. A persistent conversational assistant is available across every stage, not seven disconnected chatbots.
 - Optional document upload in eligibility and document-resolution stages; the citizen can instead answer questions/check document possession. Real sensitive documents are excluded from the hackathon demo; use synthetic examples.
 - Government portals open in a new tab. JANSETU maintains its own saved state, does not inspect external tabs, and never claims to submit or verify government applications without authorised integrations.
@@ -64,7 +64,7 @@ Do not equate literacy and input mode: any user may choose text, voice, MCQ or a
 
 ### Screen 0 — Language selection and accessibility preferences
 
-- Language tiles labelled in native scripts: मराठी, हिन्दी, English; accessible text labels and play-audio sample where available.
+- Language tiles labelled in native scripts: मराठी (`mr-IN`), हिन्दी (`hi-IN`), English (`en-IN`), বাংলা (`bn-IN`), తెలుగు (`te-IN`), தமிழ் (`ta-IN`), and ગુજરાતી (`gu-IN`); accessible text labels, Noto Sans regional typography, and machine-translation indicator banners for `bn-IN`/`te-IN`/`ta-IN`/`gu-IN` awaiting native-speaker review.
 - Set React i18n locale and document `lang`; persist explicit locale and optional audio preference.
 - Use static, reviewed locale dictionaries for every UI label, button, empty state, privacy notice and error. Do not call translation API each time a button renders.
 - Store canonical policy facts, IDs, amounts, dates, operators and codes independently of UI locale. Backend response adapts language, not database schema.
@@ -469,8 +469,8 @@ P0: working core journey. P1: optional enhancements that cannot block P0. P2: fu
 
 | ID | Priority | Requirement | Acceptance |
 |---|---|---|---|
-| F01 | P0 | Locale selection and fully localized UI | 3 locales, labels/errors translated, language change preserves plan |
-| F02 | P0 | Voice/text input and paired output | successful Marathi, Hindi, English turns; mic denied -> text path |
+| F01 | P0 | Locale selection and fully localized UI | 7 locales (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), labels/errors/placeholders translated, machine-translation disclosure banner for `bn/te/ta/gu`, language change preserves plan |
+| F02 | P0 | Voice/text input and paired output | verified STT/TTS turns across all 7 supported locales; mic denied -> text fallback |
 | F03 | P0 | Need interpretation and retrieval | verified candidate cards, no forced 10 matches |
 | F04 | P0 | Candidate adaptive MCQ/voice questions | reuse facts, ask only needed, unknown supported |
 | F05 | P0 | Confirm critical fields | numeric transcription correction before rule engine |

@@ -17,8 +17,24 @@ ALL_DOMAIN_SLUGS: tuple[DomainSlug, ...] = (
     "women_empowerment",
 )
 
-SupportedLocale = Literal["mr-IN", "hi-IN", "en-IN"]
-ALL_LOCALES: tuple[SupportedLocale, ...] = ("mr-IN", "hi-IN", "en-IN")
+SupportedLocale = Literal[
+    "mr-IN",
+    "hi-IN",
+    "en-IN",
+    "bn-IN",
+    "te-IN",
+    "ta-IN",
+    "gu-IN",
+]
+ALL_LOCALES: tuple[SupportedLocale, ...] = (
+    "mr-IN",
+    "hi-IN",
+    "en-IN",
+    "bn-IN",
+    "te-IN",
+    "ta-IN",
+    "gu-IN",
+)
 
 JurisdictionLevel = Literal["central", "state", "district"]
 

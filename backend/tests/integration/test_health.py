@@ -38,7 +38,15 @@ def test_health_endpoint_returns_ok_and_no_secrets() -> None:
     assert body["status"] == "ok"
     assert body["service"] == "JANSETU AI"
     assert body["default_locale"] == "mr-IN"
-    assert body["supported_locales"] == ["mr-IN", "hi-IN", "en-IN"]
+    assert body["supported_locales"] == [
+        "mr-IN",
+        "hi-IN",
+        "en-IN",
+        "bn-IN",
+        "te-IN",
+        "ta-IN",
+        "gu-IN",
+    ]
     assert body["dependencies"]["sarvam_configured"] is True
     assert body["dependencies"]["firestore_configured"] is True
     assert body["dependencies"]["firestore_state"] == "configured"

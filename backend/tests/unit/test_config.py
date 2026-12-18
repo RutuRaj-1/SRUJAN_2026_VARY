@@ -17,7 +17,15 @@ def test_default_settings_do_not_expose_secrets(monkeypatch: pytest.MonkeyPatch)
 
     settings = Settings(_env_file=None)
     assert settings.default_locale == "mr-IN"
-    assert list(settings.supported_locales) == ["mr-IN", "hi-IN", "en-IN"]
+    assert list(settings.supported_locales) == [
+        "mr-IN",
+        "hi-IN",
+        "en-IN",
+        "bn-IN",
+        "te-IN",
+        "ta-IN",
+        "gu-IN",
+    ]
     assert settings.firestore_configured is False
     assert settings.firestore_auth_mode == "none"
     assert settings.sarvam_configured is False

@@ -152,43 +152,40 @@ def _localized_voice_summary(
     missing_titles: list[str],
 ) -> str:
     if summary.applicable_groups_total == 0:
-        if locale == "mr-IN":
-            return f"{scheme_title} साठी सध्या कोणतेही संरचित कागदपत्र गट प्रकाशित नाहीत."
-        if locale == "hi-IN":
-            return f"{scheme_title} के लिए अभी कोई संरचित दस्तावेज़ समूह प्रकाशित नहीं हैं।"
-        return f"No structured document groups are currently published for {scheme_title}."
+        return {
+            "mr-IN": f"{scheme_title} साठी सध्या कोणतेही संरचित कागदपत्र गट प्रकाशित नाहीत.",
+            "hi-IN": f"{scheme_title} के लिए अभी कोई संरचित दस्तावेज़ समूह प्रकाशित नहीं हैं।",
+            "en-IN": f"No structured document groups are currently published for {scheme_title}.",
+            "bn-IN": f"{scheme_title}-এর জন্য এখনও কোনো নথিপত্র গ্রুপ প্রকাশিত হয়নি।",
+            "te-IN": f"{scheme_title} కోసం ప్రస్తుతానికి డాక్యుమెంట్ గ్రూపులు ప్రచురించబడలేదు.",
+            "ta-IN": f"{scheme_title} திட்டத்திற்கு கட்டமைக்கப்பட்ட ஆவணக் குழுக்கள் இன்னும் வெளியிடப்படவில்லை.",
+            "gu-IN": f"{scheme_title} માટે હાલમાં કોઈ દસ્તાવેજ જૂથો પ્રકાશિત થયા નથી.",
+        }[locale]
 
+    total = summary.applicable_groups_total
+    sat = summary.satisfied_groups_count
+    pct = f"{summary.readiness_percent:.0f}"
     if summary.overall_ready:
-        if locale == "mr-IN":
-            return (
-                f"{scheme_title} साठी सर्व {summary.applicable_groups_total} आवश्यक कागदपत्र गट "
-                "सज्ज आहेत (१००%). ही केवळ पूर्वतयारी तपासणी आहे."
-            )
-        if locale == "hi-IN":
-            return (
-                f"{scheme_title} के सभी {summary.applicable_groups_total} आवश्यक दस्तावेज़ समूह "
-                "तैयार हैं (100%)। यह केवल तैयारी जांच है।"
-            )
-        return (
-            f"All {summary.applicable_groups_total} required document groups for {scheme_title} "
-            "are satisfied (100%). This checks readiness only, not portal acceptance."
-        )
+        return {
+            "mr-IN": f"{scheme_title} साठी सर्व {total} आवश्यक कागदपत्र गट सज्ज आहेत ({pct}%). ही केवळ पूर्वतयारी तपासणी आहे.",
+            "hi-IN": f"{scheme_title} के सभी {total} आवश्यक दस्तावेज़ समूह तैयार हैं ({pct}%)। यह केवल तैयारी जांच है।",
+            "en-IN": f"All {total} required document groups for {scheme_title} are satisfied ({pct}%). This checks readiness only, not portal acceptance.",
+            "bn-IN": f"{scheme_title}-এর সব {total}টি প্রয়োজনীয় নথি গ্রুপ সম্পূর্ণ ({pct}%)। এটি কেবল প্রস্তুতি যাচাই।",
+            "te-IN": f"{scheme_title} కోసం అవసరమైన మొత్తం {total} డాక్యుమెంట్ గ్రూపులు సిద్ధంగా ఉన్నాయి ({pct}%).",
+            "ta-IN": f"{scheme_title} திட்டத்திற்கான அனைத்து {total} ஆவணக் குழுக்களும் தயாராக உள்ளன ({pct}%).",
+            "gu-IN": f"{scheme_title} માટે બધા {total} જરૂરી દસ્તાવેજ જૂથો તૈયાર છે ({pct}%). આ માત્ર પૂર્વ-તપાસ છે.",
+        }[locale]
 
     listed = ", ".join(missing_titles[:3])
-    if locale == "mr-IN":
-        return (
-            f"{scheme_title}: {summary.satisfied_groups_count} पैकी {summary.applicable_groups_total} "
-            f"आवश्यक गट पूर्ण ({summary.readiness_percent:.0f}%). अपूर्ण किंवा बाकी: {listed}."
-        )
-    if locale == "hi-IN":
-        return (
-            f"{scheme_title}: {summary.applicable_groups_total} में से {summary.satisfied_groups_count} "
-            f"आवश्यक दस्तावेज़ समूह पूर्ण ({summary.readiness_percent:.0f}%)। शेष: {listed}।"
-        )
-    return (
-        f"{scheme_title}: {summary.satisfied_groups_count} of {summary.applicable_groups_total} "
-        f"required document groups satisfied ({summary.readiness_percent:.0f}%). Missing or incomplete: {listed}."
-    )
+    return {
+        "mr-IN": f"{scheme_title}: {total} पैकी {sat} आवश्यक गट पूर्ण ({pct}%). अपूर्ण किंवा बाकी: {listed}.",
+        "hi-IN": f"{scheme_title}: {total} में से {sat} आवश्यक दस्तावेज़ समूह पूर्ण ({pct}%)। शेष: {listed}।",
+        "en-IN": f"{scheme_title}: {sat} of {total} required document groups satisfied ({pct}%). Missing or incomplete: {listed}.",
+        "bn-IN": f"{scheme_title}: {total}টির মধ্যে {sat}টি নথি গ্রুপ সম্পূর্ণ ({pct}%)। বাকি: {listed}।",
+        "te-IN": f"{scheme_title}: {total} లో {sat} డాక్యుమెంట్ గ్రూపులు పూర్తయ్యాయి ({pct}%). మిగిలినవి: {listed}.",
+        "ta-IN": f"{scheme_title}: {total} இல் {sat} ஆவணக் குழுக்கள் முழுமையடைந்தன ({pct}%). நிலுவை: {listed}.",
+        "gu-IN": f"{scheme_title}: {total} માંથી {sat} દસ્તાવેજ જૂથો પૂર્ણ ({pct}%). બાકી: {listed}.",
+    }[locale]
 
 
 def _extract_fields_from_text(text: str) -> tuple[dict[str, Any], date | None]:

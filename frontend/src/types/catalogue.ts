@@ -11,7 +11,7 @@ import type {
   SupportedLocale,
 } from "./enums";
 
-export type LocalizedText = Record<SupportedLocale, string>;
+export type LocalizedText = Partial<Record<SupportedLocale, string>>;
 
 export interface JurisdictionSpec {
   level: JurisdictionLevel;

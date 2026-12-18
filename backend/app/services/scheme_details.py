@@ -106,37 +106,49 @@ def _localized_spoken_summary(
     deadline: date | None,
 ) -> str:
     deadline_str = deadline.isoformat() if deadline else None
-    if locale == "mr-IN":
-        parts = [f"{title}.", summary]
-        if status == "PASS":
-            parts.append("सध्याच्या माहितीनुसार तुम्ही प्राथमिक पात्र आहात.")
-        elif status == "UNKNOWN":
-            parts.append("अधिक पात्रता माहिती आवश्यक आहे.")
-        elif status == "FAIL":
-            parts.append("काही अनिवार्य अटी सध्या पूर्ण होत नाहीत.")
-        if deadline_str:
-            parts.append(f"अर्ज अंतिम दिनांक: {deadline_str}.")
-        return " ".join(parts)
-    if locale == "hi-IN":
-        parts = [f"{title}.", summary]
-        if status == "PASS":
-            parts.append("पुष्ट जानकारी के अनुसार आप प्रारंभिक रूप से पात्र हैं।")
-        elif status == "UNKNOWN":
-            parts.append("कुछ पात्रता जानकारी अभी शेष है।")
-        elif status == "FAIL":
-            parts.append("वर्तमान में कुछ अनिवार्य शर्तें पूरी नहीं होतीं।")
-        if deadline_str:
-            parts.append(f"आवेदन की अंतिम तिथि: {deadline_str}.")
-        return " ".join(parts)
+    status_lines: dict[str, dict[SupportedLocale, str]] = {
+        "PASS": {
+            "mr-IN": "सध्याच्या माहितीनुसार तुम्ही प्राथमिक पात्र आहात.",
+            "hi-IN": "पुष्ट जानकारी के अनुसार आप प्रारंभिक रूप से पात्र हैं।",
+            "en-IN": "You currently match preliminary eligibility criteria.",
+            "bn-IN": "নিশ্চিত তথ্যের ভিত্তিতে আপনি প্রাথমিক যোগ্যতার শর্ত পূরণ করছেন।",
+            "te-IN": "నిర్ధారిత సమాచారం ప్రకారం మీరు ప్రాథమిక అర్హత కలిగి ఉన్నారు.",
+            "ta-IN": "உறுதிப்படுத்தப்பட்ட தகவலின்படி நீங்கள் முதற்கட்ட தகுதி பெறுகிறீர்கள்.",
+            "gu-IN": "પુષ્ટ માહિતી મુજબ તમે પ્રાથમિક પાત્રતા ધરાવો છો.",
+        },
+        "UNKNOWN": {
+            "mr-IN": "अधिक पात्रता माहिती आवश्यक आहे.",
+            "hi-IN": "कुछ पात्रता जानकारी अभी शेष है।",
+            "en-IN": "Additional confirmed information is needed for complete eligibility.",
+            "bn-IN": "সম্পূর্ণ যোগ্যতা যাচাইয়ের জন্য আরও কিছু তথ্য প্রয়োজন।",
+            "te-IN": "పూర్తి అర్హత నిర్ధారణకు మరికొంత సమాచారం అవసరం.",
+            "ta-IN": "முழுத் தகுதியைச் சரிபார்க்க கூடுதல் விவரங்கள் தேவை.",
+            "gu-IN": "સંપૂર્ણ પાત્રતા ચકાસવા માટે વધુ માહિતી જરૂરી છે.",
+        },
+        "FAIL": {
+            "mr-IN": "काही अनिवार्य अटी सध्या पूर्ण होत नाहीत.",
+            "hi-IN": "वर्तमान में कुछ अनिवार्य शर्तें पूरी नहीं होतीं।",
+            "en-IN": "Mandatory criteria are currently unmet based on confirmed details.",
+            "bn-IN": "বর্তমান নিশ্চিত তথ্য অনুযায়ী কিছু বাধ্যতামূলক শর্ত পূরণ হয়নি।",
+            "te-IN": "ప్రస్తుత వివరాల ప్రకారం కొన్ని తప్పనిసరి నిబంధనలు సరిపోలడం లేదు.",
+            "ta-IN": "தற்போதைய விவரங்களின்படி சில கட்டாய நிபந்தனைகள் பூர்த்தியாகவில்லை.",
+            "gu-IN": "હાલની પુષ્ટ વિગતો મુજબ કેટલીક ફરજિયાત શરતો પૂર્ણ થતી નથી.",
+        },
+    }
+    deadline_labels: dict[SupportedLocale, str] = {
+        "mr-IN": "अर्ज अंतिम दिनांक",
+        "hi-IN": "आवेदन की अंतिम तिथि",
+        "en-IN": "Official application deadline",
+        "bn-IN": "আবেদনের শেষ তারিখ",
+        "te-IN": "దరఖాస్తు చివరి తేదీ",
+        "ta-IN": "விண்ணப்ப கடைசி தேதி",
+        "gu-IN": "અરજીની અંતિમ તારીખ",
+    }
     parts = [f"{title}.", summary]
-    if status == "PASS":
-        parts.append("You currently match preliminary eligibility criteria.")
-    elif status == "UNKNOWN":
-        parts.append("Additional confirmed information is needed for complete eligibility.")
-    elif status == "FAIL":
-        parts.append("Mandatory criteria are currently unmet based on confirmed details.")
+    if status in status_lines:
+        parts.append(status_lines[status][locale])
     if deadline_str:
-        parts.append(f"Official application deadline: {deadline_str}.")
+        parts.append(f"{deadline_labels[locale]}: {deadline_str}.")
     return " ".join(parts)
 
 

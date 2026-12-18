@@ -2,13 +2,13 @@
 
 > **"From Voice to Entitlements"**  
 > **Problem Statement:** SRUJAN 2026 — PS28: AI-Based Multilingual Voice Assistant for Government Services  
-> **Design System:** Tactile Modern Brutalism (`Space Grotesk`, `JetBrains Mono`, high-contrast `#F4F3EE` / `#FFFFFF` / `#0D6862` / `#111111`)
+> **Design System:** Civic Azure UI (`#075A92` primary, `#1B365D` navy text, `#0D6862` secondary/success teal, `#F5F9FC` canvas, `18px` responsive body root, `10px/12px/16px` crisp borders, `Space Grotesk`, `JetBrains Mono`, regional `Noto Sans`)
 
 ---
 
 ## 1. Executive Summary
 
-**JANSETU AI** is a mobile-first, multilingual (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**) conversational citizen copilot built for Indian welfare, energy/EV, financial-inclusion, education, and women-empowerment schemes (with initial depth across **Maharashtra** and **Central Government** programmes).
+**JANSETU AI** is a mobile-first, multilingual (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**, **Bengali `bn-IN`**, **Telugu `te-IN`**, **Tamil `ta-IN`**, **Gujarati `gu-IN`**) conversational citizen copilot built for Indian welfare, energy/EV, financial-inclusion, education, and women-empowerment schemes (with initial depth across **Maharashtra** and **Central Government** programmes). Note: `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` UI/fallback scheme text uses verified-placeholder machine translation clearly labelled in-app as pending native-speaker review; canonical rules, rupee amounts, and official URLs remain untranslated and source-locked.
 
 Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI implements a **deterministic, source-grounded workflow engine** paired with server-side **Sarvam AI** (`saaras:v4` STT, `bulbul:v4-flash` TTS, `sarvam-105b` Chat) and **Gemini** (`gemini-2.5-flash` structured-output fallback) adapters:
 
@@ -39,7 +39,7 @@ Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI 
 
 | Screen | Route | Component | Purpose |
 |---|---|---|---|
-| **Screen 0** | `/` | `LanguageSelectPage` | Native-script Marathi (`मराठी`), Hindi (`हिन्दी`), English (`English`) selection, voice preference toggle, consent confirmation, and guest session creation/resumption. |
+| **Screen 0** | `/` | `LanguageSelectPage` | Native-script Marathi (`मराठी`), Hindi (`हिन्दी`), English (`English`), Bengali (`বাংলা`), Telugu (`తెలుగు`), Tamil (`தமிழ்`), Gujarati (`ગુજરાતી`) selection, voice preference toggle, consent confirmation, machine-translation disclosure notice (`bn/te/ta/gu`), and guest session creation/resumption. |
 | **Screen 1** | `/need` | `NeedIntakePage` | Text + Sarvam voice problem intake, editable transcripts, 5 domain cards, clarification loop, and verified candidate card retrieval. |
 | **Screen 2** | `/eligibility` | `EligibilityPage` | Adaptive deduplicated MCQ/boolean/numeric/date questionnaire, `"I don't know"` skip, answer correction, Sarvam spoken prompts with confirmation gate, and live `PASS`/`UNKNOWN`/`FAIL` counts. |
 | **Screen 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`eligible`, `potentially_eligible`, `unmet`), side-by-side comparison (up to 3 schemes), expandable verified detail panel with `SourceStatus` freshness, `EvidenceLink`, and selection persistence. |
@@ -75,7 +75,7 @@ Firebase Cloud Firestore (21 logical collections + 14 compound indexes)
 ```
 
 ### Key Codebase Directories
-- **`frontend/src/`**: Pages (`pages/`), reusable UI (`components/`), typed REST clients (`api/`), `SessionContext` (`state/`), localization dictionaries (`i18n/mr-IN.json`, `hi-IN.json`, `en-IN.json`), URL sanitization (`utils/safeUrl.ts`), and strict TS mirrors (`types/`).
+- **`frontend/src/`**: Pages (`pages/`), reusable UI (`components/`), typed REST clients (`api/`), `SessionContext` (`state/`), 7 localization dictionaries (`i18n/mr-IN.json`, `hi-IN.json`, `en-IN.json`, `bn-IN.json`, `te-IN.json`, `ta-IN.json`, `gu-IN.json`), regional voice-answer parser (`utils/voiceAnswerParser.ts`), URL sanitization (`utils/safeUrl.ts`), and strict TS mirrors (`types/`).
 - **`backend/app/`**: Routers (`api/v1/`), Pydantic v2 contracts (`schemas/`), domain engines (`services/`), Firestore Admin abstraction (`repositories/`), RBAC & identifier validation (`security/`), and ingestion/publishing pipeline (`ingestion/`).
 - **`data/`**: `sources/manifest.json` (100 official allowlisted sources), `drafts/` (100 unique curated schemes across 5 domains), `workflows/` (10 deep workflow bundles), `document_services/` (verified prerequisite portals), `reviewed/` (strictly gated reviewer-approved bundles), `fixtures/` (synthetic isolation tests), and verification reports.
 - **`scripts/`**: `validate_catalogue.py`, `import_catalogue.py`, `generate_catalogue_report.py`, `verify_live_sources.py`, `generate_review_checklist.py`, `seed_e2e_emulator.py`, and `run_e2e_emulator.ps1`.

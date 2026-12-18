@@ -10,6 +10,9 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     const tStart = Date.now();
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
+    for (const langLabel of ["मराठी", "हिन्दी", "English", "বাংলা", "తెలుగు", "தமிழ்", "ગુજરાતી"]) {
+      await expect(page.locator("main")).toContainText(langLabel);
+    }
     const firstLoadMs = Date.now() - tStart;
 
     // Accessibility & keyboard sanity checks on Screen 0
@@ -139,6 +142,11 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
 
     await page.getByRole("button", { name: "English" }).first().click();
     await expect(page.locator("main")).toContainText("E2E Shravan Bal Senior Citizen Pension");
+
+    // Verify switching into a newly added regional script preserves confirmed status + machine-translation banner
+    await page.getByRole("button", { name: /বাংলা/ }).first().click();
+    await expect(page.locator("body")).toContainText("মেশিন অনুবাদে");
+    await expect(page.locator("main")).toContainText("XXXX-XXXX-9012");
     expect(consoleErrors).toEqual([]);
     console.log(`[E2E PERF] Journey 1 initial load: ${firstLoadMs} ms`);
   });

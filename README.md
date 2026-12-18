@@ -2,7 +2,8 @@
 
 **From Voice to Entitlements** — Multilingual, source-grounded citizen-to-entitlement intelligence platform for Indian government welfare, energy/EV, banking/finance, education, and women-empowerment schemes (SRUJAN 2026 — Problem Statement PS28).
 
-JANSETU AI pairs multilingual voice and text interactions (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**) with a **deterministic policy engine** in FastAPI backed by **Firebase Cloud Firestore** (`allow read, write: if false;` on client SDKs):
+JANSETU AI pairs multilingual voice and text interactions across **7 supported Indian languages** — **Marathi (`mr-IN`)**, **Hindi (`hi-IN`)**, **English (`en-IN`)**, **Bengali (`bn-IN`)**, **Telugu (`te-IN`)**, **Tamil (`ta-IN`)**, and **Gujarati (`gu-IN`)** — with a **deterministic policy engine** in FastAPI backed by **Firebase Cloud Firestore** (`allow read, write: if false;` on client SDKs):
+> Note: `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` UI/scheme fallback text uses verified machine translations clearly labelled in-app as awaiting native-speaker review; canonical eligibility rules, INR figures, and official portal URLs remain invariant across all 7 languages.
 - Adaptive candidate-deduplicating questionnaires with confirmed-fact reuse and explicit voice confirmation gates.
 - Deterministic Kleene K3 tri-state eligibility evaluation (`PASS` / `FAIL` / `UNKNOWN`) separated from document readiness and LLM opinions.
 - Conditional document-group verification & recursive prerequisite dependency graph resolution (e.g., Aaple Sarkar Income/Domicile, UIDAI, Udyam, NSP OTR, ICDS MCP).
@@ -22,7 +23,7 @@ JANSETU AI pairs multilingual voice and text interactions (**Marathi `mr-IN`**, 
 
 ## Architecture & Tech Stack
 
-- **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + `manualChunks`), Tailwind CSS v4 (Tactile Modern Brutalism UI from [Design.md](Design.md)), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`), Playwright E2E, Vitest.
+- **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + per-locale `manualChunks`), Tailwind CSS v4 (Civic Azure theme with `Noto Sans` regional typography), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), Playwright E2E, Vitest.
 - **Backend (`backend/`):** Python 3.11+ (tested on 3.14), FastAPI, Pydantic v2, HTTPX (async + `SafeHttpFetcher`), BeautifulSoup4, `pypdf`, `firebase-admin`, Uvicorn, Pytest.
 - **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL), 21 collections, 14 compound indexes, deny-by-default client rules, FastAPI-enforced session Bearer token ownership & RBAC (`AccessContext`).
 - **AI & Speech Providers (Server-Only):**
@@ -46,7 +47,7 @@ JANSETU AI pairs multilingual voice and text interactions (**Marathi `mr-IN`**, 
 │   │   ├── services/       # Eligibility, questionnaire, retrieval, dependency graph, planner, orchestrator, grounding, speech, readiness
 │   │   ├── config.py       # Env-driven Settings (server secrets isolated via SecretStr)
 │   │   └── main.py         # FastAPI app, CORS allowlist, X-Request-ID & security headers
-│   ├── tests/              # 76 unit, emulator CRUD, live AI/speech & security/privacy tests
+│   ├── tests/              # 80 unit, emulator CRUD, live AI/speech & security/privacy tests
 │   ├── Dockerfile          # Non-root production container with /api/v1/health check
 │   └── requirements.txt
 ├── frontend/
@@ -54,7 +55,7 @@ JANSETU AI pairs multilingual voice and text interactions (**Marathi `mr-IN`**, 
 │   │   ├── pages/          # 8 lazy-loaded citizen screens (/ .. /follow-up)
 │   │   ├── components/     # AppLayout, ConversationLayout, StageAssistantPanel, VoiceRecorder, AudioPlayer, SchemeCard, QuestionCard, DocumentChecklist, DependencyResolutionView, TaskChecklist, EvidenceLink, SourceStatus
 │   │   ├── api/, state/, i18n/, types/, utils/
-│   └── tests/              # 13 Vitest suites (18 tests)
+│   └── tests/              # 14 Vitest suites (21 tests)
 ├── data/
 │   ├── drafts/             # 100 validated DRAFT schemes (20 per domain across 5 domains)
 │   ├── reviewed/           # Human-approved records eligible for production Firestore import
@@ -122,7 +123,7 @@ npm install
 
 ### Option A: Automated Full End-to-End Demo & Playwright Verification
 
-Runs Firestore Emulator (`demo-jansetu-ai`), seeds 32 isolated `e2e_*` demonstration records (never modifying production), launches Uvicorn + optimized Vite bundle, runs both E2E journeys in Chromium, and cleans up fixtures automatically:
+Runs Firestore Emulator (`demo-jansetu-ai`), seeds 40 isolated `e2e_*` demonstration records (never modifying production), launches Uvicorn + optimized Vite bundle, runs both E2E journeys in Chromium (including mid-session switching across regional scripts), and cleans up fixtures automatically:
 
 ```powershell
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
@@ -194,7 +195,7 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.ven
 ## Running All Verification Suites
 
 ```powershell
-# Complete Backend + Firestore Emulator + Live AI/Speech + Security/Privacy Audit (76 tests)
+# Complete Backend + Firestore Emulator + Live AI/Speech + Security/Privacy Audit (80 tests)
 $env:RUN_LIVE_AI_TESTS='1'; $env:RUN_LIVE_SARVAM_TESTS='1'
 firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -s -v"
 

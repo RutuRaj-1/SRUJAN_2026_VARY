@@ -177,13 +177,13 @@ export function LanguageSelectPage() {
         </div>
 
         <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
           role="group"
           aria-label={t("languageScreen.selectCardsLabel")}
         >
           {SUPPORTED_LOCALES.map((loc, idx) => {
             const selected = locale === loc;
-            const accentCodes = ["MR", "HI", "EN"];
+            const accentCodes = ["MR", "HI", "EN", "BN", "TE", "TA", "GU"];
             return (
               <button
                 key={loc}
