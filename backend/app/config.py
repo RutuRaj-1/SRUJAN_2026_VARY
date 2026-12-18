@@ -2,7 +2,8 @@
 
 from functools import lru_cache
 from pathlib import Path
-from pydantic import SecretStr
+from typing import Literal
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
@@ -35,6 +36,20 @@ class Settings(BaseSettings):
     google_application_credentials: str | None = None
     firestore_emulator_host: str | None = None
 
+    @field_validator(
+        "firebase_project_id",
+        "google_application_credentials",
+        "firestore_emulator_host",
+        mode="before",
+    )
+    @classmethod
+    def _empty_str_to_none(cls, value: object) -> object:
+        """Normalize empty environment strings to None."""
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped if stripped else None
+        return value
+
     # AI provider config (server-only; reserved for subsequent prompts)
     llm_provider: str = "sarvam"
     sarvam_api_key: SecretStr | None = None
@@ -50,8 +65,23 @@ class Settings(BaseSettings):
 
     @property
     def firestore_configured(self) -> bool:
-        """Return whether Firebase project or emulator configuration is present."""
-        return bool(self.firebase_project_id or self.firestore_emulator_host)
+        """Return whether Firebase project, credential file, or emulator configuration is present."""
+        return bool(
+            self.firebase_project_id
+            or self.google_application_credentials
+            or self.firestore_emulator_host
+        )
+
+    @property
+    def firestore_auth_mode(self) -> Literal["none", "emulator", "service_account", "adc"]:
+        """Return non-secret Firestore authentication mode."""
+        if self.firestore_emulator_host:
+            return "emulator"
+        if self.google_application_credentials:
+            return "service_account"
+        if self.firebase_project_id:
+            return "adc"
+        return "none"
 
     @property
     def sarvam_configured(self) -> bool:

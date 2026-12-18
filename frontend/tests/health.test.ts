@@ -18,6 +18,9 @@ describe("fetchHealth", () => {
       dependencies: {
         firestore_configured: false,
         firestore_emulator: false,
+        firestore_connected: false,
+        firestore_state: "unconfigured",
+        firestore_auth_mode: "none",
         sarvam_configured: false,
         gemini_configured: false,
       },

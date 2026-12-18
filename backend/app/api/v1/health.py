@@ -1,21 +1,33 @@
 """Health check endpoint."""
 
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 
 from app.config import Settings, get_settings
+from app.repositories.firebase_client import FirestoreClientManager
 from app.schemas.health import DependencyReadiness, HealthResponse
 
 router = APIRouter()
 
 
+def get_firestore_manager(request: Request) -> FirestoreClientManager:
+    """Resolve app-scoped FirestoreClientManager from FastAPI state."""
+    return request.app.state.firestore_manager
+
+
 @router.get("/health", response_model=HealthResponse, summary="Service health check")
 async def get_health(
     request: Request,
+    probe: bool = Query(
+        default=False,
+        description="Run a read-only Firestore connectivity check without writing data.",
+    ),
     settings: Settings = Depends(get_settings),
+    firestore_manager: FirestoreClientManager = Depends(get_firestore_manager),
 ) -> HealthResponse:
     """Return service readiness and non-secret dependency availability."""
     request_id = getattr(request.state, "request_id", "unknown")
+    fs_status = firestore_manager.get_status(probe=probe)
     return HealthResponse(
         status="ok",
         service=settings.app_name,
@@ -25,8 +37,11 @@ async def get_health(
         supported_locales=list(settings.supported_locales),
         demo_mode=settings.demo_mode,
         dependencies=DependencyReadiness(
-            firestore_configured=settings.firestore_configured,
-            firestore_emulator=bool(settings.firestore_emulator_host),
+            firestore_configured=fs_status.configured,
+            firestore_emulator=fs_status.emulator,
+            firestore_connected=fs_status.state == "connected",
+            firestore_state=fs_status.state,
+            firestore_auth_mode=fs_status.auth_mode,
             sarvam_configured=settings.sarvam_configured,
             gemini_configured=settings.gemini_configured,
         ),

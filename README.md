@@ -67,11 +67,47 @@ npm test
 npm run build
 ```
 
-## Firebase Configuration
+## Firebase & Cloud Firestore Setup
 
-- `firebase.json`: Firestore rules, indexes, and local emulator configuration.
-- `firestore.rules`: Deny-by-default client rules (`allow read, write: if false;`).
+- `firebase.json`: Firestore rules, indexes, and local emulator configuration (`127.0.0.1:8088`, UI on `4000`).
+- `firestore.rules`: Deny-by-default client rules (`allow read, write: if false;`). The frontend never talks directly to Firestore; all database reads/writes route through the FastAPI backend (`FirestoreRepository`) with server-side authorization checks (`AccessContext`).
 - `firestore.indexes.json`: Compound index definitions (populated as queries are introduced).
+
+### Connection Modes (FastAPI Lazy Initialization)
+
+Configure one of the following in your local `.env` file (never commit `.env` or credential JSON files):
+
+1. **Local Firestore Emulator (recommended for development & testing):**
+   ```env
+   FIREBASE_PROJECT_ID=demo-jansetu-ai
+   FIRESTORE_EMULATOR_HOST=127.0.0.1:8088
+   ```
+   Start the emulator from the repo root:
+   ```powershell
+   firebase emulators:start --only firestore
+   ```
+
+2. **Local Service-Account Credentials (server-side only):**
+   Download a Firebase Admin SDK service-account JSON file outside the repository (or ensure its filename matches `.gitignore` rules) and point to it in `.env`:
+   ```env
+   FIREBASE_PROJECT_ID=jansetu-ai-6bbcb
+   GOOGLE_APPLICATION_CREDENTIALS=C:\path\to\service-account.json
+   ```
+
+3. **Application Default Credentials (ADC / deployed runtime):**
+   ```env
+   FIREBASE_PROJECT_ID=jansetu-ai-6bbcb
+   ```
+   Ensure `gcloud auth application-default login` (or your hosting runtime IAM service account) is active.
+
+### Health & Emulator Smoke Verification
+
+- `GET /api/v1/health` reports `dependencies.firestore_state` as `unconfigured`, `configured`, `connected`, or `unavailable` without exposing secrets or credential paths.
+- Pass `?probe=true` (`GET /api/v1/health?probe=true`) to perform a read-only Firestore check without writing any documents.
+- Run the Firestore Emulator CRUD smoke test (requires Firebase CLI and Java):
+  ```powershell
+  firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -v"
+  ```
 
 ## Project Documentation
 

@@ -101,7 +101,7 @@ function FoundationShell() {
               {t("health.unreachable")}: {error}
             </div>
           ) : health ? (
-            <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
+            <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-4">
               <div className="rounded-md bg-slate-50 p-3">
                 <dt className="text-slate-500">{t("health.service")}</dt>
                 <dd className="mt-1 font-medium text-slate-900">
@@ -115,6 +115,12 @@ function FoundationShell() {
               <div className="rounded-md bg-slate-50 p-3">
                 <dt className="text-slate-500">{t("health.defaultLocale")}</dt>
                 <dd className="mt-1 font-medium text-slate-900">{health.default_locale}</dd>
+              </div>
+              <div className="rounded-md bg-slate-50 p-3">
+                <dt className="text-slate-500">{t("health.firestore")}</dt>
+                <dd className="mt-1 font-medium text-slate-900">
+                  {health.dependencies.firestore_state}
+                </dd>
               </div>
             </dl>
           ) : null}

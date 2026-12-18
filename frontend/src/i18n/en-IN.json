@@ -13,7 +13,8 @@
     "retry": "Retry",
     "service": "Service",
     "environment": "Environment",
-    "defaultLocale": "Default Locale"
+    "defaultLocale": "Default Locale",
+    "firestore": "Firestore"
   },
   "locales": {
     "label": "Language",

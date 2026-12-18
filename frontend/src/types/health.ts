@@ -1,6 +1,12 @@
+export type FirestoreState = "unconfigured" | "configured" | "connected" | "unavailable";
+export type FirestoreAuthMode = "none" | "emulator" | "service_account" | "adc";
+
 export interface DependencyReadiness {
   firestore_configured: boolean;
   firestore_emulator: boolean;
+  firestore_connected: boolean;
+  firestore_state: FirestoreState;
+  firestore_auth_mode: FirestoreAuthMode;
   sarvam_configured: boolean;
   gemini_configured: boolean;
 }

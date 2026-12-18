@@ -13,7 +13,8 @@
     "retry": "पुनः प्रयास करें",
     "service": "सेवा",
     "environment": "परिवेश",
-    "defaultLocale": "डिफ़ॉल्ट भाषा"
+    "defaultLocale": "डिफ़ॉल्ट भाषा",
+    "firestore": "फायरस्टोर"
   },
   "locales": {
     "label": "भाषा",

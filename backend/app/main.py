@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.v1 import api_v1_router
 from app.config import Settings, get_settings
+from app.repositories.firebase_client import FirestoreClientManager
 from app.schemas.common import ErrorEnvelope
 
 
@@ -48,6 +49,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         return JSONResponse(status_code=exc.status_code, content=payload.model_dump())
 
+    app.state.firestore_manager = FirestoreClientManager(resolved_settings)
     app.include_router(api_v1_router)
     if settings is not None:
         app.dependency_overrides[get_settings] = lambda: resolved_settings
