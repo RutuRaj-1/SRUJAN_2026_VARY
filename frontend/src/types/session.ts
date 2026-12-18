@@ -1,6 +1,7 @@
 import type { LocalizedText } from "./catalogue";
 import type {
   DocumentStatus,
+  DomainSlug,
   FactProvenance,
   FactValueType,
   PlanStatus,
@@ -20,6 +21,11 @@ export interface SessionDoc {
   voice_output_enabled: boolean;
   consent_accepted: boolean;
   active_stage: WorkflowStage;
+  confirmed_need_query?: string | null;
+  confirmed_domain_id?: DomainSlug | null;
+  confirmed_state_code?: string | null;
+  candidate_scheme_ids?: string[];
+  candidate_scheme_version_ids?: string[];
   selected_scheme_id?: string | null;
   selected_scheme_version_id?: string | null;
   active_plan_id?: string | null;

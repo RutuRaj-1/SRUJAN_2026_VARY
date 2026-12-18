@@ -23,7 +23,7 @@ import {
   persistLocalePreference,
   type SupportedLocale,
 } from "../i18n";
-import type { WorkflowStage } from "../types/enums";
+import type { DomainSlug, WorkflowStage } from "../types/enums";
 import type { HealthResponse } from "../types/health";
 
 export const SESSION_STORAGE_KEY = "jansetu.session.v1";
@@ -60,6 +60,13 @@ interface SessionContextValue {
     voiceOutputEnabled?: boolean;
     consentAccepted?: boolean;
     activeStage?: WorkflowStage;
+    confirmedNeedQuery?: string | null;
+    confirmedDomainId?: DomainSlug | null;
+    confirmedStateCode?: string | null;
+    candidateSchemeIds?: string[];
+    candidateSchemeVersionIds?: string[];
+    selectedSchemeId?: string | null;
+    selectedSchemeVersionId?: string | null;
   }) => Promise<SessionPublicView | null>;
   clearSession: () => Promise<void>;
   dismissNotices: () => void;
@@ -286,6 +293,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       voiceOutputEnabled?: boolean;
       consentAccepted?: boolean;
       activeStage?: WorkflowStage;
+      confirmedNeedQuery?: string | null;
+      confirmedDomainId?: DomainSlug | null;
+      confirmedStateCode?: string | null;
+      candidateSchemeIds?: string[];
+      candidateSchemeVersionIds?: string[];
+      selectedSchemeId?: string | null;
+      selectedSchemeVersionId?: string | null;
     }): Promise<SessionPublicView | null> => {
       if (!session || !guestToken) {
         return null;
@@ -293,12 +307,38 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setSyncing(true);
       setSessionError(null);
       try {
-        const updated = await updateGuestSession(session.id, guestToken, {
-          locale: updates.locale,
-          voice_output_enabled: updates.voiceOutputEnabled,
-          consent_accepted: updates.consentAccepted,
-          active_stage: updates.activeStage,
-        });
+        const body: Parameters<typeof updateGuestSession>[2] = {};
+        if (updates.locale !== undefined) body.locale = updates.locale;
+        if (updates.voiceOutputEnabled !== undefined) {
+          body.voice_output_enabled = updates.voiceOutputEnabled;
+        }
+        if (updates.consentAccepted !== undefined) {
+          body.consent_accepted = updates.consentAccepted;
+        }
+        if (updates.activeStage !== undefined) body.active_stage = updates.activeStage;
+        if ("confirmedNeedQuery" in updates) {
+          body.confirmed_need_query = updates.confirmedNeedQuery ?? null;
+        }
+        if ("confirmedDomainId" in updates) {
+          body.confirmed_domain_id = updates.confirmedDomainId ?? null;
+        }
+        if ("confirmedStateCode" in updates) {
+          body.confirmed_state_code = updates.confirmedStateCode ?? null;
+        }
+        if (updates.candidateSchemeIds !== undefined) {
+          body.candidate_scheme_ids = updates.candidateSchemeIds;
+        }
+        if (updates.candidateSchemeVersionIds !== undefined) {
+          body.candidate_scheme_version_ids = updates.candidateSchemeVersionIds;
+        }
+        if ("selectedSchemeId" in updates) {
+          body.selected_scheme_id = updates.selectedSchemeId ?? null;
+        }
+        if ("selectedSchemeVersionId" in updates) {
+          body.selected_scheme_version_id = updates.selectedSchemeVersionId ?? null;
+        }
+
+        const updated = await updateGuestSession(session.id, guestToken, body);
         setSession(updated);
         if (updates.locale) {
           applyLocaleLocally(updated.locale);

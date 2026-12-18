@@ -3,7 +3,8 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.schemas.enums import SupportedLocale, WorkflowStage
+from app.schemas.enums import DomainSlug, SupportedLocale, WorkflowStage
+from app.security.boundary import validate_identifier
 
 
 class SessionCreateRequest(BaseModel):
@@ -26,16 +27,28 @@ class SessionUpdateRequest(BaseModel):
     voice_output_enabled: bool | None = None
     consent_accepted: bool | None = None
     active_stage: WorkflowStage | None = None
+    confirmed_need_query: str | None = Field(default=None, max_length=1000)
+    confirmed_domain_id: DomainSlug | None = None
+    confirmed_state_code: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
+    candidate_scheme_ids: list[str] | None = Field(default=None, max_length=10)
+    candidate_scheme_version_ids: list[str] | None = Field(default=None, max_length=10)
+    selected_scheme_id: str | None = Field(default=None, max_length=128)
+    selected_scheme_version_id: str | None = Field(default=None, max_length=128)
 
     @model_validator(mode="after")
     def _require_at_least_one_field(self) -> "SessionUpdateRequest":
-        if (
-            self.locale is None
-            and self.voice_output_enabled is None
-            and self.consent_accepted is None
-            and self.active_stage is None
-        ):
+        if not self.model_fields_set:
             raise ValueError("At least one updatable session field must be provided.")
+        if self.candidate_scheme_ids is not None:
+            for sid in self.candidate_scheme_ids:
+                validate_identifier(sid, "candidate_scheme_id")
+        if self.candidate_scheme_version_ids is not None:
+            for svid in self.candidate_scheme_version_ids:
+                validate_identifier(svid, "candidate_scheme_version_id")
+        if self.selected_scheme_id is not None:
+            validate_identifier(self.selected_scheme_id, "selected_scheme_id")
+        if self.selected_scheme_version_id is not None:
+            validate_identifier(self.selected_scheme_version_id, "selected_scheme_version_id")
         return self
 
 
@@ -50,6 +63,11 @@ class SessionPublicView(BaseModel):
     voice_output_enabled: bool
     consent_accepted: bool
     active_stage: WorkflowStage
+    confirmed_need_query: str | None = None
+    confirmed_domain_id: DomainSlug | None = None
+    confirmed_state_code: str | None = None
+    candidate_scheme_ids: list[str] = Field(default_factory=list)
+    candidate_scheme_version_ids: list[str] = Field(default_factory=list)
     selected_scheme_id: str | None = None
     selected_scheme_version_id: str | None = None
     active_plan_id: str | None = None

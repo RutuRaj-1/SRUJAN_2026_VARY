@@ -236,3 +236,52 @@ def test_cross_session_and_missing_token_authorization_blocked() -> None:
         ).status_code
         == 404
     )
+
+
+def test_patch_session_persists_need_requirements_and_candidates_without_confirming_facts() -> None:
+    client, _ = _make_client()
+
+    created = client.post(
+        "/api/v1/sessions",
+        json={
+            "locale": "mr-IN",
+            "voice_output_enabled": False,
+            "consent_accepted": True,
+            "active_stage": "need_intake",
+        },
+    ).json()
+    sid = created["session"]["id"]
+    token = created["guest_token"]
+
+    patch_resp = client.patch(
+        f"/api/v1/sessions/{sid}",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "confirmed_need_query": "मला ज्येष्ठ नागरिक पेन्शन योजना हवी आहे",
+            "confirmed_domain_id": "social_welfare",
+            "confirmed_state_code": "MH",
+            "candidate_scheme_ids": ["sw_shravan_bal", "sw_sanjay_gandhi", "sw_shravan_bal"],
+            "candidate_scheme_version_ids": ["sw_shravan_bal__v1", "sw_sanjay_gandhi__v1"],
+            "selected_scheme_id": "sw_shravan_bal",
+            "selected_scheme_version_id": "sw_shravan_bal__v1",
+        },
+    )
+    assert patch_resp.status_code == 200
+    body = patch_resp.json()
+    assert body["confirmed_need_query"] == "मला ज्येष्ठ नागरिक पेन्शन योजना हवी आहे"
+    assert body["confirmed_domain_id"] == "social_welfare"
+    assert body["confirmed_state_code"] == "MH"
+    assert body["candidate_scheme_ids"] == ["sw_shravan_bal", "sw_sanjay_gandhi"]
+    assert body["candidate_scheme_version_ids"] == ["sw_shravan_bal__v1", "sw_sanjay_gandhi__v1"]
+    assert body["selected_scheme_id"] == "sw_shravan_bal"
+    assert body["confirmed_facts_count"] == 0
+
+    # Explicit null clears optional domain/state filters cleanly
+    clear_resp = client.patch(
+        f"/api/v1/sessions/{sid}",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"confirmed_domain_id": None, "confirmed_state_code": None},
+    )
+    assert clear_resp.status_code == 200
+    assert clear_resp.json()["confirmed_domain_id"] is None
+    assert clear_resp.json()["confirmed_state_code"] is None

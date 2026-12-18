@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.enums import (
     DocumentStatus,
+    DomainSlug,
     FactProvenance,
     FactValueType,
     PlanStatus,
@@ -34,6 +35,11 @@ class SessionDoc(BaseModel):
     voice_output_enabled: bool = False
     consent_accepted: bool = False
     active_stage: WorkflowStage = "locale"
+    confirmed_need_query: str | None = Field(default=None, max_length=1000)
+    confirmed_domain_id: DomainSlug | None = None
+    confirmed_state_code: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
+    candidate_scheme_ids: list[str] = Field(default_factory=list, max_length=10)
+    candidate_scheme_version_ids: list[str] = Field(default_factory=list, max_length=10)
     selected_scheme_id: str | None = Field(default=None, max_length=128)
     selected_scheme_version_id: str | None = Field(default=None, max_length=128)
     active_plan_id: str | None = Field(default=None, max_length=128)
@@ -56,6 +62,10 @@ class SessionDoc(BaseModel):
             validate_identifier(self.selected_scheme_version_id, "selected_scheme_version_id")
         if self.active_plan_id:
             validate_identifier(self.active_plan_id, "active_plan_id")
+        for sid in self.candidate_scheme_ids:
+            validate_identifier(sid, "candidate_scheme_id")
+        for svid in self.candidate_scheme_version_ids:
+            validate_identifier(svid, "candidate_scheme_version_id")
         return self
 
 
@@ -156,6 +166,12 @@ class EvaluationDoc(BaseModel):
     coverage_level: RuleCoverageLevel
     rule_details: list[RuleEvaluationDetail] = Field(default_factory=list)
     fact_ids_used: list[str] = Field(default_factory=list)
+    missing_fields: list[str] = Field(default_factory=list)
+    contradictory_fields: list[str] = Field(default_factory=list)
+    facts_fingerprint: str | None = Field(default=None, max_length=128)
+    is_valid: bool = True
+    invalidated_reason: str | None = Field(default=None, max_length=128)
+    invalidated_at: datetime | None = None
     evaluated_at: datetime
 
     @model_validator(mode="after")

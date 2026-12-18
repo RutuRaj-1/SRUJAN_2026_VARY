@@ -256,5 +256,104 @@
       "notConfigured": "Speech provider credentials are unavailable on the server. Continuing in text mode.",
       "networkOrTimeout": "Speech service timed out or encountered a network error. Please retry or continue using text."
     }
+  },
+  "domains": {
+    "social_welfare": {
+      "label": "Social Welfare & Pensions",
+      "shortLabel": "SOCIAL WELFARE",
+      "description": "Senior citizen pensions, widow/disability allowances, ration support, and housing assistance.",
+      "exampleQuery": "I am looking for a senior citizen pension scheme in Maharashtra"
+    },
+    "energy_ev": {
+      "label": "Energy, Rooftop Solar & EV",
+      "shortLabel": "ENERGY & EV",
+      "description": "Rooftop solar subsidies, agricultural solar pumps, LPG/biogas support, and EV incentives.",
+      "exampleQuery": "I want rooftop solar subsidy for my home in Maharashtra"
+    },
+    "finance_banking": {
+      "label": "Finance, Credit & Insurance",
+      "shortLabel": "FINANCE & BANKING",
+      "description": "Zero-balance accounts, MUDRA business loans, crop/life insurance, and government pension funds.",
+      "exampleQuery": "I need an affordable MUDRA loan to start a small business"
+    },
+    "education": {
+      "label": "Education & Scholarships",
+      "shortLabel": "EDUCATION",
+      "description": "MahaDBT tuition reimbursement, NSP merit scholarships, hostel allowances, and fee waivers.",
+      "exampleQuery": "I need a Maharashtra college tuition fee scholarship for students"
+    },
+    "women_empowerment": {
+      "label": "Women Empowerment & Maternity",
+      "shortLabel": "WOMEN EMPOWERMENT",
+      "description": "Direct monthly assistance, maternity benefits, SHG livelihoods, and girl-child savings.",
+      "exampleQuery": "I want information about Mukhyamantri Majhi Ladki Bahin or maternity support"
+    }
+  },
+  "schemeCard": {
+    "coverage": {
+      "WORKFLOW_READY": "WORKFLOW READY",
+      "REVIEWED_DISCOVERY": "REVIEWED DISCOVERY"
+    },
+    "jurisdictionCentral": "Central Govt (All India)",
+    "jurisdictionMaharashtra": "Maharashtra (MH)",
+    "jurisdictionState": "State ({{states}})",
+    "revisionLabel": "Rev {{rev}}",
+    "benefitHeading": "Verified Benefit Summary",
+    "matchReasonsHeading": "Why This Scheme Matched",
+    "audienceLabel": "Audience",
+    "channelLabel": "Channel",
+    "sourcesHeading": "Official Sources & Provenance",
+    "officialSourceLink": "Official Source",
+    "officialPortalLink": "Application Portal",
+    "preliminaryMatchNote": "Preliminary discovery match only — complete Stage 2 eligibility checks before relying on it.",
+    "selectForEligibility": "Select for Eligibility",
+    "selectedForEligibility": "Selected",
+    "pinCandidate": "Pin Candidate"
+  },
+  "needIntake": {
+    "badge": "STAGE 01 // NEED IDENTIFICATION",
+    "assistantPrompt": "What is your problem today? Describe what support you need in Marathi, Hindi, or English (text or voice), or pick a domain card below.",
+    "modeLabel": "LIVE DISCOVERY // REVIEW-GATED",
+    "submitSearch": "Find Matching Schemes",
+    "searching": "Searching reviewed scheme catalogue...",
+    "domainsHeading": "5 SCHEME DOMAINS // CLICK AN EXAMPLE TO START",
+    "domainsSubheading": "Selecting a domain narrows relevance safely, or leave unselected to search across all 5 domains.",
+    "useExampleBtn": "Try Example Query",
+    "selectedDomainHint": "Domain Focus: {{domain}}",
+    "clearFilter": "Clear Filter",
+    "stateToggleLabel": "Volunteered Residency Scope",
+    "stateAny": "Not specified (All India / Central + State)",
+    "stateMH": "Maharashtra (MH)",
+    "ambiguousHeading": "Clarification Needed",
+    "clarifyHint": "Choose a domain card below or add a few more words (for example: pension, scholarship, solar, loan, or maternity benefit).",
+    "emptyCatalogueHeading": "No Reviewed Schemes Published Yet",
+    "emptyCatalogueBody": "Zero reviewed scheme versions are currently imported in the active catalogue. Unreviewed DRAFT schemes (100 curated across 5 domains) are intentionally hidden until human review approval.",
+    "noMatchHeading": "No Verified Matches Found",
+    "noMatchBody": "We did not fabricate any schemes for this query. Try adding clearer keywords, selecting one of the 5 domain cards, or switching residency scope.",
+    "retrySearch": "Retry Search",
+    "candidatesHeading": "Retrieved Reviewed Candidate Schemes",
+    "candidatesCount": "{{count}} candidate(s) retrieved",
+    "workflowReadyCount": "{{count}} workflow-ready for eligibility check",
+    "fallbackNotice": "Primary AI reasoning fell back cleanly to {{provider}}. Results come strictly from reviewed Firestore records.",
+    "contextHeading": "Extracted Context & Session Persistence",
+    "confirmedSavedLabel": "CONFIRMED REQUIREMENTS SAVED IN FIRESTORE",
+    "confirmedQueryLabel": "Confirmed Problem Query",
+    "confirmedDomainLabel": "Confirmed Domain Filter",
+    "confirmedStateLabel": "Volunteered Residency",
+    "confirmedCandidatesLabel": "Saved Candidate Scheme IDs",
+    "inferredHeading": "AI-Inferred Attributes (Unconfirmed)",
+    "inferredBadge": "UNCONFIRMED — VERIFY AT STAGE 2",
+    "inferredNotice": "Inferred details stay unconfirmed and are never used for eligibility decisions until you verify them explicitly in Stage 2.",
+    "confirmedFactsEmpty": "No unconfirmed personal attributes inferred.",
+    "foundResultsSummary": "Found {{total}} reviewed scheme candidate(s) ({{workflowReady}} workflow-ready for Stage 2 eligibility).",
+    "proceedEligibility": "Proceed to Eligibility Assessment →",
+    "proceedNeedsWorkflowReady": "Eligibility Check Locked Until Workflow-Ready Match",
+    "proceedDisabledHint": "Search and retrieve at least one WORKFLOW READY scheme candidate before starting Stage 2 eligibility checks.",
+    "resumedBannerTitle": "Session Need Context Restored",
+    "resumedBannerBody": "Restored your saved query \"{{query}}\" and {{count}} candidate scheme ID(s) from your Firestore session.",
+    "restoreSearchBtn": "Refresh Candidates for Saved Query",
+    "railNeedsCount": "Saved Candidates",
+    "rateLimitedError": "Discovery rate limit reached. Please wait {{seconds}}s and click Retry.",
+    "sessionRequiredNotice": "Start a guest session first to authenticate with discovery and speech APIs."
   }
 }

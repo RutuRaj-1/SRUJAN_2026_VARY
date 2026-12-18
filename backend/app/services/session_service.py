@@ -47,6 +47,11 @@ def _to_public_view(session: SessionDoc, confirmed_facts_count: int = 0) -> Sess
         voice_output_enabled=session.voice_output_enabled,
         consent_accepted=session.consent_accepted,
         active_stage=session.active_stage,
+        confirmed_need_query=session.confirmed_need_query,
+        confirmed_domain_id=session.confirmed_domain_id,
+        confirmed_state_code=session.confirmed_state_code,
+        candidate_scheme_ids=session.candidate_scheme_ids,
+        candidate_scheme_version_ids=session.candidate_scheme_version_ids,
         selected_scheme_id=session.selected_scheme_id,
         selected_scheme_version_id=session.selected_scheme_version_id,
         active_plan_id=session.active_plan_id,
@@ -118,6 +123,13 @@ class GuestSessionService:
         session, _, confirmed_count = self._load_and_verify(session_id, guest_token)
         return _to_public_view(session, confirmed_facts_count=confirmed_count)
 
+    def get_verified_session_with_context(
+        self, session_id: str, guest_token: str
+    ) -> tuple[SessionDoc, AccessContext]:
+        """Verify caller ownership and return internal SessionDoc and scoped AccessContext."""
+        session, context, _ = self._load_and_verify(session_id, guest_token)
+        return session, context
+
     def update_verified_session(
         self,
         session_id: str,
@@ -137,6 +149,27 @@ class GuestSessionService:
             updates["consent_accepted"] = payload.consent_accepted
         if payload.active_stage is not None:
             updates["active_stage"] = payload.active_stage
+        fields_set = payload.model_fields_set
+        if "confirmed_need_query" in fields_set:
+            updates["confirmed_need_query"] = (
+                payload.confirmed_need_query.strip() or None
+                if payload.confirmed_need_query is not None
+                else None
+            )
+        if "confirmed_domain_id" in fields_set:
+            updates["confirmed_domain_id"] = payload.confirmed_domain_id
+        if "confirmed_state_code" in fields_set:
+            updates["confirmed_state_code"] = payload.confirmed_state_code
+        if payload.candidate_scheme_ids is not None:
+            updates["candidate_scheme_ids"] = list(dict.fromkeys(payload.candidate_scheme_ids))[:10]
+        if payload.candidate_scheme_version_ids is not None:
+            updates["candidate_scheme_version_ids"] = list(
+                dict.fromkeys(payload.candidate_scheme_version_ids)
+            )[:10]
+        if "selected_scheme_id" in fields_set:
+            updates["selected_scheme_id"] = payload.selected_scheme_id
+        if "selected_scheme_version_id" in fields_set:
+            updates["selected_scheme_version_id"] = payload.selected_scheme_version_id
 
         merged_dict = {**current.model_dump(mode="json"), **updates}
         SessionDoc.model_validate(merged_dict)

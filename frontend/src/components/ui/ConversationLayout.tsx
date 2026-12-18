@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSession } from "../../state/SessionContext";
@@ -6,49 +6,116 @@ import { AudioPlayer } from "../AudioPlayer/AudioPlayer";
 import { VoiceRecorder } from "../VoiceRecorder/VoiceRecorder";
 import { Button } from "./Button";
 
-interface ConversationLayoutProps {
-  contextTitle: string;
-  contextSubtitle: string;
-  children: ReactNode;
-}
-
-interface PreviewTurn {
+export interface ConversationTurn {
   id: string;
   role: "citizen" | "assistant";
   text: string;
+  autoPlayVoice?: boolean;
+  badgeText?: string;
+}
+
+interface ConversationLayoutProps {
+  contextTitle: string;
+  contextSubtitle: string;
+  children?: ReactNode;
+  turns?: ConversationTurn[];
+  onSendMessage?: (message: string) => Promise<void> | void;
+  composerText?: string;
+  onComposerTextChange?: (nextText: string) => void;
+  composerPlaceholder?: string;
+  submitLabel?: string;
+  isSubmitting?: boolean;
+  composerDisabled?: boolean;
+  initialPromptText?: string;
+  modeLabel?: string;
+  extraRailContent?: ReactNode;
 }
 
 export function ConversationLayout({
   contextTitle,
   contextSubtitle,
   children,
+  turns: controlledTurns,
+  onSendMessage,
+  composerText: controlledComposerText,
+  onComposerTextChange,
+  composerPlaceholder,
+  submitLabel,
+  isSubmitting = false,
+  composerDisabled = false,
+  initialPromptText,
+  modeLabel,
+  extraRailContent,
 }: ConversationLayoutProps) {
   const { t } = useTranslation();
   const { session, guestToken, locale } = useSession();
 
   const composerInputId = useId();
-  const [composerText, setComposerText] = useState<string>("");
-  const [turns, setTurns] = useState<PreviewTurn[]>([]);
+  const [localComposerText, setLocalComposerText] = useState<string>("");
+  const [localTurns, setLocalTurns] = useState<ConversationTurn[]>([]);
 
-  const handleConfirmTranscript = (editedTranscript: string) => {
-    setComposerText((prev) =>
-      prev.trim() ? `${prev.trim()} ${editedTranscript}` : editedTranscript
-    );
+  const isControlledComposer =
+    controlledComposerText !== undefined && onComposerTextChange !== undefined;
+  const activeComposerText = isControlledComposer
+    ? controlledComposerText
+    : localComposerText;
+  const activeTurns = controlledTurns ?? localTurns;
+
+  const updateComposerText = (next: string) => {
+    if (isControlledComposer) {
+      onComposerTextChange(next);
+    } else {
+      setLocalComposerText(next);
+    }
   };
 
-  const handleSubmitTurn = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const cleaned = composerText.trim();
+  const handleConfirmTranscript = (editedTranscript: string) => {
+    const cleaned = editedTranscript.trim();
     if (!cleaned) return;
+    const next = activeComposerText.trim()
+      ? `${activeComposerText.trim()} ${cleaned}`
+      : cleaned;
+    updateComposerText(next);
+  };
+
+  const submitCurrentText = async () => {
+    const cleaned = activeComposerText.trim();
+    if (!cleaned || isSubmitting || composerDisabled) return;
+
+    if (onSendMessage) {
+      await onSendMessage(cleaned);
+      if (!isControlledComposer) {
+        setLocalComposerText("");
+      }
+      return;
+    }
 
     const stamp = String(Date.now());
-    setTurns((prev) => [
+    setLocalTurns((prev) => [
       ...prev,
       { id: `u_${stamp}`, role: "citizen", text: cleaned },
       { id: `a_${stamp}`, role: "assistant", text: t("speech.turnRecordedNote") },
     ]);
-    setComposerText("");
+    setLocalComposerText("");
   };
+
+  const handleSubmitTurn = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void submitCurrentText();
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      void submitCurrentText();
+    }
+  };
+
+  const greetingText = initialPromptText ?? t("conversation.previewPrompt");
+  const resolvedModeLabel = modeLabel ?? t("conversation.modeLabel");
+  const resolvedPlaceholder =
+    composerPlaceholder ?? t("locales.samplePhrase." + locale);
+  const resolvedSubmitLabel = submitLabel ?? t("speech.textSubmit");
 
   return (
     <section
@@ -78,6 +145,8 @@ export function ConversationLayout({
               {t("conversation.reviewGateText")}
             </p>
           </div>
+
+          {extraRailContent}
         </div>
 
         <div className="pt-3 border-t-2 border-black font-mono text-xs space-y-1">
@@ -104,7 +173,7 @@ export function ConversationLayout({
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-[#0D6862]">
             <span className="w-2 h-2 bg-[#0D6862] border border-black" aria-hidden="true" />
-            {t("conversation.modeLabel")}
+            {resolvedModeLabel}
           </span>
         </div>
 
@@ -121,17 +190,17 @@ export function ConversationLayout({
               <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555] mb-1">
                 {t("conversation.assistantLabel")}
               </p>
-              <p>{t("conversation.previewPrompt")}</p>
+              <p>{greetingText}</p>
               <AudioPlayer
-                text={t("conversation.previewPrompt")}
+                text={greetingText}
                 locale={locale}
-                autoPlay={Boolean(session?.voice_output_enabled)}
+                autoPlay={Boolean(session?.voice_output_enabled && activeTurns.length === 0)}
               />
             </div>
           </div>
 
-          {/* Local Text/Voice Turn Previews (no AI/eligibility logic yet) */}
-          {turns.map((turn) =>
+          {/* Conversation Turns */}
+          {activeTurns.map((turn, idx) =>
             turn.role === "citizen" ? (
               <div
                 key={turn.id}
@@ -162,11 +231,26 @@ export function ConversationLayout({
                   JS
                 </div>
                 <div className="bg-[#F4F3EE] text-black font-sans border-2 border-black shadow-[2px_2px_0px_0px_#111111] px-4 py-3 text-sm sm:text-base leading-relaxed min-w-0 flex-1">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555] mb-1">
-                    {t("conversation.assistantLabel")}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555]">
+                      {t("conversation.assistantLabel")}
+                    </p>
+                    {turn.badgeText ? (
+                      <span className="font-mono text-[10px] font-bold uppercase bg-white border border-black px-1.5 py-0.5 text-black">
+                        {turn.badgeText}
+                      </span>
+                    ) : null}
+                  </div>
                   <p>{turn.text}</p>
-                  <AudioPlayer text={turn.text} locale={locale} />
+                  <AudioPlayer
+                    text={turn.text}
+                    locale={locale}
+                    autoPlay={Boolean(
+                      session?.voice_output_enabled &&
+                        turn.autoPlayVoice &&
+                        idx === activeTurns.length - 1
+                    )}
+                  />
                 </div>
               </div>
             )
@@ -177,6 +261,7 @@ export function ConversationLayout({
           <VoiceRecorder
             locale={locale}
             onConfirmTranscript={handleConfirmTranscript}
+            disabled={isSubmitting || composerDisabled}
           />
         </div>
 
@@ -195,20 +280,23 @@ export function ConversationLayout({
             <textarea
               id={composerInputId}
               rows={2}
-              value={composerText}
-              onChange={(e) => setComposerText(e.target.value)}
-              placeholder={t("locales.samplePhrase." + locale)}
-              className="w-full px-3.5 py-2 text-base border-2 border-black bg-[#F4F3EE] text-black focus:bg-white rounded-none resize-none font-sans"
+              value={activeComposerText}
+              onChange={(e) => updateComposerText(e.target.value)}
+              onKeyDown={handleKeyDown}
+              disabled={isSubmitting || composerDisabled}
+              placeholder={resolvedPlaceholder}
+              className="w-full px-3.5 py-2 text-base border-2 border-black bg-[#F4F3EE] text-black focus:bg-white rounded-none resize-none font-sans disabled:opacity-60"
             />
           </div>
           <Button
             type="submit"
             variant="primary"
             size="md"
-            disabled={!composerText.trim()}
+            isLoading={isSubmitting}
+            disabled={!activeComposerText.trim() || isSubmitting || composerDisabled}
             className="shrink-0 h-[46px]"
           >
-            ↵ {t("speech.textSubmit")}
+            ↵ {resolvedSubmitLabel}
           </Button>
         </form>
       </div>
