@@ -1,0 +1,1069 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "bundle": {
+    "domains": [],
+    "source_versions": [
+      {
+        "id": "mh_wcd_ladki_bahin__v1",
+        "source_id": "mh_wcd_ladki_bahin",
+        "version": 1,
+        "url": "https://ladakibahin.maharashtra.gov.in/#mh_wcd_ladki_bahin",
+        "publisher": "Women and Child Development Department, Government of Maharashtra",
+        "document_title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+        "evidence_locator": "ladakibahin.maharashtra.gov.in — WCD Maharashtra GR & Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "dc25895f1486e8997d2f8494955f51d26082f68217af54b69f52b52424701c03",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": "2024-07-01",
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "aaple_sarkar_women_certs__v1",
+        "source_id": "aaple_sarkar_mh",
+        "version": 1,
+        "url": "https://aaplesarkar.mahaonline.gov.in/",
+        "publisher": "Government of Maharashtra — Aaple Sarkar Service Portal",
+        "document_title": "Aaple Sarkar Domicile & Tahsildar Income Certificate Services",
+        "evidence_locator": "Aaple Sarkar Revenue Services Catalog [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "10054082532fdb0e5ce8fbc6cae215c2a2bead088ddf9f4455ab9db2febc2173",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "uidai_npci_wcd_service__v1",
+        "source_id": "uidai_wcd_aadhaar",
+        "version": 1,
+        "url": "https://uidai.gov.in/",
+        "publisher": "Unique Identification Authority of India (UIDAI) & NPCI",
+        "document_title": "Aadhaar e-KYC & Bank Account Seeding Standards",
+        "evidence_locator": "uidai.gov.in Citizen Services [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "f206557b0f2c1fd4af3b4fd648903ea8796b4416ff050d7df018e4f76c25aa04",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "schemes": [
+      {
+        "id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44",
+        "canonical_slug": "mukhyamantri-majhi-ladki-bahin-yojana-maharashtra-ad7e31",
+        "primary_domain_id": "women_empowerment",
+        "secondary_tags": [
+          "financial-assistance",
+          "monthly-dbt",
+          "maharashtra-wcd",
+          "ekyc",
+          "woman-beneficiary"
+        ],
+        "beneficiary_type": "woman",
+        "active_version_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_versions": [
+      {
+        "id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "scheme_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44",
+        "revision": 1,
+        "official_name": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+        "aliases": {
+          "en-IN": [
+            "Majhi Ladki Bahin Yojana",
+            "Ladki Bahin Monthly Assistance"
+          ],
+          "hi-IN": [
+            "मुख्यमंत्री माझी लाडकी बहिन योजना (महाराष्ट्र)"
+          ],
+          "mr-IN": [
+            "मुख्यमंत्री माझी लाडकी बहीण योजना (महाराष्ट्र)"
+          ]
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": [
+            "MH"
+          ],
+          "district_codes": []
+        },
+        "beneficiary_type": "woman",
+        "coverage_status": "DRAFT",
+        "coverage_level": "incomplete",
+        "application_channel": "hybrid",
+        "official_url": "https://ladakibahin.maharashtra.gov.in/",
+        "benefit": {
+          "benefit_type": "monthly_direct_cash_transfer",
+          "amount_inr": 1500.0,
+          "amount_description": {
+            "mr-IN": "पात्र महिलांच्या आधार-संलग्न बँक खात्यात दरमहा ₹1,500 थेट DBT सहाय्य.",
+            "hi-IN": "पात्र महिलाओं के आधार-सीडेड बैंक खाते में ₹1,500 प्रति माह प्रत्यक्ष लाभ अंतरण (DBT)।",
+            "en-IN": "INR 1,500 per month direct benefit transfer (DBT) credited into the eligible woman's Aadhaar-seeded bank account."
+          },
+          "recurring": true
+        },
+        "effective_from": "2024-07-01",
+        "effective_to": null,
+        "application_deadline": null,
+        "processing_time_text": {},
+        "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "published_at": null,
+        "is_immutable": false,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_localizations": [
+      {
+        "id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1__mr_IN",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "locale": "mr-IN",
+        "title": "मुख्यमंत्री माझी लाडकी बहीण योजना (महाराष्ट्र)",
+        "summary": "महाराष्ट्रातील 21 ते 65 वयोगटातील व कौटुंबिक उत्पन्न <= ₹2.50 लाख असलेल्या पात्र महिलांसाठी दरमहा ₹1,500 आर्थिक स्वावलंबन सहाय्य.",
+        "eligibility_overview": "महाराष्ट्र अधिवास महिला, वय 21–65 वर्षे, कौटुंबिक उत्पन्न <= ₹2.50 लाख; आयकरदाता, शासकीय कर्मचारी/पेन्शनधारक, ट्रॅक्टरव्यतिरिक्त चारचाकी वाहनधारक व >= ₹1,500 इतर सरकारी लाभ अपात्र.",
+        "important_notes": [
+          "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+          "Informational guidance only; final sanction rests with the competent department or bank."
+        ],
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1__hi_IN",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "locale": "hi-IN",
+        "title": "मुख्यमंत्री माझी लाडकी बहिन योजना (महाराष्ट्र)",
+        "summary": "महाराष्ट्र की 21 से 65 वर्ष आयु और <= ₹2.50 लाख पारिवारिक आय वाली पात्र महिलाओं को ₹1,500 प्रतिमाह सहायता।",
+        "eligibility_overview": "महाराष्ट्र अधिवास महिला, आयु 21–65 वर्ष, आय <= ₹2.50 लाख; आयकरदाता, सरकारी कर्मचारी/पेंशनर, गैर-ट्रैक्टर चार पहिया वाहन एवं >= ₹1,500 अन्य लाभ अपात्र।",
+        "important_notes": [
+          "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+          "Informational guidance only; final sanction rests with the competent department or bank."
+        ],
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1__en_IN",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "locale": "en-IN",
+        "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+        "summary": "Maharashtra WCD monthly DBT assistance of INR 1,500 for domiciled women aged 21–65 years with annual family income up to INR 2,50,000, subject to household exclusions and mandatory e-KYC.",
+        "eligibility_overview": "MH domiciled woman aged 21–65 (married, widowed, divorced, abandoned, destitute, or 1 unmarried woman per family); family income <= INR 2,50,000; excludes families with taxpayer, regular govt employee/pensioner, non-tractor 4-wheeler, MP/MLA/board official, or >= INR 1,500/month overlapping pension.",
+        "important_notes": [
+          "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+          "Informational guidance only; final sanction rests with the competent department or bank."
+        ],
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      }
+    ],
+    "fields": [
+      {
+        "id": "applicant_gender",
+        "fact_key": "applicant_gender",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "अर्जदाराचे लिंग कोणते आहे?",
+          "hi-IN": "आवेदक का लिंग क्या है?",
+          "en-IN": "What is the applicant's gender?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "female",
+            "labels": {
+              "mr-IN": "महिला",
+              "hi-IN": "महिला",
+              "en-IN": "Female"
+            }
+          },
+          {
+            "value": "male_or_other",
+            "labels": {
+              "mr-IN": "इतर",
+              "hi-IN": "अन्य",
+              "en-IN": "Male / Other"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "residency_state",
+        "fact_key": "residency_state",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "high",
+        "prompts": {
+          "mr-IN": "तुम्ही कोणत्या राज्याच्या कायमच्या रहिवासी/अधिवासी आहात?",
+          "hi-IN": "आप किस राज्य की स्थायी निवासी/अधिवासी हैं?",
+          "en-IN": "Which state are you a permanent resident/domicile of?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "MH",
+            "labels": {
+              "mr-IN": "महाराष्ट्र",
+              "hi-IN": "महाराष्ट्र",
+              "en-IN": "Maharashtra"
+            }
+          },
+          {
+            "value": "OTHER",
+            "labels": {
+              "mr-IN": "इतर राज्य",
+              "hi-IN": "अन्य राज्य",
+              "en-IN": "Other State"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "applicant_age_years",
+        "fact_key": "applicant_age_years",
+        "value_type": "integer",
+        "units": "years",
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "तुमचे वय (पूर्ण वर्षे) किती आहे?",
+          "hi-IN": "आपकी आयु (पूर्ण वर्ष) कितनी है?",
+          "en-IN": "What is your age in completed years (21–65 eligible)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": 0.0,
+        "max_value": 120.0,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "marital_category",
+        "fact_key": "marital_category",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "तुमची वैवाहिक/कौटुंबिक श्रेणी कोणती आहे?",
+          "hi-IN": "आपकी वैवाहिक/पारिवारिक श्रेणी कौन सी है?",
+          "en-IN": "Which eligibility status applies to you?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "married",
+            "labels": {
+              "mr-IN": "विवाहित",
+              "hi-IN": "विवाहित",
+              "en-IN": "Married"
+            }
+          },
+          {
+            "value": "widowed",
+            "labels": {
+              "mr-IN": "विधवा",
+              "hi-IN": "विधवा",
+              "en-IN": "Widowed"
+            }
+          },
+          {
+            "value": "divorced",
+            "labels": {
+              "mr-IN": "घटस्फोटित",
+              "hi-IN": "तलाकशुदा",
+              "en-IN": "Divorced"
+            }
+          },
+          {
+            "value": "abandoned_destitute",
+            "labels": {
+              "mr-IN": "परित्यक्ता व निराधार",
+              "hi-IN": "परित्यक्ता एवं निराश्रित",
+              "en-IN": "Abandoned / Destitute"
+            }
+          },
+          {
+            "value": "single_unmarried_allowed",
+            "labels": {
+              "mr-IN": "कुटुंबातील एक अविवाहित महिला",
+              "hi-IN": "परिवार की एक अविवाहित महिला",
+              "en-IN": "One Unmarried Woman in Family"
+            }
+          },
+          {
+            "value": "second_unmarried_ineligible",
+            "labels": {
+              "mr-IN": "कुटुंबात आधीच दुसरी अविवाहित लाभार्थी",
+              "hi-IN": "परिवार में अतिरिक्त अविवाहित",
+              "en-IN": "Additional Unmarried Member (Excluded)"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "family_annual_income_inr",
+        "fact_key": "family_annual_income_inr",
+        "value_type": "integer",
+        "units": "INR",
+        "sensitivity": "high",
+        "prompts": {
+          "mr-IN": "तुमच्या कुटुंबाचे वार्षिक उत्पन्न (₹) किती आहे?",
+          "hi-IN": "आपके परिवार की वार्षिक आय (₹) कितनी है?",
+          "en-IN": "What is your combined annual family income (in INR)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": 0.0,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "family_has_income_tax_payer",
+        "fact_key": "family_has_income_tax_payer",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "तुमच्या कुटुंबातील कोणी सदस्य आयकरदाता (Income Tax Payer) आहे का?",
+          "hi-IN": "क्या आपके परिवार का कोई सदस्य आयकरदाता है?",
+          "en-IN": "Is any member of your family an income tax payer?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "family_has_govt_employee_or_pensioner",
+        "fact_key": "family_has_govt_employee_or_pensioner",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "कुटुंबातील कोणी सदस्य नियमित शासकीय/निमशासकीय कर्मचारी किंवा पेन्शनधारक आहे का?",
+          "hi-IN": "क्या परिवार का कोई सदस्य नियमित सरकारी/PSU कर्मचारी या पेंशनर है?",
+          "en-IN": "Is any family member a regular/permanent government/PSU employee or pensioner?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "family_owns_non_tractor_four_wheeler",
+        "fact_key": "family_owns_non_tractor_four_wheeler",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "कुटुंबाच्या नावावर ट्रॅक्टरव्यतिरिक्त इतर चारचाकी वाहन (कार इ.) आहे का?",
+          "hi-IN": "क्या परिवार के पास ट्रैक्टर के अलावा कोई चार पहिया वाहन है?",
+          "en-IN": "Does the family own a four-wheeler vehicle (excluding tractors)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "receiving_other_scheme_over_1500_inr",
+        "fact_key": "receiving_other_scheme_over_1500_inr",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "तुम्हाला इतर सरकारी योजनेतून दरमहा ₹1,500 किंवा अधिक लाभ मिळतो का?",
+          "hi-IN": "क्या आपको किसी अन्य सरकारी योजना से ₹1,500 या अधिक मासिक लाभ मिल रहा है?",
+          "en-IN": "Are you receiving INR 1,500/month or more from another government scheme?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "eligibility_rules": [
+      {
+        "id": "rule_mh_ladki_bahin_v1",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "expression": {
+          "node_type": "logical",
+          "op": "AND",
+          "children": [
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_gender",
+              "field_key": "applicant_gender",
+              "op": "EQ",
+              "value": "female",
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "REQUIRES_FEMALE"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_domicile",
+              "field_key": "residency_state",
+              "op": "EQ",
+              "value": "MH",
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "REQUIRES_MH_RESIDENT"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_age",
+              "field_key": "applicant_age_years",
+              "op": "BETWEEN",
+              "value": 21,
+              "max_value": 65,
+              "units": "years",
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "AGE_BETWEEN_21_65"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_marital",
+              "field_key": "marital_category",
+              "op": "IN",
+              "value": [
+                "married",
+                "widowed",
+                "divorced",
+                "abandoned_destitute",
+                "single_unmarried_allowed"
+              ],
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "ELIGIBLE_MARITAL_OR_SINGLE_STATUS"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_income",
+              "field_key": "family_annual_income_inr",
+              "op": "LTE",
+              "value": 250000,
+              "max_value": null,
+              "units": "INR",
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "INCOME_WITHIN_2_5L"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_no_tax",
+              "field_key": "family_has_income_tax_payer",
+              "op": "EQ",
+              "value": false,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "EXCLUDE_INCOME_TAX_PAYER"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_no_govt",
+              "field_key": "family_has_govt_employee_or_pensioner",
+              "op": "EQ",
+              "value": false,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "EXCLUDE_GOVT_EMPLOYEE"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_no_car",
+              "field_key": "family_owns_non_tractor_four_wheeler",
+              "op": "EQ",
+              "value": false,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "EXCLUDE_NON_TRACTOR_4W"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_lb_no_dup",
+              "field_key": "receiving_other_scheme_over_1500_inr",
+              "op": "EQ",
+              "value": false,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mh_wcd_ladki_bahin__v1",
+              "reason_code": "EXCLUDE_OVERLAPPING_BENEFIT"
+            }
+          ]
+        },
+        "coverage_level": "complete",
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "reason_code": "LADKI_BAHIN_ELIGIBILITY_ALL",
+        "is_synthetic": false
+      }
+    ],
+    "document_types": [
+      {
+        "id": "doc_wcd_aadhaar_card",
+        "code": "aadhaar_card",
+        "labels": {
+          "mr-IN": "अर्जदार महिलेचे आधार कार्ड",
+          "hi-IN": "आवेदक महिला का आधार कार्ड",
+          "en-IN": "Applicant Woman's Aadhaar Card"
+        },
+        "issuer": "Unique Identification Authority of India (UIDAI)",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "uidai_npci_wcd_service__v1",
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_mh_domicile",
+        "code": "mh_domicile_certificate",
+        "labels": {
+          "mr-IN": "महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र",
+          "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+          "en-IN": "Maharashtra Domicile Certificate"
+        },
+        "issuer": "Tahsildar / Revenue Authority, Government of Maharashtra",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "aaple_sarkar_women_certs__v1",
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_15yr_residency_alt",
+        "code": "mh_15yr_residency_alternative",
+        "labels": {
+          "mr-IN": "15 वर्षांपूर्वीचे रेशन कार्ड / मतदार ओळखपत्र / शाळा दाखला / जन्म दाखला",
+          "hi-IN": "15 वर्ष पुराना राशन कार्ड / मतदाता पहचान पत्र / स्कूल या जन्म प्रमाणपत्र",
+          "en-IN": "15+ Year Old MH Ration Card / Voter ID / Birth or School Leaving Certificate"
+        },
+        "issuer": "State Food & Civil Supplies / ECI / School / Municipal Authority",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_income_2_5l",
+        "code": "tahsildar_income_2_5l",
+        "labels": {
+          "mr-IN": "तहसीलदार वार्षिक उत्पन्न प्रमाणपत्र (<= ₹2.50 लाख)",
+          "hi-IN": "तहसीलदार वार्षिक आय प्रमाणपत्र (<= ₹2.50 लाख)",
+          "en-IN": "Tahsildar Annual Family Income Certificate (<= INR 2.50 Lakh)"
+        },
+        "issuer": "Tahsildar / Revenue Department",
+        "validity_days": 365,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "aaple_sarkar_women_certs__v1",
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_yellow_orange_ration",
+        "code": "yellow_or_orange_ration_card",
+        "labels": {
+          "mr-IN": "पिवळे किंवा केशरी रेशन कार्ड (उत्पन्न प्रमाणपत्राचा पर्याय)",
+          "hi-IN": "पीला या नारंगी राशन कार्ड (आय प्रमाणपत्र विकल्प)",
+          "en-IN": "Yellow or Orange Ration Card (Accepted Alternative to Income Certificate)"
+        },
+        "issuer": "Food, Civil Supplies and Consumer Protection Dept, Govt of Maharashtra",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_husband_death_cert",
+        "code": "husband_death_certificate",
+        "labels": {
+          "mr-IN": "पतीचे मृत्यू प्रमाणपत्र (विधवा महिलांसाठी पतीच्या अधिवास/नोंदीसाठी)",
+          "hi-IN": "पति का मृत्यु प्रमाणपत्र (विधवा आवेदक हेतु यदि लागू हो)",
+          "en-IN": "Husband's Death Certificate (Conditional for Widowed Applicants)"
+        },
+        "issuer": "Municipal / Gram Panchayat Registrar of Births & Deaths",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_aadhaar_seeded_bank",
+        "code": "aadhaar_seeded_bank_passbook",
+        "labels": {
+          "mr-IN": "आधार-सीडेड बँक / पोस्ट ऑफिस पासबुक",
+          "hi-IN": "आधार-सीडेड बैंक / डाकघर पासबुक",
+          "en-IN": "Aadhaar-Seeded Bank or Post Office Passbook"
+        },
+        "issuer": "Scheduled Bank / India Post (NPCI Mapper)",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "uidai_npci_wcd_service__v1",
+          "mh_wcd_ladki_bahin__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "document_groups": [
+      {
+        "id": "grp_lb_identity_bank",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "title": {
+          "mr-IN": "आधार कार्ड व आधार-सीडेड बँक खाते",
+          "hi-IN": "आधार कार्ड एवं आधार-सीडेड बैंक खाता",
+          "en-IN": "Aadhaar Card & Aadhaar-Seeded Bank Account"
+        },
+        "min_required": 2,
+        "condition_expression": null,
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_mh_residency",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "title": {
+          "mr-IN": "महाराष्ट्र अधिवास किंवा 15 वर्षे वास्तव्याचा पर्यायी पुरावा (किमान 1)",
+          "hi-IN": "महाराष्ट्र अधिवास या 15 वर्ष निवास का वैकल्पिक प्रमाण (कम से कम 1)",
+          "en-IN": "Maharashtra Domicile OR 15-Year Residency Alternative (Any 1)"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_income_or_ration",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "title": {
+          "mr-IN": "<= ₹2.50 लाख उत्पन्न दाखला किंवा पिवळे/केशरी रेशन कार्ड (किमान 1)",
+          "hi-IN": "<= ₹2.50 लाख आय प्रमाणपत्र या पीला/नारंगी राशन कार्ड (कम से कम 1)",
+          "en-IN": "Income Certificate (<= INR 2.5L) OR Yellow/Orange Ration Card (Any 1)"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_widow_conditional",
+        "scheme_version_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "title": {
+          "mr-IN": "पतीचे मृत्यू प्रमाणपत्र (विधवा अर्जदारांसाठी लागू असल्यास)",
+          "hi-IN": "पति का मृत्यु प्रमाणपत्र (विधवा आवेदक हेतु यदि लागू हो)",
+          "en-IN": "Husband's Death Certificate (Conditional for Widowed Applicants)"
+        },
+        "min_required": 1,
+        "condition_expression": {
+          "node_type": "comparison",
+          "rule_id": "c_lb_widow",
+          "field_key": "marital_category",
+          "op": "EQ",
+          "value": "widowed",
+          "max_value": null,
+          "units": null,
+          "source_version_id": "mh_wcd_ladki_bahin__v1",
+          "reason_code": "WIDOW_PROOF_IF_WIDOWED"
+        },
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_mandatory": false,
+        "is_synthetic": false
+      }
+    ],
+    "document_group_members": [
+      {
+        "id": "grp_lb_identity_bank__doc_wcd_aadhaar_card",
+        "group_id": "grp_lb_identity_bank",
+        "document_type_id": "doc_wcd_aadhaar_card",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_identity_bank__doc_wcd_aadhaar_seeded_bank",
+        "group_id": "grp_lb_identity_bank",
+        "document_type_id": "doc_wcd_aadhaar_seeded_bank",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_mh_residency__doc_wcd_mh_domicile",
+        "group_id": "grp_lb_mh_residency",
+        "document_type_id": "doc_wcd_mh_domicile",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_mh_residency__doc_wcd_15yr_residency_alt",
+        "group_id": "grp_lb_mh_residency",
+        "document_type_id": "doc_wcd_15yr_residency_alt",
+        "is_preferred": false,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_income_or_ration__doc_wcd_income_2_5l",
+        "group_id": "grp_lb_income_or_ration",
+        "document_type_id": "doc_wcd_income_2_5l",
+        "is_preferred": false,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_income_or_ration__doc_wcd_yellow_orange_ration",
+        "group_id": "grp_lb_income_or_ration",
+        "document_type_id": "doc_wcd_yellow_orange_ration",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_lb_widow_conditional__doc_wcd_husband_death_cert",
+        "group_id": "grp_lb_widow_conditional",
+        "document_type_id": "doc_wcd_husband_death_cert",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      }
+    ],
+    "prerequisite_services": [
+      {
+        "id": "svc_women_uidai_aadhaar_seeding",
+        "title": {
+          "mr-IN": "आधार नोंदणी / दुरुस्ती व बँक खाते NPCI सीडिंग सेवा",
+          "hi-IN": "आधार नामांकन / अपडेट एवं बैंक खाता NPCI सीडिंग सेवा",
+          "en-IN": "UIDAI Aadhaar Update & Bank NPCI DBT Seeding"
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "issuer": "UIDAI Aadhaar Seva Kendra / Scheduled Bank Branch",
+        "official_url": "https://uidai.gov.in/",
+        "offline_channel": {
+          "mr-IN": "जवळचे आधार सेवा केंद्र व बँक शाखा (NPCI मॅपिंग फॉर्म)",
+          "hi-IN": "निकटतम आधार सेवा केंद्र एवं बैंक शाखा (NPCI सीडिंग फॉर्म)",
+          "en-IN": "Nearest Aadhaar Seva Kendra and home Bank Branch (submit NPCI Aadhaar Seeding Form)"
+        },
+        "known_fee_inr": null,
+        "known_timeline_text": {
+          "mr-IN": "बँक NPCI सीडिंग सामान्यतः 3–7 कामकाजाच्या दिवसांत अपडेट होते",
+          "hi-IN": "बैंक NPCI सीडिंग सामान्यतः 3–7 कार्य दिवसों में अपडेट होती है",
+          "en-IN": "Bank Aadhaar-NPCI seeding typically updates within 3–7 working days"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "uidai_npci_wcd_service__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "svc_women_aaple_revenue_certs",
+        "title": {
+          "mr-IN": "आपले सरकार महाराष्ट्र अधिवास व तहसीलदार उत्पन्न दाखला",
+          "hi-IN": "आपले सरकार महाराष्ट्र अधिवास व तहसीलदार आय प्रमाणपत्र",
+          "en-IN": "Aaple Sarkar Maharashtra Domicile & Tahsildar Income Certificate"
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": [
+            "MH"
+          ],
+          "district_codes": []
+        },
+        "issuer": "Tahsildar / Revenue Department, Government of Maharashtra",
+        "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+        "offline_channel": {
+          "mr-IN": "जवळचे महा-ई-सेवा केंद्र / सेतू सुविधा केंद्र",
+          "hi-IN": "निकटतम महा-ई-सेवा केंद्र / सेतु सुविधा केंद्र",
+          "en-IN": "Nearest Maha-e-Seva Kendra / Setu Suvidha Kendra"
+        },
+        "known_fee_inr": null,
+        "known_timeline_text": {
+          "mr-IN": "सामान्यतः 15 कामकाजाचे दिवस",
+          "hi-IN": "सामान्यतः 15 कार्य दिवस",
+          "en-IN": "Typically 15 working days under Maharashtra Right to Public Services Act"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "aaple_sarkar_women_certs__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "dependency_edges": [
+      {
+        "id": "edge_lb_aadhaar_uidai",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_aadhaar_card",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_uidai_aadhaar_seeding",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "uidai_npci_wcd_service__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "edge_lb_bank_npci",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_aadhaar_seeded_bank",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_uidai_aadhaar_seeding",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "uidai_npci_wcd_service__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "edge_lb_domicile_aaple",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_mh_domicile",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_aaple_revenue_certs",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "aaple_sarkar_women_certs__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "edge_lb_income_aaple",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_income_2_5l",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_aaple_revenue_certs",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "aaple_sarkar_women_certs__v1",
+        "is_synthetic": false
+      }
+    ],
+    "application_steps": [
+      {
+        "id": "step_lb_1_docs_seeding",
+        "parent_type": "scheme_version",
+        "parent_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "आधार, बँक NPCI सीडिंग व पर्यायी दाखले तपासा",
+          "hi-IN": "आधार, बैंक NPCI सीडिंग व वैकल्पिक प्रमाणपत्र जांचें",
+          "en-IN": "Check Aadhaar, Bank NPCI Seeding & Residency/Income Alternatives"
+        },
+        "description": {
+          "mr-IN": "आधार कार्ड, आधार-सीडेड बँक खाते, अधिवास (किंवा 15 वर्षे जुने रेशन/मतदार कार्ड) व पिवळे/केशरी रेशन कार्ड (किंवा ₹2.5L उत्पन्न दाखला) तयार ठेवा.",
+          "hi-IN": "आधार, आधार-सीडेड बैंक खाता, अधिवास (या 15 वर्ष पुराना विकल्प) व पीला/नारंगी राशन कार्ड (या ₹2.5L आय प्रमाणपत्र) तैयार रखें।",
+          "en-IN": "Confirm Aadhaar, Aadhaar-seeded bank account, MH Domicile (or 15-year ration/voter/school alternative), and Yellow/Orange Ration Card (or Tahsildar INR 2.5L income certificate)."
+        },
+        "completion_criteria": {
+          "mr-IN": "सर्व कागदपत्रे व सीडिंग तपासले",
+          "hi-IN": "दस्तावेज़ व सीडिंग की पुष्टि हुई",
+          "en-IN": "Documents and NPCI bank seeding confirmed"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "document_check",
+        "official_deep_link": null,
+        "illustration_ref": null,
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_lb_2_submit_portal",
+        "parent_type": "scheme_version",
+        "parent_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "step_number": 2,
+        "title": {
+          "mr-IN": "अधिकृत पोर्टल किंवा अंगणवाडी/सेतू केंद्रातून अर्ज सादर करा",
+          "hi-IN": "आधिकारिक पोर्टल या आंगनवाड़ी/सेतु केंद्र के माध्यम से आवेदन करें",
+          "en-IN": "Submit Application on Official Portal or via Anganwadi / Setu Kendra"
+        },
+        "description": {
+          "mr-IN": "ladakibahin.maharashtra.gov.in, नारी शक्ती दूत अॅप किंवा अंगणवाडी सेविकेमार्फत स्वाक्षरी केलेले हमीपत्र व कागदपत्रे अपलोड करा (PIN/OTP कोणाशीही शेअर करू नका).",
+          "hi-IN": "ladakibahin.maharashtra.gov.in या आंगनवाड़ी कार्यकर्ता के माध्यम से हस्ताक्षरित हमीपत्र और दस्तावेज़ अपलोड करें।",
+          "en-IN": "Apply at ladakibahin.maharashtra.gov.in or via local Anganwadi Worker / Setu Kendra, upload signed Hamipatra undertaking, and note your Application ID."
+        },
+        "completion_criteria": {
+          "mr-IN": "अर्ज क्रमांक नोंदवला",
+          "hi-IN": "आवेदन संख्या दर्ज की",
+          "en-IN": "Application reference saved"
+        },
+        "depends_on_step_ids": [
+          "step_lb_1_docs_seeding"
+        ],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://ladakibahin.maharashtra.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_lb_3_ekyc_track",
+        "parent_type": "scheme_version",
+        "parent_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44__v1",
+        "step_number": 3,
+        "title": {
+          "mr-IN": "अनिवार्य e-KYC पूर्ण करा व पडताळणी स्थिती पहा",
+          "hi-IN": "अनिवार्य e-KYC पूर्ण करें व स्वीकृति स्थिति जांचें",
+          "en-IN": "Complete Mandatory e-KYC & Track WCD Verification"
+        },
+        "description": {
+          "mr-IN": "अधिकृत पोर्टलवर e-KYC अद्ययावत असल्याची खात्री करा; पात्रतेची अंतिम पडताळणी जिल्हा महिला व बाल विकास कार्यालयाद्वारे केली जाते.",
+          "hi-IN": "पोर्टल पर अनिवार्य e-KYC पूरा करें; अंतिम स्वीकृति जिला WCD सत्यापन पर निर्भर करती है।",
+          "en-IN": "Complete portal e-KYC and track WCD district scrutiny status; official approval is verified strictly by the state WCD authority."
+        },
+        "completion_criteria": {
+          "mr-IN": "e-KYC व स्थिती तपासली",
+          "hi-IN": "e-KYC व स्थिति जांची",
+          "en-IN": "e-KYC and application status checked"
+        },
+        "depends_on_step_ids": [
+          "step_lb_2_submit_portal"
+        ],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://ladakibahin.maharashtra.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mh_wcd_ladki_bahin__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_lb_prereq_uidai",
+        "parent_type": "prerequisite_service",
+        "parent_id": "svc_women_uidai_aadhaar_seeding",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "बँक शाखेत आधार-NPCI DBT सीडिंग फॉर्म द्या",
+          "hi-IN": "बैंक शाखा में आधार-NPCI DBT सीडिंग फॉर्म जमा करें",
+          "en-IN": "Submit Aadhaar-NPCI DBT Seeding Form at Bank Branch"
+        },
+        "description": {
+          "mr-IN": "आधार प्रत व पासबुक घेऊन आपल्या बँक शाखेत NPCI मॅपिंग अपडेट करून घ्या.",
+          "hi-IN": "आधार और पासबुक के साथ बैंक शाखा में NPCI आधार लिंकिंग पूर्ण कराएं।",
+          "en-IN": "Visit your bank branch with Aadhaar and passbook to enable NPCI Aadhaar DBT mapping."
+        },
+        "completion_criteria": {
+          "mr-IN": "NPCI मॅपिंग सक्रिय झाले",
+          "hi-IN": "NPCI सीडिंग सक्रिय हुई",
+          "en-IN": "Bank NPCI seeding confirmed"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://uidai.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "uidai_npci_wcd_service__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_lb_prereq_aaple",
+        "parent_type": "prerequisite_service",
+        "parent_id": "svc_women_aaple_revenue_certs",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "आपले सरकार पोर्टलवरून अधिवास / उत्पन्न दाखला मिळवा",
+          "hi-IN": "आपले सरकार से अधिवास / आय प्रमाणपत्र प्राप्त करें",
+          "en-IN": "Obtain Maharashtra Domicile or Tahsildar Income Certificate on Aaple Sarkar"
+        },
+        "description": {
+          "mr-IN": "पर्यायी कागदपत्र उपलब्ध नसल्यास aaplesarkar.mahaonline.gov.in वरून अधिवास किंवा ₹2.50 लाखांखालील उत्पन्न दाखला घ्या.",
+          "hi-IN": "यदि वैकल्पिक राशन कार्ड उपलब्ध न हो तो aaplesarkar.mahaonline.gov.in से प्रमाणपत्र बनवाएं।",
+          "en-IN": "If alternative 15-year residency or Yellow/Orange Ration Card is unavailable, apply at aaplesarkar.mahaonline.gov.in / Maha-e-Seva Kendra."
+        },
+        "completion_criteria": {
+          "mr-IN": "दाखला डाउनलोड केला",
+          "hi-IN": "प्रमाणपत्र प्राप्त हुआ",
+          "en-IN": "Signed revenue certificate downloaded"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "aaple_sarkar_women_certs__v1",
+        "is_synthetic": false
+      }
+    ]
+  }
+}

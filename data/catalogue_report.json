@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-12-18T10:02:19.833537+00:00",
+  "validation_passed": true,
+  "manifest_valid": true,
+  "total_manifest_sources": 100,
+  "total_draft_schemes": 100,
+  "total_reviewed_discovery": 0,
+  "total_workflow_ready_published": 0,
+  "duplicate_count": 0,
+  "error_count": 0,
+  "synthetic_violation_count": 0,
+  "domain_counts": {
+    "social_welfare": 20,
+    "energy_ev": 20,
+    "finance_banking": 20,
+    "education": 20,
+    "women_empowerment": 20
+  },
+  "manifest_domain_counts": {
+    "social_welfare": 20,
+    "energy_ev": 20,
+    "finance_banking": 20,
+    "education": 20,
+    "women_empowerment": 20
+  },
+  "workflow_coverage": {
+    "total_detailed_workflows": 10,
+    "by_domain": {
+      "social_welfare": 2,
+      "energy_ev": 2,
+      "finance_banking": 2,
+      "education": 2,
+      "women_empowerment": 2
+    },
+    "workflows": [
+      {
+        "file": "education_mh_rcsm_shahu_fee_workflow.json",
+        "domain": "education",
+        "scheme_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606",
+        "official_name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme (Maharashtra)",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 9,
+        "document_groups_count": 5,
+        "conditional_groups_count": 2,
+        "prerequisite_services_count": 2,
+        "dependency_edges_count": 2,
+        "application_steps_count": 6
+      },
+      {
+        "file": "education_pm_usp_csss_workflow.json",
+        "domain": "education",
+        "scheme_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68",
+        "official_name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 8,
+        "document_groups_count": 4,
+        "conditional_groups_count": 2,
+        "prerequisite_services_count": 2,
+        "dependency_edges_count": 2,
+        "application_steps_count": 5
+      },
+      {
+        "file": "energy_ev_pm_edrive_workflow.json",
+        "domain": "energy_ev",
+        "scheme_id": "energy_ev_pm_e_drive_scheme_ev_purchase_demand_incentives_7d5f54f3",
+        "official_name": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 5,
+        "document_groups_count": 3,
+        "conditional_groups_count": 1,
+        "prerequisite_services_count": 2,
+        "dependency_edges_count": 2,
+        "application_steps_count": 4
+      },
+      {
+        "file": "energy_ev_pm_surya_ghar_workflow.json",
+        "domain": "energy_ev",
+        "scheme_id": "energy_ev_pm_surya_ghar_muft_bijli_yojana_993961ff",
+        "official_name": "PM Surya Ghar: Muft Bijli Yojana",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 4,
+        "document_groups_count": 4,
+        "conditional_groups_count": 0,
+        "prerequisite_services_count": 1,
+        "dependency_edges_count": 1,
+        "application_steps_count": 5
+      },
+      {
+        "file": "finance_banking_pm_jan_dhan_workflow.json",
+        "domain": "finance_banking",
+        "scheme_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b",
+        "official_name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 2,
+        "document_groups_count": 2,
+        "conditional_groups_count": 0,
+        "prerequisite_services_count": 1,
+        "dependency_edges_count": 1,
+        "application_steps_count": 4
+      },
+      {
+        "file": "finance_banking_pm_mudra_workflow.json",
+        "domain": "finance_banking",
+        "scheme_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0",
+        "official_name": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 5,
+        "document_groups_count": 4,
+        "conditional_groups_count": 1,
+        "prerequisite_services_count": 2,
+        "dependency_edges_count": 2,
+        "application_steps_count": 4
+      },
+      {
+        "file": "social_welfare_sanjay_gandhi_niradhar_workflow.json",
+        "domain": "social_welfare",
+        "scheme_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056",
+        "official_name": "Sanjay Gandhi Niradhar Anudan Yojana",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 5,
+        "document_groups_count": 2,
+        "conditional_groups_count": 1,
+        "prerequisite_services_count": 2,
+        "dependency_edges_count": 2,
+        "application_steps_count": 3
+      },
+      {
+        "file": "social_welfare_shravan_bal_workflow.json",
+        "domain": "social_welfare",
+        "scheme_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29",
+        "official_name": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 5,
+        "document_groups_count": 3,
+        "conditional_groups_count": 0,
+        "prerequisite_services_count": 3,
+        "dependency_edges_count": 3,
+        "application_steps_count": 5
+      },
+      {
+        "file": "women_empowerment_ladki_bahin_workflow.json",
+        "domain": "women_empowerment",
+        "scheme_id": "women_empowerment_mukhyamantri_majhi_ladki_bahin_yojana_maharashtr_2f160b44",
+        "official_name": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 9,
+        "document_groups_count": 4,
+        "conditional_groups_count": 1,
+        "prerequisite_services_count": 2,
+        "dependency_edges_count": 4,
+        "application_steps_count": 5
+      },
+      {
+        "file": "women_empowerment_pmmvy_workflow.json",
+        "domain": "women_empowerment",
+        "scheme_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8",
+        "official_name": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0 — Mission Shakti)",
+        "record_state": "DRAFT",
+        "rules_count": 1,
+        "fields_count": 8,
+        "document_groups_count": 3,
+        "conditional_groups_count": 1,
+        "prerequisite_services_count": 3,
+        "dependency_edges_count": 3,
+        "application_steps_count": 5
+      }
+    ]
+  },
+  "review_status": {
+    "draft_local": 100,
+    "reviewed_discovery": 0,
+    "workflow_ready": 0,
+    "manifest_sources_awaiting_reviewer": 100,
+    "dry_run_planned_firestore_writes": 0
+  },
+  "pending_source_verification": {
+    "public_http_manifest_entries": 20,
+    "manual_capture_manifest_entries": 80,
+    "drafts_pending_live_http_snapshot": 80
+  }
+}

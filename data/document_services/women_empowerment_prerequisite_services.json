@@ -1,0 +1,244 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "source_versions": [
+    {
+      "id": "aaple_sarkar_women_certs__v1",
+      "source_id": "aaple_sarkar_mh",
+      "version": 1,
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "publisher": "Government of Maharashtra — Aaple Sarkar Service Portal",
+      "document_title": "Aaple Sarkar Domicile & Tahsildar Income Certificate Services",
+      "evidence_locator": "Aaple Sarkar Revenue Services Catalog [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "10054082532fdb0e5ce8fbc6cae215c2a2bead088ddf9f4455ab9db2febc2173",
+      "retrieved_at": "2026-12-18T10:05:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "uidai_npci_wcd_service__v1",
+      "source_id": "uidai_wcd_aadhaar",
+      "version": 1,
+      "url": "https://uidai.gov.in/",
+      "publisher": "Unique Identification Authority of India (UIDAI) & NPCI",
+      "document_title": "Aadhaar e-KYC & Bank Account Seeding Standards",
+      "evidence_locator": "uidai.gov.in Citizen Services [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "f206557b0f2c1fd4af3b4fd648903ea8796b4416ff050d7df018e4f76c25aa04",
+      "retrieved_at": "2026-12-18T10:05:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "icds_nhm_mcp_card__v1",
+      "source_id": "icds_mcp_service",
+      "version": 1,
+      "url": "https://wcd.gov.in/",
+      "publisher": "Integrated Child Development Services (ICDS) / NHM",
+      "document_title": "Anganwadi / ASHA Mother & Child Protection (MCP) Card Registration",
+      "evidence_locator": "wcd.gov.in / nhm.gov.in MCP Card Protocol [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "a6686601f57bfcfb290caa9b690df7bf62f12a6d6bc7b70b2f3f64d1993421de",
+      "retrieved_at": "2026-12-18T10:05:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_wcd_aadhaar_card",
+      "code": "aadhaar_card",
+      "labels": {
+        "mr-IN": "अर्जदार महिलेचे आधार कार्ड",
+        "hi-IN": "आवेदक महिला का आधार कार्ड",
+        "en-IN": "Applicant Woman's Aadhaar Card"
+      },
+      "issuer": "Unique Identification Authority of India (UIDAI)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_npci_wcd_service__v1",
+        "mh_wcd_ladki_bahin__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_wcd_mh_domicile",
+      "code": "mh_domicile_certificate",
+      "labels": {
+        "mr-IN": "महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र",
+        "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+        "en-IN": "Maharashtra Domicile Certificate"
+      },
+      "issuer": "Tahsildar / Revenue Authority, Government of Maharashtra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_women_certs__v1",
+        "mh_wcd_ladki_bahin__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_wcd_income_2_5l",
+      "code": "tahsildar_income_2_5l",
+      "labels": {
+        "mr-IN": "तहसीलदार वार्षिक उत्पन्न प्रमाणपत्र (<= ₹2.50 लाख)",
+        "hi-IN": "तहसीलदार वार्षिक आय प्रमाणपत्र (<= ₹2.50 लाख)",
+        "en-IN": "Tahsildar Annual Family Income Certificate (<= INR 2.50 Lakh)"
+      },
+      "issuer": "Tahsildar / Revenue Department",
+      "validity_days": 365,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_women_certs__v1",
+        "mh_wcd_ladki_bahin__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_wcd_aadhaar_seeded_bank",
+      "code": "aadhaar_seeded_bank_passbook",
+      "labels": {
+        "mr-IN": "आधार-सीडेड बँक / पोस्ट ऑफिस पासबुक",
+        "hi-IN": "आधार-सीडेड बैंक / डाकघर पासबुक",
+        "en-IN": "Aadhaar-Seeded Bank or Post Office Passbook"
+      },
+      "issuer": "Scheduled Bank / India Post (NPCI Mapper)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_npci_wcd_service__v1",
+        "mh_wcd_ladki_bahin__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_wcd_mcp_rchi_card",
+      "code": "mcp_rchi_card",
+      "labels": {
+        "mr-IN": "माता व बाल संरक्षण (MCP / RCHI) कार्ड",
+        "hi-IN": "मातृ एवं शिशु सुरक्षा (MCP / RCHI) कार्ड",
+        "en-IN": "Mother & Child Protection (MCP / RCHI) Card"
+      },
+      "issuer": "Anganwadi Centre / NHM Government Health Facility",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "icds_nhm_mcp_card__v1",
+        "mwcd_pmmvy_2_0__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_women_uidai_aadhaar_seeding",
+      "title": {
+        "mr-IN": "आधार नोंदणी / दुरुस्ती व बँक खाते NPCI सीडिंग सेवा",
+        "hi-IN": "आधार नामांकन / अपडेट एवं बैंक खाता NPCI सीडिंग सेवा",
+        "en-IN": "UIDAI Aadhaar Update & Bank NPCI DBT Seeding"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "UIDAI Aadhaar Seva Kendra / Scheduled Bank Branch",
+      "official_url": "https://uidai.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे आधार सेवा केंद्र व बँक शाखा (NPCI मॅपिंग फॉर्म)",
+        "hi-IN": "निकटतम आधार सेवा केंद्र एवं बैंक शाखा (NPCI सीडिंग फॉर्म)",
+        "en-IN": "Nearest Aadhaar Seva Kendra and home Bank Branch (submit NPCI Aadhaar Seeding Form)"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "बँक NPCI सीडिंग सामान्यतः 3–7 कामकाजाच्या दिवसांत अपडेट होते",
+        "hi-IN": "बैंक NPCI सीडिंग सामान्यतः 3–7 कार्य दिवसों में अपडेट होती है",
+        "en-IN": "Bank Aadhaar-NPCI seeding typically updates within 3–7 working days"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "uidai_npci_wcd_service__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_women_aaple_revenue_certs",
+      "title": {
+        "mr-IN": "आपले सरकार महाराष्ट्र अधिवास व तहसीलदार उत्पन्न दाखला",
+        "hi-IN": "आपले सरकार महाराष्ट्र अधिवास व तहसीलदार आय प्रमाणपत्र",
+        "en-IN": "Aaple Sarkar Maharashtra Domicile & Tahsildar Income Certificate"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Tahsildar / Revenue Department, Government of Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे महा-ई-सेवा केंद्र / सेतू सुविधा केंद्र",
+        "hi-IN": "निकटतम महा-ई-सेवा केंद्र / सेतु सुविधा केंद्र",
+        "en-IN": "Nearest Maha-e-Seva Kendra / Setu Suvidha Kendra"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "सामान्यतः 15 कामकाजाचे दिवस",
+        "hi-IN": "सामान्यतः 15 कार्य दिवस",
+        "en-IN": "Typically 15 working days under Maharashtra Right to Public Services Act"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "aaple_sarkar_women_certs__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_women_aww_mcp_registration",
+      "title": {
+        "mr-IN": "अंगणवाडी / आशा सेविका गर्भधारणा नोंदणी व MCP कार्ड",
+        "hi-IN": "आंगनवाड़ी / आशा गर्भावस्था पंजीकरण एवं MCP कार्ड",
+        "en-IN": "Anganwadi / ASHA Pregnancy Registration & MCP Card Issuance"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "Local Anganwadi Centre (ICDS) / Primary Health Centre (NHM)",
+      "official_url": "https://pmmvy.wcd.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे अंगणवाडी केंद्र किंवा आशा कार्यकर्ता / प्राथमिक आरोग्य केंद्र",
+        "hi-IN": "निकटतम आंगनवाड़ी केंद्र या आशा कार्यकर्ता / प्राथमिक स्वास्थ्य केंद्र",
+        "en-IN": "Local Anganwadi Centre, ASHA Worker, or Primary Health Centre (PHC)"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "mr-IN": "प्रथम भेटीत विनामूल्य नोंदणी व MCP कार्ड दिले जाते",
+        "hi-IN": "पहली भेंट में निःशुल्क पंजीकरण एवं MCP कार्ड जारी किया जाता है",
+        "en-IN": "Issued free of charge at first antenatal visit to Anganwadi/PHC"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "icds_nhm_mcp_card__v1"
+      ],
+      "is_synthetic": false
+    }
+  ]
+}

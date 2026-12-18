@@ -1,0 +1,1076 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "bundle": {
+    "domains": [],
+    "source_versions": [
+      {
+        "id": "mwcd_pmmvy_2_0__v1",
+        "source_id": "mwcd_pmmvy_2_0",
+        "version": 1,
+        "url": "https://pmmvy.wcd.gov.in/#mwcd_pmmvy_2_0",
+        "publisher": "Ministry of Women and Child Development, Government of India",
+        "document_title": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0 — Mission Shakti)",
+        "evidence_locator": "pmmvy.wcd.gov.in — MoWCD PMMVY 2.0 Mission Shakti Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "29944915c5729878ee9be3f5e2a4a800a9f6bd99dabfaf9d00c7c91a212bd893",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": "2022-04-01",
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "aaple_sarkar_women_certs__v1",
+        "source_id": "aaple_sarkar_mh",
+        "version": 1,
+        "url": "https://aaplesarkar.mahaonline.gov.in/",
+        "publisher": "Government of Maharashtra — Aaple Sarkar Service Portal",
+        "document_title": "Aaple Sarkar Domicile & Tahsildar Income Certificate Services",
+        "evidence_locator": "Aaple Sarkar Revenue Services Catalog [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "10054082532fdb0e5ce8fbc6cae215c2a2bead088ddf9f4455ab9db2febc2173",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "uidai_npci_wcd_service__v1",
+        "source_id": "uidai_wcd_aadhaar",
+        "version": 1,
+        "url": "https://uidai.gov.in/",
+        "publisher": "Unique Identification Authority of India (UIDAI) & NPCI",
+        "document_title": "Aadhaar e-KYC & Bank Account Seeding Standards",
+        "evidence_locator": "uidai.gov.in Citizen Services [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "f206557b0f2c1fd4af3b4fd648903ea8796b4416ff050d7df018e4f76c25aa04",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "icds_nhm_mcp_card__v1",
+        "source_id": "icds_mcp_service",
+        "version": 1,
+        "url": "https://wcd.gov.in/",
+        "publisher": "Integrated Child Development Services (ICDS) / NHM",
+        "document_title": "Anganwadi / ASHA Mother & Child Protection (MCP) Card Registration",
+        "evidence_locator": "wcd.gov.in / nhm.gov.in MCP Card Protocol [curated_payload_checksum; live_http_snapshot_pending]",
+        "checksum": "a6686601f57bfcfb290caa9b690df7bf62f12a6d6bc7b70b2f3f64d1993421de",
+        "retrieved_at": "2026-12-18T10:05:00Z",
+        "reviewed_at": null,
+        "reviewer_id": null,
+        "effective_from": null,
+        "effective_to": null,
+        "approval_state": "DRAFT",
+        "supersedes_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "schemes": [
+      {
+        "id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8",
+        "canonical_slug": "pradhan-mantri-matru-vandana-yojana-pmmvy-2-0-mission-shakti-6cbcd2",
+        "primary_domain_id": "women_empowerment",
+        "secondary_tags": [
+          "maternity-benefit",
+          "mission-shakti",
+          "girl-child-incentive",
+          "pwlm",
+          "nutrition-dbt"
+        ],
+        "beneficiary_type": "woman",
+        "active_version_id": null,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_versions": [
+      {
+        "id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "scheme_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8",
+        "revision": 1,
+        "official_name": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0 — Mission Shakti)",
+        "aliases": {
+          "en-IN": [
+            "PMMVY 2.0 Maternity Benefit",
+            "Pradhan Mantri Matru Vandana Yojana"
+          ],
+          "hi-IN": [
+            "प्रधानमंत्री मातृ वंदना योजना (PMMVY 2.0)"
+          ],
+          "mr-IN": [
+            "प्रधानमंत्री मातृ वंदना योजना (PMMVY 2.0)"
+          ]
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "beneficiary_type": "woman",
+        "coverage_status": "DRAFT",
+        "coverage_level": "incomplete",
+        "application_channel": "hybrid",
+        "official_url": "https://pmmvy.wcd.gov.in/",
+        "benefit": {
+          "benefit_type": "conditional_maternity_cash_transfer",
+          "amount_inr": 6000.0,
+          "amount_description": {
+            "mr-IN": "पहिल्या जिवंत अपत्यासाठी ₹5,000 दोन हप्त्यांत (₹3,000 + ₹2,000) आणि दुसरे अपत्य मुलगी असल्यास ₹6,000 एकरकमी DBT सहाय्य.",
+            "hi-IN": "प्रथम जीवित संतान हेतु ₹5,000 दो किस्तों में (₹3,000 + ₹2,000) तथा द्वितीय संतान बालिका होने पर ₹6,000 एकमुश्त DBT सहायता।",
+            "en-IN": "INR 5,000 in 2 installments (INR 3,000 early pregnancy+ANC; INR 2,000 birth reg + 14-week immunization) for 1st living child; INR 6,000 in 1 lump-sum installment if 2nd child is a girl."
+          },
+          "recurring": false
+        },
+        "effective_from": "2022-04-01",
+        "effective_to": null,
+        "application_deadline": null,
+        "processing_time_text": {},
+        "issuing_authority": "Ministry of Women and Child Development, Government of India",
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "published_at": null,
+        "is_immutable": false,
+        "is_synthetic": false
+      }
+    ],
+    "scheme_localizations": [
+      {
+        "id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1__mr_IN",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "locale": "mr-IN",
+        "title": "प्रधानमंत्री मातृ वंदना योजना (PMMVY 2.0)",
+        "summary": "मिशन शक्ती अंतर्गत पात्र गर्भवती व स्तनदा मातांना पोषण व मजुरी भरपाईसाठी पहिल्या अपत्यावर ₹5,000 आणि दुसऱ्या अपत्य मुलीसाठी ₹6,000 अर्थसहाय्य.",
+        "eligibility_overview": "पात्र गर्भवती/स्तनदा माता: SC/ST, >=40% दिव्यांग, BPL, PMJAY, e-Shram, PM-KISAN, MGNREGA, उत्पन्न < ₹8 लाख किंवा AWW/AWH/ASHA; नियमित सरकारी/PSU कर्मचारी अपात्र.",
+        "important_notes": [
+          "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+          "Informational guidance only; final sanction rests with the competent department or bank."
+        ],
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1__hi_IN",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "locale": "hi-IN",
+        "title": "प्रधानमंत्री मातृ वंदना योजना (PMMVY 2.0)",
+        "summary": "मिशन शक्ति के अंतर्गत पात्र गर्भवती व स्तनपान कराने वाली माताओं को प्रथम संतान पर ₹5,000 और द्वितीय बालिका पर ₹6,000 प्रोत्साहन राशि।",
+        "eligibility_overview": "SC/ST, दिव्यांग, BPL, PMJAY, e-Shram, PM-KISAN, MGNREGA, < ₹8 लाख आय या AWW/ASHA माताएं पात्र; नियमित सरकारी/PSU कर्मचारी अपात्र।",
+        "important_notes": [
+          "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+          "Informational guidance only; final sanction rests with the competent department or bank."
+        ],
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      },
+      {
+        "id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1__en_IN",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "locale": "en-IN",
+        "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0 — Mission Shakti)",
+        "summary": "Central Mission Shakti Samarthya maternity incentive via pmmvy.wcd.gov.in / AWW-ASHA workers supporting vulnerable pregnant women and lactating mothers for 1st child (INR 5,000) and 2nd girl child (INR 6,000).",
+        "eligibility_overview": "Pregnant women/lactating mothers belonging to SC/ST, PwD, BPL, PMJAY, e-Shram, PM-KISAN, MGNREGA, < INR 8L net family income, or AWW/AWH/ASHA; excludes Central/State/PSU regular employees; 2nd-child benefit applies only if child is a girl (husband Aadhaar no longer mandatory).",
+        "important_notes": [
+          "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+          "Informational guidance only; final sanction rests with the competent department or bank."
+        ],
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "reviewed_at": null,
+        "is_synthetic": false
+      }
+    ],
+    "fields": [
+      {
+        "id": "applicant_gender",
+        "fact_key": "applicant_gender",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "अर्जदाराचे लिंग कोणते आहे?",
+          "hi-IN": "आवेदक का लिंग क्या है?",
+          "en-IN": "What is the applicant's gender?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "female",
+            "labels": {
+              "mr-IN": "महिला",
+              "hi-IN": "महिला",
+              "en-IN": "Female"
+            }
+          },
+          {
+            "value": "male_or_other",
+            "labels": {
+              "mr-IN": "इतर",
+              "hi-IN": "अन्य",
+              "en-IN": "Male / Other"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "maternity_status",
+        "fact_key": "maternity_status",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "सध्याची मातृत्व स्थिती कोणती आहे?",
+          "hi-IN": "वर्तमान मातृत्व स्थिति क्या है?",
+          "en-IN": "What is your current pregnancy / motherhood status?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "pregnant",
+            "labels": {
+              "mr-IN": "गर्भवती महिला",
+              "hi-IN": "गर्भवती महिला",
+              "en-IN": "Pregnant Woman"
+            }
+          },
+          {
+            "value": "lactating",
+            "labels": {
+              "mr-IN": "स्तनदा माता",
+              "hi-IN": "स्तनपान कराने वाली माता",
+              "en-IN": "Lactating Mother"
+            }
+          },
+          {
+            "value": "not_applicable",
+            "labels": {
+              "mr-IN": "लागू नाही",
+              "hi-IN": "लागू नहीं",
+              "en-IN": "Neither Pregnant nor Lactating"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "child_birth_order",
+        "fact_key": "child_birth_order",
+        "value_type": "integer",
+        "units": null,
+        "sensitivity": "low",
+        "prompts": {
+          "mr-IN": "हे जिवंत अपत्य कितवे आहे (पहिले की दुसरे)?",
+          "hi-IN": "यह कौन सी जीवित संतान है (प्रथम या द्वितीय)?",
+          "en-IN": "Which living child order is this pregnancy/delivery (1st or 2nd)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": 1.0,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "second_child_is_girl",
+        "fact_key": "second_child_is_girl",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "दुसरे अपत्य असल्यास, जन्मलेले बालक मुलगी आहे का?",
+          "hi-IN": "यदि दूसरी संतान है, तो क्या नवजात बालिका है?",
+          "en-IN": "If applying for 2nd child, is the child a girl (or twins/triplets with >=1 girl)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "pmmvy_vulnerability_group",
+        "fact_key": "pmmvy_vulnerability_group",
+        "value_type": "enum",
+        "units": null,
+        "sensitivity": "high",
+        "prompts": {
+          "mr-IN": "तुम्ही PMMVY 2.0 मधील कोणत्या पात्र गटात येता?",
+          "hi-IN": "आप PMMVY 2.0 की किस पात्र श्रेणी में आती हैं?",
+          "en-IN": "Which PMMVY 2.0 socio-economic category applies to you?"
+        },
+        "help_text": {},
+        "options": [
+          {
+            "value": "sc_st",
+            "labels": {
+              "mr-IN": "SC / ST",
+              "hi-IN": "SC / ST",
+              "en-IN": "SC / ST"
+            }
+          },
+          {
+            "value": "divyangjan",
+            "labels": {
+              "mr-IN": "दिव्यांग महिला",
+              "hi-IN": "दिव्यांग महिला",
+              "en-IN": "Divyangjan (PwD)"
+            }
+          },
+          {
+            "value": "bpl_pmjay_eshram",
+            "labels": {
+              "mr-IN": "BPL / PMJAY / e-Shram",
+              "hi-IN": "BPL / PMJAY / e-Shram",
+              "en-IN": "BPL / Ayushman PMJAY / e-Shram"
+            }
+          },
+          {
+            "value": "pmkisan_mgnrega",
+            "labels": {
+              "mr-IN": "PM-KISAN / MGNREGA कार्डधारक",
+              "hi-IN": "PM-KISAN / MGNREGA कार्ड",
+              "en-IN": "PM-KISAN / MGNREGA Card"
+            }
+          },
+          {
+            "value": "aww_awh_asha",
+            "labels": {
+              "mr-IN": "अंगणवाडी सेविका / मदतनीस / आशा",
+              "hi-IN": "आंगनवाड़ी कार्यकर्ता / सहायिका / आशा",
+              "en-IN": "AWW / AWH / ASHA Worker"
+            }
+          },
+          {
+            "value": "income_verified_other",
+            "labels": {
+              "mr-IN": "निव्वळ उत्पन्न < ₹8 लाखांच्या आधारे",
+              "hi-IN": "< ₹8 लाख शुद्ध आय के आधार पर",
+              "en-IN": "Qualifying via Net Income < INR 8 Lakh"
+            }
+          }
+        ],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "net_family_annual_income_inr",
+        "fact_key": "net_family_annual_income_inr",
+        "value_type": "integer",
+        "units": "INR",
+        "sensitivity": "high",
+        "prompts": {
+          "mr-IN": "कुटुंबाचे निव्वळ वार्षिक उत्पन्न (₹) किती आहे?",
+          "hi-IN": "परिवार की शुद्ध वार्षिक आय (₹) कितनी है?",
+          "en-IN": "What is your net annual family income (in INR)?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": 0.0,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "regular_govt_or_psu_employee",
+        "fact_key": "regular_govt_or_psu_employee",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "तुम्ही केंद्र/राज्य सरकार किंवा PSU मधील नियमित कर्मचारी आहात का?",
+          "hi-IN": "क्या आप केंद्र/राज्य सरकार या PSU की नियमित कर्मचारी हैं?",
+          "en-IN": "Are you in regular employment with Central/State Govt or a PSU?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "receiving_other_statutory_maternity_benefit",
+        "fact_key": "receiving_other_statutory_maternity_benefit",
+        "value_type": "boolean",
+        "units": null,
+        "sensitivity": "medium",
+        "prompts": {
+          "mr-IN": "तुम्हाला इतर कायद्यांतर्गत समतुल्य मातृत्व लाभ मिळत आहे का?",
+          "hi-IN": "क्या आपको किसी अन्य कानून के तहत समान मातृत्व लाभ मिल रहा है?",
+          "en-IN": "Are you already receiving matching maternity benefits under another law?"
+        },
+        "help_text": {},
+        "options": [],
+        "min_value": null,
+        "max_value": null,
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "eligibility_rules": [
+      {
+        "id": "rule_mwcd_pmmvy_2_0_v1",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "expression": {
+          "node_type": "logical",
+          "op": "AND",
+          "children": [
+            {
+              "node_type": "comparison",
+              "rule_id": "r_pmmvy_gender",
+              "field_key": "applicant_gender",
+              "op": "EQ",
+              "value": "female",
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mwcd_pmmvy_2_0__v1",
+              "reason_code": "REQUIRES_FEMALE"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_pmmvy_status",
+              "field_key": "maternity_status",
+              "op": "IN",
+              "value": [
+                "pregnant",
+                "lactating"
+              ],
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mwcd_pmmvy_2_0__v1",
+              "reason_code": "PREGNANT_OR_LACTATING"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_pmmvy_no_govt",
+              "field_key": "regular_govt_or_psu_employee",
+              "op": "EQ",
+              "value": false,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mwcd_pmmvy_2_0__v1",
+              "reason_code": "EXCLUDE_GOVT_PSU_EMPLOYEE"
+            },
+            {
+              "node_type": "comparison",
+              "rule_id": "r_pmmvy_no_dup",
+              "field_key": "receiving_other_statutory_maternity_benefit",
+              "op": "EQ",
+              "value": false,
+              "max_value": null,
+              "units": null,
+              "source_version_id": "mwcd_pmmvy_2_0__v1",
+              "reason_code": "EXCLUDE_DUPLICATE_MATERNITY"
+            },
+            {
+              "node_type": "logical",
+              "op": "OR",
+              "children": [
+                {
+                  "node_type": "comparison",
+                  "rule_id": "r_pmmvy_child1",
+                  "field_key": "child_birth_order",
+                  "op": "EQ",
+                  "value": 1,
+                  "max_value": null,
+                  "units": null,
+                  "source_version_id": "mwcd_pmmvy_2_0__v1",
+                  "reason_code": "FIRST_LIVING_CHILD"
+                },
+                {
+                  "node_type": "logical",
+                  "op": "AND",
+                  "children": [
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "r_pmmvy_child2",
+                      "field_key": "child_birth_order",
+                      "op": "EQ",
+                      "value": 2,
+                      "max_value": null,
+                      "units": null,
+                      "source_version_id": "mwcd_pmmvy_2_0__v1",
+                      "reason_code": "SECOND_LIVING_CHILD"
+                    },
+                    {
+                      "node_type": "comparison",
+                      "rule_id": "r_pmmvy_girl2",
+                      "field_key": "second_child_is_girl",
+                      "op": "EQ",
+                      "value": true,
+                      "max_value": null,
+                      "units": null,
+                      "source_version_id": "mwcd_pmmvy_2_0__v1",
+                      "reason_code": "SECOND_CHILD_MUST_BE_GIRL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node_type": "logical",
+              "op": "OR",
+              "children": [
+                {
+                  "node_type": "comparison",
+                  "rule_id": "r_pmmvy_vuln",
+                  "field_key": "pmmvy_vulnerability_group",
+                  "op": "IN",
+                  "value": [
+                    "sc_st",
+                    "divyangjan",
+                    "bpl_pmjay_eshram",
+                    "pmkisan_mgnrega",
+                    "aww_awh_asha"
+                  ],
+                  "max_value": null,
+                  "units": null,
+                  "source_version_id": "mwcd_pmmvy_2_0__v1",
+                  "reason_code": "PMMVY_VULNERABLE_CATEGORY"
+                },
+                {
+                  "node_type": "comparison",
+                  "rule_id": "r_pmmvy_inc",
+                  "field_key": "net_family_annual_income_inr",
+                  "op": "LT",
+                  "value": 800000,
+                  "max_value": null,
+                  "units": "INR",
+                  "source_version_id": "mwcd_pmmvy_2_0__v1",
+                  "reason_code": "NET_INCOME_UNDER_8L"
+                }
+              ]
+            }
+          ]
+        },
+        "coverage_level": "complete",
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "reason_code": "PMMVY_2_0_ELIGIBILITY_ALL",
+        "is_synthetic": false
+      }
+    ],
+    "document_types": [
+      {
+        "id": "doc_wcd_aadhaar_card",
+        "code": "aadhaar_card",
+        "labels": {
+          "mr-IN": "अर्जदार महिलेचे आधार कार्ड",
+          "hi-IN": "आवेदक महिला का आधार कार्ड",
+          "en-IN": "Applicant Woman's Aadhaar Card"
+        },
+        "issuer": "Unique Identification Authority of India (UIDAI)",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "uidai_npci_wcd_service__v1",
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_aadhaar_seeded_bank",
+        "code": "aadhaar_seeded_bank_passbook",
+        "labels": {
+          "mr-IN": "आधार-सीडेड बँक / पोस्ट ऑफिस पासबुक",
+          "hi-IN": "आधार-सीडेड बैंक / डाकघर पासबुक",
+          "en-IN": "Aadhaar-Seeded Bank or Post Office Passbook"
+        },
+        "issuer": "Scheduled Bank / India Post (NPCI Mapper)",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "uidai_npci_wcd_service__v1",
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_mcp_rchi_card",
+        "code": "mcp_rchi_card",
+        "labels": {
+          "mr-IN": "माता व बाल संरक्षण (MCP / RCHI) कार्ड",
+          "hi-IN": "मातृ एवं शिशु सुरक्षा (MCP / RCHI) कार्ड",
+          "en-IN": "Mother & Child Protection (MCP / RCHI) Card"
+        },
+        "issuer": "Anganwadi Centre / NHM Government Health Facility",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "icds_nhm_mcp_card__v1",
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_pmmvy_eligibility_card",
+        "code": "pmmvy_category_or_social_card",
+        "labels": {
+          "mr-IN": "SC/ST जात प्रमाणपत्र, BPL, PMJAY, e-Shram, MGNREGA, PM-KISAN किंवा UDID कार्ड",
+          "hi-IN": "SC/ST प्रमाणपत्र, BPL, PMJAY, e-Shram, MGNREGA, PM-KISAN या UDID कार्ड",
+          "en-IN": "SC/ST Certificate, BPL, PMJAY, e-Shram, PM-KISAN, MGNREGA or UDID Card"
+        },
+        "issuer": "Respective Competent Central / State Issuing Authority",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_income_under_8l",
+        "code": "family_income_under_8l",
+        "labels": {
+          "mr-IN": "< ₹8 लाख निव्वळ कौटुंबिक उत्पन्न प्रमाणपत्र",
+          "hi-IN": "< ₹8 लाख शुद्ध पारिवारिक आय प्रमाणपत्र",
+          "en-IN": "Net Annual Family Income Certificate (< INR 8,00,000)"
+        },
+        "issuer": "Competent Revenue Authority",
+        "validity_days": 365,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "aaple_sarkar_women_certs__v1",
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "doc_wcd_second_girl_birth_immunization",
+        "code": "second_girl_birth_and_immunization",
+        "labels": {
+          "mr-IN": "दुसऱ्या अपत्य मुलीचा जन्म दाखला व लसीकरण नोंद",
+          "hi-IN": "द्वितीय बालिका का जन्म प्रमाणपत्र एवं टीकाकरण रिकॉर्ड",
+          "en-IN": "Second Child Birth Certificate & Immunization Record (Conditional for 2nd Girl Child)"
+        },
+        "issuer": "Municipal / Gram Panchayat Birth Registrar & Health Centre",
+        "validity_days": null,
+        "metadata_fields": [],
+        "source_version_ids": [
+          "mwcd_pmmvy_2_0__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "document_groups": [
+      {
+        "id": "grp_pmmvy_aadhaar_bank_mcp",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "title": {
+          "mr-IN": "मातेचे आधार कार्ड, आधार-सीडेड खाते व MCP कार्ड",
+          "hi-IN": "माता का आधार कार्ड, आधार-सीडेड खाता एवं MCP कार्ड",
+          "en-IN": "Mother's Aadhaar, Aadhaar-Seeded Bank/Post Account & MCP Card"
+        },
+        "min_required": 3,
+        "condition_expression": null,
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_eligibility_proof",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "title": {
+          "mr-IN": "पात्र प्रवर्ग पुरावा किंवा < ₹8 लाख उत्पन्न प्रमाणपत्र (किमान 1)",
+          "hi-IN": "पात्र श्रेणी प्रमाण या < ₹8 लाख आय प्रमाणपत्र (कम से कम 1)",
+          "en-IN": "PMMVY Vulnerability Category Proof OR < INR 8L Income Certificate (Any 1)"
+        },
+        "min_required": 1,
+        "condition_expression": null,
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "is_mandatory": true,
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_second_girl_cond",
+        "scheme_version_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "title": {
+          "mr-IN": "दुसऱ्या मुलीचा जन्म दाखला व लसीकरण नोंद (दुसऱ्या अपत्यासाठी)",
+          "hi-IN": "द्वितीय बालिका का जन्म प्रमाणपत्र एवं टीकाकरण (द्वितीय संतान हेतु)",
+          "en-IN": "Second Girl Child Birth Certificate & Immunization (Conditional for 2nd Child)"
+        },
+        "min_required": 1,
+        "condition_expression": {
+          "node_type": "comparison",
+          "rule_id": "c_pmmvy_girl2_doc",
+          "field_key": "child_birth_order",
+          "op": "EQ",
+          "value": 2,
+          "max_value": null,
+          "units": null,
+          "source_version_id": "mwcd_pmmvy_2_0__v1",
+          "reason_code": "BIRTH_PROOF_FOR_SECOND_GIRL"
+        },
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "is_mandatory": false,
+        "is_synthetic": false
+      }
+    ],
+    "document_group_members": [
+      {
+        "id": "grp_pmmvy_aadhaar_bank_mcp__doc_wcd_aadhaar_card",
+        "group_id": "grp_pmmvy_aadhaar_bank_mcp",
+        "document_type_id": "doc_wcd_aadhaar_card",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_aadhaar_bank_mcp__doc_wcd_aadhaar_seeded_bank",
+        "group_id": "grp_pmmvy_aadhaar_bank_mcp",
+        "document_type_id": "doc_wcd_aadhaar_seeded_bank",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_aadhaar_bank_mcp__doc_wcd_mcp_rchi_card",
+        "group_id": "grp_pmmvy_aadhaar_bank_mcp",
+        "document_type_id": "doc_wcd_mcp_rchi_card",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_eligibility_proof__doc_wcd_pmmvy_eligibility_card",
+        "group_id": "grp_pmmvy_eligibility_proof",
+        "document_type_id": "doc_wcd_pmmvy_eligibility_card",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_eligibility_proof__doc_wcd_income_under_8l",
+        "group_id": "grp_pmmvy_eligibility_proof",
+        "document_type_id": "doc_wcd_income_under_8l",
+        "is_preferred": false,
+        "notes": {},
+        "is_synthetic": false
+      },
+      {
+        "id": "grp_pmmvy_second_girl_cond__doc_wcd_second_girl_birth_immunization",
+        "group_id": "grp_pmmvy_second_girl_cond",
+        "document_type_id": "doc_wcd_second_girl_birth_immunization",
+        "is_preferred": true,
+        "notes": {},
+        "is_synthetic": false
+      }
+    ],
+    "prerequisite_services": [
+      {
+        "id": "svc_women_aww_mcp_registration",
+        "title": {
+          "mr-IN": "अंगणवाडी / आशा सेविका गर्भधारणा नोंदणी व MCP कार्ड",
+          "hi-IN": "आंगनवाड़ी / आशा गर्भावस्था पंजीकरण एवं MCP कार्ड",
+          "en-IN": "Anganwadi / ASHA Pregnancy Registration & MCP Card Issuance"
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "issuer": "Local Anganwadi Centre (ICDS) / Primary Health Centre (NHM)",
+        "official_url": "https://pmmvy.wcd.gov.in/",
+        "offline_channel": {
+          "mr-IN": "जवळचे अंगणवाडी केंद्र किंवा आशा कार्यकर्ता / प्राथमिक आरोग्य केंद्र",
+          "hi-IN": "निकटतम आंगनवाड़ी केंद्र या आशा कार्यकर्ता / प्राथमिक स्वास्थ्य केंद्र",
+          "en-IN": "Local Anganwadi Centre, ASHA Worker, or Primary Health Centre (PHC)"
+        },
+        "known_fee_inr": 0.0,
+        "known_timeline_text": {
+          "mr-IN": "प्रथम भेटीत विनामूल्य नोंदणी व MCP कार्ड दिले जाते",
+          "hi-IN": "पहली भेंट में निःशुल्क पंजीकरण एवं MCP कार्ड जारी किया जाता है",
+          "en-IN": "Issued free of charge at first antenatal visit to Anganwadi/PHC"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "icds_nhm_mcp_card__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "svc_women_uidai_aadhaar_seeding",
+        "title": {
+          "mr-IN": "आधार नोंदणी / दुरुस्ती व बँक खाते NPCI सीडिंग सेवा",
+          "hi-IN": "आधार नामांकन / अपडेट एवं बैंक खाता NPCI सीडिंग सेवा",
+          "en-IN": "UIDAI Aadhaar Update & Bank NPCI DBT Seeding"
+        },
+        "jurisdiction": {
+          "level": "central",
+          "state_codes": [],
+          "district_codes": []
+        },
+        "issuer": "UIDAI Aadhaar Seva Kendra / Scheduled Bank Branch",
+        "official_url": "https://uidai.gov.in/",
+        "offline_channel": {
+          "mr-IN": "जवळचे आधार सेवा केंद्र व बँक शाखा (NPCI मॅपिंग फॉर्म)",
+          "hi-IN": "निकटतम आधार सेवा केंद्र एवं बैंक शाखा (NPCI सीडिंग फॉर्म)",
+          "en-IN": "Nearest Aadhaar Seva Kendra and home Bank Branch (submit NPCI Aadhaar Seeding Form)"
+        },
+        "known_fee_inr": null,
+        "known_timeline_text": {
+          "mr-IN": "बँक NPCI सीडिंग सामान्यतः 3–7 कामकाजाच्या दिवसांत अपडेट होते",
+          "hi-IN": "बैंक NPCI सीडिंग सामान्यतः 3–7 कार्य दिवसों में अपडेट होती है",
+          "en-IN": "Bank Aadhaar-NPCI seeding typically updates within 3–7 working days"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "uidai_npci_wcd_service__v1"
+        ],
+        "is_synthetic": false
+      },
+      {
+        "id": "svc_women_aaple_revenue_certs",
+        "title": {
+          "mr-IN": "आपले सरकार महाराष्ट्र अधिवास व तहसीलदार उत्पन्न दाखला",
+          "hi-IN": "आपले सरकार महाराष्ट्र अधिवास व तहसीलदार आय प्रमाणपत्र",
+          "en-IN": "Aaple Sarkar Maharashtra Domicile & Tahsildar Income Certificate"
+        },
+        "jurisdiction": {
+          "level": "state",
+          "state_codes": [
+            "MH"
+          ],
+          "district_codes": []
+        },
+        "issuer": "Tahsildar / Revenue Department, Government of Maharashtra",
+        "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+        "offline_channel": {
+          "mr-IN": "जवळचे महा-ई-सेवा केंद्र / सेतू सुविधा केंद्र",
+          "hi-IN": "निकटतम महा-ई-सेवा केंद्र / सेतु सुविधा केंद्र",
+          "en-IN": "Nearest Maha-e-Seva Kendra / Setu Suvidha Kendra"
+        },
+        "known_fee_inr": null,
+        "known_timeline_text": {
+          "mr-IN": "सामान्यतः 15 कामकाजाचे दिवस",
+          "hi-IN": "सामान्यतः 15 कार्य दिवस",
+          "en-IN": "Typically 15 working days under Maharashtra Right to Public Services Act"
+        },
+        "active_version": 1,
+        "source_version_ids": [
+          "aaple_sarkar_women_certs__v1"
+        ],
+        "is_synthetic": false
+      }
+    ],
+    "dependency_edges": [
+      {
+        "id": "edge_pmmvy_mcp_aww",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_mcp_rchi_card",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_aww_mcp_registration",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "icds_nhm_mcp_card__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "edge_pmmvy_bank_uidai",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_aadhaar_seeded_bank",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_uidai_aadhaar_seeding",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "uidai_npci_wcd_service__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "edge_pmmvy_income_aaple",
+        "from_node_type": "document_type",
+        "from_node_id": "doc_wcd_income_under_8l",
+        "to_node_type": "prerequisite_service",
+        "to_node_id": "svc_women_aaple_revenue_certs",
+        "relation": "ISSUED_BY",
+        "condition_expression": null,
+        "source_version_id": "aaple_sarkar_women_certs__v1",
+        "is_synthetic": false
+      }
+    ],
+    "application_steps": [
+      {
+        "id": "step_pmmvy_1_mcp_anc",
+        "parent_type": "scheme_version",
+        "parent_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "अंगणवाडी / आशा सेविकेकडे गर्भधारणा नोंदवून MCP कार्ड घ्या",
+          "hi-IN": "आंगनवाड़ी / आशा के पास गर्भावस्था पंजीकरण व MCP कार्ड प्राप्त करें",
+          "en-IN": "Register Pregnancy at Anganwadi / ASHA & Obtain MCP Card"
+        },
+        "description": {
+          "mr-IN": "LMP पासून 6 महिन्यांच्या आत किमान एक ANC तपासणी करून MCP कार्डवर नोंद करा; PMMVY 2.0 मध्ये पतीचे आधार बंधनकारक नाही.",
+          "hi-IN": "LMP से 6 माह के भीतर कम से कम एक ANC जांच कराकर MCP कार्ड में दर्ज कराएं; पति का आधार अनिवार्य नहीं है।",
+          "en-IN": "Complete early pregnancy registration and >=1 Ante-Natal Checkup (ANC) within 6 months of LMP on MCP card (husband Aadhaar is not required under PMMVY 2.0)."
+        },
+        "completion_criteria": {
+          "mr-IN": "MCP कार्ड व ANC नोंद पूर्ण",
+          "hi-IN": "MCP कार्ड व ANC दर्ज",
+          "en-IN": "MCP card and ANC recorded"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "document_check",
+        "official_deep_link": null,
+        "illustration_ref": null,
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_pmmvy_2_apply",
+        "parent_type": "scheme_version",
+        "parent_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "step_number": 2,
+        "title": {
+          "mr-IN": "PMMVY 2.0 पोर्टल किंवा अंगणवाडी / आशाद्वारे अर्ज भरा",
+          "hi-IN": "PMMVY 2.0 पोर्टल या आंगनवाड़ी / आशा के माध्यम से आवेदन करें",
+          "en-IN": "Submit PMMVY 2.0 Application via Citizen Portal or AWW / ASHA"
+        },
+        "description": {
+          "mr-IN": "pmmvy.wcd.gov.in (Citizen Login) वर किंवा अंगणवाडी सेविकेकडून मातेचे आधार, आधार-सीडेड खाते, MCP कार्ड व पात्रता पुरावा सबमिट करा.",
+          "hi-IN": "pmmvy.wcd.gov.in या आंगनवाड़ी कार्यकर्ता द्वारा आधार, आधार-सीडेड खाता, MCP कार्ड व श्रेणी प्रमाण अपलोड करें।",
+          "en-IN": "Apply via pmmvy.wcd.gov.in citizen login or Anganwadi/ASHA worker with mother's Aadhaar, Aadhaar-seeded bank passbook, MCP card, and socio-economic eligibility proof."
+        },
+        "completion_criteria": {
+          "mr-IN": "PMMVY नोंदणी क्रमांक जतन केला",
+          "hi-IN": "PMMVY पंजीकरण दर्ज",
+          "en-IN": "PMMVY application registered"
+        },
+        "depends_on_step_ids": [
+          "step_pmmvy_1_mcp_anc"
+        ],
+        "expected_input_type": "portal_action",
+        "official_deep_link": "https://pmmvy.wcd.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_pmmvy_3_immunization_dbt",
+        "parent_type": "scheme_version",
+        "parent_id": "women_empowerment_pradhan_mantri_matru_vandana_yojana_pmmvy_2_0_mi_831b84d8__v1",
+        "step_number": 3,
+        "title": {
+          "mr-IN": "जन्म नोंदणी व 14 आठवड्यांचे लसीकरण पूर्ण करून हप्ता ट्रॅक करा",
+          "hi-IN": "जन्म पंजीकरण व 14 सप्ताह टीकाकरण के बाद किस्त ट्रैक करें",
+          "en-IN": "Update Child Birth & 14-Week Immunization for DBT Installment"
+        },
+        "description": {
+          "mr-IN": "पहिल्या अपत्यासाठी दुसरा हप्ता (₹2,000) आणि दुसऱ्या मुलीसाठी एकरकमी ₹6,000 मिळवण्यासाठी बाळाचा जन्म दाखला व 14 आठवड्यांचे लसीकरण MCP कार्डवर अपडेट करा.",
+          "hi-IN": "प्रथम संतान की दूसरी किस्त (₹2,000) या द्वितीय बालिका हेतु ₹6,000 के लिए जन्म पंजीकरण व 14-सप्ताह टीकाकरण दर्ज कराएं।",
+          "en-IN": "Record child birth registration and 14-week immunization (confirming girl child for 2nd child) to trigger DBT release; track approval via pmmvy.wcd.gov.in."
+        },
+        "completion_criteria": {
+          "mr-IN": "जन्म व लसीकरण अपडेट नोंदवले",
+          "hi-IN": "जन्म व टीकाकरण अपडेट किया",
+          "en-IN": "Post-birth immunization update tracked"
+        },
+        "depends_on_step_ids": [
+          "step_pmmvy_2_apply"
+        ],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://pmmvy.wcd.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "mwcd_pmmvy_2_0__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_pmmvy_prereq_aww",
+        "parent_type": "prerequisite_service",
+        "parent_id": "svc_women_aww_mcp_registration",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "जवळच्या अंगणवाडी / PHC येथे MCP कार्ड काढा",
+          "hi-IN": "निकटतम आंगनवाड़ी / PHC पर MCP कार्ड बनवाएं",
+          "en-IN": "Visit Anganwadi / PHC to Register & Receive MCP Card"
+        },
+        "description": {
+          "mr-IN": "विनामूल्य प्रसूतीपूर्व नोंदणी करून आई व बाळाच्या लसीकरणाची नोंद करणारे MCP कार्ड मिळवा.",
+          "hi-IN": "आंगनवाड़ी केंद्र या प्राथमिक स्वास्थ्य केंद्र से निःशुल्क MCP कार्ड प्राप्त करें।",
+          "en-IN": "Visit your local Anganwadi Centre or PHC with Aadhaar and LMP date for free MCP card issuance."
+        },
+        "completion_criteria": {
+          "mr-IN": "MCP कार्ड प्राप्त",
+          "hi-IN": "MCP कार्ड प्राप्त",
+          "en-IN": "MCP card issued"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://pmmvy.wcd.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "icds_nhm_mcp_card__v1",
+        "is_synthetic": false
+      },
+      {
+        "id": "step_pmmvy_prereq_uidai",
+        "parent_type": "prerequisite_service",
+        "parent_id": "svc_women_uidai_aadhaar_seeding",
+        "step_number": 1,
+        "title": {
+          "mr-IN": "बँक / पोस्ट खात्याची आधार-NPCI सीडिंग तपासा",
+          "hi-IN": "बैंक / डाक खाते की आधार-NPCI सीडिंग जांचें",
+          "en-IN": "Verify or Request Aadhaar-NPCI Seeding at Bank / Post Office"
+        },
+        "description": {
+          "mr-IN": "PMMVY निधी थेट खात्यात येण्यासाठी मातेच्या खात्याशी आधार NPCI मॅपिंग सक्रिय असल्याची खात्री करा.",
+          "hi-IN": "PMMVY DBT के लिए माता के खाते में आधार-NPCI मैपिंग सुनिश्चित करें।",
+          "en-IN": "Submit NPCI seeding mandate at mother's bank/India Post branch if DBT seeding is inactive."
+        },
+        "completion_criteria": {
+          "mr-IN": "आधार-NPCI सीडिंग सक्रिय",
+          "hi-IN": "आधार-NPCI सीडिंग सक्रिय",
+          "en-IN": "Aadhaar-NPCI seeding active"
+        },
+        "depends_on_step_ids": [],
+        "expected_input_type": "self_confirm",
+        "official_deep_link": "https://uidai.gov.in/",
+        "illustration_ref": null,
+        "source_version_id": "uidai_npci_wcd_service__v1",
+        "is_synthetic": false
+      }
+    ]
+  }
+}

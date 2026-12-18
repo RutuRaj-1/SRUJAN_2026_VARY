@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "project": "jansetu-ai",
-  "description": "Authoritative source manifest for controlled scheme ingestion (social_welfare + energy_ev + finance_banking + education populated).",
+  "description": "Authoritative source manifest for all 5 domains (100 curated schemes across social_welfare, energy_ev, finance_banking, education, women_empowerment).",
   "allowed_host_suffixes": [
     ".gov.in",
     ".nic.in"
@@ -9,23 +9,31 @@
   "allowed_hosts": [
     "eeslindia.org",
     "jansamarth.in",
+    "licindia.in",
     "mahadiscom.in",
     "mahaurja.com",
+    "mavimindia.org",
+    "msins.in",
     "mudra.org.in",
     "npstrust.org.in",
     "pmvidyalaxmi.co.in",
     "rbi.org.in",
     "standupmitra.in",
+    "umed.in",
     "www.eeslindia.org",
     "www.jansamarth.in",
+    "www.licindia.in",
     "www.mahadiscom.in",
     "www.mahaurja.com",
+    "www.mavimindia.org",
+    "www.msins.in",
     "www.msme.gov.in",
     "www.mudra.org.in",
     "www.npstrust.org.in",
     "www.pmvidyalaxmi.co.in",
     "www.rbi.org.in",
-    "www.standupmitra.in"
+    "www.standupmitra.in",
+    "www.umed.in"
   ],
   "sources": [
     {
@@ -2632,6 +2640,664 @@
       "source_version": 1,
       "last_retrieved_at": "2026-12-18T09:55:00Z",
       "content_checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_ladki_bahin",
+      "canonical_url": "https://ladakibahin.maharashtra.gov.in/#mh_wcd_ladki_bahin",
+      "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "dc25895f1486e8997d2f8494955f51d26082f68217af54b69f52b52424701c03",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_pmmvy_2_0",
+      "canonical_url": "https://pmmvy.wcd.gov.in/#mwcd_pmmvy_2_0",
+      "issuing_authority": "Ministry of Women and Child Development, Government of India",
+      "document_title": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0 — Mission Shakti)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "29944915c5729878ee9be3f5e2a4a800a9f6bd99dabfaf9d00c7c91a212bd893",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_lek_ladki",
+      "canonical_url": "https://womenchild.maharashtra.gov.in/#mh_wcd_lek_ladki",
+      "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+      "document_title": "Lek Ladki Yojana (Maharashtra)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "f2429cda79916b3605dda5b66b2f547cb90a91e28bb4a70d9a1e50b74ad20f33",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_manodhairya",
+      "canonical_url": "https://womenchild.maharashtra.gov.in/#mh_wcd_manodhairya",
+      "issuing_authority": "Women and Child Development Department / DLSA, Government of Maharashtra",
+      "document_title": "Manodhairya Yojana (Maharashtra Survivor Compensation & Rehabilitation)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "567c5a7285257dd4139c1261f2fceeadecd255f5e1dbefe472c84913dceee42a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_mavim_nav_tejaswini",
+      "canonical_url": "https://www.mavimindia.org/#mh_mavim_nav_tejaswini",
+      "issuing_authority": "Mahila Arthik Vikas Mahamandal (MAVIM), Government of Maharashtra",
+      "document_title": "Nav Tejaswini — Maharashtra Rural Women Enterprise Development Scheme (MAVIM)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "0ba761add98c0c7d6f0e958094e7323d8f669a166f4151b9ab0b60b244f8a3cb",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_msrlm_umed_shg",
+      "canonical_url": "https://www.umed.in/#mh_msrlm_umed_shg",
+      "issuing_authority": "Maharashtra State Rural Livelihoods Mission (MSRLM / UMED), Rural Development Dept",
+      "document_title": "UMED — Maharashtra State Rural Livelihoods Mission (SHG Revolving & Community Investment Fund)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "597440dbdc90101ded4b6e3d13e1126d4c9861e451beef4c749004d376a89cf6",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_pink_e_rickshaw",
+      "canonical_url": "https://womenchild.maharashtra.gov.in/#mh_wcd_pink_e_rickshaw",
+      "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+      "document_title": "Maharashtra Pink E-Rickshaw Scheme (Women Self-Employment)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "99e52cf6ab094a97e711d8b9b34db1a98a6c848041aa6029cb2b15234039cc23",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_fcs_annapurna_lpg",
+      "canonical_url": "https://www.maharashtra.gov.in/#mh_fcs_annapurna_lpg",
+      "issuing_authority": "Food, Civil Supplies and Consumer Protection Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Annapurna Yojana (Maharashtra 3 Free LPG Refills)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "8a5ae0b66a4dbe4e3d469d0bc9eb46adc1ecd7e8563a1418531fa1f77b9da576",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_msins_women_startup",
+      "canonical_url": "https://msins.in/#mh_msins_women_startup",
+      "issuing_authority": "Maharashtra State Innovation Society (MSInS), Skill Development & Entrepreneurship Dept",
+      "document_title": "Punyashlok Ahilyadevi Holkar Women Startup Scheme (Maharashtra MSInS)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tourism_aai_policy",
+      "canonical_url": "https://www.maharashtratourism.gov.in/#mh_tourism_aai_policy",
+      "issuing_authority": "Directorate of Tourism / MTDC, Government of Maharashtra",
+      "document_title": "Aai Women-Centric Tourism Policy — Interest Reimbursement Scheme (Maharashtra)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "cb41abd735bae3b2adfa4b2acdb32866c4ff8f21aa29fefa3704b91a6538743b",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mohfw_jsy_maternity",
+      "canonical_url": "https://nhm.gov.in/#mohfw_jsy_maternity",
+      "issuing_authority": "Ministry of Health and Family Welfare (MoHFW), Government of India",
+      "document_title": "Janani Suraksha Yojana (JSY)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "7677a9abe249fd9afcc44c69583c4f807209b7c7eac592c89bd52bb3fccc1661",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_one_stop_centre",
+      "canonical_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Sambal), Government of India",
+      "document_title": "One Stop Centre (Sakhi — Mission Shakti Sambal)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_shakti_sadan",
+      "canonical_url": "https://wcd.gov.in/#mwcd_shakti_sadan",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "Shakti Sadan (Integrated Relief & Rehabilitation Home — Mission Shakti)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "43b883b1e9155279c2f89335da6d5fcdcd6ba1e1e9ee5eb426349ab00d0bd26b",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_sakhi_niwas",
+      "canonical_url": "https://wcd.gov.in/#mwcd_sakhi_niwas",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "Sakhi Niwas (Working Women Hostel — Mission Shakti Samarthya)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "8afccb42080075ec88594715629dcefd97a7bea937734da3d8d69a72931792ce",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_palna_creche",
+      "canonical_url": "https://wcd.gov.in/#mwcd_palna_creche",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "Palna (National Creche Scheme for Children of Working Mothers)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "69adf159f378e83c5f7bb78d52aff0cf85c669f57abd26161747a87428803e3e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_sankalp_hew",
+      "canonical_url": "https://wcd.gov.in/#mwcd_sankalp_hew",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "SANKALP: Hub for Empowerment of Women (HEW — Mission Shakti)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "96ee57518962226c52236628ae1e2e2213c55915a614cc0247e9606b3c19d820",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mord_lakhpati_didi",
+      "canonical_url": "https://aajeevika.gov.in/#mord_lakhpati_didi",
+      "issuing_authority": "Ministry of Rural Development (DAY-NRLM), Government of India",
+      "document_title": "Lakhpati Didi Initiative (DAY-NRLM Women SHG Livelihood Scaling)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "05c89f6e9d8b3262492cf44cd9b903f2b1d63ba604cb0ef0802b3f187481ba7e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "agri_namo_drone_didi",
+      "canonical_url": "https://agriwelfare.gov.in/#agri_namo_drone_didi",
+      "issuing_authority": "Department of Agriculture & Farmers Welfare / DAY-NRLM, Government of India",
+      "document_title": "Namo Drone Didi Scheme (Central Sector Women SHG Agri-Drone Scheme)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "c2c803ff4a8b37bc857760ef89d563852f09a642da76ac950cca4b92ab30a2a7",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_sukanya_samriddhi",
+      "canonical_url": "https://www.nsiindia.gov.in/#dfs_sukanya_samriddhi",
+      "issuing_authority": "Department of Economic Affairs / National Savings Institute, Ministry of Finance, Govt of India",
+      "document_title": "Sukanya Samriddhi Yojana (SSY — Girl Child Small Savings Scheme)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "bank",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "61795dc97366c074fbbd0476aee66e1c3bf91df5e8b2692464a5ccb8dd606c2e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "lic_bima_sakhi",
+      "canonical_url": "https://licindia.in/#lic_bima_sakhi",
+      "issuing_authority": "Life Insurance Corporation of India (LIC), DFS / Ministry of Finance",
+      "document_title": "LIC Bima Sakhi Yojana (Mahila Career Agent Stipendiary Scheme)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "f23fe9988a508c4e321093481947845b21fa0db357bfd896007f827832e94437",
       "reviewer_id": null,
       "language": "en-IN",
       "license_terms": "Public government portal",

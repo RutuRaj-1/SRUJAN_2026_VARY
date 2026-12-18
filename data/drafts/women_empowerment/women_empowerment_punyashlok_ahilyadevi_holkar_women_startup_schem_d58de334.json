@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "fc39907afa2ada92dbc52a1af084de0a6af0174b21479a1e3a0ee2a8e558f2fe",
+  "source_version": {
+    "id": "mh_msins_women_startup__v1",
+    "source_id": "mh_msins_women_startup",
+    "version": 1,
+    "url": "https://msins.in/#mh_msins_women_startup",
+    "publisher": "Maharashtra State Innovation Society (MSInS), Skill Development & Entrepreneurship Dept",
+    "document_title": "Punyashlok Ahilyadevi Holkar Women Startup Scheme (Maharashtra MSInS)",
+    "evidence_locator": "msins.in — MSInS Women Startup Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334",
+    "canonical_slug": "punyashlok-ahilyadevi-holkar-women-startup-scheme-maharashtra-msins-1b298e",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "women-startup",
+      "innovation-grant",
+      "dpiit",
+      "entrepreneurship",
+      "msins"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1",
+    "scheme_id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334",
+    "revision": 1,
+    "official_name": "Punyashlok Ahilyadevi Holkar Women Startup Scheme (Maharashtra MSInS)",
+    "aliases": {
+      "en-IN": [
+        "MSInS Women Startup Grant",
+        "Punyashlok Ahilyadevi Holkar Women Startup"
+      ],
+      "hi-IN": [
+        "पुण्यश्लोक अहिल्यादेवी होलकर महिला स्टार्टअप योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "पुण्यश्लोक अहिल्यादेवी होळकर महिला स्टार्टअप योजना (MSInS महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://msins.in/",
+    "benefit": {
+      "benefit_type": "non_dilutive_startup_grant",
+      "amount_inr": 2500000.0,
+      "amount_description": {
+        "mr-IN": "महिला नेतृत्वाखालील पात्र स्टार्टअप्सना ₹1,00,000 ते ₹25,00,000 पर्यंत विना-परतावा (Non-Dilutive) इनोव्हेशन अनुदान.",
+        "hi-IN": "महिला-नेतृत्व वाले पात्र स्टार्टअप्स को ₹1,00,000 से ₹25,00,000 तक गैर-इक्विटी अनुदान।",
+        "en-IN": "Non-dilutive financial grant ranging from INR 1,00,000 to INR 25,00,000 for early-revenue/traction innovative women-led startups in Maharashtra."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Maharashtra State Innovation Society (MSInS), Skill Development & Entrepreneurship Dept",
+    "source_version_ids": [
+      "mh_msins_women_startup__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1",
+      "locale": "mr-IN",
+      "title": "पुण्यश्लोक अहिल्यादेवी होळकर महिला स्टार्टअप योजना (MSInS महाराष्ट्र)",
+      "summary": "महाराष्ट्रात कार्यरत व DPIIT मान्यताप्राप्त किमान 51% महिला मालकीच्या नवउद्योगांना (Startups) ₹1 लाख ते ₹25 लाखांपर्यंत भांडवली अनुदान देणारी MSInS योजना.",
+      "eligibility_overview": "किमान 51% महिला भागीदारी व नेतृत्व, DPIIT/Startup India नोंदणी, महाराष्ट्रात नोंदणीकृत/कार्यरत व प्रारंभिक महसूल/उत्पादन टप्प्यात.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_msins_women_startup__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1",
+      "locale": "hi-IN",
+      "title": "पुण्यश्लोक अहिल्यादेवी होलकर महिला स्टार्टअप योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्र में कार्यरत DPIIT मान्यता प्राप्त >=51% महिला स्वामित्व वाले स्टार्टअप्स हेतु ₹1–₹25 लाख अनुदान योजना।",
+      "eligibility_overview": "कम से कम 51% महिला हिस्सेदारी व नेतृत्व, DPIIT मान्यता, महाराष्ट्र में पंजीकृत व सक्रिय।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_msins_women_startup__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1__en_IN",
+      "scheme_version_id": "women_empowerment_punyashlok_ahilyadevi_holkar_women_startup_schem_d58de334__v1",
+      "locale": "en-IN",
+      "title": "Punyashlok Ahilyadevi Holkar Women Startup Scheme (Maharashtra MSInS)",
+      "summary": "Maharashtra State Innovation Society (MSInS) grant programme offering INR 1L–25L to DPIIT-recognized startups operational in Maharashtra with >=51% woman equity shareholding and leadership.",
+      "eligibility_overview": "Enterprise with >=51% woman shareholding/stake and leading management role; DPIIT Startup India recognized; registered and operational in Maharashtra; post-idea early traction/revenue stage; evaluated during MSInS cohort calls.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_msins_women_startup__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Women entrepreneurs must hold at least 51% shareholding/stake and play a leading management role.",
+      "Startup must hold valid DPIIT / Startup India recognition and be registered/operational in Maharashtra.",
+      "Operational post-idea track record showing early market traction or revenue generation.",
+      "Cohort calls, pitch evaluation, and grant disbursement governed by active MSInS selection cycles."
+    ],
+    "required_documents": [
+      "DPIIT Startup India Recognition Certificate & Entity Incorporation Proof",
+      "Shareholding Pattern / MCA / Partnership Proof showing >= 51% Woman Ownership",
+      "Maharashtra Operational Address & Financial / Revenue Traction Statements",
+      "Pitch Deck & Fund Utilization Plan"
+    ],
+    "application_steps_text": [
+      "Monitor active Punyashlok Ahilyadevi Holkar Women Startup cohort announcements on msins.in.",
+      "Submit online application, DPIIT certificate, >=51% ownership proof, and business pitch.",
+      "Appear before evaluation jury for grant tranche sanction."
+    ],
+    "raw_deadline_text": "Ongoing / subject to state rollout notifications or cohort calls",
+    "candidate_application_links": [
+      "https://msins.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "mh_msins_women_startup",
+      "source_version_id": "mh_msins_women_startup__v1",
+      "source_url": "https://msins.in/#mh_msins_women_startup",
+      "evidence_locator": "msins.in — MSInS Women Startup Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Punyashlok Ahilyadevi Holkar Women Startup Scheme (Maharashtra MSInS)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "mh_msins_women_startup",
+      "source_version_id": "mh_msins_women_startup__v1",
+      "source_url": "https://msins.in/#mh_msins_women_startup",
+      "evidence_locator": "msins.in — MSInS Women Startup Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Non-dilutive financial grant ranging from INR 1,00,000 to INR 25,00,000 for early-revenue/traction innovative women-led startups in Maharashtra."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "mh_msins_women_startup",
+      "source_version_id": "mh_msins_women_startup__v1",
+      "source_url": "https://msins.in/#mh_msins_women_startup",
+      "evidence_locator": "msins.in — MSInS Women Startup Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Women entrepreneurs must hold at least 51% shareholding/stake and play a leading management role.; Startup must hold valid DPIIT / Startup India recognition and be registered/operational in Maharashtra.; Operational post-idea track record showing early market traction or revenue generation.; Cohort calls, pitch evaluation, and grant disbursement governed by active MSInS selection cycles."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "mh_msins_women_startup",
+      "source_version_id": "mh_msins_women_startup__v1",
+      "source_url": "https://msins.in/#mh_msins_women_startup",
+      "evidence_locator": "msins.in — MSInS Women Startup Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "DPIIT Startup India Recognition Certificate & Entity Incorporation Proof; Shareholding Pattern / MCA / Partnership Proof showing >= 51% Woman Ownership; Maharashtra Operational Address & Financial / Revenue Traction Statements; Pitch Deck & Fund Utilization Plan"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "mh_msins_women_startup",
+      "source_version_id": "mh_msins_women_startup__v1",
+      "source_url": "https://msins.in/#mh_msins_women_startup",
+      "evidence_locator": "msins.in — MSInS Women Startup Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Monitor active Punyashlok Ahilyadevi Holkar Women Startup cohort announcements on msins.in.; Submit online application, DPIIT certificate, >=51% ownership proof, and business pitch.; Appear before evaluation jury for grant tranche sanction."
+    }
+  }
+}

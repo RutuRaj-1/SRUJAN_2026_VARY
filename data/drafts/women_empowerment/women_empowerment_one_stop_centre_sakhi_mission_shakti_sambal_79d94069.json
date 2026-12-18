@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "9a111e8d7bce26b20db941cda9440a0989dbc3c51c8342e85746a44b9ba7d8bc",
+  "source_version": {
+    "id": "mwcd_one_stop_centre__v1",
+    "source_id": "mwcd_one_stop_centre",
+    "version": 1,
+    "url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+    "publisher": "Ministry of Women and Child Development (Mission Shakti — Sambal), Government of India",
+    "document_title": "One Stop Centre (Sakhi — Mission Shakti Sambal)",
+    "evidence_locator": "wcd.gov.in — Mission Shakti Sambal One Stop Centre Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069",
+    "canonical_slug": "one-stop-centre-sakhi-mission-shakti-sambal-877205",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "safety-security",
+      "crisis-support",
+      "legal-medical-shelter",
+      "mission-shakti",
+      "helpline-181"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1",
+    "scheme_id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069",
+    "revision": 1,
+    "official_name": "One Stop Centre (Sakhi — Mission Shakti Sambal)",
+    "aliases": {
+      "en-IN": [
+        "Sakhi One Stop Centre",
+        "Mission Shakti OSC 181 Support"
+      ],
+      "hi-IN": [
+        "वन स्टॉप सेंटर (सखी — मिशन शक्ति संबल)"
+      ],
+      "mr-IN": [
+        "वन स्टॉप सेंटर (सखी केंद्र — मिशन शक्ती संबल)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "service_centre",
+    "official_url": "https://wcd.gov.in/",
+    "benefit": {
+      "benefit_type": "integrated_emergency_support_service",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "हिंसाचार किंवा संकटात सापडलेल्या महिलांना एकाच छताखाली मोफत वैद्यकीय मदत, पोलीस सहाय्य, कायदेशीर सल्ला, मानसोपचार समुपदेशन व तात्पुरता निवारा.",
+        "hi-IN": "हिंसा या संकट से प्रभावित महिलाओं को एक छत के नीचे निःशुल्क चिकित्सा, पुलिस, कानूनी सलाह, परामर्श एवं अस्थायी आश्रय।",
+        "en-IN": "Free integrated support under one roof: emergency response/rescue, medical aid, FIR/police facilitation, legal aid, psycho-social counseling, and temporary shelter (up to 5 days)."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Sambal), Government of India",
+    "source_version_ids": [
+      "mwcd_one_stop_centre__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1",
+      "locale": "mr-IN",
+      "title": "वन स्टॉप सेंटर (सखी केंद्र — मिशन शक्ती संबल)",
+      "summary": "खासगी किंवा सार्वजनिक ठिकाणी हिंसाचार/अन्यायाला सामोरे जाणाऱ्या कोणत्याही वयाच्या, जातीच्या किंवा उत्पन्नाच्या महिला व मुलींसाठी 24x7 सखी वन स्टॉप सेंटर व 181 हेल्पलाइन.",
+      "eligibility_overview": "हिंसाचार किंवा संकटाने बाधित कोणतीही महिला किंवा मुलगी (वय, उत्पन्न, जात, धर्म किंवा वैवाहिक स्थितीची कोणतीही अट नाही).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_one_stop_centre__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1",
+      "locale": "hi-IN",
+      "title": "वन स्टॉप सेंटर (सखी — मिशन शक्ति संबल)",
+      "summary": "हिंसा से प्रभावित किसी भी आयु, वर्ग या क्षेत्र की महिलाओं व बालिकाओं हेतु 24x7 सखी वन स्टॉप सेंटर सेवाएं।",
+      "eligibility_overview": "हिंसा या संकट से पीड़ित कोई भी महिला या बालिका (आयु, आय, जाति या वैवाहिक स्थिति का कोई प्रतिबंध नहीं)।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_one_stop_centre__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1__en_IN",
+      "scheme_version_id": "women_empowerment_one_stop_centre_sakhi_mission_shakti_sambal_79d94069__v1",
+      "locale": "en-IN",
+      "title": "One Stop Centre (Sakhi — Mission Shakti Sambal)",
+      "summary": "24x7 district-level Sakhi One Stop Centre under Mission Shakti (Sambal) supporting any woman or girl facing violence or distress regardless of age, class, caste, income, marital status, or region.",
+      "eligibility_overview": "Any woman or girl under 18 facing violence in private or public spaces; no income ceiling, caste bar, or prior documentation prerequisite to seek emergency help.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_one_stop_centre__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Any woman (including girls under 18 linked with CWC/POCSO mechanisms) affected by violence or distress in private or public spaces.",
+      "No age, income, caste, religion, marital status, or domicile restrictions apply for emergency assistance.",
+      "Accessible directly, via Women Helpline 181, police, hospital, or public functionaries."
+    ],
+    "required_documents": [
+      "No mandatory prior documents required for emergency walk-in or 181 Helpline intervention",
+      "Optional Identity / Medical / Police Report (generated/assisted on-site if needed)"
+    ],
+    "application_steps_text": [
+      "Call Women Helpline 181 (or emergency 112) or walk in to the nearest district Sakhi One Stop Centre.",
+      "Receive immediate medical/police/counseling intake and temporary shelter if required.",
+      "Coordinate long-term legal aid, shelter (Shakti Sadan), or rehabilitation referrals."
+    ],
+    "raw_deadline_text": "Ongoing / subject to state rollout notifications or cohort calls",
+    "candidate_application_links": [
+      "https://wcd.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "mwcd_one_stop_centre",
+      "source_version_id": "mwcd_one_stop_centre__v1",
+      "source_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "evidence_locator": "wcd.gov.in — Mission Shakti Sambal One Stop Centre Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "One Stop Centre (Sakhi — Mission Shakti Sambal)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "mwcd_one_stop_centre",
+      "source_version_id": "mwcd_one_stop_centre__v1",
+      "source_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "evidence_locator": "wcd.gov.in — Mission Shakti Sambal One Stop Centre Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Free integrated support under one roof: emergency response/rescue, medical aid, FIR/police facilitation, legal aid, psycho-social counseling, and temporary shelter (up to 5 days)."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "mwcd_one_stop_centre",
+      "source_version_id": "mwcd_one_stop_centre__v1",
+      "source_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "evidence_locator": "wcd.gov.in — Mission Shakti Sambal One Stop Centre Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Any woman (including girls under 18 linked with CWC/POCSO mechanisms) affected by violence or distress in private or public spaces.; No age, income, caste, religion, marital status, or domicile restrictions apply for emergency assistance.; Accessible directly, via Women Helpline 181, police, hospital, or public functionaries."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "mwcd_one_stop_centre",
+      "source_version_id": "mwcd_one_stop_centre__v1",
+      "source_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "evidence_locator": "wcd.gov.in — Mission Shakti Sambal One Stop Centre Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "No mandatory prior documents required for emergency walk-in or 181 Helpline intervention; Optional Identity / Medical / Police Report (generated/assisted on-site if needed)"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "mwcd_one_stop_centre",
+      "source_version_id": "mwcd_one_stop_centre__v1",
+      "source_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "evidence_locator": "wcd.gov.in — Mission Shakti Sambal One Stop Centre Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "extracted_at": "2026-12-18T10:05:00Z",
+      "snippet": "Call Women Helpline 181 (or emergency 112) or walk in to the nearest district Sakhi One Stop Centre.; Receive immediate medical/police/counseling intake and temporary shelter if required.; Coordinate long-term legal aid, shelter (Shakti Sadan), or rehabilitation referrals."
+    }
+  }
+}
