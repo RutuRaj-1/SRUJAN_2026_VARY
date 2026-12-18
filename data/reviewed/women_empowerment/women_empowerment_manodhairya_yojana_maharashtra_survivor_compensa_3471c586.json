@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "e3abbfd06583a3410caf12ce8e7066361637951bf022f77f60595e6bfa85a30d",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_wcd_manodhairya__v1",
+    "source_id": "mh_wcd_manodhairya",
+    "version": 1,
+    "url": "https://womenchild.maharashtra.gov.in/#mh_wcd_manodhairya",
+    "publisher": "Women and Child Development Department / DLSA, Government of Maharashtra",
+    "document_title": "Manodhairya Yojana (Maharashtra Survivor Compensation & Rehabilitation)",
+    "evidence_locator": "womenchild.maharashtra.gov.in — Revised Manodhairya Scheme GR [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "567c5a7285257dd4139c1261f2fceeadecd255f5e1dbefe472c84913dceee42a",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586",
+    "canonical_slug": "manodhairya-yojana-maharashtra-survivor-compensation-rehabilitation-be7927",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "survivor-relief",
+      "social-security",
+      "legal-aid",
+      "medical-rehabilitation"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1",
+    "scheme_id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586",
+    "revision": 1,
+    "official_name": "Manodhairya Yojana (Maharashtra Survivor Compensation & Rehabilitation)",
+    "aliases": {
+      "en-IN": [
+        "Manodhairya Survivor Compensation Scheme",
+        "Maharashtra Manodhairya Scheme"
+      ],
+      "hi-IN": [
+        "मनोधैर्य योजना (महाराष्ट्र पीड़ित सहायता व पुनर्वास)"
+      ],
+      "mr-IN": [
+        "मनोधैर्य योजना (महाराष्ट्र पीडित आर्थिक सहाय्य व पुनर्वसन)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://womenchild.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "survivor_compensation_and_rehabilitation",
+      "amount_inr": 1000000.0,
+      "amount_description": {
+        "mr-IN": "प्रकरणाच्या तीव्रतेनुसार ₹3 लाख ते ₹10 लाख आर्थिक भरपाई (तात्काळ DBT व मुदत ठेव), तसेच वैद्यकीय, कायदेशीर व समुपदेशन मदत.",
+        "hi-IN": "अपराध की गंभीरता के अनुसार ₹3 लाख से ₹10 लाख तक आर्थिक मुआवजा, चिकित्सा एवं कानूनी सहायता।",
+        "en-IN": "Financial compensation of INR 3,00,000 to INR 10,00,000 depending on offence severity (with immediate DBT & fixed deposit protections) plus medical, legal, and counseling support."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Women and Child Development Department / DLSA, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_wcd_manodhairya__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1",
+      "locale": "mr-IN",
+      "title": "मनोधैर्य योजना (महाराष्ट्र पीडित आर्थिक सहाय्य व पुनर्वसन)",
+      "summary": "महाराष्ट्रात लैंगिक अत्याचार, POCSO किंवा अॅसिड/ज्वलनशील पदार्थ हल्ल्यातून बचावलेल्या महिला व अल्पवयीन पीडितांसाठी तात्काळ अर्थसहाय्य व पुनर्वसन योजना.",
+      "eligibility_overview": "महाराष्ट्रात घडलेली घटना, बलात्कार/POCSO/अॅसिड किंवा ज्वलनशील पदार्थ हल्ला पीडित महिला किंवा अल्पवयीन बालके, अधिकृत FIR व वैद्यकीय अहवाल आवश्यक.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_manodhairya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1",
+      "locale": "hi-IN",
+      "title": "मनोधैर्य योजना (महाराष्ट्र पीड़ित सहायता व पुनर्वास)",
+      "summary": "महाराष्ट्र में यौन हिंसा, POCSO या एसिड/आग हमले से पीड़ित महिलाओं व नाबालिगों हेतु ₹3–₹10 लाख मुआवजा व पुनर्वास योजना।",
+      "eligibility_overview": "महाराष्ट्र में घटित अपराध के बलात्कार/POCSO/एसिड हमले से पीड़ित महिलाएं व नाबालिग बच्चे; FIR एवं चिकित्सा रिपोर्ट अनिवार्य।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_manodhairya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1__en_IN",
+      "scheme_version_id": "women_empowerment_manodhairya_yojana_maharashtra_survivor_compensa_3471c586__v1",
+      "locale": "en-IN",
+      "title": "Manodhairya Yojana (Maharashtra Survivor Compensation & Rehabilitation)",
+      "summary": "Maharashtra survivor relief & rehabilitation scheme administered with DLSA/WCD granting INR 3L–10L compensation, medical aid, and shelter support to women and minor survivors of sexual assault, POCSO offences, or acid/fire attacks.",
+      "eligibility_overview": "Incident occurred in Maharashtra; woman or minor child survivor of sexual assault, POCSO offence, or acid/flammable-substance attack; requires official FIR, medical examination report, and police/legal records via DLSA.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_manodhairya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

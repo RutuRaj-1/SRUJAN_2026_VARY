@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "0192069f39a2227830ed99e346b6d5574078bfe69832dc046e599948f89c2eee",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mohfw_jsy_maternity__v1",
+    "source_id": "mohfw_jsy_maternity",
+    "version": 1,
+    "url": "https://nhm.gov.in/#mohfw_jsy_maternity",
+    "publisher": "Ministry of Health and Family Welfare (MoHFW), Government of India",
+    "document_title": "Janani Suraksha Yojana (JSY)",
+    "evidence_locator": "nhm.gov.in — NHM Janani Suraksha Yojana Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "7677a9abe249fd9afcc44c69583c4f807209b7c7eac592c89bd52bb3fccc1661",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd",
+    "canonical_slug": "janani-suraksha-yojana-jsy-b27c2d",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "maternity-benefit",
+      "institutional-delivery",
+      "bpl-sc-st",
+      "nhm-asha"
+    ],
+    "beneficiary_type": "woman",
+    "active_version_id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1",
+    "scheme_id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd",
+    "revision": 1,
+    "official_name": "Janani Suraksha Yojana (JSY)",
+    "aliases": {
+      "en-IN": [
+        "JSY Institutional Delivery Incentive",
+        "Janani Suraksha Yojana NHM"
+      ],
+      "hi-IN": [
+        "जननी सुरक्षा योजना (JSY)"
+      ],
+      "mr-IN": [
+        "जननी सुरक्षा योजना (JSY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "woman",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "institutional",
+    "official_url": "https://nhm.gov.in/",
+    "benefit": {
+      "benefit_type": "institutional_delivery_cash_assistance",
+      "amount_inr": 1400.0,
+      "amount_description": {
+        "mr-IN": "शासकीय/मान्यताप्राप्त रुग्णालयातील प्रसूतीसाठी राज्याच्या श्रेणीप्रमाणे मदत: उच्च कार्यक्षम राज्ये (महाराष्ट्रासह) BPL/SC/ST साठी ग्रामीण ₹700 / शहरी ₹600; कमी कार्यक्षम राज्ये (LPS) सर्व महिलांसाठी ग्रामीण ₹1,400 / शहरी ₹1,000.",
+        "hi-IN": "संस्थागत प्रसव हेतु प्रोत्साहन: LPS राज्यों में ग्रामीण ₹1,400 / शहरी ₹1,000 (सभी महिलाएं); HPS राज्यों (महाराष्ट्र सहित) में BPL/SC/ST हेतु ग्रामीण ₹700 / शहरी ₹600।",
+        "en-IN": "Institutional delivery cash incentive: INR 1,400 (rural) / INR 1,000 (urban) for all pregnant women in Low Performing States (LPS); INR 700 (rural) / INR 600 (urban) for BPL/SC/ST pregnant women in High Performing States (HPS, including Maharashtra)."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Health and Family Welfare (MoHFW), Government of India",
+    "source_version_ids": [
+      "mohfw_jsy_maternity__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1",
+      "locale": "mr-IN",
+      "title": "जननी सुरक्षा योजना (JSY)",
+      "summary": "संस्थागत प्रसूतीला प्रोत्साहन देण्यासाठी महाराष्ट्रातील BPL, SC व ST गर्भवती महिलांना (आणि LPS राज्यांतील सर्व महिलांना) प्रसूतीनंतर रोख DBT सहाय्य.",
+      "eligibility_overview": "शासकीय किंवा मान्यताप्राप्त खासगी रुग्णालयात प्रसूती; महाराष्ट्रासारख्या HPS राज्यांत BPL, SC किंवा ST प्रवर्गासाठी लागू (1st अपत्यावर PMMVY सोबत एकत्रित वापरता येते).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mohfw_jsy_maternity__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1",
+      "locale": "hi-IN",
+      "title": "जननी सुरक्षा योजना (JSY)",
+      "summary": "सुरक्षित संस्थागत प्रसव को बढ़ावा देने हेतु HPS (महाराष्ट्र) में BPL/SC/ST तथा LPS राज्यों में सभी गर्भवती महिलाओं को नकद सहायता।",
+      "eligibility_overview": "सरकारी या मान्यताप्राप्त निजी अस्पताल में प्रसव; HPS राज्यों में BPL/SC/ST महिलाओं व LPS में सभी महिलाओं हेतु लागू।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mohfw_jsy_maternity__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1__en_IN",
+      "scheme_version_id": "women_empowerment_janani_suraksha_yojana_jsy_8cd10dbd__v1",
+      "locale": "en-IN",
+      "title": "Janani Suraksha Yojana (JSY)",
+      "summary": "National Health Mission safe motherhood scheme providing cash assistance upon institutional delivery at government or accredited private health facilities (for BPL/SC/ST women in HPS states like Maharashtra, and all pregnant women in LPS states).",
+      "eligibility_overview": "Delivery in government or accredited private health facility; restricted to BPL, SC, and ST mothers in HPS states (like Maharashtra) and open to all pregnant mothers in LPS states; distinct from and complementary to 1st-child PMMVY.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mohfw_jsy_maternity__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

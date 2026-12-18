@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "c83740cffbcb4c17a6345cfd932fd9c1d98b2be5d4572909f19f43940ef59c95",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mota_nfs_st_higher_edu__v1",
+    "source_id": "mota_nfs_st_higher_edu",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#mota_nfs_st_higher_edu",
+    "publisher": "Ministry of Tribal Affairs (MoTA), Government of India",
+    "document_title": "National Fellowship and Scholarship for Higher Education of ST Students",
+    "evidence_locator": "National Scholarship Portal / Ministry of Tribal Affairs — ST Higher Education Scheme [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "606767a9784bcc0040ab8f9aca2167bb6865e70f514a95acaebec9ed1021e2c1",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6",
+    "canonical_slug": "national-fellowship-and-scholarship-for-higher-education-of-st-students-74430a",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "st-category",
+      "premier-institutes",
+      "phd-fellowship",
+      "full-tuition",
+      "nsp-otr"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1",
+    "scheme_id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6",
+    "revision": 1,
+    "official_name": "National Fellowship and Scholarship for Higher Education of ST Students",
+    "aliases": {
+      "en-IN": [
+        "MoTA ST Top Class & Fellowship Scheme",
+        "National Scholarship Higher Education ST"
+      ],
+      "hi-IN": [
+        "अनुसूचित जनजाति (ST) छात्रों हेतु राष्ट्रीय फेलोशिप एवं उच्च शिक्षा छात्रवृत्ति"
+      ],
+      "mr-IN": [
+        "अनुसूचित जमाती (ST) विद्यार्थ्यांसाठी राष्ट्रीय फेलोशिप व उच्च शिक्षण शिष्यवृत्ती"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "premier_institute_scholarship_and_fellowship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "शिष्यवृत्ती घटकाअंतर्गत अधिसूचित प्रीमियर संस्थांमध्ये 100% शिक्षण शुल्क, निर्वाह भत्ता, पुस्तके व संगणक अनुदान; फेलोशिप घटकाअंतर्गत M.Phil/Ph.D. साठी फेलोशिप.",
+        "hi-IN": "छात्रवृत्ति घटक में अधिसूचित संस्थानों में 100% शिक्षण शुल्क व भत्ता; फेलोशिप घटक में M.Phil/Ph.D. सहायता।",
+        "en-IN": "100% funding of full tuition & non-refundable fees plus living expenses, book/stationery allowance, and computer/laptop grant under the Scholarship component; fellowship support for M.Phil/Ph.D. under the Fellowship component."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Tribal Affairs (MoTA), Government of India",
+    "source_version_ids": [
+      "mota_nfs_st_higher_edu__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1__mr_IN",
+      "scheme_version_id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1",
+      "locale": "mr-IN",
+      "title": "अनुसूचित जमाती (ST) विद्यार्थ्यांसाठी राष्ट्रीय फेलोशिप व उच्च शिक्षण शिष्यवृत्ती",
+      "summary": "₹6 लाखांपर्यंत उत्पन्न असलेल्या ST विद्यार्थ्यांसाठी IIT/IIM/AIIMS/NIT सारख्या संस्थांमध्ये उच्च शिक्षणासाठी संपूर्ण शिष्यवृत्ती तसेच M.Phil/Ph.D. साठी राष्ट्रीय फेलोशिप.",
+      "eligibility_overview": "ST जात प्रमाणपत्र, शिष्यवृत्तीसाठी उत्पन्न <= ₹6.00 लाख व अधिसूचित संस्थेत प्रवेश; फेलोशिपसाठी पदव्युत्तर व M.Phil/Ph.D. नोंदणी; इतर शिष्यवृत्तीसोबत एकत्रित नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mota_nfs_st_higher_edu__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1__hi_IN",
+      "scheme_version_id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1",
+      "locale": "hi-IN",
+      "title": "अनुसूचित जनजाति (ST) छात्रों हेतु राष्ट्रीय फेलोशिप एवं उच्च शिक्षा छात्रवृत्ति",
+      "summary": "₹6 लाख तक आय वाले ST छात्रों हेतु अधिसूचित संस्थानों में उच्च शिक्षा छात्रवृत्ति तथा M.Phil/Ph.D. फेलोशिप योजना।",
+      "eligibility_overview": "ST प्रमाणपत्र, छात्रवृत्ति हेतु आय <= ₹6.00 लाख व अधिसूचित संस्थान प्रवेश; फेलोशिप हेतु M.Phil/Ph.D. नामांकन।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mota_nfs_st_higher_edu__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1__en_IN",
+      "scheme_version_id": "education_national_fellowship_and_scholarship_for_higher_e_5c0c18e6__v1",
+      "locale": "en-IN",
+      "title": "National Fellowship and Scholarship for Higher Education of ST Students",
+      "summary": "Central Sector Ministry of Tribal Affairs programme on NSP supporting ST students in notified premier professional institutions (Scholarship income limit <= INR 6,00,000) and M.Phil/Ph.D. research (Fellowship component).",
+      "eligibility_overview": "ST category; Scholarship track requires merit admission in MoTA-notified premier institutions and family income <= INR 6,00,000; Fellowship track covers M.Phil/Ph.D. scholars per MoTA merit norms without strict family income cap; no dual scholarship.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mota_nfs_st_higher_edu__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

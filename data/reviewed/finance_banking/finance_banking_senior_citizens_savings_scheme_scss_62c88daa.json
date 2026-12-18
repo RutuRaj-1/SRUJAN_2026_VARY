@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "1ff6185961f3e8e3b2dc09108d4ce1719a98662561990747ee9114443acfb8ef",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_scss__v1",
+    "source_id": "dfs_scss",
+    "version": 1,
+    "url": "https://financialservices.gov.in/#dfs_scss",
+    "publisher": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "document_title": "Senior Citizens Savings Scheme (SCSS)",
+    "evidence_locator": "DFS National Small Savings Schemes Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "beba4ebca2ef571aad91d295e98d541354261e017a97069f3729bcb1c6a5ddcd",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa",
+    "canonical_slug": "senior-citizens-savings-scheme-scss-8ef427",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "senior-citizen",
+      "small-savings",
+      "post-office",
+      "quarterly-interest"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1",
+    "scheme_id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa",
+    "revision": 1,
+    "official_name": "Senior Citizens Savings Scheme (SCSS)",
+    "aliases": {
+      "en-IN": [
+        "SCSS Post Office & Bank Retirement Scheme"
+      ],
+      "hi-IN": [
+        "वरिष्ठ नागरिक बचत योजना (SCSS)"
+      ],
+      "mr-IN": [
+        "ज्येष्ठ नागरिक बचत योजना (SCSS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://financialservices.gov.in/",
+    "benefit": {
+      "benefit_type": "sovereign_savings_quarterly_interest",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Sovereign-backed 5-year retirement savings account (extendable by 3 years) providing quarterly interest payouts and applicable Section 80C tax benefits (informational only; check current quarterly rate on DFS/India Post).",
+        "hi-IN": "5 वर्ष की सरकारी समर्थित बचत योजना (3 वर्ष विस्तार योग्य) जिसमें तिमाही ब्याज भुगतान और आयकर धारा 80C लाभ उपलब्ध है।",
+        "mr-IN": "5 वर्षे मुदतीची शासकीय बचत योजना (3 वर्षे वाढवता येण्याजोगी) ज्यामध्ये त्रैमासिक व्याज आणि कलम 80C कर सवलत मिळते."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "source_version_ids": [
+      "dfs_scss__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1__mr_IN",
+      "scheme_version_id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1",
+      "locale": "mr-IN",
+      "title": "ज्येष्ठ नागरिक बचत योजना (SCSS)",
+      "summary": "ज्येष्ठ नागरिक व पात्र निवृत्त कर्मचाऱ्यांसाठी पोस्ट ऑफिस व अधिकृत बँकांमार्फत त्रैमासिक व्याज देणारी शासकीय बचत योजना.",
+      "eligibility_overview": "60+ निवासी भारतीय, 55-60 वयातील निवृत्त/VRS (1 महिन्याचे आत) किंवा 50+ वयाचे निवृत्त संरक्षण कर्मचारी.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_scss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1__hi_IN",
+      "scheme_version_id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1",
+      "locale": "hi-IN",
+      "title": "वरिष्ठ नागरिक बचत योजना (SCSS)",
+      "summary": "वरिष्ठ नागरिकों और पात्र सेवानिवृत्त व्यक्तियों को डाकघर व अधिकृत बैंकों के माध्यम से नियमित तिमाही ब्याज देने वाली सरकारी बचत योजना।",
+      "eligibility_overview": "60+ निवासी भारतीय, 55-60 आयु में सेवानिवृत्त/VRS (लाभ प्राप्ति के 1 माह में) या 50+ आयु के सेवानिवृत्त रक्षा कर्मी।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_scss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1__en_IN",
+      "scheme_version_id": "finance_banking_senior_citizens_savings_scheme_scss_62c88daa__v1",
+      "locale": "en-IN",
+      "title": "Senior Citizens Savings Scheme (SCSS)",
+      "summary": "Government small-savings scheme offering regular quarterly interest income through Post Offices and authorized banks for senior citizens and eligible retirees.",
+      "eligibility_overview": "Resident Indian aged 60+, retirees aged 55-60 under Superannuation/VRS (within 1 month of retirement benefits), or retired defense personnel aged 50+.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_scss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

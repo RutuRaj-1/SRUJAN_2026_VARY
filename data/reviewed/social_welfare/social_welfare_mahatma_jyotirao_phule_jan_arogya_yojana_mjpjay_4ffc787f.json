@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "2030bc2be7e1a60e0cbc12121c427c5a10d2433ebb73bce24260600e70125a7f",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_mjpjay__v1",
+    "source_id": "mh_mjpjay",
+    "version": 1,
+    "url": "https://www.jeevandayee.gov.in/",
+    "publisher": "State Health Assurance Society, Government of Maharashtra",
+    "document_title": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+    "evidence_locator": "State Health Assurance Society Portal (jeevandayee.gov.in)",
+    "checksum": "5620e258114d5bffbe3cacf32476a4b9ea1c394d9d04cbda172d37e8470f0eda",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f",
+    "canonical_slug": "mahatma-jyotirao-phule-jan-arogya-yojana-mjpjay-a2adc8",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "health-insurance",
+      "maharashtra",
+      "hospitalization",
+      "cashless"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1",
+    "scheme_id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f",
+    "revision": 1,
+    "official_name": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+    "aliases": {
+      "en-IN": [
+        "MJPJAY Maharashtra Health Assurance",
+        "Jeevandayee Scheme"
+      ],
+      "hi-IN": [
+        "महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.jeevandayee.gov.in/",
+    "benefit": {
+      "benefit_type": "cashless_hospitalization",
+      "amount_inr": 500000.0,
+      "amount_description": {
+        "en-IN": "Cashless secondary and tertiary hospitalization care at empanelled network hospitals (expanded up to INR 5 lakh per family per year under integrated AB-PMJAY provisions).",
+        "hi-IN": "सूचीबद्ध अस्पतालों में कैशलेस द्वितीयक एवं तृतीयक उपचार (एकीकृत AB-PMJAY प्रावधानों के तहत ₹5 लाख प्रति परिवार प्रति वर्ष तक)।",
+        "mr-IN": "नोंदणीकृत रुग्णालयांमध्ये कॅशलेस शस्त्रक्रिया व उपचार (एकीकृत AB-PMJAY अंतर्गत प्रति कुटुंब प्रति वर्ष ₹5 लाखांपर्यंत संरक्षण)."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "State Health Assurance Society, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_mjpjay__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1__mr_IN",
+      "scheme_version_id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1",
+      "locale": "mr-IN",
+      "title": "महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)",
+      "summary": "AB-PMJAY सोबत एकत्रित केलेली महाराष्ट्राची प्रमुख आरोग्य योजना, जी रुग्णालयांत कॅशलेस उपचार देते.",
+      "eligibility_overview": "वैध रेशन कार्ड व ओळखपत्र धारक महाराष्ट्रातील रहिवासी कुटुंबे (विस्तारित MJPJAY / AB-PMJAY निकषांनुसार).",
+      "important_notes": [],
+      "source_version_ids": [
+        "mh_mjpjay__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1__hi_IN",
+      "scheme_version_id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1",
+      "locale": "hi-IN",
+      "title": "महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)",
+      "summary": "AB-PMJAY से एकीकृत महाराष्ट्र की प्रमुख स्वास्थ्य बीमा योजना जो सूचीबद्ध अस्पतालों में कैशलेस उपचार प्रदान करती है।",
+      "eligibility_overview": "वैध राशन कार्ड एवं पहचान दस्तावेज धारक महाराष्ट्र के निवासी परिवार (विस्तारित MJPJAY / AB-PMJAY मानदंडों के अनुसार)।",
+      "important_notes": [],
+      "source_version_ids": [
+        "mh_mjpjay__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1__en_IN",
+      "scheme_version_id": "social_welfare_mahatma_jyotirao_phule_jan_arogya_yojana_mjpjay_4ffc787f__v1",
+      "locale": "en-IN",
+      "title": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "summary": "Maharashtra flagship health assurance scheme integrated with AB-PMJAY providing cashless secondary and tertiary hospitalization across empanelled hospitals.",
+      "eligibility_overview": "Resident families of Maharashtra covered under the expanded MJPJAY / integrated AB-PMJAY eligibility rules using valid ration card and identity documentation.",
+      "important_notes": [],
+      "source_version_ids": [
+        "mh_mjpjay__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

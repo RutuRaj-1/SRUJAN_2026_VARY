@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "2e2d8498417b44cd85d740ae97231245d43d957b9a31ce89f746eb1d22dd0bd5",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_sjsa_sc_freeship__v1",
+    "source_id": "mh_sjsa_sc_freeship",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_sjsa_sc_freeship",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Post-Matric Tuition Fee and Examination Fee (Freeship) for SC Students (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — SJSA SC Tuition & Exam Fee Freeship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "91e870788a994007dd4e41a7d66f443e384a97681c8864bf5e0553d5f7d882b0",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535",
+    "canonical_slug": "post-matric-tuition-fee-and-examination-fee-freeship-for-sc-students-maharashtra-c9223a",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "sc-freeship",
+      "no-income-cap",
+      "tuition-fee",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1",
+    "scheme_id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535",
+    "revision": 1,
+    "official_name": "Post-Matric Tuition Fee and Examination Fee (Freeship) for SC Students (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra SC Freeship Scheme",
+        "SC Tuition and Exam Fee Reimbursement"
+      ],
+      "hi-IN": [
+        "अनुसूचित जाति (SC) शिक्षण एवं परीक्षा शुल्क फ्रीशिप योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "अनुसूचित जाती (SC) शिक्षण शुल्क व परीक्षा शुल्क योजना (फ्रीशिप)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "compulsory_tuition_exam_freeship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "कौटुंबिक उत्पन्न ₹2.50 लाखांपेक्षा जास्त (कोणतीही उच्च उत्पन्न मर्यादा नाही) असलेल्या SC विद्यार्थ्यांना 100% अनिवार्य शिक्षण, विकास व परीक्षा शुल्क प्रतिपूर्ती (निर्वाह भत्ता नाही).",
+        "hi-IN": "₹2.50 लाख से अधिक पारिवारिक आय (कोई ऊपरी सीमा नहीं) वाले SC विद्यार्थियों हेतु 100% अनिवार्य शिक्षण व परीक्षा शुल्क प्रतिपूर्ति (निर्वाह भत्ता नहीं)।",
+        "en-IN": "100% reimbursement of approved tuition, development, and examination fees for Maharashtra SC/Neo-Buddhist students with family income above INR 2,50,000 (no upper income ceiling; no monthly maintenance allowance)."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_sjsa_sc_freeship__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1__mr_IN",
+      "scheme_version_id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1",
+      "locale": "mr-IN",
+      "title": "अनुसूचित जाती (SC) शिक्षण शुल्क व परीक्षा शुल्क योजना (फ्रीशिप)",
+      "summary": "वार्षिक उत्पन्न ₹2.50 लाखांपेक्षा जास्त असलेल्या महाराष्ट्रातील SC विद्यार्थ्यांसाठी उच्च उत्पन्न मर्यादेशिवाय शिक्षण व परीक्षा शुल्क प्रतिपूर्ती (फ्रीशिप).",
+      "eligibility_overview": "महाराष्ट्र अधिवास, SC जात प्रमाणपत्र, कौटुंबिक उत्पन्न > ₹2.50 लाख (कोणतीही उच्च मर्यादा नाही), CAP/मान्यताप्राप्त प्रवेश, केवळ शुल्क प्रतिपूर्ती.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_sc_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1__hi_IN",
+      "scheme_version_id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1",
+      "locale": "hi-IN",
+      "title": "अनुसूचित जाति (SC) शिक्षण एवं परीक्षा शुल्क फ्रीशिप योजना (महाराष्ट्र)",
+      "summary": "₹2.50 लाख से अधिक आय वाले महाराष्ट्र के SC विद्यार्थियों हेतु बिना ऊपरी आय सीमा की शिक्षण व परीक्षा शुल्क फ्रीशिप योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, SC प्रमाणपत्र, पारिवारिक आय > ₹2.50 लाख (कोई ऊपरी सीमा नहीं), मान्यताप्राप्त प्रवेश।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_sc_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1__en_IN",
+      "scheme_version_id": "education_post_matric_tuition_fee_and_examination_fee_free_8237c535__v1",
+      "locale": "en-IN",
+      "title": "Post-Matric Tuition Fee and Examination Fee (Freeship) for SC Students (Maharashtra)",
+      "summary": "State Freeship scheme for Maharashtra SC students whose annual family income exceeds INR 2,50,000 (unlimited upper income bracket), covering mandatory tuition and exam fees without maintenance allowance.",
+      "eligibility_overview": "MH domicile; SC category; annual family income strictly > INR 2,50,000 (mutually exclusive with <= INR 2.5L GOI Post-Matric Scholarship); CAP/approved regular admissions; Fresh and Renewal tracks.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_sc_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

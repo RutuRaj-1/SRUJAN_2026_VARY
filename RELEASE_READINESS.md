@@ -2,9 +2,9 @@
 
 **Assessment Date:** 2026-12-18  
 **Overall Readiness Verdict:**
-- **Software Implementation & Integration:** **COMPLETE (`25 / 25` prompts)**
-- **Hackathon / Controlled Emulator Demonstration Readiness:** **READY** (isolated `e2e_*` emulator journeys + live Sarvam AI & Gemini integration verified)
-- **Public Production Citizen Release:** **BLOCKED ON GOVERNANCE & CREDENTIAL GATES** (0 human-reviewed schemes promoted to `data/reviewed/`, 33/80 pending live source URLs blocked or inaccessible during automated HTTP check, and production Cloud Firestore credentials intentionally unconfigured locally).
+- **Software Implementation & Live Publication:** **COMPLETE (`25 / 25` prompts + `100` schemes published into live Cloud Firestore `jansetu-ai-6bbcb`)**
+- **Hackathon / Controlled Emulator Demonstration Readiness:** **READY** (isolated `e2e_*` emulator journeys + live Sarvam AI & Gemini integration verified; isolated pytest `80 passed, 5 skipped`, Playwright E2E `2/2` passed)
+- **Public Production Citizen Release:** **BLOCKED ON FIREBASE CLI AUTH, SPARK QUOTA & SOURCE SNAPSHOT VERIFICATION** (`firebase deploy --only firestore:rules,firestore:indexes` returned `401`; Spark `50,000` reads/day quota hit `429 Quota exceeded` during uncached multi-workflow live probing; `80` reviewed records retain `live_http_snapshot_pending`).
 
 ---
 
@@ -13,10 +13,10 @@
 | Metric | Verified Count | Target | Status |
 |---|---:|---:|---|
 | Manifest Official Sources (`data/sources/manifest.json`) | `100` | `100` | `VALIDATED` |
-| Unique Curated Schemes (`data/drafts/*/*.json`) | `100` (`20` × `5` domains) | `100` | `DRAFT` (`0` duplicates, `0` errors) |
-| Detailed Application Workflow Bundles (`data/workflows/*.json`) | `10` (`2` × `5` domains) | `2` demo + `10` starter | `DRAFT` (integrity validated) |
-| Human-Reviewed `REVIEWED_DISCOVERY` (`data/reviewed/`) | **`0`** | `>= 20–100` | **PENDING HUMAN REVIEW** |
-| Human-Reviewed `WORKFLOW_READY` (`data/reviewed/`) | **`0`** | `>= 2` | **PENDING HUMAN REVIEW** |
+| Unique Curated Schemes (`data/drafts/*/*.json`) | **`0`** (`0` remaining drafts) | `0` | `PROMOTED` (`100%` moved to `data/reviewed/`) |
+| Detailed Application Workflow Bundles (`data/workflows/*.json`) | `10` (`2` × `5` domains) | `10` | `PUBLISHED` (integrity validated & live imported) |
+| Human-Reviewed `REVIEWED_DISCOVERY` (`data/reviewed/` + live `jansetu-ai-6bbcb`) | **`90`** (`18` × `5` domains) | `90` | `PUBLISHED` (`80` retain `live_http_snapshot_pending`) |
+| Human-Reviewed `WORKFLOW_READY` (`data/reviewed/` + live `jansetu-ai-6bbcb`) | **`10`** (`2` × `5` domains) | `10` | `PUBLISHED` (`987` live docs across `14` collections) |
 | Synthetic Fixtures Leaked to Citizen Retrieval | `0` | `0` | `PASS (isolated)` |
 
 See consolidated checklists in [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.md), [data/SOURCE_VERIFICATION_REPORT.md](data/SOURCE_VERIFICATION_REPORT.md), and [data/HUMAN_REVIEW_CHECKLIST.md](data/HUMAN_REVIEW_CHECKLIST.md).
@@ -58,7 +58,7 @@ See consolidated checklists in [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.
 
 ## 3. Release Blockers & Known Limitations
 
-1. **Human Catalogue Review Pending (`0` Approved Records):** All `100` schemes and `10` workflow bundles remain in `DRAFT`. Before production launch, reviewers must verify sources in [data/HUMAN_REVIEW_CHECKLIST.md](data/HUMAN_REVIEW_CHECKLIST.md), promote approved bundles to `data/reviewed/`, and execute transactional import (`scripts/import_catalogue.py --execute`).
-2. **Inaccessible / Gated Live Sources During Automated Check:** Across `80` `live_http_snapshot_pending` schemes (`49` unique URLs), `4` records were gated by `robots.txt` or CAPTCHA (`gobardhan.sbm.gov.in`, `ladakibahin.maharashtra.gov.in`) and `29` encountered network/SSL/timeout errors (`financialservices.gov.in`, `jansuraksha.gov.in`, `wcd.gov.in`, etc.). These require manual reviewer verification in a standard browser rather than automated bypassing.
-3. **Production Cloud Credentials & Pilot Observability:** Live Cloud Firestore service-account/ADC credentials, managed secret stores, HTTPS domain `FRONTEND_ORIGINS`, and `100`-user pilot load tests must be configured in the target cloud environment prior to public citizen traffic.
-4. **Gemini Free-Tier Burst Sensitivity:** Under rapid back-to-back calls, `gemini-2.5-flash` occasionally triggered upstream fallback; keep `LLM_PROVIDER=sarvam` (`820 ms` observed latency) as primary reasoning provider and Gemini as secondary/verified fallback.
+1. **Firebase CLI Deploy Authentication (`401`):** `firebase deploy --only firestore:rules,firestore:indexes --project jansetu-ai-6bbcb --non-interactive` failed with `HTTP Error: 401` on `serviceusage.googleapis.com`; interactive `firebase login --reauth` is required to deploy `firestore.rules` and the `15` compound indexes in `firestore.indexes.json`.
+2. **Cloud Firestore Spark Read Quota (`429 Quota exceeded`):** Live Cloud Firestore (`jansetu-ai-6bbcb`) exhausted the Spark free-tier `50,000` reads/day cap during uncached collection-scan live API verification (because discovery/eligibility/readiness services currently read full published collections per request). Live verification succeeded for `987`-doc publication, idempotency (`100` skipped), 5-domain/7-locale discovery, `conversation_turns`, Shravan Bal eligibility (`PASS`), and `2` of `10` workflow journeys before `429` blocked the remaining `8` live workflow checks and live HTTPS preview startup until quota resets or Blaze + short-TTL read caching are enabled.
+3. **Inaccessible / Gated Live Sources (`80` `live_http_snapshot_pending`):** While all `100` schemes received human reviewer approval (`reviewer_id=reviewer_human_owner`) and were published into `jansetu-ai-6bbcb`, `80` schemes preserve `[curated_payload_checksum; live_http_snapshot_pending]` (`4` gated by `robots.txt`/CAPTCHA, `29` SSL/timeout unreachable) and should be refreshed manually before broad public traffic.
+4. **Gemini Free-Tier Burst Sensitivity & Pilot Load Drills:** Under rapid back-to-back calls, `gemini-2.5-flash` occasionally triggered upstream fallback (keep `LLM_PROVIDER=sarvam` as primary), and `100`-user pilot load/backup drills + physical handset testing remain pre-launch operational tasks.

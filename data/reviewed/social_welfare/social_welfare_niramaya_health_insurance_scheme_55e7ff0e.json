@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "ddef6794222f622e0ac2b8f6109a300bec59e7d35a12801d5d8ea24218c0da38",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "national_trust_niramaya__v1",
+    "source_id": "national_trust_niramaya",
+    "version": 1,
+    "url": "https://thenationaltrust.gov.in/",
+    "publisher": "The National Trust (MoSJE), Government of India",
+    "document_title": "Niramaya Health Insurance Scheme",
+    "evidence_locator": "National Trust Official Portal (thenationaltrust.gov.in) Niramaya Guidelines",
+    "checksum": "0e4c7818751135b0d00fe7bbbff0bd525b13cd91e267d3d4a9e95a083f28747c",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e",
+    "canonical_slug": "niramaya-health-insurance-scheme-866c74",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "disability",
+      "autism",
+      "cerebral-palsy",
+      "health-insurance"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1",
+    "scheme_id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e",
+    "revision": 1,
+    "official_name": "Niramaya Health Insurance Scheme",
+    "aliases": {
+      "en-IN": [
+        "Niramaya Disability Health Insurance"
+      ],
+      "hi-IN": [
+        "निरामया स्वास्थ्य बीमा योजना"
+      ],
+      "mr-IN": [
+        "निरामया आरोग्य विमा योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://thenationaltrust.gov.in/",
+    "benefit": {
+      "benefit_type": "health_insurance_reimbursement",
+      "amount_inr": 100000.0,
+      "amount_description": {
+        "en-IN": "Up to INR 1,00,000 annual reimbursement health cover including OPD, hospitalization, ongoing therapies, AYUSH, and transport; annual fee INR 250 (BPL) / INR 500 (APL).",
+        "hi-IN": "₹1,00,000 तक वार्षिक प्रतिपूर्ति स्वास्थ्य कवर (OPD, अस्पताल, थेरेपी, आयुष व यात्रा शामिल); वार्षिक शुल्क ₹250 (BPL) / ₹500 (APL)।",
+        "mr-IN": "वार्षिक ₹1,00,000 पर्यंत वैद्यकीय प्रतिपूर्ती विमा (OPD, रुग्णालय, थेरपी, आयुष व प्रवास खर्च); वार्षिक शुल्क ₹250 (BPL) / ₹500 (APL)."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "The National Trust (MoSJE), Government of India",
+    "source_version_ids": [
+      "national_trust_niramaya__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1__mr_IN",
+      "scheme_version_id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1",
+      "locale": "mr-IN",
+      "title": "निरामया आरोग्य विमा योजना",
+      "summary": "ऑटिझम, सेरेब्रल पाल्सी, बौद्धिक किंवा बहु-दिव्यांगत्व असलेल्या कोणत्याही वयाच्या व्यक्तींसाठी पूर्व-तपासणीशिवाय ₹1 लाखांचे आरोग्य विमा संरक्षण.",
+      "eligibility_overview": "नॅशनल ट्रस्ट कायदा 1999 अंतर्गत ऑटिझम, सेरेब्रल पाल्सी, बौद्धिक किंवा बहु-दिव्यांगत्व प्रमाणपत्र/UDID असलेले कोणत्याही वयाचे भारतीय नागरिक.",
+      "important_notes": [],
+      "source_version_ids": [
+        "national_trust_niramaya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1__hi_IN",
+      "scheme_version_id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1",
+      "locale": "hi-IN",
+      "title": "निरामया स्वास्थ्य बीमा योजना",
+      "summary": "ऑटिज्म, सेरेब्रल पाल्सी, बौद्धिक या बहु-दिव्यांगता वाले सभी आयु के नागरिकों के लिए बिना पूर्व-चिकित्सा जांच के ₹1 लाख का स्वास्थ्य बीमा।",
+      "eligibility_overview": "नेशनल ट्रस्ट एक्ट 1999 के तहत ऑटिज्म, सेरेब्रल पाल्सी, बौद्धिक या बहु-दिव्यांगता प्रमाणपत्र/UDID धारक किसी भी आयु के भारतीय नागरिक।",
+      "important_notes": [],
+      "source_version_ids": [
+        "national_trust_niramaya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1__en_IN",
+      "scheme_version_id": "social_welfare_niramaya_health_insurance_scheme_55e7ff0e__v1",
+      "locale": "en-IN",
+      "title": "Niramaya Health Insurance Scheme",
+      "summary": "Affordable National Trust health insurance scheme covering persons of any age with Autism, Cerebral Palsy, Intellectual Disability, or Multiple Disabilities without pre-medical tests.",
+      "eligibility_overview": "Indian citizen of any age with Disability Certificate / UDID for Autism, Cerebral Palsy, Intellectual Disability, or Multiple Disabilities under the National Trust Act, 1999.",
+      "important_notes": [],
+      "source_version_ids": [
+        "national_trust_niramaya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

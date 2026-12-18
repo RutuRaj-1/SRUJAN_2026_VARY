@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "58ef877ea5c96067990542fe264fd00fa9118dddce47a99fc0e18360dffe1085",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_ppf__v1",
+    "source_id": "dfs_ppf",
+    "version": 1,
+    "url": "https://financialservices.gov.in/#dfs_ppf",
+    "publisher": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "document_title": "Public Provident Fund (PPF)",
+    "evidence_locator": "DFS Small Savings Schemes — PPF Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "3bd3ff63a8bf5fe8e8642a8f68403372d68f0bdace16623aa86fed73749e9651",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_public_provident_fund_ppf_949df7ab",
+    "canonical_slug": "public-provident-fund-ppf-1ddf49",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "small-savings",
+      "sovereign",
+      "post-office",
+      "tax-exempt"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_public_provident_fund_ppf_949df7ab__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_public_provident_fund_ppf_949df7ab__v1",
+    "scheme_id": "finance_banking_public_provident_fund_ppf_949df7ab",
+    "revision": 1,
+    "official_name": "Public Provident Fund (PPF)",
+    "aliases": {
+      "en-IN": [
+        "PPF Long-Term Small Savings Account"
+      ],
+      "hi-IN": [
+        "सार्वजनिक भविष्य निधि (PPF)"
+      ],
+      "mr-IN": [
+        "सार्वजनिक भविष्य निर्वाह निधी (PPF)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://financialservices.gov.in/",
+    "benefit": {
+      "benefit_type": "long_term_sovereign_savings",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Sovereign-backed 15-year long-term savings scheme (extendable in 5-year blocks) with EEE tax-exempt status; check current quarterly notified interest rate via DFS/India Post.",
+        "hi-IN": "15 वर्ष की सरकारी गारंटी युक्त दीर्घकालिक बचत योजना (5-5 वर्ष बढ़ाने योग्य) जिसमें EEE कर-मुक्त लाभ प्राप्त होता है।",
+        "mr-IN": "15 वर्षे मुदतीची शासकीय हमी असलेली दीर्घकालीन बचत योजना (5-5 वर्षांनी वाढवता येण्याजोगी) व करमुक्त परतावा."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "source_version_ids": [
+      "dfs_ppf__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_public_provident_fund_ppf_949df7ab__v1__mr_IN",
+      "scheme_version_id": "finance_banking_public_provident_fund_ppf_949df7ab__v1",
+      "locale": "mr-IN",
+      "title": "सार्वजनिक भविष्य निर्वाह निधी (PPF)",
+      "summary": "निवासी भारतीय नागरिकांसाठी पोस्ट ऑफिस व अधिकृत बँकांमध्ये उपलब्ध शासकीय हमी असलेली दीर्घकालीन बचत योजना.",
+      "eligibility_overview": "निवासी भारतीय नागरिक (किंवा अल्पवयीन मुलांसाठी पालक); NRI नवीन खाते उघडू शकत नाहीत; प्रति व्यक्ती 1 खाते.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_ppf__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_public_provident_fund_ppf_949df7ab__v1__hi_IN",
+      "scheme_version_id": "finance_banking_public_provident_fund_ppf_949df7ab__v1",
+      "locale": "hi-IN",
+      "title": "सार्वजनिक भविष्य निधि (PPF)",
+      "summary": "निवासी भारतीय नागरिकों के लिए डाकघर व अधिकृत बैंकों में उपलब्ध सरकारी गारंटी वाली दीर्घकालिक बचत योजना।",
+      "eligibility_overview": "निवासी भारतीय नागरिक (या अवयस्क हेतु अभिभावक); NRI नया PPF खाता नहीं खोल सकते; प्रति व्यक्ति अधिकतम 1 खाता।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_ppf__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_public_provident_fund_ppf_949df7ab__v1__en_IN",
+      "scheme_version_id": "finance_banking_public_provident_fund_ppf_949df7ab__v1",
+      "locale": "en-IN",
+      "title": "Public Provident Fund (PPF)",
+      "summary": "Sovereign-backed long-term small savings account accessible at Post Offices and authorized banks for resident Indian citizens (1 account per individual).",
+      "eligibility_overview": "Resident Indian citizen (or parent/guardian on behalf of a minor); NRIs cannot open new PPF accounts; maximum 1 account per individual.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_ppf__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

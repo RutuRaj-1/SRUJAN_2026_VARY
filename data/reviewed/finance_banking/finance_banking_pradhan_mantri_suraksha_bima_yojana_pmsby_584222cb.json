@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "4dc3468346110d72c644ad391a8584543da1c417410caf2613d18943296f15bd",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_pmsby__v1",
+    "source_id": "dfs_pmsby",
+    "version": 1,
+    "url": "https://jansuraksha.gov.in/#dfs_pmsby",
+    "publisher": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "document_title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "evidence_locator": "DFS JanSuraksha PMSBY Official Rules [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "acc951417b5429bd88c37a29e2d83cb85f62b04505fed6a21d90e92a03213d73",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb",
+    "canonical_slug": "pradhan-mantri-suraksha-bima-yojana-pmsby-969284",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "accident-insurance",
+      "social-security",
+      "auto-debit",
+      "bank-branch"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1",
+    "scheme_id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "aliases": {
+      "en-IN": [
+        "PMSBY Accident Insurance",
+        "Suraksha Bima"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री सुरक्षा बीमा योजना (PMSBY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री सुरक्षा विमा योजना (PMSBY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://jansuraksha.gov.in/",
+    "benefit": {
+      "benefit_type": "renewable_accident_insurance",
+      "amount_inr": 200000.0,
+      "amount_description": {
+        "en-IN": "One-year renewable accidental death/disability cover: INR 2,00,000 for accidental death or total permanent disability (INR 1,00,000 for partial permanent disability) at INR 20/year auto-debit premium.",
+        "hi-IN": "₹20 प्रति वर्ष प्रीमियम पर दुर्घटना मृत्यु या पूर्ण स्थायी विकलांगता हेतु ₹2,00,000 (आंशिक स्थायी विकलांगता हेतु ₹1,00,000) का वार्षिक दुर्घटना बीमा।",
+        "mr-IN": "वार्षिक ₹20 हप्त्यावर अपघाती मृत्यू किंवा पूर्ण कायमस्वरूपी अपंगत्वासाठी ₹2,00,000 (आंशिक अपंगत्वासाठी ₹1,00,000) अपघात विमा संरक्षण."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "source_version_ids": [
+      "dfs_pmsby__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री सुरक्षा विमा योजना (PMSBY)",
+      "summary": "18 ते 70 वयोगटातील बँक/पोस्ट खातेधारकांना वार्षिक ₹20 मध्ये ₹2 लाखांपर्यंत अपघात विमा देणारी शासकीय योजना.",
+      "eligibility_overview": "18 ते 70 वयोगटातील ऑटो-डेबिट संमती असलेले वैयक्तिक बचत बँक किंवा पोस्ट खातेधारक.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmsby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री सुरक्षा बीमा योजना (PMSBY)",
+      "summary": "18 से 70 वर्ष के बैंक/डाकघर खाताधारकों को ₹20 वार्षिक प्रीमियम पर ₹2 लाख तक दुर्घटना बीमा देने वाली सरकारी योजना।",
+      "eligibility_overview": "18 से 70 वर्ष आयु के व्यक्ति जिनके पास ऑटो-डेबिट सहमति सहित बचत बैंक या डाकघर खाता हो।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmsby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1__en_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_suraksha_bima_yojana_pmsby_584222cb__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "summary": "Government-backed low-cost annual accident insurance scheme providing up to INR 2 lakh coverage for account holders aged 18 to 70.",
+      "eligibility_overview": "Individual aged 18 to 70 years holding an individual savings bank or post office account with auto-debit consent.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmsby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

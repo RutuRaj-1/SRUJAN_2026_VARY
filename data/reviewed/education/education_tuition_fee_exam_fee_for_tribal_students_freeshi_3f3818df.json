@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "495de3ce58454fb0db781c14d8ff9b64dc176911745d8e3d7029b684e026f5a8",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_tdd_st_freeship__v1",
+    "source_id": "mh_tdd_st_freeship",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_tdd_st_freeship",
+    "publisher": "Tribal Development Department, Government of Maharashtra",
+    "document_title": "Tuition Fee & Exam Fee for Tribal Students (Freeship, Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — Tribal Development Freeship Scheme [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "88d60b417ee92b2003d1876007bb7929df51f95abde6d72738ac8f3b15937077",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df",
+    "canonical_slug": "tuition-fee-exam-fee-for-tribal-students-freeship-maharashtra-6c9c6c",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "st-freeship",
+      "tuition-fee",
+      "mahadbt",
+      "tribal-development"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1",
+    "scheme_id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df",
+    "revision": 1,
+    "official_name": "Tuition Fee & Exam Fee for Tribal Students (Freeship, Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra ST Tuition & Exam Fee Freeship",
+        "Tribal Freeship MahaDBT"
+      ],
+      "hi-IN": [
+        "अनुसूचित जनजाति शिक्षण एवं परीक्षा शुल्क फ्रीशिप योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "आदिवासी विद्यार्थ्यांसाठी शिक्षण शुल्क व परीक्षा शुल्क योजना (फ्रीशिप)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "tuition_and_exam_freeship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "₹2.50 लाखांपेक्षा जास्त उत्पन्न असलेल्या पात्र आदिवासी (ST) विद्यार्थ्यांसाठी शासनमान्य अनिवार्य शिक्षण व परीक्षा शुल्क प्रतिपूर्ती.",
+        "hi-IN": "₹2.50 लाख से अधिक आय वाले पात्र ST छात्रों हेतु स्वीकृत शिक्षण व परीक्षा शुल्क प्रतिपूर्ति।",
+        "en-IN": "Reimbursement of approved compulsory tuition and examination fees for Maharashtra ST students with family income above INR 2,50,000 (excluding maintenance allowance)."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_tdd_st_freeship__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1__mr_IN",
+      "scheme_version_id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1",
+      "locale": "mr-IN",
+      "title": "आदिवासी विद्यार्थ्यांसाठी शिक्षण शुल्क व परीक्षा शुल्क योजना (फ्रीशिप)",
+      "summary": "वार्षिक कौटुंबिक उत्पन्न ₹2.50 लाखांपेक्षा जास्त असलेल्या महाराष्ट्रातील ST विद्यार्थ्यांसाठी शिक्षण व परीक्षा शुल्क प्रतिपूर्ती (फ्रीशिप).",
+      "eligibility_overview": "महाराष्ट्र अधिवास, ST प्रमाणपत्र, उत्पन्न > ₹2,50,000, मान्यताप्राप्त व्यावसायिक/पदवी अभ्यासक्रम, मॅनेजमेंट कोटा नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_st_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1__hi_IN",
+      "scheme_version_id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1",
+      "locale": "hi-IN",
+      "title": "अनुसूचित जनजाति शिक्षण एवं परीक्षा शुल्क फ्रीशिप योजना (महाराष्ट्र)",
+      "summary": "₹2.50 लाख से अधिक पारिवारिक आय वाले महाराष्ट्र के ST छात्रों हेतु शिक्षण व परीक्षा शुल्क फ्रीशिप।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, ST प्रमाणपत्र, आय > ₹2,50,000, मान्यताप्राप्त नियमित पाठ्यक्रम।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_st_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1__en_IN",
+      "scheme_version_id": "education_tuition_fee_exam_fee_for_tribal_students_freeshi_3f3818df__v1",
+      "locale": "en-IN",
+      "title": "Tuition Fee & Exam Fee for Tribal Students (Freeship, Maharashtra)",
+      "summary": "Maharashtra Tribal Development Department freeship covering tuition and exam fees for ST students in approved higher/professional institutions with income > INR 2,50,000.",
+      "eligibility_overview": "MH domicile; ST category; annual family income > INR 2,50,000 (mutually exclusive with ST Post-Matric Scholarship <= INR 2.5L); CAP/recognized admission; Fresh/Renewal without dual benefit.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_st_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

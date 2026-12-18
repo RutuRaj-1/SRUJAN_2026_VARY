@@ -18,7 +18,7 @@ JANSETU AI pairs multilingual voice and text interactions across **7 supported I
 | **Software Implementation (`Prompts 01–25` + Unified Voice-First UI)** | **Complete** | React/TS/Tailwind unified `/` & `/need` workspace, horizontal 7-step navigation (`Steps 1–7`), rotating 7-language welcome modal, dual Voice Dictation / Voice Conversation modes, FastAPI API v1 (`/api/v1/*`), Firestore repository/security boundary, Sarvam STT/TTS/LLM, Gemini fallback, rule/doc/graph/planner/orchestrator engines, and security/E2E verification. See [BUILD_STATUS.md](BUILD_STATUS.md). |
 | **Live Cloud Firestore Connection** | **Connected (`jansetu-ai-6bbcb`)** | Live runtime uses `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb` + server-side `GOOGLE_APPLICATION_CREDENTIALS` (`DEMO_MODE=false`, no `FIRESTORE_EMULATOR_HOST`) with fail-closed project-ID validation and deny-by-default rules (`allow read, write: if false;`). |
 | **Automated Test & E2E Isolation** | **Isolated** | Unit, security/privacy, and Playwright E2E regression tests stay strictly isolated in memory or via local Firestore Emulator (`demo-jansetu-ai`) guarded by `backend/tests/conftest.py`. |
-| **Production Catalogue & Public Release** | **Gated (`0` Published)** | `100` unique `DRAFT` schemes (`20` × 5 domains) + `10` workflow bundles validated; `0` promoted in `data/reviewed/`, human reviewer sign-off remains a strict prerequisite before live import. See [RELEASE_READINESS.md](RELEASE_READINESS.md). |
+| **Published Live Catalogue (`jansetu-ai-6bbcb`)** | **Published (`100` / `100`)** | All `100` curated schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `20` per domain, `0` remaining `DRAFT`) promoted with human sign-off (`reviewer_human_owner`) into `data/reviewed/` and transactionally imported (`987` docs across `14` collections, `0` synthetic docs). CLI rules/indexes deploy (`401` needing `firebase login --reauth`) and Spark 50k/day read cap (`429`) remain open operational items in [RELEASE_READINESS.md](RELEASE_READINESS.md). |
 
 ---
 
@@ -138,15 +138,19 @@ Verify live database connectivity safely (read-only probe, zero secret exposure)
 Invoke-RestMethod "http://127.0.0.1:8000/api/v1/health?probe=true"
 ```
 
-## Temporary HTTPS Smartphone Testing Environment (Isolated Emulator + Tunnel)
+## Temporary HTTPS Smartphone Testing Environment (Live Firestore or Isolated Emulator)
 
-Use these dedicated scripts to test the installable PWA, microphone recording (`getUserMedia`), and QR onboarding on physical Android/iOS devices without touching live Cloud Firestore (`jansetu-ai-6bbcb`), production citizen data, or unreviewed `DRAFT` schemes:
+Use these dedicated scripts to test the installable PWA, microphone recording (`getUserMedia`), and QR onboarding on physical Android/iOS devices:
 
-- **Architecture:** Vite Production Preview (`127.0.0.1:4175` with same-origin `/api` proxy) → FastAPI (`127.0.0.1:8010`, `DEMO_MODE=true`) → Firestore Emulator (`demo-jansetu-ai` on `127.0.0.1:8088`, seeded with `e2e_*` synthetic fixtures) ← HTTPS Reverse Tunnel (`cloudflare` or `localhost.run` `ssh.exe` fallback).
+- **Default Live Mode (`jansetu-ai-6bbcb`):** Vite Production Preview (`127.0.0.1:4175` with same-origin `/api` proxy) → FastAPI (`127.0.0.1:8010`, `DEMO_MODE=false`) → **Live Cloud Firestore (`jansetu-ai-6bbcb`, `100` published schemes)** ← HTTPS Reverse Tunnel (`cloudflare` or `localhost.run` `ssh.exe` fallback).
+- **Isolated Emulator Mode (`-IsolatedEmulator`):** Pass `-IsolatedEmulator` to isolate FastAPI against Firestore Emulator (`demo-jansetu-ai` on `127.0.0.1:8088`, `DEMO_MODE=true`, synthetic `e2e_*` fixtures).
 - **Exact Windows PowerShell Commands:**
   ```powershell
-  # 1. Start isolated emulator + tunnel + Vite preview + FastAPI + QR code
+  # 1. Start live-Firestore HTTPS preview + Vite preview + FastAPI + QR code
   powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1
+
+  # 1b. Or start in isolated synthetic emulator mode (without touching live Firestore)
+  powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1 -IsolatedEmulator
 
   # 2. Rebuild frontend/backend after laptop edits WITHOUT losing your installed tunnel URL
   powershell -ExecutionPolicy Bypass -File scripts\rebuild_https_preview.ps1
@@ -173,7 +177,7 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -
 
 ## Catalogue Validation, Review & Transactional Publishing
 
-All `100` curated schemes currently reside in `data/drafts/` (`DRAFT` state) until independent human verification:
+All `100` curated schemes have been promoted with human approval (`reviewer_human_owner`) into `data/reviewed/` (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `0` remaining `DRAFT`) and published into live Cloud Firestore (`jansetu-ai-6bbcb`):
 
 ```powershell
 # 1. Validate schemas, manifest allowlists, cross-domain uniqueness & synthetic isolation
@@ -189,8 +193,8 @@ backend\.venv\Scripts\python.exe scripts\import_catalogue.py --dry-run
 backend\.venv\Scripts\python.exe scripts\generate_review_checklist.py
 backend\.venv\Scripts\python.exe scripts\generate_catalogue_report.py
 
-# 5. Execute transactional import ONLY after promoting genuinely approved bundles to data/reviewed/
-firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe scripts\import_catalogue.py --execute --stats --check-freshness --role reviewer --operator-id <reviewer-id>"
+# 5. Execute idempotent transactional import into live Firestore (or emulator via firebase emulators:exec)
+backend\.venv\Scripts\python.exe scripts\import_catalogue.py --execute --stats --check-freshness --role reviewer --operator-id reviewer_human_owner
 ```
 
 ---

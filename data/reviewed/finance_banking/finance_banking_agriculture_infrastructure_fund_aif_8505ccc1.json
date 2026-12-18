@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "f0eb22db8013c7c41c19ce733fda27eb1ccfe7aa10e0e4acaaff78f7e807537c",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dafw_agri_infra_fund__v1",
+    "source_id": "dafw_agri_infra_fund",
+    "version": 1,
+    "url": "https://agriinfra.dac.gov.in/",
+    "publisher": "Department of Agriculture & Farmers Welfare, Government of India",
+    "document_title": "Agriculture Infrastructure Fund (AIF)",
+    "evidence_locator": "DAFW Agriculture Infrastructure Fund Portal (agriinfra.dac.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "72a81677042c9a0f74fa5869b713f7e3b4a58af13dbc43b190f35bc6348647aa",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1",
+    "canonical_slug": "agriculture-infrastructure-fund-aif-170a04",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "agri-infrastructure",
+      "interest-subvention",
+      "cgtmse",
+      "fpo",
+      "farmer"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1",
+    "scheme_id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1",
+    "revision": 1,
+    "official_name": "Agriculture Infrastructure Fund (AIF)",
+    "aliases": {
+      "en-IN": [
+        "AIF 3% Interest Subvention",
+        "Agri Infra Fund"
+      ],
+      "hi-IN": [
+        "कृषि अवसंरचना कोष (AIF)"
+      ],
+      "mr-IN": [
+        "कृषी पायाभूत सुविधा निधी (AIF)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://agriinfra.dac.gov.in/",
+    "benefit": {
+      "benefit_type": "interest_subvention_and_credit_guarantee",
+      "amount_inr": 20000000.0,
+      "amount_description": {
+        "en-IN": "3% per annum interest subvention on term loans up to INR 2 crore for up to 7 years plus CGTMSE credit guarantee fee reimbursement for post-harvest management & community farming assets.",
+        "hi-IN": "फसल-उपरांत प्रबंधन व सामुदायिक कृषि परिसंपत्तियों हेतु ₹2 करोड़ तक के ऋण पर 7 वर्ष तक 3% वार्षिक ब्याज छूट एवं CGTMSE गारंटी कवर।",
+        "mr-IN": "काढणीपश्चात साठवणूक व प्रक्रिया प्रकल्पांसाठी ₹2 कोटींपर्यंतच्या कर्जावर 7 वर्षांपर्यंत 3% व्याज सवलत व CGTMSE कर्ज हमी शुल्क परतावा."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Agriculture & Farmers Welfare, Government of India",
+    "source_version_ids": [
+      "dafw_agri_infra_fund__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1__mr_IN",
+      "scheme_version_id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1",
+      "locale": "mr-IN",
+      "title": "कृषी पायाभूत सुविधा निधी (AIF)",
+      "summary": "गोदाम, शीतगृह व कृषी प्रक्रिया प्रकल्पांसाठी ₹2 कोटींपर्यंत 3% व्याज सवलत व CGTMSE हमी देणारा केंद्र सरकारचा निधी.",
+      "eligibility_overview": "शेतकरी, FPO, PACS, कृषी उद्योजक, स्टार्टअप्स व सहकारी संस्था ज्या काढणीपश्चात कृषी पायाभूत सुविधा उभारत आहेत.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_agri_infra_fund__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1__hi_IN",
+      "scheme_version_id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1",
+      "locale": "hi-IN",
+      "title": "कृषि अवसंरचना कोष (AIF)",
+      "summary": "कटाई-उपरांत अवसंरचना (गोदाम, कोल्ड स्टोरेज, ग्रेडिंग) हेतु ₹2 करोड़ तक 3% ब्याज छूट व CGTMSE गारंटी देने वाला केंद्रीय कोष।",
+      "eligibility_overview": "किसान, FPO, PACS, कृषि-उद्यमी, स्टार्टअप व सहकारी समितियां जो फसल-उपरांत प्रबंधन परिसंपत्तियां बना रही हों।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_agri_infra_fund__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1__en_IN",
+      "scheme_version_id": "finance_banking_agriculture_infrastructure_fund_aif_8505ccc1__v1",
+      "locale": "en-IN",
+      "title": "Agriculture Infrastructure Fund (AIF)",
+      "summary": "Central medium-to-long-term debt financing facility offering 3% interest subvention and CGTMSE credit guarantee up to INR 2 crore for post-harvest and community agri infrastructure.",
+      "eligibility_overview": "Farmers, FPOs, PACS, agri-entrepreneurs, startups, and cooperatives investing in post-harvest storage/processing/community farming assets.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_agri_infra_fund__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from app.ingestion.manifest import load_manifest
 from app.ingestion.normalizer import DraftCatalogueRecord
+from app.ingestion.publisher import ReviewedCatalogueRecord
 from app.ingestion.validator import validate_catalogue_directory
 from app.schemas.documents import DocumentTypeDoc, PrerequisiteServiceDoc
 from app.schemas.integrity import CatalogueBundle
@@ -23,26 +24,32 @@ def test_social_welfare_manifest_and_20_drafts_valid_and_unique() -> None:
         assert entry.last_retrieved_at is not None
         assert entry.content_checksum
 
+    reviewed_files = sorted((DATA_ROOT / "reviewed" / "social_welfare").glob("*.json"))
     draft_files = sorted((DATA_ROOT / "drafts" / "social_welfare").glob("*.json"))
-    assert len(draft_files) == 20
+    domain_files = reviewed_files + draft_files
+    assert len(domain_files) == 20
 
     ids: set[str] = set()
     slugs: set[str] = set()
     names: set[str] = set()
-    for path in draft_files:
-        draft = DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
-        assert draft.record_state == "DRAFT"
-        assert draft.is_synthetic is False
-        assert draft.source_version.approval_state == "DRAFT"
-        assert draft.scheme_version.coverage_status == "DRAFT"
-        assert draft.scheme.active_version_id is None
-        assert len(draft.localizations) == 3
-        assert "official_name" in draft.field_evidence
-        assert "eligibility_conditions" in draft.field_evidence
-        assert "required_documents" in draft.field_evidence
-        ids.add(draft.scheme.id)
-        slugs.add(draft.scheme.canonical_slug)
-        names.add(draft.scheme_version.official_name.lower())
+    for path in domain_files:
+        if path.parent.parent.name == "reviewed":
+            rec = ReviewedCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+            assert rec.is_synthetic is False
+            assert rec.source_version.approval_state == "APPROVED"
+            assert rec.scheme_version.coverage_status in ("REVIEWED_DISCOVERY", "WORKFLOW_READY")
+            assert rec.scheme.active_version_id == rec.scheme_version.id
+        else:
+            rec = DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+            assert rec.record_state == "DRAFT"
+            assert rec.is_synthetic is False
+            assert rec.source_version.approval_state == "DRAFT"
+            assert rec.scheme_version.coverage_status == "DRAFT"
+            assert rec.scheme.active_version_id is None
+        assert len(rec.localizations) == 3
+        ids.add(rec.scheme.id)
+        slugs.add(rec.scheme.canonical_slug)
+        names.add(rec.scheme_version.official_name.lower())
 
     assert len(ids) == 20
     assert len(slugs) == 20
@@ -51,12 +58,15 @@ def test_social_welfare_manifest_and_20_drafts_valid_and_unique() -> None:
     report = validate_catalogue_directory(DATA_ROOT, include_dry_run_summary=True)
     assert report.passed is True
     assert report.domain_counts["social_welfare"] == 20
-    assert report.draft_count >= 20
+    assert report.valid_records >= 20
     assert report.duplicate_count == 0
     assert report.error_count == 0
     assert report.synthetic_violation_count == 0
     assert report.dry_run_import is not None
-    assert report.dry_run_import.excluded_draft_records >= 20
+    assert (
+        report.dry_run_import.eligible_reviewed_records
+        + report.dry_run_import.excluded_draft_records
+    ) >= 20
 
 
 def test_detailed_social_welfare_workflows_and_dependency_graphs_valid_and_acyclic() -> None:

@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "facd7bc2b2b4e1ae6fbee41179ac4bd78ebbe2c60375895d2d14db847eb0df6b",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msje_top_class_sc__v1",
+    "source_id": "msje_top_class_sc",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#msje_top_class_sc",
+    "publisher": "Ministry of Social Justice & Empowerment, Government of India",
+    "document_title": "Central Sector Scholarship of Top Class Education for SC Students",
+    "evidence_locator": "National Scholarship Portal / MSJE — Top Class Education for SC Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "6a7b881eee90ff84d37a46075881175f46667f3a42438f49fde3207b6543f849",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_central_sector_scholarship_of_top_class_educatio_07576108",
+    "canonical_slug": "central-sector-scholarship-of-top-class-education-for-sc-students-b28328",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "sc-category",
+      "premier-institutes",
+      "full-tuition",
+      "laptop-grant",
+      "nsp-otr"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1",
+    "scheme_id": "education_central_sector_scholarship_of_top_class_educatio_07576108",
+    "revision": 1,
+    "official_name": "Central Sector Scholarship of Top Class Education for SC Students",
+    "aliases": {
+      "en-IN": [
+        "Top Class Education Scheme for SC Students",
+        "MSJE Top Class SC"
+      ],
+      "hi-IN": [
+        "अनुसूचित जाति (SC) छात्रों हेतु शीर्ष स्तरीय शिक्षा छात्रवृत्ति योजना"
+      ],
+      "mr-IN": [
+        "अनुसूचित जाती (SC) विद्यार्थ्यांसाठी टॉप क्लास एज्युकेशन शिष्यवृत्ती योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "premier_institute_full_funding",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "IIT/IIM/NIT/AIIMS/NLU सारख्या अधिसूचित सर्वोच्च संस्थांमध्ये संपूर्ण शिक्षण व अनिवार्य शुल्क प्रतिपूर्ती, पहिल्या वर्षी ₹86,000 व पुढील वर्षी ₹41,000 निर्वाह/पुस्तके भत्ता व लॅपटॉप सहाय्य.",
+        "hi-IN": "IIT/IIM/NIT/AIIMS/NLU जैसे अधिसूचित संस्थानों में पूर्ण शिक्षण शुल्क प्रतिपूर्ति तथा प्रथम वर्ष ₹86,000 व आगामी वर्षों हेतु ₹41,000 भत्ता (लैपटॉप सहायता सहित)।",
+        "en-IN": "Full tuition & non-refundable fee reimbursement (subject to private-institute norms), academic/living allowance of INR 86,000 in 1st year and INR 41,000 in subsequent years, plus one-time laptop allowance."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Social Justice & Empowerment, Government of India",
+    "source_version_ids": [
+      "msje_top_class_sc__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1__mr_IN",
+      "scheme_version_id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1",
+      "locale": "mr-IN",
+      "title": "अनुसूचित जाती (SC) विद्यार्थ्यांसाठी टॉप क्लास एज्युकेशन शिष्यवृत्ती योजना",
+      "summary": "कौटुंबिक उत्पन्न ₹8 लाखांपर्यंत असलेल्या SC विद्यार्थ्यांना IIT/IIM/NIT/AIIMS व अधिसूचित उच्च संस्थांमध्ये प्रथम वर्ष प्रवेशासाठी संपूर्ण शुल्क व भत्ता सहाय्य.",
+      "eligibility_overview": "SC जात प्रमाणपत्र, उत्पन्न <= ₹8.00 लाख, अधिसूचित प्रीमियर संस्थेत प्रथम वर्ष नियमित प्रवेश, केवळ एकच मोठी शिष्यवृत्ती.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "msje_top_class_sc__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1__hi_IN",
+      "scheme_version_id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1",
+      "locale": "hi-IN",
+      "title": "अनुसूचित जाति (SC) छात्रों हेतु शीर्ष स्तरीय शिक्षा छात्रवृत्ति योजना",
+      "summary": "₹8 लाख तक आय वाले SC छात्रों को अधिसूचित शीर्ष संस्थानों में प्रथम वर्ष प्रवेश हेतु पूर्ण शुल्क व भत्ता छात्रवृत्ति।",
+      "eligibility_overview": "SC प्रमाणपत्र, आय <= ₹8.00 लाख, अधिसूचित संस्थान के प्रथम वर्ष में प्रवेश, अन्य छात्रवृत्ति नहीं।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "msje_top_class_sc__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1__en_IN",
+      "scheme_version_id": "education_central_sector_scholarship_of_top_class_educatio_07576108__v1",
+      "locale": "en-IN",
+      "title": "Central Sector Scholarship of Top Class Education for SC Students",
+      "summary": "Central Sector MSJE scheme on NSP for SC students (annual family income <= INR 8,00,000) securing 1st-year merit admission to notified premier institutions (IITs, NITs, IIMs, AIIMS, NLUs, etc.).",
+      "eligibility_overview": "SC category; annual family income <= INR 8,00,000; Fresh awards strictly for 1st-year regular admission at notified Top Class institutions; Renewal continues through course completion; incompatible with other post-matric/state scholarships.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "msje_top_class_sc__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "68b6ab497e5e32ef28e1566423173db8af477b045009acd17cf9f24f1f0d2249",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "moe_nmmss__v1",
+    "source_id": "moe_nmmss",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#moe_nmmss",
+    "publisher": "Department of School Education & Literacy, Ministry of Education, Government of India",
+    "document_title": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e",
+    "canonical_slug": "national-means-cum-merit-scholarship-scheme-nmmss-354669",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "school-class-9-to-12",
+      "merit-test",
+      "low-income",
+      "nsp-otr",
+      "fresh-renewal"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+    "scheme_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e",
+    "revision": 1,
+    "official_name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "aliases": {
+      "en-IN": [
+        "NMMSS School Scholarship",
+        "National Means cum Merit Scholarship"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय आय एवं योग्यता आधारित छात्रवृत्ति योजना (NMMSS)"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना (NMMS / NMMSS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_school_scholarship",
+      "amount_inr": 12000.0,
+      "amount_description": {
+        "mr-IN": "इयत्ता 9 वी ते 12 वी मधील निवड झालेल्या विद्यार्थ्यांना ₹12,000 प्रति वर्ष (₹1,000 प्रति माह) शिष्यवृत्ती.",
+        "hi-IN": "कक्षा 9 से 12 तक चयनित विद्यार्थियों को ₹12,000 प्रति वर्ष (₹1,000 प्रति माह) छात्रवृत्ति।",
+        "en-IN": "INR 12,000 per annum (INR 1,000 per month) disbursed directly to selected students across Classes IX to XII."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Department of School Education & Literacy, Ministry of Education, Government of India",
+    "source_version_ids": [
+      "moe_nmmss__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1__mr_IN",
+      "scheme_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना (NMMS / NMMSS)",
+      "summary": "शासकीय/अनुदानित/स्थानिक स्वराज्य संस्था शाळांमधील इयत्ता 8 वी नंतर शिक्षण गळती रोखण्यासाठी इयत्ता 9 वी ते 12 वी साठी ₹12,000 वार्षिक शिष्यवृत्ती.",
+      "eligibility_overview": "पालकांचे वार्षिक उत्पन्न <= ₹3,50,000, इयत्ता 7 वी मध्ये >=55% (SC/ST 50%), शासकीय/अनुदानित शाळा (KVS/JNV/निवासी शाळा अपात्र), राज्यस्तरीय NMMS परीक्षा उत्तीर्ण.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_nmmss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1__hi_IN",
+      "scheme_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय आय एवं योग्यता आधारित छात्रवृत्ति योजना (NMMSS)",
+      "summary": "सरकारी/सहायता प्राप्त विद्यालयों में कक्षा 9 से 12 के विद्यार्थियों हेतु ₹12,000 प्रति वर्ष की छात्रवृत्ति योजना।",
+      "eligibility_overview": "पारिवारिक आय <= ₹3,50,000, कक्षा 7 में >=55% (SC/ST 50%), सरकारी/सहायता प्राप्त विद्यालय, राज्य स्तरीय चयन परीक्षा।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_nmmss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1__en_IN",
+      "scheme_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+      "locale": "en-IN",
+      "title": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "summary": "MoE school-level merit scholarship via NSP (Class IX–XII) to arrest Class VIII dropouts for students in recognized government, government-aided, and local body schools with parental income <= INR 3,50,000.",
+      "eligibility_overview": "Parental income <= INR 3,50,000; >=55% in Class VII (5% relaxation for SC/ST) for state selection test; must study as regular student in Govt/Govt-aided/Local body school (unaided/KVS/JNV excluded); annual renewal in X–XII requires promotion and merit marks.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_nmmss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

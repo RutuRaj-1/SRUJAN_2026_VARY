@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "796b6097d959a98f724ccac00ed177f68f4756fc1ba925ad1fbad74f0eeac206",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mnre_national_biogas__v1",
+    "source_id": "mnre_national_biogas",
+    "version": 1,
+    "url": "https://biogas.mnre.gov.in/",
+    "publisher": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "document_title": "National Biogas Programme (Family & Medium Size Biogas Plants)",
+    "evidence_locator": "MNRE Biogas Programme Portal (biogas.mnre.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "16d5ba1090d132661ed77f590729dff1a5df7e94b869df201b10d871bd3b97b8",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887",
+    "canonical_slug": "national-biogas-programme-family-medium-size-biogas-plants-4929a3",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "biogas",
+      "clean-cooking",
+      "bioenergy",
+      "household",
+      "farmer"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1",
+    "scheme_id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887",
+    "revision": 1,
+    "official_name": "National Biogas Programme (Family & Medium Size Biogas Plants)",
+    "aliases": {
+      "en-IN": [
+        "MNRE Biogas Programme",
+        "Gobar Gas Subsidy Scheme"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय बायोगैस कार्यक्रम (MNRE)"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय बायोगॅस कार्यक्रम (MNRE)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://biogas.mnre.gov.in/",
+    "benefit": {
+      "benefit_type": "capital_subsidy",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Central Financial Assistance (CFA) scaled by plant capacity (1 to 25 m3/day family plants and 25 to 2500 m3/day medium off-grid 3-250 kW power/thermal units), with higher rates for SC/ST, hilly/NER regions, and sanitary toilet linkage.",
+        "hi-IN": "संयंत्र क्षमता के अनुसार केंद्रीय सब्सिडी (1-25 m3/दिन घरेलू एवं 25-2500 m3/दिन मध्यम बायोगैस प्लांट); SC/ST, पहाड़ी/पूर्वोत्तर क्षेत्रों व शौचालय लिंकेज पर अतिरिक्त प्रोत्साहन।",
+        "mr-IN": "प्रकल्प क्षमतेनुसार केंद्रीय अनुदान (1-25 m3/दिवस घरगुती व 25-2500 m3/दिवस मध्यम प्रकल्प); SC/ST, डोंगराळ भाग व स्वच्छतागृह जोडणीसाठी वाढीव मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "source_version_ids": [
+      "mnre_national_biogas__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1__mr_IN",
+      "scheme_version_id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय बायोगॅस कार्यक्रम (MNRE)",
+      "summary": "ग्रामीण कुटुंबे, दुग्धव्यवसायी शेतकरी व संस्थांना स्वच्छ इंधन व सेंद्रिय खतासाठी बायोगॅस प्रकल्पावर अनुदान देणारा MNRE कार्यक्रम.",
+      "eligibility_overview": "योग्य जागा, नियमित शेण/सेंद्रिय कचरा पुरवठा, पाण्याची सोय आणि लाभार्थी हिस्सा भरण्याची क्षमता असलेले कुटुंब, शेतकरी किंवा संस्था.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_national_biogas__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1__hi_IN",
+      "scheme_version_id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय बायोगैस कार्यक्रम (MNRE)",
+      "summary": "ग्रामीण परिवारों, डेयरी किसानों व संस्थाओं को स्वच्छ ईंधन व जैविक खाद हेतु बायोगैस संयंत्र लगाने पर सब्सिडी देने वाला MNRE कार्यक्रम।",
+      "eligibility_overview": "उपयुक्त भूमि, नियमित गोबर/जैविक कचरा उपलब्धता, पर्याप्त जल आपूर्ति एवं लाभार्थी अंशदान क्षमता रखने वाले परिवार, किसान या संस्था।",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_national_biogas__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1__en_IN",
+      "scheme_version_id": "energy_ev_national_biogas_programme_family_medium_size_bio_d2e54887__v1",
+      "locale": "en-IN",
+      "title": "National Biogas Programme (Family & Medium Size Biogas Plants)",
+      "summary": "MNRE programme providing capital subsidies to rural households, dairy farmers, and institutions for clean cooking fuel, off-grid power, and organic bio-manure via biogas plants.",
+      "eligibility_overview": "Household, dairy farmer, or institution with suitable land/space, assured regular cattle dung or organic feedstock, water supply, and beneficiary cost-share capacity.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_national_biogas__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "67dcd7430d8a37738754eb17fe76d67e9cb6b233f45fdbe4a5ad015f1797a833",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_apy__v1",
+    "source_id": "dfs_apy",
+    "version": 1,
+    "url": "https://financialservices.gov.in/",
+    "publisher": "Department of Financial Services (DFS) & PFRDA, Government of India",
+    "document_title": "Atal Pension Yojana (APY)",
+    "evidence_locator": "DFS & JanSuraksha APY Guidelines (Oct 2022 Taxpayer Exclusion) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "c2805c76f3b627c92db1a5a64b2d3e9b66884594fc5d7c4ee7da69de79efc2e6",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_atal_pension_yojana_apy_5fa89bc4",
+    "canonical_slug": "atal-pension-yojana-apy-d859ce",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "pension",
+      "unorganized-sector",
+      "non-taxpayer",
+      "bank-branch"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1",
+    "scheme_id": "finance_banking_atal_pension_yojana_apy_5fa89bc4",
+    "revision": 1,
+    "official_name": "Atal Pension Yojana (APY)",
+    "aliases": {
+      "en-IN": [
+        "APY Guaranteed Pension",
+        "Atal Pension Scheme"
+      ],
+      "hi-IN": [
+        "अटल पेंशन योजना (APY)"
+      ],
+      "mr-IN": [
+        "अटल पेन्शन योजना (APY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.npstrust.org.in/",
+    "benefit": {
+      "benefit_type": "guaranteed_monthly_pension",
+      "amount_inr": 5000.0,
+      "amount_description": {
+        "en-IN": "Guaranteed minimum monthly pension of INR 1,000, 2,000, 3,000, 4,000, or 5,000 after age 60 depending on contribution age and chosen slab, with spouse continuation and corpus return to nominee.",
+        "hi-IN": "60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 प्रति माह की गारंटीड न्यूनतम पेंशन (योगदान आयु व स्लैब अनुसार), जीवनसाथी को पेंशन एवं नॉमिनी को कॉर्पस वापसी।",
+        "mr-IN": "वय 60 नंतर दरमहा ₹1,000 ते ₹5,000 हमी पेन्शन, जोडीदारास पेन्शन सातत्य आणि नॉमिनीला निधी परतावा."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS) & PFRDA, Government of India",
+    "source_version_ids": [
+      "dfs_apy__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1__mr_IN",
+      "scheme_version_id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1",
+      "locale": "mr-IN",
+      "title": "अटल पेन्शन योजना (APY)",
+      "summary": "असंघटित क्षेत्रातील 18 ते 40 वयोगटातील बिगर-आयकरदाता नागरिकांसाठी केंद्राची हमी पेन्शन योजना.",
+      "eligibility_overview": "18 ते 40 वयोगटातील बचत बँक/पोस्ट खातेधारक भारतीय नागरिक; 1 ऑक्टोबर 2022 पासून आयकरदाता पात्र नाहीत.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_apy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1__hi_IN",
+      "scheme_version_id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1",
+      "locale": "hi-IN",
+      "title": "अटल पेंशन योजना (APY)",
+      "summary": "असंगठित क्षेत्र के 18 से 40 वर्ष के गैर-आयकरदाता नागरिकों के लिए गारंटीड मासिक पेंशन योजना।",
+      "eligibility_overview": "18 से 40 वर्ष के भारतीय नागरिक जिनके पास बचत बैंक/डाकघर खाता हो; 1 अक्टूबर 2022 से आयकरदाता पात्र नहीं हैं।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_apy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1__en_IN",
+      "scheme_version_id": "finance_banking_atal_pension_yojana_apy_5fa89bc4__v1",
+      "locale": "en-IN",
+      "title": "Atal Pension Yojana (APY)",
+      "summary": "Central guaranteed pension scheme targeted at unorganized-sector citizens aged 18 to 40 who are not income-tax payers.",
+      "eligibility_overview": "Indian citizen aged 18 to 40 years with a savings bank/post office account; NOT eligible if currently or previously an income-tax payer (rule effective 1 Oct 2022).",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_apy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

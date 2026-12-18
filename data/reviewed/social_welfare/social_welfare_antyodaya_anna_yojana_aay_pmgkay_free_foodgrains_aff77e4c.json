@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "f2b9abaa6c61ce298d815bcbc9c34d51b4ae5aedd3e9710eaa1738870a2437a2",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "nfsa_aay_pmgkay__v1",
+    "source_id": "nfsa_aay_pmgkay",
+    "version": 1,
+    "url": "https://nfsa.gov.in/",
+    "publisher": "Department of Food and Public Distribution, Government of India",
+    "document_title": "Antyodaya Anna Yojana (AAY) & PMGKAY Free Foodgrains",
+    "evidence_locator": "NFSA Portal (nfsa.gov.in) & DFPD PMGKAY Guidelines",
+    "checksum": "328f00eebbe7eab959cff2539933acf9e418d1c1b05e82764d08598ffca6adf8",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c",
+    "canonical_slug": "antyodaya-anna-yojana-aay-pmgkay-free-foodgrains-a8e6fd",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "food-security",
+      "ration-card",
+      "destitute",
+      "senior-citizen"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1",
+    "scheme_id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c",
+    "revision": 1,
+    "official_name": "Antyodaya Anna Yojana (AAY) & PMGKAY Free Foodgrains",
+    "aliases": {
+      "en-IN": [
+        "AAY Ration Card",
+        "PMGKAY Free Foodgrains",
+        "NFSA Ration Security"
+      ],
+      "hi-IN": [
+        "अंत्योदय अन्न योजना (AAY) व PMGKAY निःशुल्क खाद्यान्न"
+      ],
+      "mr-IN": [
+        "अंत्योदय अन्न योजना (AAY) व PMGKAY मोफत धान्य"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://nfsa.gov.in/",
+    "benefit": {
+      "benefit_type": "food_grains",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "35 kg of free food grains per household per month for AAY families (5 kg per person per month for Priority Households) under PMGKAY.",
+        "hi-IN": "PMGKAY के अंतर्गत AAY परिवारों को 35 किग्रा निःशुल्क खाद्यान्न प्रति परिवार प्रति माह (PHH हेतु 5 किग्रा प्रति व्यक्ति)।",
+        "mr-IN": "PMGKAY अंतर्गत AAY कुटुंबांना दरमहा 35 किलो मोफत धान्य (प्राधान्य कुटुंबांसाठी प्रति व्यक्ती 5 किलो)."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Food and Public Distribution, Government of India",
+    "source_version_ids": [
+      "nfsa_aay_pmgkay__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1__mr_IN",
+      "scheme_version_id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1",
+      "locale": "mr-IN",
+      "title": "अंत्योदय अन्न योजना (AAY) व PMGKAY मोफत धान्य",
+      "summary": "निराधार ज्येष्ठ नागरिक, विधवा, दिव्यांग व अत्यंत गरीब AAY कुटुंबांना दरमहा 35 किलो मोफत धान्य देणारी राष्ट्रीय अन्न सुरक्षा योजना.",
+      "eligibility_overview": "निराधार 60+ ज्येष्ठ नागरिक, विधवा, दिव्यांग किंवा असाध्य आजारी व्यक्ती प्रमुख असलेली कुटुंबे तसेच आदिम जमाती व भूमिहीन मजूर कुटुंबे.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nfsa_aay_pmgkay__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1__hi_IN",
+      "scheme_version_id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1",
+      "locale": "hi-IN",
+      "title": "अंत्योदय अन्न योजना (AAY) व PMGKAY निःशुल्क खाद्यान्न",
+      "summary": "राष्ट्रीय खाद्य सुरक्षा अधिनियम के तहत अत्यंत गरीब (AAY) परिवारों—जिनमें निराश्रित बुजुर्ग, विधवा व दिव्यांग शामिल हैं—को प्रति माह 35 किग्रा मुफ्त राशन।",
+      "eligibility_overview": "विधवा, असाध्य रोगी, दिव्यांग या बिना आजीविका वाले 60+ वरिष्ठ नागरिक मुखिया वाले परिवार, आदिम जनजाति या भूमिहीन श्रमिक परिवार।",
+      "important_notes": [],
+      "source_version_ids": [
+        "nfsa_aay_pmgkay__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1__en_IN",
+      "scheme_version_id": "social_welfare_antyodaya_anna_yojana_aay_pmgkay_free_foodgrains_aff77e4c__v1",
+      "locale": "en-IN",
+      "title": "Antyodaya Anna Yojana (AAY) & PMGKAY Free Foodgrains",
+      "summary": "National Food Security Act food security entitlement providing 35 kg monthly free foodgrains to poorest-of-poor AAY households including destitute seniors, widows, and PwDs.",
+      "eligibility_overview": "Households headed by widows, terminally ill persons, disabled persons, or persons aged 60+ with no assured means of subsistence, primitive tribal households, or landless laborers.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nfsa_aay_pmgkay__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

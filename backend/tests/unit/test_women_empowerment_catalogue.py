@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from app.ingestion.manifest import load_manifest
-from app.ingestion.normalizer import DraftCatalogueRecord
+from app.ingestion.publisher import ReviewedCatalogueRecord
 from app.ingestion.validator import validate_catalogue_directory
 from app.schemas.documents import DocumentTypeDoc, PrerequisiteServiceDoc
 from app.schemas.enums import ALL_DOMAIN_SLUGS
@@ -27,26 +27,22 @@ def test_women_empowerment_20_drafts_and_full_100_scheme_catalogue_uniqueness() 
         assert entry.last_retrieved_at is not None
         assert entry.content_checksum
 
-    draft_files = sorted((DATA_ROOT / "drafts" / "women_empowerment").glob("*.json"))
-    assert len(draft_files) == 20
+    reviewed_files = sorted((DATA_ROOT / "reviewed" / "women_empowerment").glob("*.json"))
+    assert len(reviewed_files) == 20
 
     beneficiary_types: set[str] = set()
     shg_count = 0
-    for path in draft_files:
-        draft = DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
-        assert draft.record_state == "DRAFT"
-        assert draft.is_synthetic is False
-        assert draft.source_version.approval_state == "DRAFT"
-        assert draft.scheme_version.coverage_status == "DRAFT"
-        assert draft.scheme.active_version_id is None
-        assert "curated_payload_checksum" in draft.source_version.evidence_locator
-        assert len(draft.localizations) == 3
-        assert "official_name" in draft.field_evidence
-        assert "eligibility_conditions" in draft.field_evidence
-        assert "required_documents" in draft.field_evidence
+    for path in reviewed_files:
+        rec = ReviewedCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        assert rec.is_synthetic is False
+        assert rec.source_version.approval_state == "APPROVED"
+        assert rec.scheme_version.coverage_status in ("REVIEWED_DISCOVERY", "WORKFLOW_READY")
+        assert rec.scheme.active_version_id == rec.scheme_version.id
+        assert "curated_payload_checksum" in rec.source_version.evidence_locator
+        assert len(rec.localizations) == 3
 
-        beneficiary_types.add(draft.scheme_version.beneficiary_type)
-        if "shg-collective" in draft.scheme.secondary_tags:
+        beneficiary_types.add(rec.scheme_version.beneficiary_type)
+        if "shg-collective" in rec.scheme.secondary_tags:
             shg_count += 1
 
     # Differentiate individual women, household, and SHG/enterprise beneficiaries
@@ -54,14 +50,14 @@ def test_women_empowerment_20_drafts_and_full_100_scheme_catalogue_uniqueness() 
     assert shg_count >= 4
 
     # Validate full 100-scheme cross-domain uniqueness across all 5 domains
-    all_drafts = sorted((DATA_ROOT / "drafts").glob("*/*.json"))
-    assert len(all_drafts) == 100
+    all_reviewed = sorted((DATA_ROOT / "reviewed").glob("*/*.json"))
+    assert len(all_reviewed) == 100
 
     all_ids: set[str] = set()
     all_slugs: set[str] = set()
     all_names: set[str] = set()
-    for path in all_drafts:
-        rec = DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+    for path in all_reviewed:
+        rec = ReviewedCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
         all_ids.add(rec.scheme.id)
         all_slugs.add(rec.scheme.canonical_slug)
         all_names.add(rec.scheme_version.official_name.lower())
@@ -73,17 +69,18 @@ def test_women_empowerment_20_drafts_and_full_100_scheme_catalogue_uniqueness() 
     report = validate_catalogue_directory(DATA_ROOT, include_dry_run_summary=True)
     assert report.passed is True
     assert report.manifest_sources_count == 100
-    assert report.draft_count == 100
-    assert report.reviewed_discovery_count == 0
-    assert report.workflow_ready_count == 0
+    assert report.draft_count == 0
+    assert report.reviewed_discovery_count == 90
+    assert report.workflow_ready_count == 10
     assert report.duplicate_count == 0
     assert report.error_count == 0
     assert report.synthetic_violation_count == 0
     for domain in ALL_DOMAIN_SLUGS:
         assert report.domain_counts[domain] == 20
     assert report.dry_run_import is not None
-    assert report.dry_run_import.excluded_draft_records == 100
-    assert report.dry_run_import.total_planned_writes == 0
+    assert report.dry_run_import.eligible_reviewed_records == 100
+    assert report.dry_run_import.excluded_draft_records == 0
+    assert report.dry_run_import.total_planned_writes == 1012
 
 
 def test_women_empowerment_and_all_10_workflows_and_consolidated_report() -> None:
@@ -164,9 +161,13 @@ def test_women_empowerment_and_all_10_workflows_and_consolidated_report() -> Non
     pmmvy_bundle = CatalogueBundle.model_validate(pmmvy_raw["bundle"])
     assert any(g.condition_expression is not None for g in pmmvy_bundle.document_groups)
 
-    # Verify consolidated catalogue report JSON & markdown match 100 schemes / 10 workflows
+    # Verify consolidated catalogue report JSON & markdown match 100 promoted schemes / 10 workflows
     report_json = json.loads((DATA_ROOT / "catalogue_report.json").read_text(encoding="utf-8"))
     assert report_json["validation_passed"] is True
-    assert report_json["total_draft_schemes"] == 100
+    assert report_json["total_draft_schemes"] == 0
+    assert (
+        report_json["total_reviewed_discovery"] + report_json["total_workflow_ready_published"]
+    ) == 100
     assert report_json["workflow_coverage"]["total_detailed_workflows"] == 10
+    assert report_json["workflow_coverage"]["published_workflows"] == 10
     assert (DATA_ROOT / "CATALOGUE_REPORT.md").is_file()

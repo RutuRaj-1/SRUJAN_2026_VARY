@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "ae7759eb5534f998057ea1dbcdb2672a732cc60dd3cc9345cea9d1fc3f907109",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msedcl_mh_smart_solar__v1",
+    "source_id": "msedcl_mh_smart_solar",
+    "version": 1,
+    "url": "https://www.mahadiscom.in/",
+    "publisher": "Maharashtra State Electricity Distribution Company Ltd. (MSEDCL / Mahavitaran), Government of Maharashtra",
+    "document_title": "SMART (Swayampurna Maharashtra Aawasiya Roof Top) Solar Scheme",
+    "evidence_locator": "MSEDCL I-SMART / SMART Rooftop Solar Portal Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "41984fddf8825c63dabe91c2d864269798a226e9a491c0b796a5c3b0f80f21c9",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a",
+    "canonical_slug": "smart-swayampurna-maharashtra-aawasiya-roof-top-solar-scheme-e0a282",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "rooftop-solar",
+      "maharashtra",
+      "bpl",
+      "low-consumption",
+      "household"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1",
+    "scheme_id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a",
+    "revision": 1,
+    "official_name": "SMART (Swayampurna Maharashtra Aawasiya Roof Top) Solar Scheme",
+    "aliases": {
+      "en-IN": [
+        "SMART Solar Maharashtra",
+        "Swayampurna Maharashtra Rooftop Solar"
+      ],
+      "hi-IN": [
+        "स्मार्ट (स्वयंपूर्ण महाराष्ट्र आवासीय रूफटॉप) सोलर योजना"
+      ],
+      "mr-IN": [
+        "स्मार्ट (स्वयंपूर्ण महाराष्ट्र आवासीय रूफटॉप) सौर योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://www.mahadiscom.in/",
+    "benefit": {
+      "benefit_type": "state_topup_subsidy",
+      "amount_inr": 17500.0,
+      "amount_description": {
+        "en-IN": "State top-up subsidy over PM Surya Ghar INR 30,000 CFA for 1 kW systems: INR 17,500 for BPL (~95% total subsidy), INR 15,000 for SC/ST (~90%), and INR 10,000 for other <100 unit EWS/General households (~80%), with 5-year vendor O&M.",
+        "hi-IN": "1 kW प्रणाली पर PM सूर्य घर ₹30,000 के अतिरिक्त राज्य टॉप-अप: BPL हेतु ₹17,500 (~95% कुल), SC/ST हेतु ₹15,000 (~90%), तथा अन्य <100 यूनिट परिवारों हेतु ₹10,000 (~80%); 5 वर्ष O&M सहित।",
+        "mr-IN": "1 kW प्रणालीवर PM सूर्य घर ₹30,000 व्यतिरिक्त राज्य टॉप-अप: BPL साठी ₹17,500 (~95% एकूण), SC/ST साठी ₹15,000 (~90%) व इतर <100 युनिट कुटुंबांसाठी ₹10,000 (~80%); 5 वर्षे O&M सह."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Maharashtra State Electricity Distribution Company Ltd. (MSEDCL / Mahavitaran), Government of Maharashtra",
+    "source_version_ids": [
+      "msedcl_mh_smart_solar__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1__mr_IN",
+      "scheme_version_id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1",
+      "locale": "mr-IN",
+      "title": "स्मार्ट (स्वयंपूर्ण महाराष्ट्र आवासीय रूफटॉप) सौर योजना",
+      "summary": "दरमहा 100 युनिटपेक्षा कमी वीज वापरणाऱ्या महाराष्ट्रातील BPL, SC/ST व EWS कुटुंबांसाठी MSEDCL ची 1 kW रूफटॉप सोलर टॉप-अप योजना.",
+      "eligibility_overview": "दरमहा 100 युनिटपेक्षा कमी वीज वापरणारे महाराष्ट्र MSEDCL चे घरगुती ग्राहक (BPL, SC/ST किंवा EWS/सर्वसाधारण श्रेणी).",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_smart_solar__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1__hi_IN",
+      "scheme_version_id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1",
+      "locale": "hi-IN",
+      "title": "स्मार्ट (स्वयंपूर्ण महाराष्ट्र आवासीय रूफटॉप) सोलर योजना",
+      "summary": "महाराष्ट्र में 100 यूनिट/माह से कम बिजली खपत वाले BPL, SC/ST व EWS परिवारों के लिए MSEDCL की 1 kW रूफटॉप सोलर टॉप-अप योजना।",
+      "eligibility_overview": "प्रति माह 100 यूनिट से कम खपत वाले महाराष्ट्र MSEDCL के घरेलू उपभोक्ता (BPL, SC/ST या EWS/सामान्य निम्न-खपत श्रेणी)।",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_smart_solar__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1__en_IN",
+      "scheme_version_id": "energy_ev_smart_swayampurna_maharashtra_aawasiya_roof_top__fedd1a6a__v1",
+      "locale": "en-IN",
+      "title": "SMART (Swayampurna Maharashtra Aawasiya Roof Top) Solar Scheme",
+      "summary": "Maharashtra state rooftop solar top-up scheme implemented by MSEDCL for residential consumers using under 100 units/month, prioritizing BPL and SC/ST households.",
+      "eligibility_overview": "Maharashtra MSEDCL residential consumer using under 100 electricity units per month (BPL, SC/ST, or EWS/General low-usage tiers).",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_smart_solar__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

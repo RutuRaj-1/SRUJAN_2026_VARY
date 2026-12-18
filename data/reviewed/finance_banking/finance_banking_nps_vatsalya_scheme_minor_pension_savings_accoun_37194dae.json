@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "0ac4c0452d2725cad516aef81a6b5e9455e2c00b7fd52ffb1556b3564ee39ce8",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "pfrda_nps_vatsalya__v1",
+    "source_id": "pfrda_nps_vatsalya",
+    "version": 1,
+    "url": "https://www.npstrust.org.in/#pfrda_nps_vatsalya",
+    "publisher": "PFRDA / Department of Financial Services, Government of India",
+    "document_title": "NPS Vatsalya Scheme (Minor Pension Savings Account)",
+    "evidence_locator": "PFRDA / DFS NPS Vatsalya Official Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "2789cd8f94e2088ea5158bf76cdde66bf942dbdd4b97ca66350b48fd0868b307",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae",
+    "canonical_slug": "nps-vatsalya-scheme-minor-pension-savings-account-e604c5",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "pension",
+      "minor",
+      "pfrda",
+      "e-nps"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1",
+    "scheme_id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae",
+    "revision": 1,
+    "official_name": "NPS Vatsalya Scheme (Minor Pension Savings Account)",
+    "aliases": {
+      "en-IN": [
+        "NPS Vatsalya for Minors"
+      ],
+      "hi-IN": [
+        "एनपीएस वात्सल्य (NPS Vatsalya) योजना"
+      ],
+      "mr-IN": [
+        "एनपीएस वात्सल्य (NPS Vatsalya) योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.npstrust.org.in/",
+    "benefit": {
+      "benefit_type": "minor_pension_account",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Dedicated NPS account opened and operated by parent/guardian for minor Indian citizens (<18 years), automatically converting to standard Tier-I adult NPS upon turning 18.",
+        "hi-IN": "18 वर्ष से कम आयु के भारतीय नाबालिगों हेतु माता-पिता/अभिभावक द्वारा संचालित NPS खाता, जो 18 वर्ष पर मानक Tier-I NPS में परिवर्तित हो जाता है।",
+        "mr-IN": "18 वर्षांखालील अल्पवयीन भारतीय नागरिकांसाठी पालकांमार्फत चालवले जाणारे NPS खाते, जे वय 18 पूर्ण झाल्यावर नियमित Tier-I NPS मध्ये रूपांतरित होते."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "PFRDA / Department of Financial Services, Government of India",
+    "source_version_ids": [
+      "pfrda_nps_vatsalya__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1__mr_IN",
+      "scheme_version_id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1",
+      "locale": "mr-IN",
+      "title": "एनपीएस वात्सल्य (NPS Vatsalya) योजना",
+      "summary": "पालकांमार्फत अल्पवयीन मुलांसाठी सुरू करता येणारे पेन्शन बचत खाते.",
+      "eligibility_overview": "18 वर्षांखालील सर्व भारतीय अल्पवयीन मुले (NRI/OCI सह), पालक किंवा कायदेशीर पालकांमार्फत संचलित.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "pfrda_nps_vatsalya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1__hi_IN",
+      "scheme_version_id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1",
+      "locale": "hi-IN",
+      "title": "एनपीएस वात्सल्य (NPS Vatsalya) योजना",
+      "summary": "अभिभावक द्वारा नाबालिग बच्चों के लिए संचालित दीर्घकालिक पेंशन बचत खाता जो वयस्क होने पर Tier-I NPS बनता है।",
+      "eligibility_overview": "18 वर्ष से कम आयु के सभी भारतीय नाबालिग (NRI/OCI सहित), माता-पिता या कानूनी अभिभावक द्वारा संचालित।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "pfrda_nps_vatsalya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1__en_IN",
+      "scheme_version_id": "finance_banking_nps_vatsalya_scheme_minor_pension_savings_accoun_37194dae__v1",
+      "locale": "en-IN",
+      "title": "NPS Vatsalya Scheme (Minor Pension Savings Account)",
+      "summary": "PFRDA minor pension savings account operated by a parent or guardian until age 18, transitioning into an adult Tier-I NPS account.",
+      "eligibility_overview": "All minor citizens of India below 18 years (including NRI/OCI minors), operated by parent/legal guardian with KYC.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "pfrda_nps_vatsalya__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

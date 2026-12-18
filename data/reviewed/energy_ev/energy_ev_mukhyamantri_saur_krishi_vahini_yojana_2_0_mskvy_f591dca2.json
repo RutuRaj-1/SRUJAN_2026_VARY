@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "5173df35a1a9181f239c903e09417f7a31a053501bc527835eb528a36502445d",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msedcl_mh_mskvy_2__v1",
+    "source_id": "msedcl_mh_mskvy_2",
+    "version": 1,
+    "url": "https://www.mahadiscom.in/#msedcl_mh_mskvy_2",
+    "publisher": "MSEDCL & Energy Department, Government of Maharashtra",
+    "document_title": "Mukhyamantri Saur Krishi Vahini Yojana 2.0 (MSKVY 2.0)",
+    "evidence_locator": "MSEDCL MSKVY 2.0 Single-Window Portal Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "4ce1bc176ee3701e932a68b0d8521da84c7e6b15b68bf475aa2b9e930b189255",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2",
+    "canonical_slug": "mukhyamantri-saur-krishi-vahini-yojana-2-0-mskvy-2-0-0ac8f5",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "solar-feeder",
+      "maharashtra",
+      "developer",
+      "farmer-land-lease"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1",
+    "scheme_id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2",
+    "revision": 1,
+    "official_name": "Mukhyamantri Saur Krishi Vahini Yojana 2.0 (MSKVY 2.0)",
+    "aliases": {
+      "en-IN": [
+        "MSKVY 2.0",
+        "Maharashtra Solar Agricultural Feeder Scheme"
+      ],
+      "hi-IN": [
+        "मुख्यमंत्री सौर कृषि वाहिनी योजना 2.0 (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "मुख्यमंत्री सौर कृषी वाहिनी योजना 2.0 (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://www.mahadiscom.in/",
+    "benefit": {
+      "benefit_type": "solar_project_ppa_and_land_lease",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Enables 0.5 MW to 25 MW decentralized solar plants near 11/33 kV substations (5-10 km radius) with long-term DISCOM PPA, transparent land leasing for farmers/gram panchayats, and daytime power for farmers.",
+        "hi-IN": "11/33 kV सबस्टेशन के 5-10 किमी दायरे में 0.5 से 25 MW सौर परियोजनाएं, दीर्घकालिक DISCOM PPA, किसानों/ग्राम पंचायतों को भूमि पट्टा आय और किसानों को दिन में बिजली।",
+        "mr-IN": "11/33 kV उपकेंद्रापासून 5-10 किमी परिसरात 0.5 ते 25 MW सौर प्रकल्प, दीर्घकालीन DISCOM करार, शेतकरी/ग्रामपंचायतींना जमीन भाडेपट्टा उत्पन्न आणि दिवसा कृषी वीज पुरवठा."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "MSEDCL & Energy Department, Government of Maharashtra",
+    "source_version_ids": [
+      "msedcl_mh_mskvy_2__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1__mr_IN",
+      "scheme_version_id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1",
+      "locale": "mr-IN",
+      "title": "मुख्यमंत्री सौर कृषी वाहिनी योजना 2.0 (महाराष्ट्र)",
+      "summary": "ग्रामीण उपकेंद्रांजवळ सौर प्रकल्प उभारून दिवसा कृषी वीज देणारी व जमीन भाडेपट्टा/सौर विकासकांसाठी असलेली महाराष्ट्राची MSKVY 2.0 योजना.",
+      "eligibility_overview": "MSEDCL च्या निविदा पात्रता पूर्ण करणारे सौर ऊर्जा विकासक तसेच उपकेंद्रापासून 5-10 किमी परिसरातील जमीन मालक/ग्रामपंचायती.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_mskvy_2__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1__hi_IN",
+      "scheme_version_id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1",
+      "locale": "hi-IN",
+      "title": "मुख्यमंत्री सौर कृषि वाहिनी योजना 2.0 (महाराष्ट्र)",
+      "summary": "ग्रामीण सबस्टेशनों के पास सौर परियोजनाएं लगाकर दिन में कृषि बिजली देने और भूमि-लीजिंग किसानों व डेवलपर्स को जोड़ने वाली महाराष्ट्र की MSKVY 2.0 योजना।",
+      "eligibility_overview": "MSEDCL निविदा मानदंड पूरे करने वाले सौर डेवलपर्स तथा अधिसूचित सबस्टेशन के 5-10 किमी दायरे में भूमि उपलब्ध कराने वाले महाराष्ट्र के भूमिस्वामी।",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_mskvy_2__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1__en_IN",
+      "scheme_version_id": "energy_ev_mukhyamantri_saur_krishi_vahini_yojana_2_0_mskvy_f591dca2__v1",
+      "locale": "en-IN",
+      "title": "Mukhyamantri Saur Krishi Vahini Yojana 2.0 (MSKVY 2.0)",
+      "summary": "Maharashtra feeder-level solarisation programme implemented by MSEDCL (aligned with PM-KUSUM) supporting solar developers and land-leasing farmers around rural substations.",
+      "eligibility_overview": "Solar power developers meeting MSEDCL financial/net-worth criteria (for project bidding via e-PBG) and Maharashtra landowners/Gram Panchayats offering land within 5-10 km of notified substations.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_mskvy_2__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

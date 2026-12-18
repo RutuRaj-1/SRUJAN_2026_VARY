@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "214a530185e65f5c8f2475813098de87ec306abaf5d96155daad80ddf59e4a5e",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dafw_kcc_miss__v1",
+    "source_id": "dafw_kcc_miss",
+    "version": 1,
+    "url": "https://www.rbi.org.in/",
+    "publisher": "Dept. of Agriculture & Farmers Welfare / DFS / RBI, Government of India",
+    "document_title": "Kisan Credit Card (KCC) & Modified Interest Subvention Scheme (MISS)",
+    "evidence_locator": "RBI / PIB Modified Interest Subvention Scheme (MISS) & KCC Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "493bbebba7b4440e8bc89f1e7c038f05f8248982f48595b6ef57a6a78dba31b4",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355",
+    "canonical_slug": "kisan-credit-card-kcc-modified-interest-subvention-scheme-miss-e474c0",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "farmer",
+      "crop-loan",
+      "interest-subvention",
+      "kisan-rin-portal"
+    ],
+    "beneficiary_type": "farmer",
+    "active_version_id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1",
+    "scheme_id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355",
+    "revision": 1,
+    "official_name": "Kisan Credit Card (KCC) & Modified Interest Subvention Scheme (MISS)",
+    "aliases": {
+      "en-IN": [
+        "KCC Agricultural Loan",
+        "MISS 4% Crop Loan Subvention"
+      ],
+      "hi-IN": [
+        "किसान क्रेडिट कार्ड (KCC) व संशोधित ब्याज छूट योजना (MISS)"
+      ],
+      "mr-IN": [
+        "किसान क्रेडिट कार्ड (KCC) व सुधारित व्याज सवलत योजना (MISS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "farmer",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmfby.gov.in/",
+    "benefit": {
+      "benefit_type": "short_term_credit_interest_subvention",
+      "amount_inr": 300000.0,
+      "amount_description": {
+        "en-IN": "Short-term crop and allied-activity working capital up to INR 3,00,000 via KCC at 7% p.a. subsidized interest, further reduced to effective 4% p.a. with 3% Prompt Repayment Incentive (sub-limit INR 2L for exclusive animal husbandry/fisheries).",
+        "hi-IN": "KCC द्वारा ₹3,00,000 तक अल्पकालिक फसल/संबद्ध ऋण 7% ब्याज पर; समय पर चुकौती पर 3% अतिरिक्त प्रोत्साहन के साथ प्रभावी 4% वार्षिक ब्याज (पशुपालन/मत्स्य हेतु ₹2 लाख सीमा)।",
+        "mr-IN": "KCC द्वारे ₹3,00,000 पर्यंत पीक/पूरक कर्ज 7% दराने व वेळेत परतफेडीवर 3% अतिरिक्त सवलतीसह प्रभावी 4% वार्षिक व्याजदर."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Dept. of Agriculture & Farmers Welfare / DFS / RBI, Government of India",
+    "source_version_ids": [
+      "dafw_kcc_miss__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1__mr_IN",
+      "scheme_version_id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1",
+      "locale": "mr-IN",
+      "title": "किसान क्रेडिट कार्ड (KCC) व सुधारित व्याज सवलत योजना (MISS)",
+      "summary": "शेतकऱ्यांना ₹3 लाखांपर्यंतचे अल्पमुदतीचे शेती व पूरक कर्ज वेळेत परतफेडीवर प्रभावी 4% दराने देणारी केंद्रीय योजना.",
+      "eligibility_overview": "जमीन मालक शेतकरी, कुळ, बटईदार, बचत गट व पूरक व्यवसाय शेतकरी; MISS साठी आधार सीडिंग व एका जमिनीवर एकच KCC अट लागू.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_kcc_miss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1__hi_IN",
+      "scheme_version_id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1",
+      "locale": "hi-IN",
+      "title": "किसान क्रेडिट कार्ड (KCC) व संशोधित ब्याज छूट योजना (MISS)",
+      "summary": "किसानों को ₹3 लाख तक की अल्पकालिक कृषि कार्यशील पूंजी समय पर चुकौती करने पर प्रभावी 4% ब्याज पर देने वाली केंद्रीय योजना।",
+      "eligibility_overview": "भूस्वामी किसान, बटाईदार, पट्टेदार, SHG/JLG व पशुपालन/मत्स्य किसान; MISS हेतु आधार सीडिंग एवं प्रति भूमि एक KCC नियम अनिवार्य।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_kcc_miss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1__en_IN",
+      "scheme_version_id": "finance_banking_kisan_credit_card_kcc_modified_interest_subventi_5483b355__v1",
+      "locale": "en-IN",
+      "title": "Kisan Credit Card (KCC) & Modified Interest Subvention Scheme (MISS)",
+      "summary": "Central agricultural working-capital credit and interest subvention scheme offering short-term loans up to INR 3 lakh at effective 4% interest on timely repayment.",
+      "eligibility_overview": "Owner-cultivators, tenant farmers, oral lessees, sharecroppers, SHGs/JLGs, and allied agri farmers; mandatory Aadhaar seeding and single-KCC-per-land-parcel rule for MISS.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_kcc_miss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

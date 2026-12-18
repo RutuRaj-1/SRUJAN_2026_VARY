@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "00d9642b8c8f380fd5bf731f463b9d9e18f2278ed90a25da59caa94862345d5e",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mosje_avyay_elderline__v1",
+    "source_id": "mosje_avyay_elderline",
+    "version": 1,
+    "url": "https://socialjustice.gov.in/",
+    "publisher": "Ministry of Social Justice and Empowerment & NISD, Government of India",
+    "document_title": "Atal Vayo Abhyuday Yojana (AVYAY) & Elderline (14567)",
+    "evidence_locator": "MoSJE AVYAY & NISD Elderline 14567 Official Guidelines",
+    "checksum": "81196306a97553ff94a560be4f01c345c1d4ac121d6f3105c9021008764c3b72",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510",
+    "canonical_slug": "atal-vayo-abhyuday-yojana-avyay-elderline-14567-73d236",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "senior-citizen",
+      "helpline",
+      "old-age-home",
+      "indigent"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1",
+    "scheme_id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510",
+    "revision": 1,
+    "official_name": "Atal Vayo Abhyuday Yojana (AVYAY) & Elderline (14567)",
+    "aliases": {
+      "en-IN": [
+        "AVYAY",
+        "Elderline 14567",
+        "Integrated Programme for Senior Citizens IPSrC"
+      ],
+      "hi-IN": [
+        "अटल वयो अभ्युदय योजना (AVYAY) व एल्डरलाइन 14567"
+      ],
+      "mr-IN": [
+        "अटल वयो अभ्युदय योजना (AVYAY) व एल्डरलाइन 14567"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://socialjustice.gov.in/",
+    "benefit": {
+      "benefit_type": "care_and_helpline_services",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Toll-free helpline 14567 (8 AM-8 PM, 7 days) for rescue, legal/pension guidance, and counseling, plus institutional care homes for indigent seniors under IPSrC.",
+        "hi-IN": "सप्ताह के सातों दिन सुबह 8 से रात 8 बजे तक निःशुल्क हेल्पलाइन 14567 (बचाव, परामर्श, पेंशन/कानूनी मार्गदर्शन) एवं निराश्रित बुजुर्गों हेतु वृद्धाश्रम सहायता।",
+        "mr-IN": "आठवड्याचे सर्व दिवस सकाळी 8 ते रात्री 8 मोफत हेल्पलाइन 14567 (मदत, समुपदेशन, पेन्शन/कायदेशीर मार्गदर्शन) तसेच निराधार ज्येष्ठांसाठी निवारा व काळजी सेवा."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Social Justice and Empowerment & NISD, Government of India",
+    "source_version_ids": [
+      "mosje_avyay_elderline__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1__mr_IN",
+      "scheme_version_id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1",
+      "locale": "mr-IN",
+      "title": "अटल वयो अभ्युदय योजना (AVYAY) व एल्डरलाइन 14567",
+      "summary": "ज्येष्ठ नागरिकांसाठी एल्डरलाइन (14567) हेल्पलाइन आणि निराधार वृद्धांसाठी IPSrC संस्थात्मक काळजी एकत्रित करणारी राष्ट्रीय योजना.",
+      "eligibility_overview": "एल्डरलाइन 14567 साठी 60+ सर्व भारतीय ज्येष्ठ नागरिक; IPSrC वृद्धाश्रमांसाठी निराधार ज्येष्ठ नागरिकांना प्राधान्य.",
+      "important_notes": [],
+      "source_version_ids": [
+        "mosje_avyay_elderline__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1__hi_IN",
+      "scheme_version_id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1",
+      "locale": "hi-IN",
+      "title": "अटल वयो अभ्युदय योजना (AVYAY) व एल्डरलाइन 14567",
+      "summary": "वरिष्ठ नागरिकों के लिए राष्ट्रीय योजना जिसमें एल्डरलाइन (14567) हेल्पलाइन और निराश्रित बुजुर्गों के लिए IPSrC संस्थागत देखभाल शामिल है।",
+      "eligibility_overview": "एल्डरलाइन 14567 हेतु 60+ सभी भारतीय वरिष्ठ नागरिक; IPSrC वृद्धाश्रमों हेतु निराश्रित/असहाय वरिष्ठ नागरिक प्राथमिकता प्राप्त।",
+      "important_notes": [],
+      "source_version_ids": [
+        "mosje_avyay_elderline__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1__en_IN",
+      "scheme_version_id": "social_welfare_atal_vayo_abhyuday_yojana_avyay_elderline_14567_59a76510__v1",
+      "locale": "en-IN",
+      "title": "Atal Vayo Abhyuday Yojana (AVYAY) & Elderline (14567)",
+      "summary": "National senior citizen welfare umbrella combining Elderline (14567) helpline intervention with Integrated Programme for Senior Citizens (IPSrC) institutional care.",
+      "eligibility_overview": "All Indian senior citizens aged 60+ (or callers on their behalf) for Elderline 14567; indigent/destitute seniors aged 60+ prioritized for IPSrC old-age homes.",
+      "important_notes": [],
+      "source_version_ids": [
+        "mosje_avyay_elderline__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

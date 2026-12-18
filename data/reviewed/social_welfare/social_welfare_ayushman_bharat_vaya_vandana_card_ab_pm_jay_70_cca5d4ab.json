@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "8001b14c66335f9fcb81d8fb205cb7c5d964ce0f567fee12a3e6033cb12227d8",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "nha_vaya_vandana__v1",
+    "source_id": "nha_vaya_vandana",
+    "version": 1,
+    "url": "https://beneficiary.nha.gov.in/",
+    "publisher": "National Health Authority (MoHFW), Government of India",
+    "document_title": "Ayushman Bharat Vaya Vandana Card (AB PM-JAY 70+)",
+    "evidence_locator": "NHA Beneficiary Portal & PIB AB PM-JAY 70+ Guidelines",
+    "checksum": "350863ae8ecaae3170578c1d639a230ff45831cc1efc560c2966fbce9384ea38",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab",
+    "canonical_slug": "ayushman-bharat-vaya-vandana-card-ab-pm-jay-70-464980",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "senior-citizen",
+      "health-insurance",
+      "universal",
+      "70-plus"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1",
+    "scheme_id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab",
+    "revision": 1,
+    "official_name": "Ayushman Bharat Vaya Vandana Card (AB PM-JAY 70+)",
+    "aliases": {
+      "en-IN": [
+        "Ayushman Vaya Vandana Card",
+        "PM-JAY Senior Citizen 70+"
+      ],
+      "hi-IN": [
+        "आयुष्मान भारत वय वंदना कार्ड (70+)"
+      ],
+      "mr-IN": [
+        "आयुष्मान भारत वय वंदना कार्ड (70+)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://beneficiary.nha.gov.in/",
+    "benefit": {
+      "benefit_type": "health_insurance",
+      "amount_inr": 500000.0,
+      "amount_description": {
+        "en-IN": "Free annual health insurance coverage up to INR 5,00,000 for all senior citizens aged 70+ regardless of income.",
+        "hi-IN": "आय की परवाह किए बिना 70+ सभी वरिष्ठ नागरिकों के लिए प्रति वर्ष ₹5,00,000 तक का निःशुल्क स्वास्थ्य बीमा कवर।",
+        "mr-IN": "उत्पन्नाची कोणतीही अट न ठेवता 70+ सर्व ज्येष्ठ नागरिकांसाठी दरवर्षी ₹5,00,000 पर्यंत मोफत आरोग्य विमा कवच."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "National Health Authority (MoHFW), Government of India",
+    "source_version_ids": [
+      "nha_vaya_vandana__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1__mr_IN",
+      "scheme_version_id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1",
+      "locale": "mr-IN",
+      "title": "आयुष्मान भारत वय वंदना कार्ड (70+)",
+      "summary": "AB PM-JAY अंतर्गत 70 वर्षे व त्यावरील प्रत्येक भारतीय नागरिकासाठी वार्षिक ₹5 लाखांचे सार्वत्रिक कॅशलेस आरोग्य विमा संरक्षण.",
+      "eligibility_overview": "आधार जन्मतारखेनुसार 70 वर्षे किंवा अधिक वयाचे भारतीय नागरिक; उत्पन्नाची अट नाही (CGHS/ECHS/CAPF लाभार्थ्यांनी एक योजना निवडावी).",
+      "important_notes": [],
+      "source_version_ids": [
+        "nha_vaya_vandana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1__hi_IN",
+      "scheme_version_id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1",
+      "locale": "hi-IN",
+      "title": "आयुष्मान भारत वय वंदना कार्ड (70+)",
+      "summary": "AB PM-JAY के अंतर्गत 70 वर्ष और उससे अधिक आयु के प्रत्येक भारतीय नागरिक के लिए ₹5 लाख प्रति वर्ष का सार्वभौमिक कैशलेस स्वास्थ्य कवर।",
+      "eligibility_overview": "आधार जन्मतिथि के अनुसार 70 वर्ष या अधिक आयु के भारतीय नागरिक; कोई आय सीमा नहीं (CGHS/ECHS/CAPF लाभार्थियों को एक विकल्प चुनना होगा)।",
+      "important_notes": [],
+      "source_version_ids": [
+        "nha_vaya_vandana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1__en_IN",
+      "scheme_version_id": "social_welfare_ayushman_bharat_vaya_vandana_card_ab_pm_jay_70_cca5d4ab__v1",
+      "locale": "en-IN",
+      "title": "Ayushman Bharat Vaya Vandana Card (AB PM-JAY 70+)",
+      "summary": "Universal health assurance under AB PM-JAY offering INR 5 lakh annual cashless hospital coverage to every Indian citizen aged 70 years and above.",
+      "eligibility_overview": "Indian citizen aged 70 years or above per Aadhaar date of birth; universal regardless of income (CGHS/ECHS/CAPF beneficiaries must choose one scheme).",
+      "important_notes": [],
+      "source_version_ids": [
+        "nha_vaya_vandana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

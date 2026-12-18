@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "7f7c602f9e943d2bc253817215835ac4951edef7fea0fdee572b066301de5331",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msedcl_mh_magel_tyala_pump__v1",
+    "source_id": "msedcl_mh_magel_tyala_pump",
+    "version": 1,
+    "url": "https://www.mahadiscom.in/#msedcl_mh_magel_tyala_pump",
+    "publisher": "MSEDCL (Mahavitaran), Government of Maharashtra",
+    "document_title": "Magel Tyala Saur Krushi Pump Yojana (Maharashtra)",
+    "evidence_locator": "MSEDCL Magel Tyala Saur Krushi Pump Official Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "27116e96e41235ee1e776d6708658c9334d623a5a2d9a02ae8505e182db733ad",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d",
+    "canonical_slug": "magel-tyala-saur-krushi-pump-yojana-maharashtra-6bc804",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "solar-pump",
+      "farmer",
+      "maharashtra",
+      "pm-kusum",
+      "agriculture"
+    ],
+    "beneficiary_type": "farmer",
+    "active_version_id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1",
+    "scheme_id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d",
+    "revision": 1,
+    "official_name": "Magel Tyala Saur Krushi Pump Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Magel Tyala Solar Pump Maharashtra",
+        "Solar Pump for Whoever Asks"
+      ],
+      "hi-IN": [
+        "मागेल त्याला सौर कृषि पंप योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "मागेल त्याला सौर कृषी पंप योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "farmer",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://www.mahadiscom.in/",
+    "benefit": {
+      "benefit_type": "subsidized_solar_pump",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Off-grid solar agricultural pump (3 HP up to 2.5 acres, 5 HP for 2.51-5 acres, 7.5 HP >5 acres) with 90% subsidy for General farmers (10% beneficiary share) and 95% subsidy for SC/ST farmers (5% share), plus 5-year O&M & insurance.",
+        "hi-IN": "ऑफ-ग्रिड सौर कृषि पंप (2.5 एकड़ तक 3 HP, 2.51-5 एकड़ हेतु 5 HP, >5 एकड़ हेतु 7.5 HP): सामान्य किसानों को 90% तथा SC/ST किसानों को 95% सब्सिडी; 5 वर्ष वारंटी व बीमा सहित।",
+        "mr-IN": "ऑफ-ग्रिड सौर कृषी पंप (2.5 एकरपर्यंत 3 HP, 2.51-5 एकरसाठी 5 HP, >5 एकरवर 7.5 HP): सर्वसाधारण शेतकऱ्यांना 90% व SC/ST शेतकऱ्यांना 95% अनुदान; 5 वर्षे दुरुस्ती व विम्यासह."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "MSEDCL (Mahavitaran), Government of Maharashtra",
+    "source_version_ids": [
+      "msedcl_mh_magel_tyala_pump__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1__mr_IN",
+      "scheme_version_id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1",
+      "locale": "mr-IN",
+      "title": "मागेल त्याला सौर कृषी पंप योजना (महाराष्ट्र)",
+      "summary": "वीज जोडणी नसलेल्या महाराष्ट्रातील शेतकऱ्यांना 90%-95% अनुदानावर 3/5/7.5 HP सौर कृषी पंप देणारी MSEDCL ची योजना.",
+      "eligibility_overview": "महाराष्ट्रातील शेतीजमीन व कायमस्वरूपी पाण्याचा स्रोत असलेला शेतकरी, ज्याच्या शेतात पारंपरिक कृषी वीज पंप नाही व पूर्वी सौर पंप अनुदान घेतलेले नाही.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_magel_tyala_pump__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1__hi_IN",
+      "scheme_version_id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1",
+      "locale": "hi-IN",
+      "title": "मागेल त्याला सौर कृषि पंप योजना (महाराष्ट्र)",
+      "summary": "बिना ग्रिड कृषि कनेक्शन वाले महाराष्ट्र के किसानों को 90%-95% सब्सिडी पर 3/5/7.5 HP सौर पंप प्रदान करने वाली MSEDCL योजना।",
+      "eligibility_overview": "महाराष्ट्र का किसान जिसके पास सिंचित भूमि व स्थायी जल स्रोत हो, पहले से ग्रिड कृषि पंप कनेक्शन न हो, तथा पूर्व राज्य सौर पंप योजना का लाभ न लिया हो।",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_magel_tyala_pump__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1__en_IN",
+      "scheme_version_id": "energy_ev_magel_tyala_saur_krushi_pump_yojana_maharashtra_08baf20d__v1",
+      "locale": "en-IN",
+      "title": "Magel Tyala Saur Krushi Pump Yojana (Maharashtra)",
+      "summary": "Maharashtra off-grid solar irrigation pump scheme implemented by MSEDCL aligned with PM-KUSUM, providing 90%-95% subsidized 3/5/7.5 HP pumps to farmers without grid agri connections.",
+      "eligibility_overview": "Farmer in Maharashtra owning cultivable land with assured water source (well/borewell/farm pond/perennial stream), NO existing grid agricultural pump connection, and no prior state solar pump subsidy.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_magel_tyala_pump__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

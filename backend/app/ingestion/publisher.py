@@ -417,6 +417,8 @@ def load_reviewed_records(
             continue
         if manifest is not None:
             manifest.assert_url_allowed(record.source_version.url)
+            for extra_src in record.extra_source_versions:
+                manifest.assert_url_allowed(extra_src.url)
             if record.scheme_version.official_url:
                 manifest.assert_url_allowed(record.scheme_version.official_url)
 
@@ -455,14 +457,32 @@ def _comparable_sv_payload(data: dict[str, Any]) -> dict[str, Any]:
     return parsed.model_dump(mode="json")
 
 
+def _estimate_record_write_count(record: ReviewedCatalogueRecord) -> int:
+    """Estimate maximum Firestore document writes needed to publish a single reviewed record."""
+    return (
+        5  # domain + scheme + scheme_version + primary source + audit
+        + len(record.extra_source_versions)
+        + len(record.localizations)
+        + len(record.fields)
+        + len(record.eligibility_rules)
+        + len(record.document_types)
+        + len(record.document_groups)
+        + len(record.document_group_members)
+        + len(record.prerequisite_services)
+        + len(record.dependency_edges)
+        + len(record.application_steps)
+    )
+
+
 def import_reviewed_records_transactional(
     records: list[ReviewedCatalogueRecord],
     repository: DocumentRepository,
     context: AccessContext,
     *,
     operator_id: str | None = None,
+    max_writes_per_txn: int = 350,
 ) -> ImportExecutionResult:
-    """Import validated reviewed records into Firestore atomically and idempotently."""
+    """Import validated reviewed records into Firestore atomically in bounded transactions."""
     assert_publishing_authorized(context)
     if not records:
         return ImportExecutionResult()
@@ -471,177 +491,200 @@ def import_reviewed_records_transactional(
     validate_identifier(actor_id, "actor_id")
     now = datetime.now(timezone.utc)
 
-    def _txn_work(txn: TransactionSession) -> ImportExecutionResult:
-        # Phase 1: Execute all Firestore transaction reads before any writes.
-        existing_domains: dict[str, dict[str, Any] | None] = {}
-        existing_sources: dict[str, dict[str, Any] | None] = {}
-        existing_schemes: dict[str, dict[str, Any] | None] = {}
-        existing_versions: dict[str, dict[str, Any] | None] = {}
+    # Chunk records so every atomic Firestore transaction stays strictly under the 500-write ceiling.
+    batches: list[list[ReviewedCatalogueRecord]] = []
+    current_batch: list[ReviewedCatalogueRecord] = []
+    current_writes = 0
+    for record in records:
+        est = _estimate_record_write_count(record)
+        if current_batch and (current_writes + est) > max_writes_per_txn:
+            batches.append(current_batch)
+            current_batch = [record]
+            current_writes = est
+        else:
+            current_batch.append(record)
+            current_writes += est
+    if current_batch:
+        batches.append(current_batch)
 
-        for record in records:
-            domain_id = record.scheme.primary_domain_id
-            if domain_id not in existing_domains:
-                existing_domains[domain_id] = txn.get("domains", domain_id)
-            for src_doc in (record.source_version, *record.extra_source_versions):
-                if src_doc.id not in existing_sources:
-                    existing_sources[src_doc.id] = txn.get("source_versions", src_doc.id)
-            if record.scheme.id not in existing_schemes:
-                existing_schemes[record.scheme.id] = txn.get("schemes", record.scheme.id)
-            if record.scheme_version.id not in existing_versions:
-                existing_versions[record.scheme_version.id] = txn.get(
-                    "scheme_versions", record.scheme_version.id
-                )
+    aggregate = ImportExecutionResult()
+    for batch in batches:
+        def _txn_work(txn: TransactionSession, batch_records: list[ReviewedCatalogueRecord] = batch) -> ImportExecutionResult:
+            # Phase 1: Execute all Firestore transaction reads before any writes.
+            existing_domains: dict[str, dict[str, Any] | None] = {}
+            existing_sources: dict[str, dict[str, Any] | None] = {}
+            existing_schemes: dict[str, dict[str, Any] | None] = {}
+            existing_versions: dict[str, dict[str, Any] | None] = {}
 
-        # Also read active_version_id docs if pointing to another version
-        for scheme_data in existing_schemes.values():
-            if scheme_data and isinstance(scheme_data.get("active_version_id"), str):
-                active_vid = scheme_data["active_version_id"]
-                if active_vid not in existing_versions:
-                    existing_versions[active_vid] = txn.get("scheme_versions", active_vid)
-
-        # Phase 2: Validate conflicts and idempotency before staging writes.
-        to_publish: list[ReviewedCatalogueRecord] = []
-        skipped = 0
-
-        for record in records:
-            for src_doc in (record.source_version, *record.extra_source_versions):
-                existing_src = existing_sources[src_doc.id]
-                if existing_src is not None:
-                    existing_src_model = SourceVersionDoc.model_validate(existing_src)
-                    if existing_src_model.checksum != src_doc.checksum:
-                        raise VersionConflictError(
-                            f"SourceVersion '{src_doc.id}' checksum conflict."
-                        )
-
-            existing_sv = existing_versions[record.scheme_version.id]
-            if existing_sv is not None:
-                existing_sv_model = SchemeVersionDoc.model_validate(existing_sv)
-                if (
-                    existing_sv_model.model_dump(mode="json")
-                    == record.scheme_version.model_dump(mode="json")
-                ):
-                    skipped += 1
-                    continue
-                if existing_sv_model.is_immutable:
-                    raise VersionConflictError(
-                        f"Immutable SchemeVersion '{record.scheme_version.id}' already exists with different payload."
+            for record in batch_records:
+                domain_id = record.scheme.primary_domain_id
+                if domain_id not in existing_domains:
+                    existing_domains[domain_id] = txn.get("domains", domain_id)
+                for src_doc in (record.source_version, *record.extra_source_versions):
+                    if src_doc.id not in existing_sources:
+                        existing_sources[src_doc.id] = txn.get("source_versions", src_doc.id)
+                if record.scheme.id not in existing_schemes:
+                    existing_schemes[record.scheme.id] = txn.get("schemes", record.scheme.id)
+                if record.scheme_version.id not in existing_versions:
+                    existing_versions[record.scheme_version.id] = txn.get(
+                        "scheme_versions", record.scheme_version.id
                     )
-                raise VersionConflictError(
-                    f"SchemeVersion '{record.scheme_version.id}' already exists; increment revision."
-                )
 
-            existing_scheme = existing_schemes[record.scheme.id]
-            if existing_scheme is not None:
-                existing_scheme_model = SchemeDoc.model_validate(existing_scheme)
-                if existing_scheme_model.canonical_slug != record.scheme.canonical_slug:
-                    raise VersionConflictError(
-                        f"Scheme '{record.scheme.id}' canonical_slug conflict."
-                    )
-                if existing_scheme_model.primary_domain_id != record.scheme.primary_domain_id:
-                    raise VersionConflictError(
-                        f"Scheme '{record.scheme.id}' primary_domain_id conflict."
-                    )
-                if existing_scheme_model.active_version_id:
-                    active_data = existing_versions.get(existing_scheme_model.active_version_id)
-                    if active_data is not None:
-                        active_sv = SchemeVersionDoc.model_validate(active_data)
-                        if record.scheme_version.revision <= active_sv.revision:
+            for scheme_data in existing_schemes.values():
+                if scheme_data and isinstance(scheme_data.get("active_version_id"), str):
+                    active_vid = scheme_data["active_version_id"]
+                    if active_vid not in existing_versions:
+                        existing_versions[active_vid] = txn.get("scheme_versions", active_vid)
+
+            # Phase 2: Validate conflicts and idempotency before staging writes.
+            to_publish: list[ReviewedCatalogueRecord] = []
+            skipped = 0
+
+            for record in batch_records:
+                for src_doc in (record.source_version, *record.extra_source_versions):
+                    existing_src = existing_sources[src_doc.id]
+                    if existing_src is not None:
+                        existing_src_model = SourceVersionDoc.model_validate(existing_src)
+                        if existing_src_model.checksum != src_doc.checksum:
                             raise VersionConflictError(
-                                f"New SchemeVersion revision ({record.scheme_version.revision}) "
-                                f"must exceed active revision ({active_sv.revision})."
+                                f"SourceVersion '{src_doc.id}' checksum conflict."
                             )
 
-            to_publish.append(record)
-
-        # Phase 3: Stage atomic writes and audit trail.
-        written_domains: set[str] = set()
-        written_sources: set[str] = set()
-        audit_ids: list[str] = []
-
-        for record in to_publish:
-            domain_slug = record.scheme.primary_domain_id
-            if existing_domains[domain_slug] is None and domain_slug not in written_domains:
-                order = list(ALL_DOMAIN_SLUGS).index(domain_slug) + 1
-                domain_doc = _build_domain_doc(domain_slug, order)
-                txn.create("domains", domain_doc.id, domain_doc.model_dump(mode="json"))
-                written_domains.add(domain_slug)
-
-            for src_doc in (record.source_version, *record.extra_source_versions):
-                if (
-                    existing_sources[src_doc.id] is None
-                    and src_doc.id not in written_sources
-                ):
-                    txn.create(
-                        "source_versions",
-                        src_doc.id,
-                        src_doc.model_dump(mode="json"),
+                existing_sv = existing_versions[record.scheme_version.id]
+                if existing_sv is not None:
+                    existing_sv_model = SchemeVersionDoc.model_validate(existing_sv)
+                    if (
+                        existing_sv_model.model_dump(mode="json")
+                        == record.scheme_version.model_dump(mode="json")
+                    ):
+                        skipped += 1
+                        continue
+                    if existing_sv_model.is_immutable:
+                        raise VersionConflictError(
+                            f"Immutable SchemeVersion '{record.scheme_version.id}' already exists with different payload."
+                        )
+                    raise VersionConflictError(
+                        f"SchemeVersion '{record.scheme_version.id}' already exists; increment revision."
                     )
-                    written_sources.add(src_doc.id)
 
-            existing_scheme = existing_schemes[record.scheme.id]
-            scheme_payload = record.scheme.model_dump(mode="json")
-            scheme_payload["active_version_id"] = record.scheme_version.id
-            if existing_scheme is None:
-                txn.create("schemes", record.scheme.id, scheme_payload)
-                existing_schemes[record.scheme.id] = scheme_payload
-            else:
-                txn.update(
-                    "schemes",
-                    record.scheme.id,
-                    {"active_version_id": record.scheme_version.id},
+                existing_scheme = existing_schemes[record.scheme.id]
+                if existing_scheme is not None:
+                    existing_scheme_model = SchemeDoc.model_validate(existing_scheme)
+                    if existing_scheme_model.canonical_slug != record.scheme.canonical_slug:
+                        raise VersionConflictError(
+                            f"Scheme '{record.scheme.id}' canonical_slug conflict."
+                        )
+                    if existing_scheme_model.primary_domain_id != record.scheme.primary_domain_id:
+                        raise VersionConflictError(
+                            f"Scheme '{record.scheme.id}' primary_domain_id conflict."
+                        )
+                    if existing_scheme_model.active_version_id:
+                        active_data = existing_versions.get(existing_scheme_model.active_version_id)
+                        if active_data is not None:
+                            active_sv = SchemeVersionDoc.model_validate(active_data)
+                            if record.scheme_version.revision <= active_sv.revision:
+                                raise VersionConflictError(
+                                    f"New SchemeVersion revision ({record.scheme_version.revision}) "
+                                    f"must exceed active revision ({active_sv.revision})."
+                                )
+
+                to_publish.append(record)
+
+            # Phase 3: Stage atomic writes and audit trail.
+            written_domains: set[str] = set()
+            written_sources: set[str] = set()
+            audit_ids: list[str] = []
+
+            for record in to_publish:
+                domain_slug = record.scheme.primary_domain_id
+                if existing_domains[domain_slug] is None and domain_slug not in written_domains:
+                    order = list(ALL_DOMAIN_SLUGS).index(domain_slug) + 1
+                    domain_doc = _build_domain_doc(domain_slug, order)
+                    txn.create("domains", domain_doc.id, domain_doc.model_dump(mode="json"))
+                    written_domains.add(domain_slug)
+
+                for src_doc in (record.source_version, *record.extra_source_versions):
+                    if (
+                        existing_sources[src_doc.id] is None
+                        and src_doc.id not in written_sources
+                    ):
+                        txn.create(
+                            "source_versions",
+                            src_doc.id,
+                            src_doc.model_dump(mode="json"),
+                        )
+                        written_sources.add(src_doc.id)
+
+                existing_scheme = existing_schemes[record.scheme.id]
+                scheme_payload = record.scheme.model_dump(mode="json")
+                scheme_payload["active_version_id"] = record.scheme_version.id
+                if existing_scheme is None:
+                    txn.create("schemes", record.scheme.id, scheme_payload)
+                    existing_schemes[record.scheme.id] = scheme_payload
+                else:
+                    txn.update(
+                        "schemes",
+                        record.scheme.id,
+                        {"active_version_id": record.scheme_version.id},
+                    )
+
+                txn.create(
+                    "scheme_versions",
+                    record.scheme_version.id,
+                    record.scheme_version.model_dump(mode="json"),
                 )
 
-            txn.create(
-                "scheme_versions",
-                record.scheme_version.id,
-                record.scheme_version.model_dump(mode="json"),
+                for loc in record.localizations:
+                    txn.set("scheme_localizations", loc.id, loc.model_dump(mode="json"))
+                for qf in record.fields:
+                    txn.set("fields", qf.id, qf.model_dump(mode="json"))
+                for rule in record.eligibility_rules:
+                    txn.set("eligibility_rules", rule.id, rule.model_dump(mode="json"))
+                for dt in record.document_types:
+                    txn.set("document_types", dt.id, dt.model_dump(mode="json"))
+                for dg in record.document_groups:
+                    txn.set("document_groups", dg.id, dg.model_dump(mode="json"))
+                for member in record.document_group_members:
+                    txn.set("document_group_members", member.id, member.model_dump(mode="json"))
+                for ps in record.prerequisite_services:
+                    txn.set("prerequisite_services", ps.id, ps.model_dump(mode="json"))
+                for edge in record.dependency_edges:
+                    txn.set("dependency_edges", edge.id, edge.model_dump(mode="json"))
+                for step in record.application_steps:
+                    txn.set("application_steps", step.id, step.model_dump(mode="json"))
+
+                audit_id = f"audit_pub_{record.scheme_version.id}_{uuid4().hex[:8]}"
+                audit = AuditEventDoc(
+                    id=audit_id,
+                    event_type="CATALOGUE_VERSION_PUBLISHED",
+                    actor_role=context.actor_role,
+                    actor_id=actor_id,
+                    scheme_id=record.scheme.id,
+                    scheme_version_id=record.scheme_version.id,
+                    source_version_id=record.source_version.id,
+                    from_status="DRAFT",
+                    to_status=record.scheme_version.coverage_status,
+                    content_hash=record.content_hash,
+                    details=f"Published {record.scheme_version.id} (rev {record.scheme_version.revision}) by {record.reviewer_id}.",
+                    recorded_at=now,
+                )
+                txn.create("audit", audit.id, audit.model_dump(mode="json"))
+                audit_ids.append(audit.id)
+
+            return ImportExecutionResult(
+                records_processed=len(batch_records),
+                published_count=len(to_publish),
+                skipped_idempotent_count=skipped,
+                audit_event_ids=audit_ids,
             )
 
-            for loc in record.localizations:
-                txn.set("scheme_localizations", loc.id, loc.model_dump(mode="json"))
-            for qf in record.fields:
-                txn.set("fields", qf.id, qf.model_dump(mode="json"))
-            for rule in record.eligibility_rules:
-                txn.set("eligibility_rules", rule.id, rule.model_dump(mode="json"))
-            for dt in record.document_types:
-                txn.set("document_types", dt.id, dt.model_dump(mode="json"))
-            for dg in record.document_groups:
-                txn.set("document_groups", dg.id, dg.model_dump(mode="json"))
-            for member in record.document_group_members:
-                txn.set("document_group_members", member.id, member.model_dump(mode="json"))
-            for ps in record.prerequisite_services:
-                txn.set("prerequisite_services", ps.id, ps.model_dump(mode="json"))
-            for edge in record.dependency_edges:
-                txn.set("dependency_edges", edge.id, edge.model_dump(mode="json"))
-            for step in record.application_steps:
-                txn.set("application_steps", step.id, step.model_dump(mode="json"))
+        batch_res = repository.run_transaction(_txn_work, context)
+        aggregate.records_processed += batch_res.records_processed
+        aggregate.published_count += batch_res.published_count
+        aggregate.skipped_idempotent_count += batch_res.skipped_idempotent_count
+        aggregate.audit_event_ids.extend(batch_res.audit_event_ids)
 
-            audit_id = f"audit_pub_{record.scheme_version.id}_{uuid4().hex[:8]}"
-            audit = AuditEventDoc(
-                id=audit_id,
-                event_type="CATALOGUE_VERSION_PUBLISHED",
-                actor_role=context.actor_role,
-                actor_id=actor_id,
-                scheme_id=record.scheme.id,
-                scheme_version_id=record.scheme_version.id,
-                source_version_id=record.source_version.id,
-                from_status="DRAFT",
-                to_status=record.scheme_version.coverage_status,
-                content_hash=record.content_hash,
-                details=f"Published {record.scheme_version.id} (rev {record.scheme_version.revision}) by {record.reviewer_id}.",
-                recorded_at=now,
-            )
-            txn.create("audit", audit.id, audit.model_dump(mode="json"))
-            audit_ids.append(audit.id)
-
-        return ImportExecutionResult(
-            records_processed=len(records),
-            published_count=len(to_publish),
-            skipped_idempotent_count=skipped,
-            audit_event_ids=audit_ids,
-        )
-
-    return repository.run_transaction(_txn_work, context)
+    return aggregate
 
 
 def import_reviewed_catalogue(

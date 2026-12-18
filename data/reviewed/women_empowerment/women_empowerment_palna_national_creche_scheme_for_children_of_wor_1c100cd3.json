@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "f867209ea87cd48ecf488a3c390179bb8edd85e8de61ac18221335e4f02fd42d",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mwcd_palna_creche__v1",
+    "source_id": "mwcd_palna_creche",
+    "version": 1,
+    "url": "https://wcd.gov.in/#mwcd_palna_creche",
+    "publisher": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "document_title": "Palna (National Creche Scheme for Children of Working Mothers)",
+    "evidence_locator": "wcd.gov.in — Mission Shakti Samarthya Palna Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "69adf159f378e83c5f7bb78d52aff0cf85c669f57abd26161747a87428803e3e",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3",
+    "canonical_slug": "palna-national-creche-scheme-for-children-of-working-mothers-4c67c1",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "childcare-creche",
+      "working-mothers",
+      "anganwadi-cum-creche",
+      "mission-shakti"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1",
+    "scheme_id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3",
+    "revision": 1,
+    "official_name": "Palna (National Creche Scheme for Children of Working Mothers)",
+    "aliases": {
+      "en-IN": [
+        "Palna National Creche Scheme",
+        "Anganwadi cum Creche Mission Shakti"
+      ],
+      "hi-IN": [
+        "पालना (कामकाजी माताओं के बच्चों हेतु राष्ट्रीय क्रेच योजना)"
+      ],
+      "mr-IN": [
+        "पाळणा (नोकरदार मातांच्या बालकांसाठी राष्ट्रीय क्रेच योजना — मिशन शक्ती)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "service_centre",
+    "official_url": "https://wcd.gov.in/",
+    "benefit": {
+      "benefit_type": "daycare_nutrition_early_childhood_service",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "नोकरी करणाऱ्या किंवा स्वयंरोजगार करणाऱ्या मातांच्या 6 महिने ते 6 वर्षे वयोगटातील बालकांसाठी दिवसभर सुरक्षित पाळणाघर, पूरक पोषण, आरोग्य तपासणी व पूर्व-शालेय शिक्षण.",
+        "hi-IN": "कामकाजी माताओं के 6 माह से 6 वर्ष के बच्चों हेतु सुरक्षित डे-केयर, पूरक पोषण, स्वास्थ्य जांच एवं पूर्व-स्कूली देखभाल।",
+        "en-IN": "Safe full-day child care, supplementary nutrition, health check-ups, immunization coordination, and early stimulation for children aged 6 months to 6 years of working mothers."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "source_version_ids": [
+      "mwcd_palna_creche__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1",
+      "locale": "mr-IN",
+      "title": "पाळणा (नोकरदार मातांच्या बालकांसाठी राष्ट्रीय क्रेच योजना — मिशन शक्ती)",
+      "summary": "महिलांचा श्रमशक्तीतील सहभाग वाढवण्यासाठी नोकरी/स्वयंरोजगार करणाऱ्या व एकल मातांच्या 6 महिने ते 6 वर्षे वयाच्या मुलांसाठी अंगणवाडी-सह-पाळणाघर सेवा.",
+      "eligibility_overview": "6 महिने ते 6 वर्षे वयोगटातील बालकांच्या कामकाजी माता (संघटित/असंघटित/स्वयंरोजगार), एकल व आजारी मातांना प्राधान्य.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_palna_creche__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1",
+      "locale": "hi-IN",
+      "title": "पालना (कामकाजी माताओं के बच्चों हेतु राष्ट्रीय क्रेच योजना)",
+      "summary": "संगठित/असंगठित व स्वरोजगार कामकाजी माताओं के 6 माह–6 वर्ष के बच्चों हेतु आंगनवाड़ी-कम-क्रेच व स्टैंडअलोन पालना केंद्र।",
+      "eligibility_overview": "संगठित, असंगठित या स्वरोजगार क्षेत्रों की कामकाजी माताओं के 6 माह से 6 वर्ष आयु के बच्चे; एकल माताओं को प्राथमिकता।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_palna_creche__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1__en_IN",
+      "scheme_version_id": "women_empowerment_palna_national_creche_scheme_for_children_of_wor_1c100cd3__v1",
+      "locale": "en-IN",
+      "title": "Palna (National Creche Scheme for Children of Working Mothers)",
+      "summary": "Mission Shakti Samarthya daycare scheme enabling women in organized, unorganized, or self-employed work to leave children aged 6 months–6 years in safe Anganwadi-cum-Creche or standalone Palna centres.",
+      "eligibility_overview": "Working mothers across organized, unorganized, or self-employed sectors with children aged 6 months to 6 years; priority to single, ailing, or low-income working mothers.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_palna_creche__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "344d3c22ecf7790be9b4ea8e976270d041abe3d4786fa97af9b9214de1494c8d",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_pmjjby__v1",
+    "source_id": "dfs_pmjjby",
+    "version": 1,
+    "url": "https://jansuraksha.gov.in/",
+    "publisher": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "document_title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "evidence_locator": "DFS JanSuraksha Official Guidelines (jansuraksha.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "c98198950759238570beae0931235726e5a2e0e9bca4fce14a5a1fca8609cefb",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3",
+    "canonical_slug": "pradhan-mantri-jeevan-jyoti-bima-yojana-pmjjby-70ffe3",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "life-insurance",
+      "social-security",
+      "auto-debit",
+      "bank-branch"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1",
+    "scheme_id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "aliases": {
+      "en-IN": [
+        "PMJJBY Life Insurance",
+        "Jeevan Jyoti Bima"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री जीवन ज्योति बीमा योजना (PMJJBY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री जीवन ज्योती विमा योजना (PMJJBY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://jansuraksha.gov.in/",
+    "benefit": {
+      "benefit_type": "renewable_life_insurance",
+      "amount_inr": 200000.0,
+      "amount_description": {
+        "en-IN": "One-year renewable term life cover of INR 2,00,000 for death due to any cause at an annual premium of INR 436 auto-debited from linked savings/post office account.",
+        "hi-IN": "किसी भी कारण से मृत्यु होने पर ₹2,00,000 का वार्षिक नवीकरणीय जीवन बीमा कवर; वार्षिक प्रीमियम ₹436 बैंक खाते से ऑटो-डेबिट।",
+        "mr-IN": "कोणत्याही कारणाने मृत्यू झाल्यास ₹2,00,000 चे वार्षिक नूतनीकरणीय जीवन विमा संरक्षण; वार्षिक हप्ता ₹436 बँक खात्यातून ऑटो-डेबिट."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "source_version_ids": [
+      "dfs_pmjjby__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री जीवन ज्योती विमा योजना (PMJJBY)",
+      "summary": "18 ते 50 वयोगटातील बचत बँक/पोस्ट खातेधारकांना ₹2 लाखांचे जीवन विमा कवच देणारी शासकीय योजना.",
+      "eligibility_overview": "18 ते 50 वयोगटातील आधार KYC व ऑटो-डेबिट संमती असलेले बचत बँक किंवा पोस्ट खातेधारक (एकाच खात्याद्वारे नोंदणी).",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmjjby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री जीवन ज्योति बीमा योजना (PMJJBY)",
+      "summary": "18 से 50 वर्ष के बचत बैंक/डाकघर खाताधारकों को ₹2 लाख का जीवन बीमा कवर देने वाली सरकारी योजना।",
+      "eligibility_overview": "18 से 50 वर्ष आयु के व्यक्ति जिनके पास आधार KYC और ऑटो-डेबिट सहमति सहित बचत बैंक या डाकघर खाता हो (केवल एक खाते से जुड़ सकते हैं)।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmjjby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1__en_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jeevan_jyoti_bima_yojana_pmjjby_0ddce9f3__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "summary": "Government-backed micro term life insurance providing INR 2 lakh death coverage for savings bank/post office account holders aged 18 to 50.",
+      "eligibility_overview": "Individual aged 18 to 50 years holding a single participating savings bank or post office account with Aadhaar KYC and auto-debit consent.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmjjby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

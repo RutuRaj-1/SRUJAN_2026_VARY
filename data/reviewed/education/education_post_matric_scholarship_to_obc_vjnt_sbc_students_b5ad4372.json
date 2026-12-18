@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "fdad25387ac387f7e869d28ed24a1f8a78f0d0a9e91e6d4efc60ed7075a2ee54",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_obc_vjnt_post_matric_scholarship__v1",
+    "source_id": "mh_obc_vjnt_post_matric_scholarship",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_obc_vjnt_post_matric_scholarship",
+    "publisher": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+    "document_title": "Post-Matric Scholarship to OBC / VJNT / SBC Students (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — OBC/VJNT/SBC Post-Matric Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "e976f433adcf623ed3ac06732cbadd4550fcafaea313ff173d6f0e8e828b3621",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372",
+    "canonical_slug": "post-matric-scholarship-to-obc-vjnt-sbc-students-maharashtra-ebd9c4",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "obc-vjnt-sbc",
+      "non-creamy-layer",
+      "maintenance-allowance",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1",
+    "scheme_id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372",
+    "revision": 1,
+    "official_name": "Post-Matric Scholarship to OBC / VJNT / SBC Students (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra OBC VJNT SBC Post-Matric Scholarship",
+        "MahaDBT OBC Scholarship"
+      ],
+      "hi-IN": [
+        "OBC / VJNT / SBC पोस्ट-मैट्रिक छात्रवृत्ति योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "इमाव / विजाभज / विमाप्र (OBC/VJNT/SBC) मॅट्रिकोत्तर शिष्यवृत्ती योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "fee_plus_maintenance_scholarship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "कौटुंबिक उत्पन्न ₹1.50 लाखांपर्यंत असलेल्या OBC/VJNT/SBC विद्यार्थ्यांना 100% निर्वाह भत्ता आणि शासनमान्य रचनेनुसार शिक्षण व परीक्षा शुल्क.",
+        "hi-IN": "₹1.50 लाख तक आय वाले OBC/VJNT/SBC छात्रों को 100% निर्वाह भत्ता तथा स्वीकृत शिक्षण व परीक्षा शुल्क।",
+        "en-IN": "100% maintenance allowance plus government-approved tuition/examination fee reimbursement (full in Govt/Aided; structured rates in unaided CAP courses) for OBC/VJNT/SBC students with income <= INR 1,50,000."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_obc_vjnt_post_matric_scholarship__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1__mr_IN",
+      "scheme_version_id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1",
+      "locale": "mr-IN",
+      "title": "इमाव / विजाभज / विमाप्र (OBC/VJNT/SBC) मॅट्रिकोत्तर शिष्यवृत्ती योजना (महाराष्ट्र)",
+      "summary": "वार्षिक उत्पन्न ₹1.50 लाखांपर्यंत व नॉन-क्रीमी लेयर प्रमाणपत्र असलेल्या महाराष्ट्रातील OBC/VJNT/SBC विद्यार्थ्यांसाठी शिष्यवृत्ती व निर्वाह भत्ता.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, OBC/VJNT/SBC जात व वैध नॉन-क्रीमी लेयर, वडिलांचे उत्पन्न <= ₹1.50 लाख, CAP प्रवेश, इतर शिष्यवृत्ती नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_obc_vjnt_post_matric_scholarship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1__hi_IN",
+      "scheme_version_id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1",
+      "locale": "hi-IN",
+      "title": "OBC / VJNT / SBC पोस्ट-मैट्रिक छात्रवृत्ति योजना (महाराष्ट्र)",
+      "summary": "₹1.50 लाख तक आय व नॉन-क्रीमी लेयर वाले महाराष्ट्र के OBC/VJNT/SBC विद्यार्थियों हेतु छात्रवृत्ति।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, वैध नॉन-क्रीमी लेयर, आय <= ₹1.50 लाख, CAP प्रवेश।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_obc_vjnt_post_matric_scholarship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1__en_IN",
+      "scheme_version_id": "education_post_matric_scholarship_to_obc_vjnt_sbc_students_b5ad4372__v1",
+      "locale": "en-IN",
+      "title": "Post-Matric Scholarship to OBC / VJNT / SBC Students (Maharashtra)",
+      "summary": "Maharashtra post-matric scholarship on MahaDBT for domiciled OBC, VJ/DT, NT(B/C/D), and SBC students with family income up to INR 1,50,000 and valid Non-Creamy Layer certificate.",
+      "eligibility_overview": "MH domicile; OBC/VJNT/SBC with valid Non-Creamy Layer (NCL) certificate; father/parent income <= INR 1,50,000 (INR 1.5L–8L goes to Freeship instead); CAP/approved admission; Fresh & Renewal progression required.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_obc_vjnt_post_matric_scholarship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

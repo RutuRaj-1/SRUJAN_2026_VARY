@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "f3c115814b7e4a9d1973a356706c77fe666d184fcae3ff73d4affe1b52e166c2",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msedcl_mh_baliraja_free_power__v1",
+    "source_id": "msedcl_mh_baliraja_free_power",
+    "version": 1,
+    "url": "https://www.mahadiscom.in/#msedcl_mh_baliraja_free_power",
+    "publisher": "MSEDCL (Mahavitaran) & Energy Department, Government of Maharashtra",
+    "document_title": "Mukhyamantri Baliraja Mofat Veej Yojana (Maharashtra)",
+    "evidence_locator": "Government of Maharashtra & MSEDCL Baliraja Free Power Subsidy Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "85f13169aeaee194c71b065b71980e9d19fb3b81699068ec528bb81a069fe8be",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783",
+    "canonical_slug": "mukhyamantri-baliraja-mofat-veej-yojana-maharashtra-b69caa",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "electricity-subsidy",
+      "farmer",
+      "maharashtra",
+      "agricultural-pump"
+    ],
+    "beneficiary_type": "farmer",
+    "active_version_id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1",
+    "scheme_id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783",
+    "revision": 1,
+    "official_name": "Mukhyamantri Baliraja Mofat Veej Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Baliraja Free Agricultural Electricity Maharashtra"
+      ],
+      "hi-IN": [
+        "मुख्यमंत्री बलीराजा मुफ्त बिजली योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "मुख्यमंत्री बळीराजा मोफत वीज योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "farmer",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.mahadiscom.in/",
+    "benefit": {
+      "benefit_type": "zero_bill_electricity_subsidy",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "100% electricity bill waiver (zero-amount MSEDCL bills) for eligible Maharashtra farmers operating agricultural water pumps up to 7.5 HP.",
+        "hi-IN": "7.5 HP तक के कृषि जल पंप संचालित करने वाले पात्र महाराष्ट्र के किसानों को MSEDCL द्वारा शून्य-राशि बिजली बिल (100% बिजली बिल माफी)।",
+        "mr-IN": "7.5 HP पर्यंतचे कृषी पंप वापरणाऱ्या महाराष्ट्रातील पात्र शेतकऱ्यांना MSEDCL कडून शून्य-रकमेचे वीज बिल (100% वीज बिल माफी)."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "MSEDCL (Mahavitaran) & Energy Department, Government of Maharashtra",
+    "source_version_ids": [
+      "msedcl_mh_baliraja_free_power__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1__mr_IN",
+      "scheme_version_id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1",
+      "locale": "mr-IN",
+      "title": "मुख्यमंत्री बळीराजा मोफत वीज योजना (महाराष्ट्र)",
+      "summary": "7.5 HP पर्यंत मंजूर भार असलेल्या महाराष्ट्रातील शेतकऱ्यांना मोफत कृषी वीज बिल देणारी राज्य अनुदान योजना.",
+      "eligibility_overview": "7.5 HP पर्यंतचे सक्रिय MSEDCL कृषी पंप कनेक्शन व अद्ययावत 7/12 आणि ग्राहक नोंद असलेले महाराष्ट्रातील शेतकरी.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_baliraja_free_power__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1__hi_IN",
+      "scheme_version_id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1",
+      "locale": "hi-IN",
+      "title": "मुख्यमंत्री बलीराजा मुफ्त बिजली योजना (महाराष्ट्र)",
+      "summary": "7.5 HP तक के स्वीकृत कृषि पंप वाले महाराष्ट्र के किसानों को निःशुल्क बिजली बिल प्रदान करने वाली राज्य सब्सिडी योजना।",
+      "eligibility_overview": "7.5 HP तक के सक्रिय MSEDCL कृषि पंप कनेक्शन तथा सत्यापित 7/12 व उपभोक्ता रिकॉर्ड वाले महाराष्ट्र के किसान।",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_baliraja_free_power__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1__en_IN",
+      "scheme_version_id": "energy_ev_mukhyamantri_baliraja_mofat_veej_yojana_maharash_e749f783__v1",
+      "locale": "en-IN",
+      "title": "Mukhyamantri Baliraja Mofat Veej Yojana (Maharashtra)",
+      "summary": "Maharashtra state electricity subsidy scheme providing zero-cost agricultural power bills via MSEDCL for farmers with sanctioned pump capacity up to 7.5 HP.",
+      "eligibility_overview": "Maharashtra farmer with an active MSEDCL agricultural pump connection up to 7.5 HP sanctioned capacity and verified 7/12 land & consumer record.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_baliraja_free_power__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

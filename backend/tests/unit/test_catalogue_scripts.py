@@ -73,7 +73,9 @@ def test_repo_baseline_validate_and_dry_run_pass(capsys: pytest.CaptureFixture[s
     rc_imp = import_catalogue.main(["--data-dir", str(REPO_ROOT / "data"), "--dry-run"])
     assert rc_imp == 0
     out_imp = capsys.readouterr().out
-    assert "Planned total Firestore writes (dry-run only): 0" in out_imp
+    assert "Eligible reviewed records: 100" in out_imp
+    assert "Excluded DRAFT records (never auto-published): 0" in out_imp
+    assert "Planned total Firestore writes (dry-run only): 1012" in out_imp
 
     # Unauthorized role for --execute is rejected cleanly
     rc_unauth = import_catalogue.main(

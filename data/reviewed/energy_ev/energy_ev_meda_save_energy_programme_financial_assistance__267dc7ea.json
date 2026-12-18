@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "7f11af99d36c649d4e3bef60883c574ec1c5aeeae127484a2d32930e820ec9cb",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "meda_mh_energy_audit__v1",
+    "source_id": "meda_mh_energy_audit",
+    "version": 1,
+    "url": "https://www.mahaurja.com/",
+    "publisher": "Maharashtra Energy Development Agency (MEDA), Government of Maharashtra",
+    "document_title": "MEDA Save Energy Programme — Financial Assistance for Energy Audits",
+    "evidence_locator": "MEDA (mahaurja.com) State Designated Agency Energy Conservation Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "492d2dbb68b74fa677ba2160f1a5ca7f64205721bb35011235547ac5833a56b8",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea",
+    "canonical_slug": "meda-save-energy-programme-financial-assistance-for-energy-audits-b36aac",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "energy-efficiency",
+      "energy-audit",
+      "maharashtra",
+      "sme",
+      "business"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1",
+    "scheme_id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea",
+    "revision": 1,
+    "official_name": "MEDA Save Energy Programme — Financial Assistance for Energy Audits",
+    "aliases": {
+      "en-IN": [
+        "MEDA Energy Audit Subsidy Maharashtra",
+        "Mahaurja Save Energy Scheme"
+      ],
+      "hi-IN": [
+        "मेडा (MEDA) ऊर्जा संरक्षण व ऑडिट सहायता योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "मेडा (MEDA) ऊर्जा संवर्धन व ऊर्जा लेखापरीक्षण अर्थसहाय्य योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.mahaurja.com/",
+    "benefit": {
+      "benefit_type": "audit_cost_subsidy",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Maharashtra state financial assistance / subsidy toward conducting Walk-Through or Detailed Energy Audits through MEDA-empanelled energy auditing agencies.",
+        "hi-IN": "मेडा-सूचीबद्ध एजेंसियों से वॉक-थ्रू या विस्तृत ऊर्जा ऑडिट कराने हेतु महाराष्ट्र सरकार की वित्तीय सहायता / सब्सिडी।",
+        "mr-IN": "मेडा-नोंदणीकृत संस्थांमार्फत ऊर्जा लेखापरीक्षण (Energy Audit) करण्यासाठी महाराष्ट्र शासनाचे अर्थसहाय्य / अनुदान."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Maharashtra Energy Development Agency (MEDA), Government of Maharashtra",
+    "source_version_ids": [
+      "meda_mh_energy_audit__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1__mr_IN",
+      "scheme_version_id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1",
+      "locale": "mr-IN",
+      "title": "मेडा (MEDA) ऊर्जा संवर्धन व ऊर्जा लेखापरीक्षण अर्थसहाय्य योजना",
+      "summary": "महाराष्ट्रातील लघु-मध्यम उद्योग, व्यावसायिक आस्थापना व संस्थांना ऊर्जा लेखापरीक्षणासाठी अनुदान देणारा MEDA चा उपक्रम.",
+      "eligibility_overview": "महाराष्ट्रातील पात्र SME, औद्योगिक घटक, व्यावसायिक इमारत किंवा संस्था ज्या MEDA-नोंदणीकृत ऑडिटरकडून तपासणी करून घेतात.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "meda_mh_energy_audit__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1__hi_IN",
+      "scheme_version_id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1",
+      "locale": "hi-IN",
+      "title": "मेडा (MEDA) ऊर्जा संरक्षण व ऑडिट सहायता योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्र के SME, औद्योगिक इकाइयों व वाणिज्यिक प्रतिष्ठानों को ऊर्जा ऑडिट हेतु सब्सिडी देने वाला MEDA का ऊर्जा संरक्षण कार्यक्रम।",
+      "eligibility_overview": "महाराष्ट्र स्थित पात्र SME, औद्योगिक इकाई, वाणिज्यिक प्रतिष्ठान या सार्वजनिक संस्थान जो MEDA-सूचीबद्ध ऑडिटर की सेवा ले।",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "meda_mh_energy_audit__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1__en_IN",
+      "scheme_version_id": "energy_ev_meda_save_energy_programme_financial_assistance__267dc7ea__v1",
+      "locale": "en-IN",
+      "title": "MEDA Save Energy Programme — Financial Assistance for Energy Audits",
+      "summary": "Maharashtra Energy Conservation Act programme run by MEDA subsidizing energy audits for SMEs, industrial units, commercial buildings, and public institutions in Maharashtra.",
+      "eligibility_overview": "Eligible SME, industrial unit, commercial establishment, or public institution located in Maharashtra engaging a MEDA-empanelled energy auditor (NOT individual households).",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "meda_mh_energy_audit__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

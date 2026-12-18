@@ -77,7 +77,7 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 ### Key Codebase Directories
 - **`frontend/src/`**: Pages (`pages/`), reusable UI (`components/`), typed REST clients (`api/`), `SessionContext` (`state/`), 7 localization dictionaries (`i18n/mr-IN.json`, `hi-IN.json`, `en-IN.json`, `bn-IN.json`, `te-IN.json`, `ta-IN.json`, `gu-IN.json`), regional voice-answer parser (`utils/voiceAnswerParser.ts`), URL sanitization (`utils/safeUrl.ts`), and strict TS mirrors (`types/`).
 - **`backend/app/`**: Routers (`api/v1/`), Pydantic v2 contracts (`schemas/`), domain engines (`services/`), Firestore Admin abstraction (`repositories/`), RBAC & identifier validation (`security/`), and ingestion/publishing pipeline (`ingestion/`).
-- **`data/`**: `sources/manifest.json` (100 official allowlisted sources), `drafts/` (100 unique curated schemes across 5 domains), `workflows/` (10 deep workflow bundles), `document_services/` (verified prerequisite portals), `reviewed/` (strictly gated reviewer-approved bundles), `fixtures/` (synthetic isolation tests), and verification reports.
+- **`data/`**: `sources/manifest.json` (100 official allowlisted sources, all assigned `reviewer_id`), `drafts/` (`0` remaining post-promotion), `workflows/` (10 deep workflow bundles), `document_services/` (verified prerequisite portals), `reviewed/` (`100` promoted human-approved records: `90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`), `fixtures/` (synthetic isolation tests), and verification reports.
 - **`scripts/`**: `validate_catalogue.py`, `import_catalogue.py`, `generate_catalogue_report.py`, `verify_live_sources.py`, `generate_review_checklist.py`, `seed_e2e_emulator.py`, and `run_e2e_emulator.ps1`.
 - **`e2e/`**: Playwright real-browser tests against Vite preview + FastAPI + Firestore Emulator.
 
@@ -88,7 +88,7 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 - **Target Catalogue:** `100` unique canonical schemes (`20` each in `social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) plus `10` deep application workflow bundles (`2` per domain).
 - **Governance State Machine (`publisher.py`):** `DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` → `STALE` / `ARCHIVED`.
   - Automated ingestion (`ingestion/fetcher.py`) enforces allowlists, `robots.txt`, rate limits, and refuses `401`/`403` and CAPTCHAs.
-  - All curated items remain in `DRAFT` until independent human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`).
+  - All curated items remained in `DRAFT` until explicit human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`) via `scripts/promote_approved_catalogue.py` (`100` promoted to `data/reviewed/` and published to live `jansetu-ai-6bbcb`).
   - Citizen discovery, eligibility evaluation, planning, and grounded Q&A exclude `DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records.
 
 ---
@@ -102,8 +102,9 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 
 ---
 
-## 7. Demonstration & Release Separation
+## 7. Publication, Demonstration & Release Separation
 
-- **Implementation Status:** All 25 prompts designed, integrated, and tested end-to-end.
-- **Demonstration Environment (Emulator-Isolated):** Seeded strictly into the local **Firestore Emulator** (`demo-jansetu-ai`) using explicitly prefixed `e2e_*` records (`scripts/seed_e2e_emulator.py`) covering Journey 1 (Senior Citizen Pension with Income Certificate resolution) and Journey 2 (Student Scholarship with adaptive eligibility, alternative document resolution, copilot Q&A, and follow-up).
-- **Production Release Gate:** Production Firestore rollout remains gated on human reviewer sign-off across `data/drafts/` and `data/workflows/`, deployment credential provisioning, and security/legal operational sign-off detailed in [RELEASE_READINESS.md](RELEASE_READINESS.md).
+- **Implementation Status:** All `25 / 25` core prompts + Post-25..Post-32 live publication increments implemented, integrated, and tested cleanly.
+- **Live Cloud Firestore Catalogue (`jansetu-ai-6bbcb`):** All `100` approved schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `20` per domain) published idempotently (`987` documents across `14` collections, `0` synthetic records); `80` schemes retain `[curated_payload_checksum; live_http_snapshot_pending]` provenance pending manual HTTP re-checks.
+- **Isolated Automated Tests (`demo-jansetu-ai`):** Regression and Playwright E2E tests (`scripts/seed_e2e_emulator.py`) run strictly against the local Firestore Emulator (`80 passed, 5 skipped` backend `pytest`; `27 passed` Vitest; `2/2` Playwright journeys).
+- **Remaining Operational Gates:** Interactive `firebase login --reauth` for CLI deploy of `firestore.rules` & `firestore.indexes.json`, Spark daily read quota reset / Blaze upgrade (or published-catalogue read caching), physical handset testing, and pilot load/backup drills detailed in [RELEASE_READINESS.md](RELEASE_READINESS.md).

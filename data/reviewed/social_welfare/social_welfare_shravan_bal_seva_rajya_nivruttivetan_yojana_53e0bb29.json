@@ -1,0 +1,807 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "12356150e4935a07abeeb88640a65d3a43974a7ba9612450800f9a6d70aaf0dc",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "sjsa_mh_shravanbal__v1",
+    "source_id": "sjsa_mh_shravanbal",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+    "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+    "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [
+    {
+      "id": "mh_aaple_sarkar_revenue__v1",
+      "source_id": "mh_aaple_sarkar_revenue",
+      "version": 1,
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "publisher": "Revenue Department / MahaIT, Government of Maharashtra",
+      "document_title": "Aaple Sarkar Citizen Revenue Services (Income, Domicile, Senior Citizen Certificates)",
+      "evidence_locator": "Revenue Services — Income Certificate (15 days), Age/Domicile (15-30 days), Senior Citizen Certificate (7 days)",
+      "checksum": "9adaca38b6d42bc24d875541d58988be7d80d0742885406e30139f06b2cd58d3",
+      "retrieved_at": "2026-12-18T08:30:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "scheme": {
+    "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29",
+    "canonical_slug": "shravan-bal-seva-rajya-nivruttivetan-yojana-04aafe",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "senior-citizen",
+      "pension",
+      "maharashtra",
+      "bpl"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+    "scheme_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29",
+    "revision": 1,
+    "official_name": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+    "aliases": {
+      "en-IN": [
+        "Shravan Bal Old Age Pension Maharashtra",
+        "Shravanbal Seva Rajya Nivruttivetan"
+      ],
+      "hi-IN": [
+        "श्रवणबाल सेवा राज्य निवृत्तिवेतन योजना"
+      ],
+      "mr-IN": [
+        "श्रवणबाळ सेवा राज्य निवृत्तीवेतन योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "WORKFLOW_READY",
+    "coverage_level": "complete",
+    "application_channel": "hybrid",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "benefit": {
+      "benefit_type": "monthly_pension",
+      "amount_inr": 1500.0,
+      "amount_description": {
+        "en-IN": "Monthly financial pension of INR 1,500 via DBT for destitute senior citizens.",
+        "hi-IN": "निराश्रित वरिष्ठ नागरिकों को DBT के माध्यम से ₹1,500 प्रति माह पेंशन।",
+        "mr-IN": "निराधार ज्येष्ठ नागरिकांना DBT द्वारे दरमहा ₹1,500 निवृत्तीवेतन."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "sjsa_mh_shravanbal__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1__mr_IN",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "locale": "mr-IN",
+      "title": "श्रवणबाळ सेवा राज्य निवृत्तीवेतन योजना",
+      "summary": "महाराष्ट्रातील 65 वर्षे व त्यावरील निराधार ज्येष्ठ नागरिकांना दरमहा ₹1,500 आर्थिक सहाय्य देणारी राज्य योजना.",
+      "eligibility_overview": "वय 65+ वर्षे, महाराष्ट्राचे कायमचे रहिवासी (सामान्यतः 15+ वर्षे) आणि BPL यादीत नाव किंवा वार्षिक कौटुंबिक उत्पन्न ₹21,000 पर्यंत.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1__hi_IN",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "locale": "hi-IN",
+      "title": "श्रवणबाल सेवा राज्य निवृत्तिवेतन योजना",
+      "summary": "महाराष्ट्र राज्य की पेंशन योजना जो 65 वर्ष और उससे अधिक आयु के निराश्रित बुजुर्ग निवासियों को ₹1,500 प्रति माह प्रदान करती है।",
+      "eligibility_overview": "आयु 65+ वर्ष, महाराष्ट्र के स्थायी निवासी (सामान्यतः 15+ वर्ष), तथा BPL सूची में नाम या वार्षिक पारिवारिक आय ₹21,000 तक।",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1__en_IN",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "locale": "en-IN",
+      "title": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+      "summary": "Maharashtra state pension scheme providing INR 1,500 per month to destitute elderly residents aged 65 years and above.",
+      "eligibility_overview": "Age 65+ years, permanent resident of Maharashtra (typically 15+ years), and BPL list inclusion or annual family income up to INR 21,000.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "state_of_residence",
+      "fact_key": "state_of_residence",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुमचे सध्याचे कायमचे निवास राज्य कोणते आहे?",
+        "hi-IN": "आपका वर्तमान स्थायी निवास राज्य कौन सा है?",
+        "en-IN": "What is your current permanent state of residence?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "MH",
+          "labels": {
+            "mr-IN": "महाराष्ट्र",
+            "hi-IN": "महाराष्ट्र",
+            "en-IN": "Maharashtra"
+          }
+        },
+        {
+          "value": "OTHER",
+          "labels": {
+            "mr-IN": "इतर राज्य",
+            "hi-IN": "अन्य राज्य",
+            "en-IN": "Other State"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "mh_residence_years",
+      "fact_key": "mh_residence_years",
+      "value_type": "integer",
+      "units": "years",
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुम्ही महाराष्ट्रात किती वर्षांपासून कायमस्वरूपी वास्तव्यास आहात?",
+        "hi-IN": "आप महाराष्ट्र में कितने वर्षों से स्थायी रूप से निवास कर रहे हैं?",
+        "en-IN": "For how many years have you been permanently residing in Maharashtra?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 120.0,
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "applicant_age_years",
+      "fact_key": "applicant_age_years",
+      "value_type": "integer",
+      "units": "years",
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "अर्जदाराचे वय किती वर्षे आहे?",
+        "hi-IN": "आवेदक की आयु कितने वर्ष है?",
+        "en-IN": "What is the applicant's age in years?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 120.0,
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "is_bpl_household",
+      "fact_key": "is_bpl_household",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुमचे नाव दारिद्र्यरेषेखालील (BPL) यादीत आहे का?",
+        "hi-IN": "क्या आपका नाम गरीबी रेखा से नीचे (BPL) सूची में है?",
+        "en-IN": "Is your household listed under Below Poverty Line (BPL)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "family_income_inr",
+      "fact_key": "family_income_inr",
+      "value_type": "integer",
+      "units": "INR",
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "वार्षिक कौटुंबिक उत्पन्न किती रुपये आहे?",
+        "hi-IN": "वार्षिक पारिवारिक आय कितने रुपये है?",
+        "en-IN": "What is your total annual family income in INR?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 100000000.0,
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "eligibility_rules": [
+    {
+      "id": "rule_mh_shravan_bal_v1",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "expression": {
+        "node_type": "logical",
+        "op": "AND",
+        "children": [
+          {
+            "node_type": "comparison",
+            "rule_id": "sb_state_mh",
+            "field_key": "state_of_residence",
+            "op": "EQ",
+            "value": "MH",
+            "max_value": null,
+            "units": null,
+            "source_version_id": "sjsa_mh_shravanbal__v1",
+            "reason_code": "MUST_RESIDE_IN_MH"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "sb_mh_15yr",
+            "field_key": "mh_residence_years",
+            "op": "GTE",
+            "value": 15,
+            "max_value": null,
+            "units": "years",
+            "source_version_id": "sjsa_mh_shravanbal__v1",
+            "reason_code": "PERMANENT_RESIDENT_15YRS"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "sb_age_65",
+            "field_key": "applicant_age_years",
+            "op": "GTE",
+            "value": 65,
+            "max_value": null,
+            "units": "years",
+            "source_version_id": "sjsa_mh_shravanbal__v1",
+            "reason_code": "AGE_65_PLUS"
+          },
+          {
+            "node_type": "logical",
+            "op": "OR",
+            "children": [
+              {
+                "node_type": "comparison",
+                "rule_id": "sb_bpl_true",
+                "field_key": "is_bpl_household",
+                "op": "EQ",
+                "value": true,
+                "max_value": null,
+                "units": null,
+                "source_version_id": "sjsa_mh_shravanbal__v1",
+                "reason_code": "BPL_LISTED"
+              },
+              {
+                "node_type": "comparison",
+                "rule_id": "sb_income_21k",
+                "field_key": "family_income_inr",
+                "op": "LTE",
+                "value": 21000,
+                "max_value": null,
+                "units": "INR",
+                "source_version_id": "sjsa_mh_shravanbal__v1",
+                "reason_code": "INCOME_LTE_21000"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage_level": "complete",
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "reason_code": "MH_SHRAVAN_BAL_ELIGIBLE",
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_mh_income_certificate",
+      "code": "mh_income_certificate",
+      "labels": {
+        "mr-IN": "उत्पन्नाचा दाखला (तहसीलदार)",
+        "hi-IN": "आय प्रमाण पत्र (तहसीलदार)",
+        "en-IN": "Income Certificate (Tahsildar)"
+      },
+      "issuer": "Revenue Department, Maharashtra (Tahsildar / Nayab Tahsildar)",
+      "validity_days": 365,
+      "metadata_fields": [
+        "annual_income_inr",
+        "issue_date"
+      ],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_bpl_ration_card",
+      "code": "bpl_ration_card",
+      "labels": {
+        "mr-IN": "BPL / पिवळे रेशन कार्ड",
+        "hi-IN": "BPL / पीला राशन कार्ड",
+        "en-IN": "BPL List / Yellow Ration Card"
+      },
+      "issuer": "Food, Civil Supplies and Consumer Protection Dept, Maharashtra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_senior_citizen_or_age_cert",
+      "code": "senior_citizen_or_age_cert",
+      "labels": {
+        "mr-IN": "वय प्रमाणपत्र / ज्येष्ठ नागरिक प्रमाणपत्र",
+        "hi-IN": "आयु प्रमाण पत्र / वरिष्ठ नागरिक प्रमाण पत्र",
+        "en-IN": "Age Proof / Senior Citizen Certificate"
+      },
+      "issuer": "Tahsildar / School / Municipal Birth Registry",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mh_domicile_certificate",
+      "code": "mh_domicile_certificate",
+      "labels": {
+        "mr-IN": "अधिवास प्रमाणपत्र (महाराष्ट्र)",
+        "hi-IN": "अधिवास / निवास प्रमाण पत्र",
+        "en-IN": "Maharashtra Domicile Certificate"
+      },
+      "issuer": "Revenue Department, Maharashtra (Tahsildar / SDO)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mh_residence_alt",
+      "code": "mh_residence_alt",
+      "labels": {
+        "mr-IN": "रेशन कार्ड / वीज बिल / मतदार ओळखपत्र",
+        "hi-IN": "राशन कार्ड / बिजली बिल / मतदाता पहचान पत्र",
+        "en-IN": "Ration Card / Electricity Bill / Voter ID"
+      },
+      "issuer": "Municipal / DISCOM / ECI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "document_groups": [
+    {
+      "id": "grp_sb_income_or_bpl",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "title": {
+        "mr-IN": "उत्पन्न किंवा BPL पुरावा (कोणताही एक)",
+        "hi-IN": "आय या BPL प्रमाण (कोई एक)",
+        "en-IN": "Income or BPL Proof (Any 1)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sb_age_proof",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "title": {
+        "mr-IN": "वय प्रमाणपत्र (65+ वर्षे सिद्ध करण्यासाठी)",
+        "hi-IN": "आयु प्रमाण पत्र (65+ वर्ष सिद्ध करने हेतु)",
+        "en-IN": "Age Proof (65+ Years)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sb_residence_proof",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "title": {
+        "mr-IN": "महाराष्ट्र वास्तव्य पुरावा (कोणताही एक)",
+        "hi-IN": "महाराष्ट्र निवास प्रमाण (कोई एक)",
+        "en-IN": "Maharashtra Residence Proof (Any 1)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    }
+  ],
+  "document_group_members": [
+    {
+      "id": "grp_sb_income_or_bpl__doc_mh_income_certificate",
+      "group_id": "grp_sb_income_or_bpl",
+      "document_type_id": "doc_mh_income_certificate",
+      "is_preferred": true,
+      "notes": {
+        "en-IN": "Tahsildar Income Certificate showing annual income <= INR 21,000."
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sb_income_or_bpl__doc_bpl_ration_card",
+      "group_id": "grp_sb_income_or_bpl",
+      "document_type_id": "doc_bpl_ration_card",
+      "is_preferred": false,
+      "notes": {
+        "en-IN": "Valid BPL list inclusion or yellow ration card."
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sb_age_proof__doc_senior_citizen_or_age_cert",
+      "group_id": "grp_sb_age_proof",
+      "document_type_id": "doc_senior_citizen_or_age_cert",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sb_residence_proof__doc_mh_domicile_certificate",
+      "group_id": "grp_sb_residence_proof",
+      "document_type_id": "doc_mh_domicile_certificate",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sb_residence_proof__doc_mh_residence_alt",
+      "group_id": "grp_sb_residence_proof",
+      "document_type_id": "doc_mh_residence_alt",
+      "is_preferred": false,
+      "notes": {},
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_mh_income_certificate",
+      "title": {
+        "mr-IN": "महाराष्ट्र उत्पन्नाचा दाखला (आपले सरकार)",
+        "hi-IN": "महाराष्ट्र आय प्रमाण पत्र (आपले सरकार)",
+        "en-IN": "Maharashtra Income Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar / Nayab Tahsildar), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे आपले सरकार सेवा केंद्र / सेतू कार्यालय",
+        "hi-IN": "निकटतम आपले सरकार सेवा केंद्र / सेतु कार्यालय",
+        "en-IN": "Nearest Aaple Sarkar Seva Kendra / Setu Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "15 दिवस (महाराष्ट्र लोकसेवा हक्क कायदा)",
+        "hi-IN": "15 दिन (महाराष्ट्र लोक सेवा अधिकार अधिनियम)",
+        "en-IN": "15 days (Maharashtra Right to Public Services Act)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_mh_domicile_certificate",
+      "title": {
+        "mr-IN": "महाराष्ट्र वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्र (आपले सरकार)",
+        "hi-IN": "महाराष्ट्र आयु, राष्ट्रीयता एवं अधिवास प्रमाण पत्र",
+        "en-IN": "Maharashtra Age, Nationality & Domicile Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar / SDO), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "hi-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "en-IN": "Aaple Sarkar Seva Kendra / Tahsildar Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "15 ते 30 दिवस",
+        "hi-IN": "15 से 30 दिन",
+        "en-IN": "15 to 30 days"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_mh_senior_citizen_certificate",
+      "title": {
+        "mr-IN": "ज्येष्ठ नागरिक प्रमाणपत्र (आपले सरकार)",
+        "hi-IN": "वरिष्ठ नागरिक प्रमाण पत्र (आपले सरकार)",
+        "en-IN": "Maharashtra Senior Citizen Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "hi-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "en-IN": "Aaple Sarkar Seva Kendra / Tahsildar Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "7 दिवस",
+        "hi-IN": "7 दिन",
+        "en-IN": "7 days"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "dependency_edges": [
+    {
+      "id": "edge_income_cert_to_aaple",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_mh_income_certificate",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_mh_income_certificate",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "mh_aaple_sarkar_revenue__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "edge_domicile_cert_to_aaple",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_mh_domicile_certificate",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_mh_domicile_certificate",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "mh_aaple_sarkar_revenue__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "edge_age_cert_to_senior_svc",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_senior_citizen_or_age_cert",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_mh_senior_citizen_certificate",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "mh_aaple_sarkar_revenue__v1",
+      "is_synthetic": false
+    }
+  ],
+  "application_steps": [
+    {
+      "id": "step_sb_1_docs",
+      "parent_type": "scheme_version",
+      "parent_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "आवश्यक कागदपत्रे तपासा",
+        "hi-IN": "आवश्यक दस्तावेज़ जांचें",
+        "en-IN": "Verify Required Documents"
+      },
+      "description": {
+        "mr-IN": "वय (65+), रहिवास आणि उत्पन्न/BPL प्रमाणपत्रे तयार ठेवा.",
+        "hi-IN": "आयु (65+), निवास और आय/BPL प्रमाणपत्र तैयार रखें।",
+        "en-IN": "Ensure age (65+), Maharashtra residence, and income (<= INR 21,000) or BPL documents are ready."
+      },
+      "completion_criteria": {
+        "mr-IN": "सर्व कागदपत्र गट पूर्ण",
+        "hi-IN": "सभी दस्तावेज़ समूह पूर्ण",
+        "en-IN": "All document groups satisfied"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "document_check",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_sb_2_portal",
+      "parent_type": "scheme_version",
+      "parent_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "आपले सरकार किंवा तहसीलदार कार्यालयात अर्ज करा",
+        "hi-IN": "आपले सरकार या तहसीलदार कार्यालय में आवेदन करें",
+        "en-IN": "Submit Application via Aaple Sarkar or Tahsildar Office"
+      },
+      "description": {
+        "mr-IN": "aaplesarkar.mahaonline.gov.in वर नोंदणी करा किंवा सेतू केंद्र/तहसीलदार (संजय गांधी निराधार शाखा) येथे अर्ज सादर करा.",
+        "hi-IN": "aaplesarkar.mahaonline.gov.in पर लॉगिन करें या सेतु केंद्र/तहसीलदार (संजय गांधी निराधार शाखा) में आवेदन जमा करें।",
+        "en-IN": "Apply online at aaplesarkar.mahaonline.gov.in or via Setu Kendra / Tahsildar Sanjay Gandhi Niradhar branch."
+      },
+      "completion_criteria": {
+        "mr-IN": "अर्ज पावती क्रमांक जतन केला",
+        "hi-IN": "आवेदन रसीद संख्या सुरक्षित की",
+        "en-IN": "Application acknowledgement saved"
+      },
+      "depends_on_step_ids": [
+        "step_sb_1_docs"
+      ],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_sb_3_track",
+      "parent_type": "scheme_version",
+      "parent_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "step_number": 3,
+      "title": {
+        "mr-IN": "मंजुरी व DBT स्थिती तपासा",
+        "hi-IN": "स्वीकृति और DBT स्थिति जांचें",
+        "en-IN": "Track Sanction & Bank DBT"
+      },
+      "description": {
+        "mr-IN": "तलाठी व तहसीलदार पडताळणीनंतर आधार-संलग्न खात्यात दरमहा ₹1,500 DBT सुरू होईल.",
+        "hi-IN": "तलाठी व तहसीलदार सत्यापन के बाद आधार-लिंक्ड खाते में ₹1,500/माह DBT प्रारंभ होगा।",
+        "en-IN": "After local Talathi/Tahsildar verification, INR 1,500/month DBT begins in Aadhaar-seeded bank account."
+      },
+      "completion_criteria": {
+        "mr-IN": "अर्ज स्थिती नोंदवली",
+        "hi-IN": "आवेदन स्थिति दर्ज की",
+        "en-IN": "Self-reported submission status recorded"
+      },
+      "depends_on_step_ids": [
+        "step_sb_2_portal"
+      ],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_aaple_income_1",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_mh_income_certificate",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "आपले सरकारवर लॉगिन व महसूल विभाग निवडा",
+        "hi-IN": "आपले सरकार पर लॉगिन कर राजस्व विभाग चुनें",
+        "en-IN": "Log in to Aaple Sarkar & Select Income Certificate"
+      },
+      "description": {
+        "mr-IN": "aaplesarkar.mahaonline.gov.in वर OTP द्वारे नोंदणी करून Revenue Services मधून Income Certificate निवडा.",
+        "hi-IN": "aaplesarkar.mahaonline.gov.in पर OTP पंजीकरण कर Revenue Services में Income Certificate चुनें।",
+        "en-IN": "Register via mobile OTP on aaplesarkar.mahaonline.gov.in and choose Revenue Department -> Income Certificate."
+      },
+      "completion_criteria": {
+        "mr-IN": "फॉर्म व कागदपत्रे अपलोड केली",
+        "hi-IN": "फॉर्म व दस्तावेज़ अपलोड किए",
+        "en-IN": "Form filled and identity/address/income proofs uploaded"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "mh_aaple_sarkar_revenue__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_aaple_income_2",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_mh_income_certificate",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "शुल्क भरून 15 दिवसांत दाखला डाउनलोड करा",
+        "hi-IN": "शुल्क जमा कर 15 दिन में प्रमाणपत्र डाउनलोड करें",
+        "en-IN": "Pay Fee & Download Digitally Signed Certificate (15 Days)"
+      },
+      "description": {
+        "mr-IN": "नाममात्र शुल्क भरा आणि तहसीलदार मंजुरीनंतर डिजिटल स्वाक्षरी केलेला उत्पन्नाचा दाखला डाउनलोड करा.",
+        "hi-IN": "निर्धारित शुल्क भरें और तहसीलदार स्वीकृति के बाद डिजिटल हस्ताक्षरित आय प्रमाणपत्र डाउनलोड करें।",
+        "en-IN": "Pay applicable fee, save Application ID, and download digitally signed Income Certificate after Tahsildar approval."
+      },
+      "completion_criteria": {
+        "mr-IN": "उत्पन्नाचा दाखला प्राप्त झाला",
+        "hi-IN": "आय प्रमाणपत्र प्राप्त हुआ",
+        "en-IN": "Income Certificate obtained"
+      },
+      "depends_on_step_ids": [
+        "step_aaple_income_1"
+      ],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "mh_aaple_sarkar_revenue__v1",
+      "is_synthetic": false
+    }
+  ]
+}

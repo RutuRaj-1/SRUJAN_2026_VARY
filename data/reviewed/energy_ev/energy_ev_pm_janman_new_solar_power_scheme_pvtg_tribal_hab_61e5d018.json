@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "f8eaa8ac112d5205aafa242e2e5eada4e904867c32154b19bf4ee076532629c5",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mnre_pm_janman_solar__v1",
+    "source_id": "mnre_pm_janman_solar",
+    "version": 1,
+    "url": "https://mnre.gov.in/",
+    "publisher": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "document_title": "PM-JANMAN New Solar Power Scheme (PVTG & Tribal Habitations)",
+    "evidence_locator": "MNRE PM-JANMAN New Solar Power Scheme Official Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8a78e94c9271095312663db024d2037f35a7e410078544e097d62ffc08ffc01e",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018",
+    "canonical_slug": "pm-janman-new-solar-power-scheme-pvtg-tribal-habitations-7bbe13",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "off-grid-solar",
+      "pvtg",
+      "tribal",
+      "household",
+      "100-percent-cfa"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1",
+    "scheme_id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018",
+    "revision": 1,
+    "official_name": "PM-JANMAN New Solar Power Scheme (PVTG & Tribal Habitations)",
+    "aliases": {
+      "en-IN": [
+        "PM-JANMAN Off-Grid Solar Scheme",
+        "PVTG Household Solarisation"
+      ],
+      "hi-IN": [
+        "पीएम-जनमन नई सौर ऊर्जा योजना (PVTG आवास विद्युतीकरण)"
+      ],
+      "mr-IN": [
+        "पीएम-जनमन नवीन सौर ऊर्जा योजना (PVTG व आदिवासी वस्त्या)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://mnre.gov.in/",
+    "benefit": {
+      "benefit_type": "full_central_grant_offgrid_solar",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "100% Central Financial Assistance for 0.3 kW off-grid Solar Home Lighting Systems / solar micro-grids in un-electrified PVTG households and solar lighting for Multi-Purpose Centres (MPCs).",
+        "hi-IN": "अविद्युतीकृत PVTG घरों में 0.3 kW ऑफ-ग्रिड सोलर होम लाइटिंग सिस्टम / सोलर माइक्रो-ग्रिड एवं बहुउद्देशीय केंद्रों हेतु 100% केंद्रीय वित्तीय सहायता।",
+        "mr-IN": "वीज नसलेल्या PVTG कुटुंबांसाठी 0.3 kW ऑफ-ग्रिड सोलर होम लाइटिंग / मायक्रोग्रिड व बहुउद्देशीय केंद्रांसाठी 100% केंद्रीय अनुदान."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "source_version_ids": [
+      "mnre_pm_janman_solar__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1__mr_IN",
+      "scheme_version_id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1",
+      "locale": "mr-IN",
+      "title": "पीएम-जनमन नवीन सौर ऊर्जा योजना (PVTG व आदिवासी वस्त्या)",
+      "summary": "ज्या आदिवासी व PVTG वस्त्यांपर्यंत वीज ग्रिड पोहोचणे कठीण आहे तेथे 100% केंद्रीय निधीतून ऑफ-ग्रिड सौर ऊर्जा देणारी MNRE योजना.",
+      "eligibility_overview": "आदिवासी विकास मंत्रालयाने निश्चित केलेल्या PVTG/आदिवासी वस्तीतील वीज नसलेले कुटुंब (जिथे ग्रिड विस्तार शक्य नाही).",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_janman_solar__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1__hi_IN",
+      "scheme_version_id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1",
+      "locale": "hi-IN",
+      "title": "पीएम-जनमन नई सौर ऊर्जा योजना (PVTG आवास विद्युतीकरण)",
+      "summary": "जहां ग्रिड विस्तार व्यावहारिक नहीं है वहां विशेष रूप से कमजोर जनजातीय समूह (PVTG) के घरों के सौर विद्युतीकरण की 100% केंद्रीय योजना।",
+      "eligibility_overview": "जनजातीय कार्य मंत्रालय द्वारा चिन्हित PVTG/आदिवासी बस्ती का अविद्युतीकृत परिवार जहां ग्रिड विस्तार तकनीकी-आर्थिक रूप से संभव नहीं है।",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_janman_solar__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1__en_IN",
+      "scheme_version_id": "energy_ev_pm_janman_new_solar_power_scheme_pvtg_tribal_hab_61e5d018__v1",
+      "locale": "en-IN",
+      "title": "PM-JANMAN New Solar Power Scheme (PVTG & Tribal Habitations)",
+      "summary": "MNRE 100%-funded off-grid solar electrification programme for Particularly Vulnerable Tribal Group (PVTG) households and habitations where grid extension is infeasible.",
+      "eligibility_overview": "Un-electrified household in an identified PVTG/tribal habitation mapped by Ministry of Tribal Affairs where grid extension is not techno-economically feasible.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_janman_solar__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

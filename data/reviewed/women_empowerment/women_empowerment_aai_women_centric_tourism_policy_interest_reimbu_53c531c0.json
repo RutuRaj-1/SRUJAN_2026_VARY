@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "d7cb1691f263b1b4e5a1dcff4742f861e5804f019d7462c773bd9917e4dc305b",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_tourism_aai_policy__v1",
+    "source_id": "mh_tourism_aai_policy",
+    "version": 1,
+    "url": "https://www.maharashtratourism.gov.in/#mh_tourism_aai_policy",
+    "publisher": "Directorate of Tourism / MTDC, Government of Maharashtra",
+    "document_title": "Aai Women-Centric Tourism Policy — Interest Reimbursement Scheme (Maharashtra)",
+    "evidence_locator": "maharashtratourism.gov.in — Aai Women-Centric Tourism Policy GR [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "cb41abd735bae3b2adfa4b2acdb32866c4ff8f21aa29fefa3704b91a6538743b",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2023-05-31",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0",
+    "canonical_slug": "aai-women-centric-tourism-policy-interest-reimbursement-scheme-maharashtra-5ea22b",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "women-entrepreneurship",
+      "tourism-hospitality",
+      "interest-reimbursement",
+      "mtdc"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1",
+    "scheme_id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0",
+    "revision": 1,
+    "official_name": "Aai Women-Centric Tourism Policy — Interest Reimbursement Scheme (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra Aai Women Tourism Policy",
+        "Aai Tourism Loan Interest Subsidy"
+      ],
+      "hi-IN": [
+        "'आई' महिला-केंद्रित पर्यटन नीति (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "'आई' महिला-केंद्रित पर्यटन धोरण (महाराष्ट्र व्याज परतावा योजना)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://www.maharashtratourism.gov.in/",
+    "benefit": {
+      "benefit_type": "business_loan_interest_reimbursement",
+      "amount_inr": 450000.0,
+      "amount_description": {
+        "mr-IN": "100% महिला मालकीच्या नोंदणीकृत पर्यटन व्यवसायांना ₹15 लाखांपर्यंतच्या कर्जावर 12% पर्यंत व्याज परतावा (कमाल ₹4.50 लाख किंवा 7 वर्षे).",
+        "hi-IN": "100% महिला स्वामित्व वाले पंजीकृत पर्यटन व्यवसायों को ₹15 लाख तक के ऋण पर 12% तक ब्याज प्रतिपूर्ति (अधिकतम ₹4.50 लाख या 7 वर्ष)।",
+        "en-IN": "Interest reimbursement up to 12% p.a. on bank loans up to INR 15,00,000 (capped at INR 4,50,000 total or 7 years, whichever is earlier) for 100% woman-owned MTDC-registered tourism enterprises."
+      },
+      "recurring": true
+    },
+    "effective_from": "2023-05-31",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Directorate of Tourism / MTDC, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_tourism_aai_policy__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1",
+      "locale": "mr-IN",
+      "title": "'आई' महिला-केंद्रित पर्यटन धोरण (महाराष्ट्र व्याज परतावा योजना)",
+      "summary": "महाराष्ट्रात होमस्टे, कृषी-पर्यटन, कॅफे, हस्तकला, वेलनेस व ट्रॅव्हल एजन्सी सुरू करणाऱ्या 100% महिला मालकीच्या व्यवसायांसाठी व्याज परतावा धोरण.",
+      "eligibility_overview": "100% महिला मालकी व व्यवस्थापन (₹100 स्टॅम्प प्रतिज्ञापत्र), महाराष्ट्रातील DoT/MTDC नोंदणीकृत पर्यटन व्यवसाय (होमस्टे/कृषी पर्यटन/कॅफे/हस्तकला इ.), GST/FDA परवाने.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_tourism_aai_policy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1",
+      "locale": "hi-IN",
+      "title": "'आई' महिला-केंद्रित पर्यटन नीति (महाराष्ट्र)",
+      "summary": "महाराष्ट्र में होमस्टे, एग्रो-टूरिज्म, कैफे, क्राफ्ट व टूर व्यवसाय चलाने वाली 100% महिला-स्वामित्व इकाइयों हेतु ब्याज प्रतिपूर्ति योजना।",
+      "eligibility_overview": "100% महिला स्वामित्व व प्रबंधन, महाराष्ट्र में DoT/MTDC पंजीकृत पर्यटन गतिविधि, ₹100 स्टाम्प शपथ पत्र।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_tourism_aai_policy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1__en_IN",
+      "scheme_version_id": "women_empowerment_aai_women_centric_tourism_policy_interest_reimbu_53c531c0__v1",
+      "locale": "en-IN",
+      "title": "Aai Women-Centric Tourism Policy — Interest Reimbursement Scheme (Maharashtra)",
+      "summary": "Maharashtra Directorate of Tourism policy offering up to 12% interest reimbursement on INR 15L loans for 100% woman-owned/managed tourism businesses registered with DoT/MTDC.",
+      "eligibility_overview": "Business 100% owned and managed by women (notarized affidavit on INR 100 stamp paper); registered with Maharashtra DoT/MTDC across approved tourism categories (homestay, agro-tourism, cafe, craft, wellness, tour ops); regular loan repayment subject to bank appraisal.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_tourism_aai_policy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,680 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "143870814bfe01975b7c0162f24a2b2248c43646b0d89a964fc6f2075a0862d3",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "sjsa_mh_sanjay_gandhi__v1",
+    "source_id": "sjsa_mh_sanjay_gandhi",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Sanjay Gandhi Niradhar Anudan Yojana",
+    "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+    "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [
+    {
+      "id": "mh_aaple_sarkar_revenue__v1",
+      "source_id": "mh_aaple_sarkar_revenue",
+      "version": 1,
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "publisher": "Revenue Department / MahaIT, Government of Maharashtra",
+      "document_title": "Aaple Sarkar Citizen Revenue Services (Income, Domicile, Senior Citizen Certificates)",
+      "evidence_locator": "Revenue Services — Income Certificate (15 days), Age/Domicile (15-30 days), Senior Citizen Certificate (7 days)",
+      "checksum": "9adaca38b6d42bc24d875541d58988be7d80d0742885406e30139f06b2cd58d3",
+      "retrieved_at": "2026-12-18T08:30:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "depwd_udid__v1",
+      "source_id": "depwd_udid",
+      "version": 1,
+      "url": "https://www.swavlambancard.gov.in/",
+      "publisher": "Department of Empowerment of Persons with Disabilities (DEPwD), Government of India",
+      "document_title": "Unique Disability ID (UDID) & Swavlamban Card Registration",
+      "evidence_locator": "Swavlamban UDID Registration & Assessment Process",
+      "checksum": "c6b31f399ff6da65941996eb6997478b12b4b5c5263858b3459b4a0380a39621",
+      "retrieved_at": "2026-12-18T08:30:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "scheme": {
+    "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056",
+    "canonical_slug": "sanjay-gandhi-niradhar-anudan-yojana-24e17c",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "destitute",
+      "disability",
+      "widow",
+      "maharashtra"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+    "scheme_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056",
+    "revision": 1,
+    "official_name": "Sanjay Gandhi Niradhar Anudan Yojana",
+    "aliases": {
+      "en-IN": [
+        "Sanjay Gandhi Destitute Grant Maharashtra"
+      ],
+      "hi-IN": [
+        "संजय गांधी निराधार अनुदान योजना"
+      ],
+      "mr-IN": [
+        "संजय गांधी निराधार अनुदान योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "WORKFLOW_READY",
+    "coverage_level": "complete",
+    "application_channel": "hybrid",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "benefit": {
+      "benefit_type": "monthly_pension",
+      "amount_inr": 1500.0,
+      "amount_description": {
+        "en-IN": "Monthly financial sustenance grant (INR 1,500 per month) for destitute persons, orphans, PwDs, widows, and critically ill individuals below 65.",
+        "hi-IN": "65 वर्ष से कम आयु के निराश्रित व्यक्तियों, अनाथों, दिव्यांगों, विधवाओं और गंभीर रूप से बीमार नागरिकों को ₹1,500 प्रति माह सहायता।",
+        "mr-IN": "65 वर्षांखालील निराधार व्यक्ती, अनाथ, दिव्यांग, विधवा आणि गंभीर आजारी नागरिकांसाठी दरमहा ₹1,500 आर्थिक मदत."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "sjsa_mh_sanjay_gandhi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1__mr_IN",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "locale": "mr-IN",
+      "title": "संजय गांधी निराधार अनुदान योजना",
+      "summary": "65 वर्षांखालील निराधार, दिव्यांग, अनाथ, विधवा व गंभीर आजारी महाराष्ट्र रहिवाशांसाठी मासिक अर्थसहाय्य योजना.",
+      "eligibility_overview": "वय 65 वर्षांखालील, महाराष्ट्राचे कायमचे रहिवासी, पात्र प्रवर्ग (निराधार, अनाथ, दिव्यांग, विधवा किंवा गंभीर आजार), BPL किंवा उत्पन्न ₹21,000 पर्यंत (दिव्यांगांसाठी ₹50,000).",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1__hi_IN",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "locale": "hi-IN",
+      "title": "संजय गांधी निराधार अनुदान योजना",
+      "summary": "महाराष्ट्र की मासिक सहायता योजना जो 65 वर्ष से कम आयु के निराश्रित, दिव्यांग, अनाथ, विधवा और गंभीर बीमारियों से पीड़ित नागरिकों को सहारा देती है।",
+      "eligibility_overview": "आयु 65 वर्ष से कम, महाराष्ट्र के स्थायी निवासी, पात्र श्रेणी (निराश्रित, अनाथ, दिव्यांग, विधवा या गंभीर बीमारी), BPL या आय ₹21,000 तक (दिव्यांगों हेतु ₹50,000)।",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1__en_IN",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "locale": "en-IN",
+      "title": "Sanjay Gandhi Niradhar Anudan Yojana",
+      "summary": "Maharashtra monthly financial grant for destitute persons, persons with disabilities, orphans, destitute widows, and citizens with critical illnesses under age 65.",
+      "eligibility_overview": "Age below 65 years, permanent resident of Maharashtra, vulnerable category (destitute, orphan, PwD, destitute widow, or critical illness), BPL or annual income <= INR 21,000 (<= INR 50,000 for PwDs).",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "state_of_residence",
+      "fact_key": "state_of_residence",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुमचे सध्याचे कायमचे निवास राज्य कोणते आहे?",
+        "hi-IN": "आपका वर्तमान स्थायी निवास राज्य कौन सा है?",
+        "en-IN": "What is your current permanent state of residence?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "MH",
+          "labels": {
+            "mr-IN": "महाराष्ट्र",
+            "hi-IN": "महाराष्ट्र",
+            "en-IN": "Maharashtra"
+          }
+        },
+        {
+          "value": "OTHER",
+          "labels": {
+            "mr-IN": "इतर राज्य",
+            "hi-IN": "अन्य राज्य",
+            "en-IN": "Other State"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "applicant_age_years",
+      "fact_key": "applicant_age_years",
+      "value_type": "integer",
+      "units": "years",
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "अर्जदाराचे वय किती वर्षे आहे?",
+        "hi-IN": "आवेदक की आयु कितने वर्ष है?",
+        "en-IN": "What is the applicant's age in years?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 120.0,
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "is_bpl_household",
+      "fact_key": "is_bpl_household",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुमचे नाव दारिद्र्यरेषेखालील (BPL) यादीत आहे का?",
+        "hi-IN": "क्या आपका नाम गरीबी रेखा से नीचे (BPL) सूची में है?",
+        "en-IN": "Is your household listed under Below Poverty Line (BPL)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "family_income_inr",
+      "fact_key": "family_income_inr",
+      "value_type": "integer",
+      "units": "INR",
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "वार्षिक कौटुंबिक उत्पन्न किती रुपये आहे?",
+        "hi-IN": "वार्षिक पारिवारिक आय कितने रुपये है?",
+        "en-IN": "What is your total annual family income in INR?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 100000000.0,
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "has_disability",
+      "fact_key": "has_disability",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "अर्जदारास प्रमाणित दिव्यांगत्व आहे का?",
+        "hi-IN": "क्या आवेदक को प्रमाणित दिव्यांगता है?",
+        "en-IN": "Does the applicant have a certified disability?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "eligibility_rules": [
+    {
+      "id": "rule_mh_sanjay_gandhi_v1",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "expression": {
+        "node_type": "logical",
+        "op": "AND",
+        "children": [
+          {
+            "node_type": "comparison",
+            "rule_id": "sg_state_mh",
+            "field_key": "state_of_residence",
+            "op": "EQ",
+            "value": "MH",
+            "max_value": null,
+            "units": null,
+            "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+            "reason_code": "MUST_RESIDE_IN_MH"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "sg_age_under_65",
+            "field_key": "applicant_age_years",
+            "op": "LT",
+            "value": 65,
+            "max_value": null,
+            "units": "years",
+            "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+            "reason_code": "AGE_UNDER_65"
+          },
+          {
+            "node_type": "logical",
+            "op": "OR",
+            "children": [
+              {
+                "node_type": "comparison",
+                "rule_id": "sg_bpl",
+                "field_key": "is_bpl_household",
+                "op": "EQ",
+                "value": true,
+                "max_value": null,
+                "units": null,
+                "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+                "reason_code": "BPL_LISTED"
+              },
+              {
+                "node_type": "comparison",
+                "rule_id": "sg_income_21k",
+                "field_key": "family_income_inr",
+                "op": "LTE",
+                "value": 21000,
+                "max_value": null,
+                "units": "INR",
+                "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+                "reason_code": "GENERAL_INCOME_LTE_21000"
+              },
+              {
+                "node_type": "logical",
+                "op": "AND",
+                "children": [
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "sg_pwd_true",
+                    "field_key": "has_disability",
+                    "op": "EQ",
+                    "value": true,
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+                    "reason_code": "PWD_CATEGORY"
+                  },
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "sg_pwd_income_50k",
+                    "field_key": "family_income_inr",
+                    "op": "LTE",
+                    "value": 50000,
+                    "max_value": null,
+                    "units": "INR",
+                    "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+                    "reason_code": "PWD_INCOME_LTE_50000"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coverage_level": "complete",
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "reason_code": "MH_SANJAY_GANDHI_ELIGIBLE",
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_mh_income_certificate",
+      "code": "mh_income_certificate",
+      "labels": {
+        "mr-IN": "उत्पन्नाचा दाखला (तहसीलदार)",
+        "hi-IN": "आय प्रमाण पत्र (तहसीलदार)",
+        "en-IN": "Income Certificate (Tahsildar)"
+      },
+      "issuer": "Revenue Department, Maharashtra (Tahsildar / Nayab Tahsildar)",
+      "validity_days": 365,
+      "metadata_fields": [
+        "annual_income_inr",
+        "issue_date"
+      ],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_bpl_ration_card",
+      "code": "bpl_ration_card",
+      "labels": {
+        "mr-IN": "BPL / पिवळे रेशन कार्ड",
+        "hi-IN": "BPL / पीला राशन कार्ड",
+        "en-IN": "BPL List / Yellow Ration Card"
+      },
+      "issuer": "Food, Civil Supplies and Consumer Protection Dept, Maharashtra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_udid_disability_cert",
+      "code": "udid_disability_cert",
+      "labels": {
+        "mr-IN": "UDID कार्ड / दिव्यांग प्रमाणपत्र",
+        "hi-IN": "UDID कार्ड / दिव्यांगता प्रमाण पत्र",
+        "en-IN": "UDID Card / Disability Certificate"
+      },
+      "issuer": "Civil Surgeon / Medical Board via Swavlamban Portal",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "depwd_udid__v1",
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "document_groups": [
+    {
+      "id": "grp_sg_income_or_bpl",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "title": {
+        "mr-IN": "उत्पन्न किंवा BPL पुरावा (कोणताही एक)",
+        "hi-IN": "आय या BPL प्रमाण (कोई एक)",
+        "en-IN": "Income or BPL Proof (Any 1)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sg_pwd_cert",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "title": {
+        "mr-IN": "दिव्यांग प्रमाणपत्र / UDID कार्ड",
+        "hi-IN": "दिव्यांगता प्रमाणपत्र / UDID कार्ड",
+        "en-IN": "Disability Certificate / UDID Card (when applying under PwD category)"
+      },
+      "min_required": 1,
+      "condition_expression": {
+        "node_type": "comparison",
+        "rule_id": "sg_cond_pwd",
+        "field_key": "has_disability",
+        "op": "EQ",
+        "value": true,
+        "max_value": null,
+        "units": null,
+        "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+        "reason_code": "PWD_CERT_REQUIRED"
+      },
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    }
+  ],
+  "document_group_members": [
+    {
+      "id": "grp_sg_income_or_bpl__doc_mh_income_certificate",
+      "group_id": "grp_sg_income_or_bpl",
+      "document_type_id": "doc_mh_income_certificate",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sg_income_or_bpl__doc_bpl_ration_card",
+      "group_id": "grp_sg_income_or_bpl",
+      "document_type_id": "doc_bpl_ration_card",
+      "is_preferred": false,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_sg_pwd_cert__doc_udid_disability_cert",
+      "group_id": "grp_sg_pwd_cert",
+      "document_type_id": "doc_udid_disability_cert",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_mh_income_certificate",
+      "title": {
+        "mr-IN": "महाराष्ट्र उत्पन्नाचा दाखला (आपले सरकार)",
+        "hi-IN": "महाराष्ट्र आय प्रमाण पत्र (आपले सरकार)",
+        "en-IN": "Maharashtra Income Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar / Nayab Tahsildar), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे आपले सरकार सेवा केंद्र / सेतू कार्यालय",
+        "hi-IN": "निकटतम आपले सरकार सेवा केंद्र / सेतु कार्यालय",
+        "en-IN": "Nearest Aaple Sarkar Seva Kendra / Setu Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "15 दिवस (महाराष्ट्र लोकसेवा हक्क कायदा)",
+        "hi-IN": "15 दिन (महाराष्ट्र लोक सेवा अधिकार अधिनियम)",
+        "en-IN": "15 days (Maharashtra Right to Public Services Act)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_national_udid_registration",
+      "title": {
+        "mr-IN": "UDID कार्ड व दिव्यांगत्व प्रमाणपत्र नोंदणी (स्वावलंबन)",
+        "hi-IN": "UDID कार्ड एवं दिव्यांगता प्रमाण पत्र पंजीकरण",
+        "en-IN": "UDID Card & Disability Certificate (Swavlamban Portal)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "DEPwD / District Civil Surgeon Medical Board",
+      "official_url": "https://www.swavlambancard.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जिल्हा रुग्णालय / सिव्हिल सर्जन कार्यालय",
+        "hi-IN": "जिला अस्पताल / सिविल सर्जन कार्यालय",
+        "en-IN": "District Hospital / Civil Surgeon Office"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "mr-IN": "जिल्हा वैद्यकीय मंडळ तपासणीनुसार",
+        "hi-IN": "जिला मेडिकल बोर्ड मूल्यांकन के अनुसार",
+        "en-IN": "Depends on District Medical Board assessment schedule"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "depwd_udid__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "dependency_edges": [
+    {
+      "id": "edge_sg_income_aaple",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_mh_income_certificate",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_mh_income_certificate",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "mh_aaple_sarkar_revenue__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "edge_sg_udid_swavlamban",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_udid_disability_cert",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_national_udid_registration",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "depwd_udid__v1",
+      "is_synthetic": false
+    }
+  ],
+  "application_steps": [
+    {
+      "id": "step_sg_1_docs",
+      "parent_type": "scheme_version",
+      "parent_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "प्रवर्ग व उत्पन्न कागदपत्रे तपासा",
+        "hi-IN": "श्रेणी व आय दस्तावेज़ जांचें",
+        "en-IN": "Verify Category & Income Proofs"
+      },
+      "description": {
+        "mr-IN": "उत्पन्न दाखला/BPL व लागू असल्यास UDID/सिव्हिल सर्जन प्रमाणपत्र तयार ठेवा.",
+        "hi-IN": "आय प्रमाणपत्र/BPL तथा लागू होने पर UDID/सिविल सर्जन प्रमाणपत्र तैयार रखें।",
+        "en-IN": "Confirm Income Certificate/BPL proof and category proof (UDID, Medical, or Spouse Death Certificate)."
+      },
+      "completion_criteria": {
+        "mr-IN": "कागदपत्रे पूर्ण",
+        "hi-IN": "दस्तावेज़ पूर्ण",
+        "en-IN": "Required documents confirmed"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "document_check",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_sg_2_submit",
+      "parent_type": "scheme_version",
+      "parent_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "आपले सरकार / तहसीलदार कार्यालयात अर्ज सादर करा",
+        "hi-IN": "आपले सरकार / तहसीलदार कार्यालय में आवेदन करें",
+        "en-IN": "Submit Application on Aaple Sarkar or Tahsildar Office"
+      },
+      "description": {
+        "mr-IN": "aaplesarkar.mahaonline.gov.in किंवा सेतू केंद्राद्वारे किंवा तहसीलदार (संजय गांधी निराधार शाखा) येथे अर्ज करा.",
+        "hi-IN": "aaplesarkar.mahaonline.gov.in, सेतु केंद्र या तहसीलदार कार्यालय (संजय गांधी निराधार शाखा) में आवेदन जमा करें।",
+        "en-IN": "Apply via aaplesarkar.mahaonline.gov.in, Setu Kendra, or Tahsildar Office (Sanjay Gandhi Niradhar Branch)."
+      },
+      "completion_criteria": {
+        "mr-IN": "अर्ज पावती जतन केली",
+        "hi-IN": "आवेदन रसीद सुरक्षित की",
+        "en-IN": "Submission receipt recorded"
+      },
+      "depends_on_step_ids": [
+        "step_sg_1_docs"
+      ],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_udid_1_apply",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_national_udid_registration",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "स्वावलंबन पोर्टलवर UDID नोंदणी करा",
+        "hi-IN": "स्वावलंबन पोर्टल पर UDID पंजीकरण करें",
+        "en-IN": "Register for UDID on Swavlamban Portal"
+      },
+      "description": {
+        "mr-IN": "swavlambancard.gov.in वर वैयक्तिक, आधार व दिव्यांगत्व तपशील भरून जिल्हा वैद्यकीय मंडळ तपासणी पूर्ण करा.",
+        "hi-IN": "swavlambancard.gov.in पर व्यक्तिगत, आधार व दिव्यांगता विवरण भरकर जिला मेडिकल बोर्ड मूल्यांकन कराएं।",
+        "en-IN": "Submit registration at swavlambancard.gov.in and complete Civil Surgeon / Medical Board assessment."
+      },
+      "completion_criteria": {
+        "mr-IN": "UDID क्रमांक / कार्ड प्राप्त झाले",
+        "hi-IN": "UDID कार्ड / संख्या प्राप्त हुई",
+        "en-IN": "UDID Card or enrollment number received"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://www.swavlambancard.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "depwd_udid__v1",
+      "is_synthetic": false
+    }
+  ]
+}

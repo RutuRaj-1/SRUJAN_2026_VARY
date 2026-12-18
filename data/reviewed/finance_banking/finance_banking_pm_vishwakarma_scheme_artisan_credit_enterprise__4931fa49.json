@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "6b4dafa963cc6e5b41c4cc753233b850bbfe607b125ba3436d0b984ba1fa98fe",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msme_pm_vishwakarma__v1",
+    "source_id": "msme_pm_vishwakarma",
+    "version": 1,
+    "url": "https://pmvishwakarma.gov.in/",
+    "publisher": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+    "document_title": "PM Vishwakarma Scheme (Artisan Credit & Enterprise Support)",
+    "evidence_locator": "MoMSME PM Vishwakarma Official Guidelines (pmvishwakarma.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "046e21b089d9a1cda5a09fb1320c2a9ed1269a76da3d684be82fdb2ce25e63b5",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49",
+    "canonical_slug": "pm-vishwakarma-scheme-artisan-credit-enterprise-support-6fdd21",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "artisan",
+      "traditional-trade",
+      "concessional-credit",
+      "skill-training"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1",
+    "scheme_id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49",
+    "revision": 1,
+    "official_name": "PM Vishwakarma Scheme (Artisan Credit & Enterprise Support)",
+    "aliases": {
+      "en-IN": [
+        "PM Vishwakarma Credit Scheme"
+      ],
+      "hi-IN": [
+        "पीएम विश्वकर्मा योजना"
+      ],
+      "mr-IN": [
+        "पीएम विश्वकर्मा योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmvishwakarma.gov.in/",
+    "benefit": {
+      "benefit_type": "concessional_credit_and_toolkit_support",
+      "amount_inr": 300000.0,
+      "amount_description": {
+        "en-IN": "Collateral-free credit up to INR 3 lakh (INR 1 lakh 1st tranche for 18 mo; INR 2 lakh 2nd tranche for 30 mo) at fixed 5% interest (up to 8% govt interest subvention), plus PM Vishwakarma certificate, skill training stipend, and toolkit incentive.",
+        "hi-IN": "5% निश्चित ब्याज पर ₹3 लाख तक बिना गारंटी ऋण (प्रथम किश्त ₹1 लाख, द्वितीय ₹2 लाख), कौशल प्रशिक्षण वजीफा व टूलकिट प्रोत्साहन।",
+        "mr-IN": "5% निश्चित व्याजदराने ₹3 लाखांपर्यंत तारणमुक्त कर्ज (पहिला हप्ता ₹1 लाख, दुसरा ₹2 लाख), प्रशिक्षण विद्यावेतन व टूलकिट मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+    "source_version_ids": [
+      "msme_pm_vishwakarma__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1",
+      "locale": "mr-IN",
+      "title": "पीएम विश्वकर्मा योजना",
+      "summary": "18 पारंपरिक हस्तकला व्यवसायांतील कारागिरांना ओळख, प्रशिक्षण, टूलकिट व 5% दराने कर्ज देणारी केंद्र सरकारची योजना.",
+      "eligibility_overview": "18 पारंपरिक व्यवसायांतील 18+ वयाचे कारागीर; कुटुंबातील एकच व्यक्ती पात्र; सरकारी नोकरदार किंवा मागील 5 वर्षांत PMEGP/MUDRA/SVANidhi कर्ज घेतलेले अपात्र.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "msme_pm_vishwakarma__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1",
+      "locale": "hi-IN",
+      "title": "पीएम विश्वकर्मा योजना",
+      "summary": "18 पारंपरिक व्यवसायों में कार्यरत स्व-नियोजित कारीगरों को प्रशिक्षण, टूलकिट एवं 5% ब्याज पर ऋण देने वाली केंद्र की योजना।",
+      "eligibility_overview": "18 चिन्हित पारंपरिक व्यवसायों में कार्यरत 18+ आयु के कारीगर; प्रति परिवार 1 सदस्य; सरकारी कर्मचारी व पिछले 5 वर्षों में PMEGP/MUDRA/SVANidhi ऋण धारक अपात्र।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "msme_pm_vishwakarma__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1__en_IN",
+      "scheme_version_id": "finance_banking_pm_vishwakarma_scheme_artisan_credit_enterprise__4931fa49__v1",
+      "locale": "en-IN",
+      "title": "PM Vishwakarma Scheme (Artisan Credit & Enterprise Support)",
+      "summary": "Central MoMSME scheme supporting self-employed artisans across 18 traditional family-based trades with recognition, training, toolkit aid, and 5% interest credit.",
+      "eligibility_overview": "Self-employed artisan aged 18+ working in 1 of 18 specified trades; 1 member per family; no government employees/family; no PMEGP/MUDRA/SVANidhi loan availed in last 5 years.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "msme_pm_vishwakarma__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "56f4d73b2ae3c8e0b6305588dbba4acca3f2e9de9578da8bcac14b3f6b39ce06",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mwcd_sakhi_niwas__v1",
+    "source_id": "mwcd_sakhi_niwas",
+    "version": 1,
+    "url": "https://wcd.gov.in/#mwcd_sakhi_niwas",
+    "publisher": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "document_title": "Sakhi Niwas (Working Women Hostel — Mission Shakti Samarthya)",
+    "evidence_locator": "wcd.gov.in — Mission Shakti Samarthya Sakhi Niwas Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8afccb42080075ec88594715629dcefd97a7bea937734da3d8d69a72931792ce",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592",
+    "canonical_slug": "sakhi-niwas-working-women-hostel-mission-shakti-samarthya-2abd96",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "working-women-hostel",
+      "employment-support",
+      "daycare",
+      "mission-shakti"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1",
+    "scheme_id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592",
+    "revision": 1,
+    "official_name": "Sakhi Niwas (Working Women Hostel — Mission Shakti Samarthya)",
+    "aliases": {
+      "en-IN": [
+        "Sakhi Niwas Working Women Hostel",
+        "Mission Shakti Working Women Accommodation"
+      ],
+      "hi-IN": [
+        "सखी निवास (कामकाजी महिला छात्रावास — मिशन शक्ति)"
+      ],
+      "mr-IN": [
+        "सखी निवास (नोकरदार महिला वसतिगृह — मिशन शक्ती)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "service_centre",
+    "official_url": "https://wcd.gov.in/",
+    "benefit": {
+      "benefit_type": "subsidized_working_women_hostel",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "नोकरी किंवा प्रशिक्षणासाठी शहराबाहेर राहणाऱ्या महिलांना सुरक्षित, सवलतीच्या दरात वसतिगृह निवारा व सोबत लहान मुलांसाठी पाळणाघर (Daycare) सुविधा.",
+        "hi-IN": "नौकरी या प्रशिक्षण हेतु बाहर रहने वाली महिलाओं को सुरक्षित किफायती छात्रावास तथा छोटे बच्चों हेतु डे-केयर सुविधा।",
+        "en-IN": "Safe, affordable hostel accommodation in urban/semi-urban centers for working women and trainees, along with attached child day-care facilities."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "source_version_ids": [
+      "mwcd_sakhi_niwas__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1",
+      "locale": "mr-IN",
+      "title": "सखी निवास (नोकरदार महिला वसतिगृह — मिशन शक्ती)",
+      "summary": "मेट्रो शहरांत <= ₹50,000/महिना व इतर ठिकाणी <= ₹35,000/महिना उत्पन्न असलेल्या एकट्या, विधवा, घटस्फोटित किंवा कुटुंबापासून दूर नोकरी करणाऱ्या महिलांसाठी सुरक्षित वसतिगृह.",
+      "eligibility_overview": "एकट्या/विधवा/घटस्फोटित किंवा पती/कुटुंब त्याच शहरात न राहणाऱ्या कामकाजी महिला व प्रशिक्षणार्थी; मासिक उत्पन्न मेट्रो <= ₹50,000 / इतर <= ₹35,000.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_sakhi_niwas__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1",
+      "locale": "hi-IN",
+      "title": "सखी निवास (कामकाजी महिला छात्रावास — मिशन शक्ति)",
+      "summary": "मेट्रो में <= ₹50,000/माह और अन्य स्थानों पर <= ₹35,000/माह आय वाली कामकाजी व प्रशिक्षु महिलाओं हेतु सुरक्षित छात्रावास।",
+      "eligibility_overview": "अविवाहित/विधवा/तलाकशुदा या परिवार से दूर कार्यरत/प्रशिक्षु महिलाएं; सकल मासिक आय मेट्रो <= ₹50,000 / अन्य <= ₹35,000।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_sakhi_niwas__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1__en_IN",
+      "scheme_version_id": "women_empowerment_sakhi_niwas_working_women_hostel_mission_shakti__750cb592__v1",
+      "locale": "en-IN",
+      "title": "Sakhi Niwas (Working Women Hostel — Mission Shakti Samarthya)",
+      "summary": "Mission Shakti Samarthya hostel scheme providing safe urban/non-metro housing with daycare for single/widowed/divorced/away-from-home working women and job trainees earning within notified monthly ceilings.",
+      "eligibility_overview": "Single, widowed, divorced, separated, or married working women (husband/family residing elsewhere) and women in job training; gross monthly income ceiling generally <= INR 50,000 (metro cities) or <= INR 35,000 (other locations).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_sakhi_niwas__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

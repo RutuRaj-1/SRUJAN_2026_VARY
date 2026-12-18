@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "8a2896637e96989d2925738fbbd5e5ad6bbdbed88480d6ece4721dad36738d67",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "sjsa_mh_vayoshree__v1",
+    "source_id": "sjsa_mh_vayoshree",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_vayoshree",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Mukhyamantri Vayoshree Yojana (Maharashtra)",
+    "evidence_locator": "SJSA Maharashtra Mukhyamantri Vayoshree Guidelines",
+    "checksum": "4d21a232b6bab1be5aca37320a5610ce40f0c2bfb3cccd46a9b3458c672b0ea5",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5",
+    "canonical_slug": "mukhyamantri-vayoshree-yojana-maharashtra-df2d9d",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "senior-citizen",
+      "assistive-devices",
+      "maharashtra",
+      "dbt"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1",
+    "scheme_id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5",
+    "revision": 1,
+    "official_name": "Mukhyamantri Vayoshree Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Chief Minister Vayoshree Scheme Maharashtra",
+        "CM Vayoshree Maharashtra"
+      ],
+      "hi-IN": [
+        "मुख्यमंत्री वयोश्री योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "मुख्यमंत्री वयोश्री योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "one_time_dbt",
+      "amount_inr": 3000.0,
+      "amount_description": {
+        "en-IN": "One-time DBT assistance of INR 3,000 to buy assistive devices (spectacles, hearing aids, walkers, sticks) or access mental health/yoga therapy centers.",
+        "hi-IN": "सहायक उपकरण (चश्मा, श्रवण यंत्र, वॉकर, छड़ी) खरीदने या मानसिक स्वास्थ्य/योग केंद्र सेवा हेतु ₹3,000 की एकमुश्त DBT सहायता।",
+        "mr-IN": "सहाय्यक साधने (चष्मा, श्रवणयंत्र, वॉकर, काठी) खरेदी किंवा मानसिक आरोग्य/योग केंद्र सुविधेसाठी ₹3,000 एकरकमी DBT मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "sjsa_mh_vayoshree__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1__mr_IN",
+      "scheme_version_id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1",
+      "locale": "mr-IN",
+      "title": "मुख्यमंत्री वयोश्री योजना (महाराष्ट्र)",
+      "summary": "₹2 लाखांपर्यंत वार्षिक उत्पन्न असलेल्या महाराष्ट्रातील 65+ ज्येष्ठ नागरिकांना सहाय्यक उपकरणांसाठी ₹3,000 एकरकमी DBT देणारी योजना.",
+      "eligibility_overview": "महाराष्ट्राचे कायमचे रहिवासी, वय 65+, वार्षिक कौटुंबिक उत्पन्न ₹2,00,000 पर्यंत आणि इतर शासकीय योजनेतून समान मोफत उपकरण घेतलेले नसावे.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_vayoshree__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1__hi_IN",
+      "scheme_version_id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1",
+      "locale": "hi-IN",
+      "title": "मुख्यमंत्री वयोश्री योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्र की योजना जो ₹2 लाख तक वार्षिक आय वाले 65+ वरिष्ठ नागरिकों को सहायक उपकरणों हेतु ₹3,000 की एकमुश्त DBT सहायता देती है।",
+      "eligibility_overview": "महाराष्ट्र के स्थायी निवासी, आयु 65+, वार्षिक पारिवारिक आय ₹2,00,000 तक, तथा अन्य सरकारी स्रोत से समान निःशुल्क उपकरण न प्राप्त किया हो।",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_vayoshree__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1__en_IN",
+      "scheme_version_id": "social_welfare_mukhyamantri_vayoshree_yojana_maharashtra_9caf4bf5__v1",
+      "locale": "en-IN",
+      "title": "Mukhyamantri Vayoshree Yojana (Maharashtra)",
+      "summary": "Maharashtra state scheme providing INR 3,000 one-time DBT to senior citizens aged 65+ with annual family income up to INR 2 lakh for assistive devices and well-being.",
+      "eligibility_overview": "Permanent resident of Maharashtra aged 65+ with annual family income <= INR 2,00,000 and age-related physical/mental infirmity; not receiving same free equipment elsewhere.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_vayoshree__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

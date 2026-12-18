@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "cbd2eca817457dca955efcd9b108106e5102ca8926df64b3a1e0c903273ae331",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_pmjdy__v1",
+    "source_id": "dfs_pmjdy",
+    "version": 1,
+    "url": "https://pmjdy.gov.in/",
+    "publisher": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "document_title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "evidence_locator": "DFS / PMJDY Official Scheme Guidelines (pmjdy.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "bc482c3bb561c46905d5d17bb23da6ad34847a99742d6f4a6ba1e901b0bdf874",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [
+    {
+      "id": "uidai_aadhaar_ovd__v1",
+      "source_id": "uidai_aadhaar_ovd",
+      "version": 1,
+      "url": "https://uidai.gov.in/",
+      "publisher": "Unique Identification Authority of India (UIDAI)",
+      "document_title": "Aadhaar Enrolment / Address Update (Officially Valid Document)",
+      "evidence_locator": "UIDAI Enrolment & Update Services [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "549a99f79df39a60e632a9e3e1d951b0958799b9d8912bb0a0148bb73c60986d",
+      "retrieved_at": "2026-12-18T09:45:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "scheme": {
+    "id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b",
+    "canonical_slug": "pradhan-mantri-jan-dhan-yojana-pmjdy-1c59cb",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "financial-inclusion",
+      "bsbd",
+      "rupay",
+      "overdraft",
+      "bank-branch"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+    "scheme_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "aliases": {
+      "en-IN": [
+        "PM Jan Dhan Yojana",
+        "PMJDY Zero Balance BSBD Account"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री जन धन योजना (PMJDY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री जन धन योजना (PMJDY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "WORKFLOW_READY",
+    "coverage_level": "complete",
+    "application_channel": "offline",
+    "official_url": "https://pmjdy.gov.in/",
+    "benefit": {
+      "benefit_type": "financial_inclusion_bank_account",
+      "amount_inr": 10000.0,
+      "amount_description": {
+        "en-IN": "Zero-minimum-balance BSBD savings account, free RuPay Debit Card with INR 2 lakh accidental insurance cover (for accounts opened after Aug 28, 2018; requires card usage once in 90 days), and overdraft facility up to INR 10,000 for eligible accounts after 6 months satisfactory operation.",
+        "hi-IN": "शून्य न्यूनतम शेष वाला BSBD खाता, निःशुल्क RuPay डेबिट कार्ड (₹2 लाख दुर्घटना बीमा कवर सहित, 90 दिनों में एक उपयोग आवश्यक) एवं 6 माह के संतोषजनक संचालन के बाद पात्र खातों हेतु ₹10,000 तक ओवरड्राफ्ट सुविधा।",
+        "mr-IN": "शून्य किमान शिल्लक BSBD बचत खाते, मोफत RuPay डेबिट कार्ड (₹2 लाख अपघात विमा कवच, 90 दिवसांत किमान एक वापर आवश्यक) आणि 6 महिने समाधानकारक व्यवहारानंतर पात्र खात्यांना ₹10,000 पर्यंत ओव्हरड्राफ्ट सुविधा."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+    "source_version_ids": [
+      "dfs_pmjdy__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री जन धन योजना (PMJDY)",
+      "summary": "बँक शाखा व बँक मित्रांद्वारे शून्य-शिल्लक BSBD बँक खाते, DBT व RuPay कार्ड विमा देणारी राष्ट्रीय आर्थिक समावेशन योजना.",
+      "eligibility_overview": "बँक खाते नसलेला कोणताही भारतीय नागरिक (केवळ माहितीपर मार्गदर्शन; बँक KYC लागू).",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री जन धन योजना (PMJDY)",
+      "summary": "शून्य-शेष BSBD बैंक खाता, DBT सुविधा, RuPay कार्ड बीमा और पात्रता-आधारित ओवरड्राफ्ट देने वाला राष्ट्रीय वित्तीय समावेशन मिशन।",
+      "eligibility_overview": "कोई भी बैंक-खाता रहित भारतीय नागरिक (केवल सूचनात्मक मार्गदर्शन; बैंक KYC लागू)।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1__en_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+      "summary": "National Mission for Financial Inclusion offering zero-balance BSBD bank accounts, DBT access, RuPay debit card insurance, and conditional overdraft through bank branches and Bank Mitras.",
+      "eligibility_overview": "Any unbanked Indian citizen (informational guidance only; bank KYC verification applies; never share PINs/OTPs).",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "is_indian_citizen",
+      "fact_key": "is_indian_citizen",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "अर्जदार भारतीय नागरिक आहेत का?",
+        "hi-IN": "क्या आवेदक भारतीय नागरिक हैं?",
+        "en-IN": "Is the applicant a citizen of India?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "has_existing_bsbd_account",
+      "fact_key": "has_existing_bsbd_account",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुमच्याकडे आधीपासून सक्रिय मूलभूत बचत (BSBD/जन धन) बँक खाते आहे का?",
+        "hi-IN": "क्या आपके पास पहले से सक्रिय मूलभूत बचत (BSBD/जन धन) बैंक खाता है?",
+        "en-IN": "Do you already hold an active BSBD / Jan Dhan bank account?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "eligibility_rules": [
+    {
+      "id": "rule_pmjdy_v1",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "expression": {
+        "node_type": "logical",
+        "op": "AND",
+        "children": [
+          {
+            "node_type": "comparison",
+            "rule_id": "pmjdy_citizen",
+            "field_key": "is_indian_citizen",
+            "op": "EQ",
+            "value": true,
+            "max_value": null,
+            "units": null,
+            "source_version_id": "dfs_pmjdy__v1",
+            "reason_code": "INDIAN_CITIZEN"
+          },
+          {
+            "node_type": "logical",
+            "op": "NOT",
+            "children": [
+              {
+                "node_type": "comparison",
+                "rule_id": "pmjdy_no_existing_bsbd",
+                "field_key": "has_existing_bsbd_account",
+                "op": "EQ",
+                "value": true,
+                "max_value": null,
+                "units": null,
+                "source_version_id": "dfs_pmjdy__v1",
+                "reason_code": "UNBANKED_OR_NO_BSBD"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage_level": "complete",
+      "source_version_id": "dfs_pmjdy__v1",
+      "reason_code": "PMJDY_ELIGIBLE",
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_ovd_aadhaar",
+      "code": "ovd_aadhaar",
+      "labels": {
+        "mr-IN": "आधार कार्ड (OVD ओळख व पत्ता पुरावा)",
+        "hi-IN": "आधार कार्ड (OVD पहचान व पता प्रमाण)",
+        "en-IN": "Aadhaar Card (OVD Identity & Address Proof)"
+      },
+      "issuer": "UIDAI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_aadhaar_ovd__v1",
+        "dfs_pmjdy__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_ovd_voter_id",
+      "code": "ovd_voter_id",
+      "labels": {
+        "mr-IN": "मतदार ओळखपत्र (पर्यायी OVD)",
+        "hi-IN": "मतदाता पहचान पत्र (वैकल्पिक OVD)",
+        "en-IN": "Voter ID Card (Alternative OVD)"
+      },
+      "issuer": "Election Commission of India",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_pmjdy_opening_form_photos",
+      "code": "pmjdy_opening_form_photos",
+      "labels": {
+        "mr-IN": "PMJDY खाते फॉर्म व 2 पासपोर्ट फोटो",
+        "hi-IN": "PMJDY खाता फॉर्म व 2 पासपोर्ट फोटो",
+        "en-IN": "PMJDY Account Opening Form & 2 Passport Photos"
+      },
+      "issuer": "Participating Bank / Bank Mitra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmjdy__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "document_groups": [
+    {
+      "id": "grp_pmjdy_ovd_kyc",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "title": {
+        "mr-IN": "अधिकृत वैध ओळख व पत्ता दस्तऐवज (OVD - कोणताही एक)",
+        "hi-IN": "आधिकारिक वैध दस्तावेज़ (OVD KYC - कोई एक)",
+        "en-IN": "Officially Valid Document for KYC (Any 1 OVD)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "dfs_pmjdy__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_pmjdy_form_photos",
+      "scheme_version_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "title": {
+        "mr-IN": "PMJDY खाते फॉर्म व 2 पासपोर्ट फोटो",
+        "hi-IN": "PMJDY खाता खोलने का फॉर्म व 2 फोटो",
+        "en-IN": "PMJDY Account Form & 2 Passport Photographs"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "dfs_pmjdy__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    }
+  ],
+  "document_group_members": [
+    {
+      "id": "grp_pmjdy_ovd_kyc__doc_ovd_aadhaar",
+      "group_id": "grp_pmjdy_ovd_kyc",
+      "document_type_id": "doc_ovd_aadhaar",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_pmjdy_ovd_kyc__doc_ovd_voter_id",
+      "group_id": "grp_pmjdy_ovd_kyc",
+      "document_type_id": "doc_ovd_voter_id",
+      "is_preferred": false,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_pmjdy_form_photos__doc_pmjdy_opening_form_photos",
+      "group_id": "grp_pmjdy_form_photos",
+      "document_type_id": "doc_pmjdy_opening_form_photos",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_uidai_aadhaar_ovd",
+      "title": {
+        "mr-IN": "आधार नोंदणी / पत्ता अद्ययावत सेवा (UIDAI)",
+        "hi-IN": "आधार नामांकन / पता अपडेट सेवा (UIDAI)",
+        "en-IN": "Aadhaar Enrolment / Address Update (UIDAI)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "UIDAI / Aadhaar Seva Kendra",
+      "official_url": "https://uidai.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आधार सेवा केंद्र / बँक किंवा पोस्ट ऑफिस केंद्र",
+        "hi-IN": "आधार सेवा केंद्र / बैंक या डाकघर केंद्र",
+        "en-IN": "Aadhaar Seva Kendra / Designated Bank or Post Office"
+      },
+      "known_fee_inr": 50.0,
+      "known_timeline_text": {
+        "en-IN": "Enrolment free; demographic update INR 50 (~7-30 days)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "uidai_aadhaar_ovd__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "dependency_edges": [
+    {
+      "id": "edge_pmjdy_aadhaar_to_uidai",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_ovd_aadhaar",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_uidai_aadhaar_ovd",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "uidai_aadhaar_ovd__v1",
+      "is_synthetic": false
+    }
+  ],
+  "application_steps": [
+    {
+      "id": "step_pmjdy_1_kyc",
+      "parent_type": "scheme_version",
+      "parent_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "OVD KYC कागदपत्रे तयार ठेवा",
+        "hi-IN": "OVD KYC दस्तावेज़ तैयार रखें",
+        "en-IN": "Prepare Officially Valid KYC Document & Photos"
+      },
+      "description": {
+        "mr-IN": "आधार कार्ड किंवा मतदार ओळखपत्र आणि 2 पासपोर्ट फोटो तयार ठेवा (कोणताही बँक पिन किंवा पासवर्ड देऊ नका).",
+        "hi-IN": "आधार कार्ड या मतदाता पहचान पत्र तथा 2 पासपोर्ट फोटो तैयार रखें।",
+        "en-IN": "Prepare Aadhaar or alternative OVD plus 2 passport photos (never share PINs/passwords)."
+      },
+      "completion_criteria": {
+        "mr-IN": "KYC कागदपत्रे तयार",
+        "hi-IN": "KYC दस्तावेज़ तैयार",
+        "en-IN": "KYC documents confirmed"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "document_check",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "dfs_pmjdy__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_pmjdy_2_branch",
+      "parent_type": "scheme_version",
+      "parent_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "बँक शाखा किंवा बँक मित्राकडे खाते अर्ज द्या",
+        "hi-IN": "बैंक शाखा या बैंक मित्र के पास आवेदन जमा करें",
+        "en-IN": "Submit PMJDY Form at Bank Branch or Bank Mitra"
+      },
+      "description": {
+        "mr-IN": "जवळच्या बँक शाखेत किंवा व्यवसाय प्रतिनिधीकडे शून्य-शिल्लक BSBD खाते फॉर्म सादर करा.",
+        "hi-IN": "निकटतम बैंक शाखा या बैंक मित्र के पास शून्य-शेष BSBD खाता फॉर्म जमा करें।",
+        "en-IN": "Visit bank branch or Business Correspondent (Bank Mitra) to open a zero-balance BSBD account."
+      },
+      "completion_criteria": {
+        "mr-IN": "अर्ज सादर केला",
+        "hi-IN": "आवेदन जमा किया",
+        "en-IN": "Application submitted at branch/Bank Mitra"
+      },
+      "depends_on_step_ids": [
+        "step_pmjdy_1_kyc"
+      ],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": "https://pmjdy.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "dfs_pmjdy__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_pmjdy_3_rupay",
+      "parent_type": "scheme_version",
+      "parent_id": "finance_banking_pradhan_mantri_jan_dhan_yojana_pmjdy_0ddcbf3b__v1",
+      "step_number": 3,
+      "title": {
+        "mr-IN": "पासबुक व RuPay कार्ड सक्रिय ठेवा",
+        "hi-IN": "पासबुक व RuPay कार्ड सक्रिय रखें",
+        "en-IN": "Collect Passbook & Maintain RuPay Card Activity"
+      },
+      "description": {
+        "mr-IN": "₹2 लाख अपघात विमा कवच चालू ठेवण्यासाठी 90 दिवसांतून किमान एकदा RuPay कार्ड वापरा.",
+        "hi-IN": "₹2 लाख दुर्घटना बीमा सक्रिय रखने हेतु हर 90 दिन में कम से कम एक बार RuPay कार्ड उपयोग करें।",
+        "en-IN": "Use RuPay debit card at least once every 90 days to retain INR 2 lakh accidental insurance cover."
+      },
+      "completion_criteria": {
+        "mr-IN": "खाते व कार्ड मार्गदर्शक तपासले",
+        "hi-IN": "खाता व कार्ड दिशानिर्देश जांचे",
+        "en-IN": "Account & RuPay guidance reviewed"
+      },
+      "depends_on_step_ids": [
+        "step_pmjdy_2_branch"
+      ],
+      "expected_input_type": "info_read",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "dfs_pmjdy__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_uidai_ovd_1",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_uidai_aadhaar_ovd",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "आधार सेवा केंद्रात नोंदणी / पत्ता दुरुस्ती करा",
+        "hi-IN": "आधार सेवा केंद्र पर नामांकन / पता अपडेट करें",
+        "en-IN": "Complete Aadhaar Enrolment or Address Update"
+      },
+      "description": {
+        "mr-IN": "जवळच्या आधार सेवा केंद्र / बँक / पोस्ट ऑफिस येथे जाऊन आधार कार्ड काढा किंवा पत्ता दुरुस्त करा.",
+        "hi-IN": "निकटतम आधार सेवा केंद्र/बैंक/डाकघर जाकर आधार नामांकन या पता अपडेट कराएं।",
+        "en-IN": "Visit Aadhaar Seva Kendra, designated bank, or post office for enrolment/update."
+      },
+      "completion_criteria": {
+        "mr-IN": "आधार OVD प्राप्त झाले",
+        "hi-IN": "आधार OVD प्राप्त हुआ",
+        "en-IN": "Updated Aadhaar OVD obtained"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": "https://uidai.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "uidai_aadhaar_ovd__v1",
+      "is_synthetic": false
+    }
+  ]
+}

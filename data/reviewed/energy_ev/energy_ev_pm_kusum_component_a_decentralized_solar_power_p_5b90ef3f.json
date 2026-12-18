@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "7982ea5d79ad3a155d7fbd6ededd2f24da833cfcb0d7549b2f409d54d67b1c79",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mnre_pm_kusum_comp_a__v1",
+    "source_id": "mnre_pm_kusum_comp_a",
+    "version": 1,
+    "url": "https://pmkusum.mnre.gov.in/",
+    "publisher": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "document_title": "PM-KUSUM Component A — Decentralized Solar Power Plants (500 kW to 2 MW)",
+    "evidence_locator": "MNRE PM-KUSUM Component A Guidelines (pmkusum.mnre.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "d6f51bd739d9a75ef05db39e1cb69b9efc97b67242808dbaa293f7b582ed630a",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f",
+    "canonical_slug": "pm-kusum-component-a-decentralized-solar-power-plants-500-kw-to-2-mw-16b5fe",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "pm-kusum",
+      "solar-plant",
+      "farmer",
+      "fpo",
+      "business"
+    ],
+    "beneficiary_type": "farmer",
+    "active_version_id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1",
+    "scheme_id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f",
+    "revision": 1,
+    "official_name": "PM-KUSUM Component A — Decentralized Solar Power Plants (500 kW to 2 MW)",
+    "aliases": {
+      "en-IN": [
+        "PM-KUSUM Component A",
+        "Decentralized Farmer Solar Power Plant"
+      ],
+      "hi-IN": [
+        "पीएम-कुसुम घटक A (विकेंद्रीकृत सौर ऊर्जा संयंत्र)"
+      ],
+      "mr-IN": [
+        "पीएम-कुसुम घटक A (विकेंद्रित सौर ऊर्जा प्रकल्प)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "farmer",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmkusum.mnre.gov.in/",
+    "benefit": {
+      "benefit_type": "tariff_power_sale_revenue",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Enables farmers, FPOs, cooperatives, and developers (via lease) to install 500 kW to 2 MW grid-connected solar plants within 5 km of substations and sell power to DISCOMs at state-determined feed-in tariff.",
+        "hi-IN": "किसानों, FPO, सहकारी समितियों को सबस्टेशन के 5 किमी दायरे में 500 kW से 2 MW सौर संयंत्र स्थापित कर DISCOM को बिजली बेचने की सुविधा।",
+        "mr-IN": "शेतकरी, FPO व सहकारी संस्थांना सबस्टेशनपासून 5 किमी परिसरात 500 kW ते 2 MW सौर प्रकल्प उभारून DISCOM ला वीज विकण्याची संधी."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "source_version_ids": [
+      "mnre_pm_kusum_comp_a__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1__mr_IN",
+      "scheme_version_id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1",
+      "locale": "mr-IN",
+      "title": "पीएम-कुसुम घटक A (विकेंद्रित सौर ऊर्जा प्रकल्प)",
+      "summary": "शेतकरी, ग्रामपंचायती व FPO यांना पडीक किंवा शेतीजमिनीवर 500 kW–2 MW सौर ऊर्जा प्रकल्प उभारण्यासाठी MNRE ची योजना.",
+      "eligibility_overview": "सबस्टेशनच्या 5 किमी परिसरात पडीक किंवा स्टिल्ट-योग्य जमीन असलेले शेतकरी, शेतकरी गट, सहकारी संस्था, पंचायती किंवा FPO.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_kusum_comp_a__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1__hi_IN",
+      "scheme_version_id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1",
+      "locale": "hi-IN",
+      "title": "पीएम-कुसुम घटक A (विकेंद्रीकृत सौर ऊर्जा संयंत्र)",
+      "summary": "किसानों, पंचायतों और FPO को बंजर या कृषि भूमि पर 500 kW–2 MW सौर ऊर्जा संयंत्र लगाने हेतु MNRE की योजना।",
+      "eligibility_overview": "सबस्टेशन के 5 किमी दायरे में बंजर/उपयुक्त भूमि वाले किसान, किसान समूह, सहकारी समितियां, पंचायतें, FPO या जल उपभोक्ता संघ।",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_kusum_comp_a__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1__en_IN",
+      "scheme_version_id": "energy_ev_pm_kusum_component_a_decentralized_solar_power_p_5b90ef3f__v1",
+      "locale": "en-IN",
+      "title": "PM-KUSUM Component A — Decentralized Solar Power Plants (500 kW to 2 MW)",
+      "summary": "Central MNRE programme allowing farmers, cooperatives, panchayats, and FPOs to set up 500 kW–2 MW decentralized solar plants on barren or stilt-mounted agricultural land.",
+      "eligibility_overview": "Individual farmers, farmer groups, cooperatives, panchayats, FPOs, or WUAs owning/leasing barren or stilt-compatible land within 5 km radius of a DISCOM substation.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_kusum_comp_a__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

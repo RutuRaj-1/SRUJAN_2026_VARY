@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "49f483e2d72116d333e24fc14eafbc739014e1b97f66297b21208d72748b33c8",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_dte_panjabrao_hostel__v1",
+    "source_id": "mh_dte_panjabrao_hostel",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_dte_panjabrao_hostel",
+    "publisher": "Directorate of Technical Education / Higher Education, Government of Maharashtra",
+    "document_title": "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojana (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojana Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "ed198ee9a97b17b915e8b889d9820899afde7f670e85837fed19c09b23f96cf4",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe",
+    "canonical_slug": "dr-panjabrao-deshmukh-vastigruh-nirvah-bhatta-yojana-maharashtra-76761c",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "hostel-allowance",
+      "ebc-ews-sebc",
+      "registered-labourer",
+      "marginal-farmer",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1",
+    "scheme_id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe",
+    "revision": 1,
+    "official_name": "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Panjabrao Deshmukh Hostel Maintenance Allowance",
+        "Vasatigruh Nirvah Bhatta"
+      ],
+      "hi-IN": [
+        "डॉ. पंजाबराव देशमुख वसतिगृह निर्वाह भत्ता योजना"
+      ],
+      "mr-IN": [
+        "डॉ. पंजाबराव देशमुख वसतिगृह निर्वाह भत्ता योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "hostel_maintenance_allowance",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "नोंदणीकृत कामगार किंवा अल्पभूधारक शेतकरी पाल्यांसाठी तसेच ₹8 लाखांपर्यंत उत्पन्न असलेल्या व्यावसायिक व ₹1 लाखापर्यंत उत्पन्न असलेल्या अव्यावसायिक वसतिगृह विद्यार्थ्यांसाठी निर्वाह भत्ता.",
+        "hi-IN": "पंजीकृत श्रमिक/अल्पभूधारक किसान संतानों व पात्र छात्रावास विद्यार्थियों हेतु आवास निर्वाह भत्ता।",
+        "en-IN": "Annual hostel living/maintenance allowance for Maharashtra CAP-admitted hosteller students residing away from home (amount varies by city/institution tier and parent category)."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Directorate of Technical Education / Higher Education, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_dte_panjabrao_hostel__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1__mr_IN",
+      "scheme_version_id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1",
+      "locale": "mr-IN",
+      "title": "डॉ. पंजाबराव देशमुख वसतिगृह निर्वाह भत्ता योजना",
+      "summary": "घरापासून दूर वसतिगृह/PG मध्ये राहून शिक्षण घेणाऱ्या व्यावसायिक (उत्पन्न <= ₹8 लाख) किंवा अव्यावसायिक (उत्पन्न <= ₹1 लाख) EWS/Open/SEBC विद्यार्थ्यांसाठी निर्वाह भत्ता.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, CAP प्रवेश, वसतिगृह/PG वास्तव्य, व्यावसायिक उत्पन्न <= ₹8 लाख / अव्यावसायिक <= ₹1 लाख किंवा कामगार/अल्पभूधारक दाखला, पहिली 2 अपत्ये, 2 वर्षांपेक्षा जास्त गॅप नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_dte_panjabrao_hostel__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1__hi_IN",
+      "scheme_version_id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1",
+      "locale": "hi-IN",
+      "title": "डॉ. पंजाबराव देशमुख वसतिगृह निर्वाह भत्ता योजना",
+      "summary": "घर से दूर छात्रावास में रहने वाले महाराष्ट्र के पात्र छात्रों हेतु निर्वाह भत्ता।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, CAP प्रवेश, छात्रावास निवास, व्यावसायिक आय <= ₹8 लाख / गैर-व्यावसायिक <= ₹1 लाख या श्रमिक/अल्पभूधारक प्रमाणपत्र।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_dte_panjabrao_hostel__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1__en_IN",
+      "scheme_version_id": "education_dr_panjabrao_deshmukh_vastigruh_nirvah_bhatta_yo_7dbd29fe__v1",
+      "locale": "en-IN",
+      "title": "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojana (Maharashtra)",
+      "summary": "Maharashtra hostel maintenance allowance via MahaDBT for General/EWS/SEBC hostellers in CAP courses (family income <= INR 8L for professional courses, <= INR 1L for non-professional, or ward of registered Kamgar/marginal farmer).",
+      "eligibility_overview": "MH domicile; Open/EWS/SEBC; CAP admission in Govt/Aided/Unaided institution (management quota excluded); hosteller staying away from home; <=2-year course gap; first 2 children; Fresh/Renewal requires passing prior exam; no dual maintenance allowance.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_dte_panjabrao_hostel__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

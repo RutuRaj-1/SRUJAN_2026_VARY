@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "49d21cf4b75dd9f7eb1a7d4644061656fee2965a286787d5247f0107968f9dad",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_apamvm_interest_reimbursement__v1",
+    "source_id": "mh_apamvm_interest_reimbursement",
+    "version": 1,
+    "url": "https://udyog.mahaswayam.gov.in/",
+    "publisher": "Annasaheb Patil Arthik Magas Vikas Mahamandal (APAMVM), Government of Maharashtra",
+    "document_title": "Annasaheb Patil Mahamandal Loan Interest Reimbursement Scheme (IR-I & IR-II)",
+    "evidence_locator": "APAMVM Udyog MahaSwayam Official Portal Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "3087b4fc572edf127a53dc2a670b957fe290cba99fecb5ada4981020ba37df6e",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d",
+    "canonical_slug": "annasaheb-patil-mahamandal-loan-interest-reimbursement-scheme-ir-i-ir-ii-3c3726",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "maharashtra",
+      "interest-reimbursement",
+      "loi",
+      "entrepreneurship"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1",
+    "scheme_id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d",
+    "revision": 1,
+    "official_name": "Annasaheb Patil Mahamandal Loan Interest Reimbursement Scheme (IR-I & IR-II)",
+    "aliases": {
+      "en-IN": [
+        "Annasaheb Patil Interest Subvention Maharashtra",
+        "Udyog MahaSwayam LOI"
+      ],
+      "hi-IN": [
+        "अण्णासाहेब पाटिल आर्थिक मागास विकास महामंडल ब्याज प्रतिपूर्ति योजना"
+      ],
+      "mr-IN": [
+        "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ व्याज परतावा योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://udyog.mahaswayam.gov.in/",
+    "benefit": {
+      "benefit_type": "bank_loan_interest_reimbursement",
+      "amount_inr": 1500000.0,
+      "amount_description": {
+        "en-IN": "Interest reimbursement on timely-repaid bank business loans: Individual (IR-I) up to INR 15 lakh loan (interest reimbursement up to INR 4.5 lakh over 5 yrs); Group (IR-II) up to INR 50 lakh loan (interest reimbursement up to INR 15 lakh).",
+        "hi-IN": "नियमित किश्त भुगतान पर ब्याज प्रतिपूर्ति: व्यक्तिगत (IR-I) ₹15 लाख ऋण तक ₹4.5 लाख ब्याज प्रतिपूर्ति; समूह (IR-II) ₹50 लाख ऋण तक ₹15 लाख ब्याज प्रतिपूर्ति।",
+        "mr-IN": "वेळेवर हप्ता भरल्यास व्याज परतावा: वैयक्तिक (IR-I) ₹15 लाखांपर्यंत कर्जावर ₹4.5 लाखांपर्यंत व्याज परतावा; गट कर्ज (IR-II) ₹50 लाखांपर्यंत ₹15 लाख व्याज परतावा."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Annasaheb Patil Arthik Magas Vikas Mahamandal (APAMVM), Government of Maharashtra",
+    "source_version_ids": [
+      "mh_apamvm_interest_reimbursement__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1__mr_IN",
+      "scheme_version_id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1",
+      "locale": "mr-IN",
+      "title": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ व्याज परतावा योजना",
+      "summary": "उद्योग महास्वयंम पोर्टलवरील LOI द्वारे महाराष्ट्रातील पात्र उद्योजकांना बँक कर्जावरील व्याज परतावा देणारी योजना.",
+      "eligibility_overview": "महाराष्ट्राचा कायमचा रहिवासी, वय 18-45, महामंडळ नियमांनुसार पात्र प्रवर्ग, आधार-संलग्न बँक खाते, थकबाकीदार नसावा, एकदाच लाभ.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_apamvm_interest_reimbursement__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1__hi_IN",
+      "scheme_version_id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1",
+      "locale": "hi-IN",
+      "title": "अण्णासाहेब पाटिल आर्थिक मागास विकास महामंडल ब्याज प्रतिपूर्ति योजना",
+      "summary": "महाराष्ट्र के पात्र आर्थिक रूप से कमजोर उद्यमियों को Udyog MahaSwayam पोर्टल के LOI द्वारा बैंक ऋण ब्याज प्रतिपूर्ति देने वाली योजना।",
+      "eligibility_overview": "महाराष्ट्र का स्थायी निवासी, आयु 18-45 (महिलाओं हेतु छूट), निगम मानदंडों के अनुसार पात्र समुदाय, आधार-लिंक्ड खाता, डिफॉल्टर न हो, एक बार लाभ।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_apamvm_interest_reimbursement__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1__en_IN",
+      "scheme_version_id": "finance_banking_annasaheb_patil_mahamandal_loan_interest_reimbur_a368b60d__v1",
+      "locale": "en-IN",
+      "title": "Annasaheb Patil Mahamandal Loan Interest Reimbursement Scheme (IR-I & IR-II)",
+      "summary": "Maharashtra state entrepreneurship support reimbursing bank loan interest via Letter of Intent (LOI) on Udyog MahaSwayam for economically weaker eligible communities.",
+      "eligibility_overview": "Permanent MH resident aged 18-45 (relaxed for women/groups), eligible EWS/Maratha target community per corporation norms, Aadhaar-seeded bank account, non-defaulter, one-time benefit.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_apamvm_interest_reimbursement__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

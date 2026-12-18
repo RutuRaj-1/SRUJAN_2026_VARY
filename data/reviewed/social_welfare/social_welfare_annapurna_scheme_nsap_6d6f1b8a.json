@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "afe44eae81a8fbd32400c79187897bf66b9d54dd079325de5d5160721345f7bb",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "nsap_annapurna__v1",
+    "source_id": "nsap_annapurna",
+    "version": 1,
+    "url": "https://nsap.nic.in/#nsap_annapurna",
+    "publisher": "Ministry of Rural Development, Government of India",
+    "document_title": "Annapurna Scheme (NSAP)",
+    "evidence_locator": "NSAP Official Guidelines — Annapurna Component",
+    "checksum": "3c9198b7a9db9bcb503782d1382eec9c5256bec0ecc2111c9c5af2760a2327ee",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a",
+    "canonical_slug": "annapurna-scheme-nsap-7a154d",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "nsap",
+      "senior-citizen",
+      "food-security",
+      "bpl"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1",
+    "scheme_id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a",
+    "revision": 1,
+    "official_name": "Annapurna Scheme (NSAP)",
+    "aliases": {
+      "en-IN": [
+        "Annapurna Senior Citizen Food Security Scheme"
+      ],
+      "hi-IN": [
+        "अन्नपूर्णा योजना (NSAP)"
+      ],
+      "mr-IN": [
+        "अन्नपूर्णा योजना (NSAP)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://nsap.nic.in/",
+    "benefit": {
+      "benefit_type": "food_grains",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "10 kg of food grains (wheat or rice) per month free of cost for uncovered IGNOAPS-eligible senior citizens.",
+        "hi-IN": "पेंशन से वंचित पात्र वरिष्ठ नागरिकों को प्रति माह 10 किलोग्राम निःशुल्क खाद्यान्न (गेहूं या चावल)।",
+        "mr-IN": "वृद्धावस्था पेन्शन न मिळणाऱ्या पात्र ज्येष्ठ नागरिकांना दरमहा 10 किलो मोफत धान्य (गहू किंवा तांदूळ)."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Rural Development, Government of India",
+    "source_version_ids": [
+      "nsap_annapurna__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1__mr_IN",
+      "scheme_version_id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1",
+      "locale": "mr-IN",
+      "title": "अन्नपूर्णा योजना (NSAP)",
+      "summary": "IGNOAPS पेन्शनपासून वंचित असलेल्या 60+ BPL ज्येष्ठ नागरिकांना दरमहा 10 किलो मोफत धान्य देणारी NSAP अन्न सुरक्षा योजना.",
+      "eligibility_overview": "60+ वयोगटातील BPL ज्येष्ठ नागरिक जे IGNOAPS साठी पात्र आहेत परंतु सध्या कोणतीही मासिक वृद्धावस्था पेन्शन घेत नाहीत.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_annapurna__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1__hi_IN",
+      "scheme_version_id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1",
+      "locale": "hi-IN",
+      "title": "अन्नपूर्णा योजना (NSAP)",
+      "summary": "NSAP की खाद्य सुरक्षा उप-योजना जो IGNOAPS से वंचित 60+ BPL वरिष्ठ नागरिकों को प्रति माह 10 किलो मुफ्त राशन प्रदान करती है।",
+      "eligibility_overview": "60+ आयु का BPL वरिष्ठ नागरिक जो IGNOAPS के लिए पात्र है किंतु वर्तमान में कोई मासिक वृद्धावस्था पेंशन प्राप्त नहीं कर रहा है।",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_annapurna__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1__en_IN",
+      "scheme_version_id": "social_welfare_annapurna_scheme_nsap_6d6f1b8a__v1",
+      "locale": "en-IN",
+      "title": "Annapurna Scheme (NSAP)",
+      "summary": "Food security sub-scheme under NSAP providing 10 kg free food grains monthly to destitute BPL senior citizens aged 60+ not currently receiving old-age pension.",
+      "eligibility_overview": "Senior citizen aged 60+ from a BPL household who is eligible for IGNOAPS but is not currently receiving any monthly old-age pension.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_annapurna__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

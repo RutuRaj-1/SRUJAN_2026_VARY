@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "b731f2e20bd5f462547a34a3eb5e08d2ee8b2c3dc8f859b82ad3e86f693b8611",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_mpbcdc_direct_loan__v1",
+    "source_id": "mh_mpbcdc_direct_loan",
+    "version": 1,
+    "url": "https://mpbcdc.maharashtra.gov.in/",
+    "publisher": "Mahatma Phule Backward Class Development Corporation (MPBCDC / SJSA), Maharashtra",
+    "document_title": "MPBCDC Direct Loan & Seed Capital Schemes (Maharashtra)",
+    "evidence_locator": "SJSA / MPBCDC Official Portal (mpbcdc.maharashtra.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "c63307865fd349ea69acbc7678f0e843026423b51cc4c31f465ed50784bc532a",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19",
+    "canonical_slug": "mpbcdc-direct-loan-seed-capital-schemes-maharashtra-feb073",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "maharashtra",
+      "sc",
+      "neo-buddhist",
+      "direct-loan",
+      "subsidy"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1",
+    "scheme_id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19",
+    "revision": 1,
+    "official_name": "MPBCDC Direct Loan & Seed Capital Schemes (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "MPBCDC Direct Loan Maharashtra",
+        "Mahatma Phule Corporation Loan & Subsidy"
+      ],
+      "hi-IN": [
+        "महात्मा फुले पिछड़ा वर्ग विकास निगम (MPBCDC) प्रत्यक्ष ऋण व बीज पूंजी योजना"
+      ],
+      "mr-IN": [
+        "महात्मा फुले मागासवर्ग विकास महामंडळ (MPBCDC) थेट कर्ज व बीज भांडवल योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mpbcdc.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "subsidized_self_employment_loan",
+      "amount_inr": 100000.0,
+      "amount_description": {
+        "en-IN": "Direct Loan up to INR 1,00,000 (INR 45,000 corporation loan at 4% p.a. over 3 yrs + INR 50,000 subsidy + INR 5,000 beneficiary share), plus bank-linked Seed Capital and NSFDC/NSKFDC schemes.",
+        "hi-IN": "₹1,00,000 तक प्रत्यक्ष ऋण (₹45,000 ऋण 4% ब्याज पर + ₹50,000 सब्सिडी + ₹5,000 अंशदान), साथ में बीज पूंजी व NSFDC/NSKFDC योजनाएं।",
+        "mr-IN": "₹1,00,000 पर्यंत थेट कर्ज (4% दराने ₹45,000 कर्ज + ₹50,000 अनुदान + ₹5,000 स्वतःचा हिस्सा) तसेच बीज भांडवल व NSFDC/NSKFDC योजना."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Mahatma Phule Backward Class Development Corporation (MPBCDC / SJSA), Maharashtra",
+    "source_version_ids": [
+      "mh_mpbcdc_direct_loan__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1__mr_IN",
+      "scheme_version_id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1",
+      "locale": "mr-IN",
+      "title": "महात्मा फुले मागासवर्ग विकास महामंडळ (MPBCDC) थेट कर्ज व बीज भांडवल योजना",
+      "summary": "महाराष्ट्रातील अनुसूचित जाती व नवबौद्ध उद्योजकांना 4% व्याजदराने थेट कर्ज व बीज भांडवल देणारी राज्य महामंडळ योजना.",
+      "eligibility_overview": "महाराष्ट्राचे कायमचे रहिवासी, वय 18-50, अनुसूचित जाती (SC) किंवा नवबौद्ध प्रवर्ग, विहित उत्पन्न मर्यादेत.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_mpbcdc_direct_loan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1__hi_IN",
+      "scheme_version_id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1",
+      "locale": "hi-IN",
+      "title": "महात्मा फुले पिछड़ा वर्ग विकास निगम (MPBCDC) प्रत्यक्ष ऋण व बीज पूंजी योजना",
+      "summary": "महाराष्ट्र के अनुसूचित जाति और नव-बौद्ध उद्यमियों को 4% ब्याज पर प्रत्यक्ष ऋण व बैंक-लिंक्ड बीज पूंजी देने वाली निगम योजना।",
+      "eligibility_overview": "महाराष्ट्र के स्थायी निवासी, आयु 18-50, अनुसूचित जाति (SC) या नव-बौद्ध समुदाय से संबंधित, निर्धारित आय मानदंड के अंतर्गत।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_mpbcdc_direct_loan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1__en_IN",
+      "scheme_version_id": "finance_banking_mpbcdc_direct_loan_seed_capital_schemes_maharash_41527e19__v1",
+      "locale": "en-IN",
+      "title": "MPBCDC Direct Loan & Seed Capital Schemes (Maharashtra)",
+      "summary": "Maharashtra state corporation programme supporting Scheduled Caste and Neo-Buddhist entrepreneurs with subsidized 4% direct micro-loans and bank-linked seed capital.",
+      "eligibility_overview": "Permanent MH resident aged 18-50 belonging to Scheduled Caste (SC) or Neo-Buddhist community (or Safai Karamchari for NSKFDC), meeting state income norms.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_mpbcdc_direct_loan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "7b34458766e4bb437704fb24c90fa96fbf649665d4508fd16ec1b7b3ad1222af",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_wcd_lek_ladki__v1",
+    "source_id": "mh_wcd_lek_ladki",
+    "version": 1,
+    "url": "https://womenchild.maharashtra.gov.in/#mh_wcd_lek_ladki",
+    "publisher": "Women and Child Development Department, Government of Maharashtra",
+    "document_title": "Lek Ladki Yojana (Maharashtra)",
+    "evidence_locator": "womenchild.maharashtra.gov.in — Lek Ladki Yojana GR [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "f2429cda79916b3605dda5b66b2f547cb90a91e28bb4a70d9a1e50b74ad20f33",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2023-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a",
+    "canonical_slug": "lek-ladki-yojana-maharashtra-b63a73",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "girl-child",
+      "milestone-cash",
+      "education-retention",
+      "yellow-orange-ration",
+      "household"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1",
+    "scheme_id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a",
+    "revision": 1,
+    "official_name": "Lek Ladki Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra Lek Ladki Girl Child Scheme",
+        "Lek Ladki 1.01 Lakh Scheme"
+      ],
+      "hi-IN": [
+        "लेक लाडकी योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "लेक लाडकी योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://womenchild.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "milestone_girl_child_grant",
+      "amount_inr": 101000.0,
+      "amount_description": {
+        "mr-IN": "जन्मापासून वयाच्या 18 व्या वर्षापर्यंत 5 टप्प्यांत एकूण ₹1,01,000 (जन्म ₹5,000, इ. 1 ली ₹6,000, इ. 6 वी ₹7,000, इ. 11 वी ₹8,000, 18 वर्षे अविवाहित ₹75,000).",
+        "hi-IN": "जन्म से 18 वर्ष की आयु तक 5 चरणों में कुल ₹1,01,000 वित्तीय सहायता।",
+        "en-IN": "Total INR 1,01,000 disbursed in 5 stages: INR 5,000 at birth, INR 6,000 in Class 1, INR 7,000 in Class 6, INR 8,000 in Class 11, and INR 75,000 at age 18 (unmarried)."
+      },
+      "recurring": false
+    },
+    "effective_from": "2023-04-01",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_wcd_lek_ladki__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1",
+      "locale": "mr-IN",
+      "title": "लेक लाडकी योजना (महाराष्ट्र)",
+      "summary": "1 एप्रिल 2023 नंतर जन्मलेल्या पिवळ्या/केशरी रेशनकार्डधारक (उत्पन्न <= ₹1 लाख) महाराष्ट्रातील कुटुंबांतील पहिल्या दोन मुलींसाठी ₹1,01,000 अर्थसहाय्य.",
+      "eligibility_overview": "महाराष्ट्र रहिवासी, पिवळे/केशरी रेशनकार्ड, उत्पन्न <= ₹1 लाख, मुलीचा जन्म >= 1 एप्रिल 2023, कुटुंबातील पहिल्या 2 मुली; 18 व्या वर्षी ₹75,000 साठी अविवाहित असणे आवश्यक.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_lek_ladki__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1",
+      "locale": "hi-IN",
+      "title": "लेक लाडकी योजना (महाराष्ट्र)",
+      "summary": "1 अप्रैल 2023 के बाद जन्मीं पीला/नारंगी राशन कार्ड व <= ₹1 लाख आय वाले महाराष्ट्र परिवारों की प्रथम 2 बालिकाओं हेतु ₹1,01,000 योजना।",
+      "eligibility_overview": "महाराष्ट्र निवासी, पीला/नारंगी राशन कार्ड, आय <= ₹1 लाख, जन्म >= 1 अप्रैल 2023, प्रथम दो बालिकाएं।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_lek_ladki__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1__en_IN",
+      "scheme_version_id": "women_empowerment_lek_ladki_yojana_maharashtra_d878e90a__v1",
+      "locale": "en-IN",
+      "title": "Lek Ladki Yojana (Maharashtra)",
+      "summary": "Maharashtra WCD household scheme granting INR 1,01,000 across 5 education/age milestones for up to 2 girl children born on or after April 1, 2023 in Yellow/Orange Ration Card families with annual income <= INR 1,00,000.",
+      "eligibility_overview": "Permanent MH resident household; Yellow or Orange Ration Card; income <= INR 1,00,000; girl born on/after 2023-04-01; up to first 2 girl children (2nd girl or twin girls after family planning norm compliance); unmarried at age 18 for final INR 75,000.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_lek_ladki__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

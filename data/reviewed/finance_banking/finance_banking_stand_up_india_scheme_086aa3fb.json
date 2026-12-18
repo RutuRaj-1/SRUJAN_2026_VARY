@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "cf0e4919faa0092f9ef226ae2401b566a560688f132dfb979bcb8ab039632191",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_stand_up_india__v1",
+    "source_id": "dfs_stand_up_india",
+    "version": 1,
+    "url": "https://www.standupmitra.in/",
+    "publisher": "Department of Financial Services (DFS) & SIDBI, Government of India",
+    "document_title": "Stand-Up India Scheme",
+    "evidence_locator": "DFS Stand-Up India Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "49294a11bf62dc9eecac813358abe43d763f08aed5d01db7480bd6535670fcb0",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_stand_up_india_scheme_086aa3fb",
+    "canonical_slug": "stand-up-india-scheme-dff9be",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "entrepreneurship",
+      "sc-st",
+      "woman",
+      "greenfield",
+      "bank-loan"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "finance_banking_stand_up_india_scheme_086aa3fb__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_stand_up_india_scheme_086aa3fb__v1",
+    "scheme_id": "finance_banking_stand_up_india_scheme_086aa3fb",
+    "revision": 1,
+    "official_name": "Stand-Up India Scheme",
+    "aliases": {
+      "en-IN": [
+        "Stand-Up India SC/ST & Women Greenfield Loan"
+      ],
+      "hi-IN": [
+        "स्टैंड-अप इंडिया योजना"
+      ],
+      "mr-IN": [
+        "स्टँड-अप इंडिया योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.standupmitra.in/",
+    "benefit": {
+      "benefit_type": "composite_greenfield_credit",
+      "amount_inr": 10000000.0,
+      "amount_description": {
+        "en-IN": "Facilitates composite bank loans between INR 10 lakh and INR 1 crore (covering term loan + working capital) for greenfield enterprises by SC/ST or women entrepreneurs; bank appraisal applies.",
+        "hi-IN": "SC/ST या महिला उद्यमियों द्वारा नई (ग्रीनफील्ड) इकाई की स्थापना हेतु ₹10 लाख से ₹1 करोड़ तक का समग्र बैंक ऋण (टर्म लोन + कार्यशील पूंजी)।",
+        "mr-IN": "SC/ST किंवा महिला उद्योजकांच्या नवीन (ग्रीनफिल्ड) प्रकल्पासाठी ₹10 लाख ते ₹1 कोटींपर्यंत संयुक्त बँक कर्ज सुविधा."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS) & SIDBI, Government of India",
+    "source_version_ids": [
+      "dfs_stand_up_india__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_stand_up_india_scheme_086aa3fb__v1__mr_IN",
+      "scheme_version_id": "finance_banking_stand_up_india_scheme_086aa3fb__v1",
+      "locale": "mr-IN",
+      "title": "स्टँड-अप इंडिया योजना",
+      "summary": "SC, ST व महिला उद्योजकांना पहिला ग्रीनफिल्ड उद्योग सुरू करण्यासाठी ₹10 लाख ते ₹1 कोटी कर्ज मिळवून देणारी योजना.",
+      "eligibility_overview": "18+ वयाचे SC/ST किंवा महिला उद्योजक (कंपनी/भागीदारीमध्ये >=51% हिस्सा आवश्यक) ज्यांचा नवीन ग्रीनफिल्ड प्रकल्प आहे व थकबाकी नाही.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_stand_up_india__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_stand_up_india_scheme_086aa3fb__v1__hi_IN",
+      "scheme_version_id": "finance_banking_stand_up_india_scheme_086aa3fb__v1",
+      "locale": "hi-IN",
+      "title": "स्टैंड-अप इंडिया योजना",
+      "summary": "पहली बार ग्रीनफील्ड उद्यम स्थापित करने वाले SC, ST और महिला उद्यमियों को ₹10 लाख से ₹1 करोड़ तक बैंक ऋण दिलाने वाली केंद्रीय योजना।",
+      "eligibility_overview": "18+ वर्ष के SC/ST या महिला उद्यमी जो विनिर्माण, सेवा, व्यापार या कृषि-संबद्ध क्षेत्र में ग्रीनफील्ड परियोजना शुरू कर रहे हों (गैर-व्यक्तिगत इकाई में >=51% हिस्सेदारी)।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_stand_up_india__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_stand_up_india_scheme_086aa3fb__v1__en_IN",
+      "scheme_version_id": "finance_banking_stand_up_india_scheme_086aa3fb__v1",
+      "locale": "en-IN",
+      "title": "Stand-Up India Scheme",
+      "summary": "Central DFS entrepreneurship credit scheme facilitating INR 10 lakh to INR 1 crore composite bank loans for SC, ST, and women entrepreneurs setting up first-time greenfield ventures.",
+      "eligibility_overview": "SC/ST or Woman entrepreneur aged 18+ launching a greenfield enterprise in manufacturing, services, trading, or agri-allied sector (for non-individuals, >=51% stake held by SC/ST or woman); non-defaulter.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_stand_up_india__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

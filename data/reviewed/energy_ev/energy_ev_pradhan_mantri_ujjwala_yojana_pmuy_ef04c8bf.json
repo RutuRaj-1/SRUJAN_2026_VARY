@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "87ced6c0834e4e40e156d5520a5ad372a691012510c486ffb2940c662625e482",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mopng_pmuy__v1",
+    "source_id": "mopng_pmuy",
+    "version": 1,
+    "url": "https://pmuy.gov.in/",
+    "publisher": "Ministry of Petroleum and Natural Gas (MoPNG), Government of India",
+    "document_title": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "evidence_locator": "MoPNG PMUY Portal (pmuy.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "e77f24bab7ddf9771f5387e1dc963d36b9d0304262f8b89dee3bb252696cfa19",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf",
+    "canonical_slug": "pradhan-mantri-ujjwala-yojana-pmuy-1376dc",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "clean-cooking",
+      "lpg",
+      "household",
+      "bpl",
+      "woman"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1",
+    "scheme_id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "aliases": {
+      "en-IN": [
+        "PM Ujjwala Yojana",
+        "Ujjwala Clean Cooking LPG Scheme"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री उज्ज्वला योजना (PMUY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री उज्ज्वला योजना (PMUY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmuy.gov.in/",
+    "benefit": {
+      "benefit_type": "connection_and_refill_subsidy",
+      "amount_inr": 1600.0,
+      "amount_description": {
+        "en-IN": "Deposit-free LPG connection support of INR 1,600 (14.2 kg cylinder) or INR 1,150 (5 kg) including stove/first refill assistance, plus targeted refill subsidy (INR 300/cylinder up to capped annual refills) via DBT.",
+        "hi-IN": "बिना सुरक्षा जमा के LPG कनेक्शन सहायता ₹1,600 (14.2 किग्रा) या ₹1,150 (5 किग्रा) चूल्हा/प्रथम रिफिल सहित, तथा पात्र रिफिल पर ₹300/सिलेंडर DBT सब्सिडी।",
+        "mr-IN": "ठेव-मुक्त LPG कनेक्शनसाठी ₹1,600 (14.2 किलो) किंवा ₹1,150 (5 किलो) मदत तसेच पात्र रिफिलवर ₹300 प्रति सिलेंडर DBT अनुदान."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Petroleum and Natural Gas (MoPNG), Government of India",
+    "source_version_ids": [
+      "mopng_pmuy__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1__mr_IN",
+      "scheme_version_id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री उज्ज्वला योजना (PMUY)",
+      "summary": "LPG कनेक्शन नसलेल्या गरीब/वंचित कुटुंबांतील प्रौढ महिलांना मोफत LPG जोडणी व रिफिल अनुदान देणारी स्वच्छ स्वयंपाक ऊर्जा योजना.",
+      "eligibility_overview": "पात्र गरीब/वंचित कुटुंबातील (SC/ST, PMAY-G, AAY, MBC इ.) 18+ प्रौढ महिला जिच्या घरात आधीपासून LPG कनेक्शन नाही.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mopng_pmuy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1__hi_IN",
+      "scheme_version_id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री उज्ज्वला योजना (PMUY)",
+      "summary": "गरीब/वंचित परिवारों की वयस्क महिलाओं को निःशुल्क LPG कनेक्शन और लक्षित रिफिल सब्सिडी प्रदान करने वाली स्वच्छ ऊर्जा योजना।",
+      "eligibility_overview": "पात्र गरीब/वंचित परिवार (SC/ST, PMAY-G, AAY, MBC आदि) की 18+ वयस्क महिला जिसके परिवार में पहले से कोई LPG कनेक्शन न हो।",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mopng_pmuy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1__en_IN",
+      "scheme_version_id": "energy_ev_pradhan_mantri_ujjwala_yojana_pmuy_ef04c8bf__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+      "summary": "Central clean-cooking energy programme providing deposit-free LPG connections and targeted DBT refill subsidies to adult women of poor/deprived households lacking an existing LPG connection.",
+      "eligibility_overview": "Adult woman (18+) from an eligible poor/deprived household (SC/ST, PMAY-G, AAY, MBC, forest dwellers, etc.) with NO existing LPG connection in the household.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mopng_pmuy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

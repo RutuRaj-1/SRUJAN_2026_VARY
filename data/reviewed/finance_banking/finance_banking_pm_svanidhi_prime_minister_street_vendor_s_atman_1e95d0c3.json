@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "6fb8a9dd48160f5991d140beb702c445b5ae92c93bc54a69f4b195194db35ab4",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mohua_pm_svanidhi__v1",
+    "source_id": "mohua_pm_svanidhi",
+    "version": 1,
+    "url": "https://pmsvanidhi.mohua.gov.in/",
+    "publisher": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+    "document_title": "PM SVANidhi (Prime Minister Street Vendor's AtmaNirbhar Nidhi)",
+    "evidence_locator": "MoHUA PM SVANidhi Portal & Extension till 31 Mar 2030 [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "35ebd0c6954d2f825f7c9262c8d49007dd8be993e4fa35d5e3cd965ec59ac2c1",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": "2030-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3",
+    "canonical_slug": "pm-svanidhi-prime-minister-street-vendor-s-atmanirbhar-nidhi-ba520b",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "street-vendor",
+      "working-capital",
+      "interest-subsidy",
+      "digital-cashback"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1",
+    "scheme_id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3",
+    "revision": 1,
+    "official_name": "PM SVANidhi (Prime Minister Street Vendor's AtmaNirbhar Nidhi)",
+    "aliases": {
+      "en-IN": [
+        "PM SVANidhi Street Vendor Loan"
+      ],
+      "hi-IN": [
+        "पीएम स्वनिधि (PM SVANidhi) योजना"
+      ],
+      "mr-IN": [
+        "पीएम स्वनिधी (PM SVANidhi) पथविक्रेता कर्ज योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmsvanidhi.mohua.gov.in/",
+    "benefit": {
+      "benefit_type": "tiered_working_capital_and_interest_subsidy",
+      "amount_inr": 50000.0,
+      "amount_description": {
+        "en-IN": "Collateral-free working capital in 3 progressive tranches: INR 15,000 (12 mo), INR 25,000 (18 mo), and INR 50,000 (36 mo), plus 7% p.a. interest subsidy, up to INR 1,200/year digital cashback, and UPI-linked RuPay credit card after 2nd tranche repayment; extended till 31 Mar 2030.",
+        "hi-IN": "तीन चरणों में बिना गारंटी कार्यशील पूंजी: ₹15,000 (12 माह), ₹25,000 (18 माह), ₹50,000 (36 माह), साथ में 7% ब्याज सब्सिडी, ₹1,200/वर्ष डिजिटल कैशबैक एवं RuPay क्रेडिट कार्ड (31 मार्च 2030 तक विस्तारित)।",
+        "mr-IN": "तीन टप्प्यांत तारणमुक्त खेळते भांडवल: ₹15,000, ₹25,000 व ₹50,000, तसेच 7% व्याज अनुदान, वार्षिक ₹1,200 डिजिटल कॅशबॅक व RuPay क्रेडिट कार्ड (31 मार्च 2030 पर्यंत मुदतवाढ)."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": "2030-03-31",
+    "application_deadline": "2030-03-31",
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+    "source_version_ids": [
+      "mohua_pm_svanidhi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1",
+      "locale": "mr-IN",
+      "title": "पीएम स्वनिधी (PM SVANidhi) पथविक्रेता कर्ज योजना",
+      "summary": "शहरी व निमशहरी पथविक्रेत्यांना 31 मार्च 2030 पर्यंत टप्प्याटप्प्याने कर्ज व 7% व्याज अनुदान देणारी केंद्राची योजना.",
+      "eligibility_overview": "स्थानिक स्वराज्य संस्थेचे विक्रेता प्रमाणपत्र / ओळखपत्र किंवा शिफारस पत्र (LoR) असलेले शहरी/निमशहरी पथविक्रेते.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mohua_pm_svanidhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1",
+      "locale": "hi-IN",
+      "title": "पीएम स्वनिधि (PM SVANidhi) योजना",
+      "summary": "शहरी व अर्ध-शहरी पथविक्रेताओं को 31 मार्च 2030 तक तीन चरणों में कार्यशील पूंजी ऋण व 7% ब्याज सब्सिडी देने वाली योजना।",
+      "eligibility_overview": "शहरी/पेरी-अर्बन क्षेत्र में कार्यरत पथविक्रेता जिनके पास ULB का वेंडिंग प्रमाणपत्र/आईडी कार्ड या अनुशंसा पत्र (LoR) हो।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mohua_pm_svanidhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1__en_IN",
+      "scheme_version_id": "finance_banking_pm_svanidhi_prime_minister_street_vendor_s_atman_1e95d0c3__v1",
+      "locale": "en-IN",
+      "title": "PM SVANidhi (Prime Minister Street Vendor's AtmaNirbhar Nidhi)",
+      "summary": "MoHUA micro-credit programme (extended to March 31, 2030) providing progressive working capital loans and 7% interest subsidy to urban and peri-urban street vendors.",
+      "eligibility_overview": "Street vendor operating in urban/statutory/census/peri-urban areas holding a ULB Certificate of Vending / ID Card or Letter of Recommendation (LoR); valid through Mar 31, 2030.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mohua_pm_svanidhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

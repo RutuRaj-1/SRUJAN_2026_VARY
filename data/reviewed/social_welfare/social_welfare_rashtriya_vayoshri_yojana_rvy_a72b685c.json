@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "78b62cf13d7b370ac2c6963b71b1e695d511b1e3a9eb6366c2a55784297e5bf1",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dosje_rvy__v1",
+    "source_id": "dosje_rvy",
+    "version": 1,
+    "url": "https://adip.depwd.gov.in/",
+    "publisher": "Ministry of Social Justice and Empowerment (via ALIMCO), Government of India",
+    "document_title": "Rashtriya Vayoshri Yojana (RVY)",
+    "evidence_locator": "MoSJE & ARJUN Portal (adip.depwd.gov.in) RVY Guidelines",
+    "checksum": "096a1772e4e58d71067e057cc1a1eab64254feb551a08c77c4c42e79285ecb79",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c",
+    "canonical_slug": "rashtriya-vayoshri-yojana-rvy-2ce201",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "senior-citizen",
+      "assistive-devices",
+      "alimco",
+      "bpl"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1",
+    "scheme_id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c",
+    "revision": 1,
+    "official_name": "Rashtriya Vayoshri Yojana (RVY)",
+    "aliases": {
+      "en-IN": [
+        "RVY Senior Citizen Assistive Devices Scheme"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय वयोश्री योजना (RVY)"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय वयोश्री योजना (RVY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://adip.depwd.gov.in/",
+    "benefit": {
+      "benefit_type": "assistive_devices",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Free physical aids and assisted-living devices (walking sticks, walkers, spectacles, hearing aids, wheelchairs, artificial dentures); doorstep delivery for age 80+.",
+        "hi-IN": "निःशुल्क सहायक उपकरण (छड़ी, वॉकर, चश्मा, श्रवण यंत्र, व्हीलचेयर, कृत्रिम दंत); 80+ आयु वालों को घर पर डिलीवरी।",
+        "mr-IN": "मोफत सहाय्यक साधने (काठी, वॉकर, चष्मा, श्रवणयंत्र, व्हीलचेअर, कृत्रिम दात); 80+ वयोगटासाठी घरपोच वितरण."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Social Justice and Empowerment (via ALIMCO), Government of India",
+    "source_version_ids": [
+      "dosje_rvy__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1__mr_IN",
+      "scheme_version_id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय वयोश्री योजना (RVY)",
+      "summary": "ALIMCO मार्फत 60+ BPL/कमी उत्पन्न असलेल्या ज्येष्ठ नागरिकांना मोफत सहाय्यक साधने देणारी केंद्र पुरस्कृत योजना.",
+      "eligibility_overview": "वयसंबंधित अपंगत्व/दुर्बलता असलेले 60+ ज्येष्ठ नागरिक, BPL प्रवर्ग किंवा मासिक कौटुंबिक उत्पन्न ₹15,000 पर्यंत.",
+      "important_notes": [],
+      "source_version_ids": [
+        "dosje_rvy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1__hi_IN",
+      "scheme_version_id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय वयोश्री योजना (RVY)",
+      "summary": "ALIMCO के माध्यम से 60+ BPL/कम आय वाले वरिष्ठ नागरिकों को निःशुल्क सहायक उपकरण प्रदान करने वाली केंद्रीय क्षेत्र की योजना।",
+      "eligibility_overview": "60+ आयु का वरिष्ठ नागरिक जो आयु-संबंधित विकलांगता से पीड़ित हो और BPL हो या मासिक पारिवारिक आय ₹15,000 तक हो।",
+      "important_notes": [],
+      "source_version_ids": [
+        "dosje_rvy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1__en_IN",
+      "scheme_version_id": "social_welfare_rashtriya_vayoshri_yojana_rvy_a72b685c__v1",
+      "locale": "en-IN",
+      "title": "Rashtriya Vayoshri Yojana (RVY)",
+      "summary": "Central Sector Scheme implemented via ALIMCO providing free physical aids and assisted-living devices to BPL/low-income senior citizens aged 60+ with age-related disabilities.",
+      "eligibility_overview": "Senior citizen aged 60+ suffering from age-related disabilities/infirmities, belonging to BPL category OR monthly family income <= INR 15,000.",
+      "important_notes": [],
+      "source_version_ids": [
+        "dosje_rvy__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

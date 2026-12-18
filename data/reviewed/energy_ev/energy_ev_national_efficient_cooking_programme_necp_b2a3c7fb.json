@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "57475b918dd0a72f1268d64fa6993df423b17bc4c042b539d337c3cfe6af42e5",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "eesl_necp__v1",
+    "source_id": "eesl_necp",
+    "version": 1,
+    "url": "https://www.eeslindia.org/",
+    "publisher": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+    "document_title": "National Efficient Cooking Programme (NECP)",
+    "evidence_locator": "MoP / EESL National Efficient Cooking Programme PIB Release [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "05c83651836b124594e7055e9d57faf349b1d4f674ef159a789912f44ddef92b",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb",
+    "canonical_slug": "national-efficient-cooking-programme-necp-09b202",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "energy-efficiency",
+      "clean-cooking",
+      "induction",
+      "household"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1",
+    "scheme_id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb",
+    "revision": 1,
+    "official_name": "National Efficient Cooking Programme (NECP)",
+    "aliases": {
+      "en-IN": [
+        "NECP Induction Cookstove Programme",
+        "EESL Clean Electric Cooking"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय दक्ष पाककला कार्यक्रम (NECP)"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय कार्यक्षम स्वयंपाक कार्यक्रम (NECP)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.eeslindia.org/",
+    "benefit": {
+      "benefit_type": "subsidized_induction_cookstove",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Provides energy-efficient electric induction cookstoves at subsidized/affordable rates, offering ~25%-30% cooking energy cost savings over traditional cooking fuels.",
+        "hi-IN": "पारंपरिक ईंधन की तुलना में 25%-30% लागत बचत वाले ऊर्जा-दक्ष इलेक्ट्रिक इंडक्शन कुकस्टोव किफायती/सब्सिडी दर पर उपलब्ध कराना।",
+        "mr-IN": "पारंपरिक इंधनापेक्षा 25%-30% खर्च वाचवणारे ऊर्जा-कार्यक्षम इंडक्शन कुकस्टोव्ह सवलतीच्या दरात उपलब्ध करून देणे."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+    "source_version_ids": [
+      "eesl_necp__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1__mr_IN",
+      "scheme_version_id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय कार्यक्षम स्वयंपाक कार्यक्रम (NECP)",
+      "summary": "कमी उत्पन्न असलेल्या कुटुंबांना प्राधान्य देत परवडणारे इंडक्शन कुकस्टोव्ह उपलब्ध करून देणारी EESL ची स्वच्छ ऊर्जा योजना.",
+      "eligibility_overview": "घरगुती वीज कनेक्शन असलेली भारतीय कुटुंबे; वितरण शिबिरांत आर्थिकदृष्ट्या दुर्बल कुटुंबांना प्राधान्य.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "eesl_necp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1__hi_IN",
+      "scheme_version_id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय दक्ष पाककला कार्यक्रम (NECP)",
+      "summary": "देश भर के परिवारों (विशेषकर कम आय वाले परिवारों) को किफायती इंडक्शन कुकस्टोव उपलब्ध कराने की EESL की स्वच्छ पाककला पहल।",
+      "eligibility_overview": "घरेलू बिजली कनेक्शन वाले भारतीय परिवार; वितरण शिविरों में आर्थिक रूप से कमजोर परिवारों को प्राथमिकता।",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "eesl_necp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1__en_IN",
+      "scheme_version_id": "energy_ev_national_efficient_cooking_programme_necp_b2a3c7fb__v1",
+      "locale": "en-IN",
+      "title": "National Efficient Cooking Programme (NECP)",
+      "summary": "EESL clean electric cooking initiative distributing affordable energy-efficient induction cookstoves to households across India, prioritizing lower-income families.",
+      "eligibility_overview": "Indian households with domestic electricity access seeking electric induction cooking; distribution camps prioritize economically weaker households.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "eesl_necp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

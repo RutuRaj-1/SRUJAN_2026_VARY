@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "3108107941d2875cdf28ce24b2485d8562ab3b478ce10f222eb1e5af332c0509",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dafw_pmfby__v1",
+    "source_id": "dafw_pmfby",
+    "version": 1,
+    "url": "https://pmfby.gov.in/",
+    "publisher": "Department of Agriculture & Farmers Welfare, Government of India",
+    "document_title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "evidence_locator": "PMFBY Official Portal (pmfby.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "6ffb05f21219613a6d798b779f82a3e06a6b00ca7eaa5d3fc1a0000dbb2f9f25",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67",
+    "canonical_slug": "pradhan-mantri-fasal-bima-yojana-pmfby-017e0c",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "crop-insurance",
+      "farmer",
+      "kharif",
+      "rabi"
+    ],
+    "beneficiary_type": "farmer",
+    "active_version_id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1",
+    "scheme_id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "aliases": {
+      "en-IN": [
+        "PMFBY Crop Insurance"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री फसल बीमा योजना (PMFBY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री पीक विमा योजना (PMFBY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "farmer",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmfby.gov.in/",
+    "benefit": {
+      "benefit_type": "subsidized_crop_insurance",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Comprehensive subsidized crop insurance against non-preventable natural calamities (flood, drought, hailstorm, pests) across Kharif, Rabi, and commercial/horticultural seasons.",
+        "hi-IN": "खरीफ, रबी व वाणिज्यिक फसलों के लिए प्राकृतिक आपदाओं (बाढ़, सूखा, ओलावृष्टि आदि) के विरुद्ध सब्सिडी युक्त फसल बीमा सुरक्षा।",
+        "mr-IN": "खरीप, रब्बी व नगदी पिकांसाठी नैसर्गिक आपत्तींविरुद्ध सवलतीच्या हप्त्यात पीक विमा संरक्षण."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Agriculture & Farmers Welfare, Government of India",
+    "source_version_ids": [
+      "dafw_pmfby__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री पीक विमा योजना (PMFBY)",
+      "summary": "कर्जदार व बिगर-कर्जदार शेतकऱ्यांना नैसर्गिक आपत्तींमुळे होणाऱ्या पीक नुकसानीपासून संरक्षण देणारी राष्ट्रीय योजना.",
+      "eligibility_overview": "अधिसूचित क्षेत्रात खरीप/रब्बी हंगामात अधिसूचित पिके घेणारे सर्व शेतकरी (कुळ व बटईदारांसह).",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_pmfby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री फसल बीमा योजना (PMFBY)",
+      "summary": "ऋणी और गैर-ऋणी किसानों को प्राकृतिक आपदाओं से होने वाले फसल नुकसान से सुरक्षा देने वाली राष्ट्रीय फसल बीमा योजना।",
+      "eligibility_overview": "अधिसूचित क्षेत्रों में खरीफ/रबी नामांकन अवधि के दौरान अधिसूचित फसलें उगाने वाले सभी किसान (बटाईदार व किरायेदार सहित)।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_pmfby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1__en_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_fasal_bima_yojana_pmfby_96101c67__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "summary": "National subsidized crop insurance programme protecting loanee and non-loanee farmers from crop yield losses due to natural risks.",
+      "eligibility_overview": "All farmers (sharecroppers and tenant farmers included) growing notified crops in notified areas during Kharif/Rabi enrollment windows.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dafw_pmfby__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

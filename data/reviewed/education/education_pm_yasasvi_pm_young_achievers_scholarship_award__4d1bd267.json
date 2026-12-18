@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "d8859347fbaa82293279596918049c9ad95a5c109d9f7d6abde36f2b9604627e",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msje_pm_yasasvi__v1",
+    "source_id": "msje_pm_yasasvi",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#msje_pm_yasasvi",
+    "publisher": "Ministry of Social Justice & Empowerment, Government of India",
+    "document_title": "PM YASASVI (PM Young Achievers Scholarship Award Scheme for Vibrant India)",
+    "evidence_locator": "National Scholarship Portal / MSJE — PM YASASVI Top Class Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8e28503373ad8ee3aa49cdf03590bf7b7d9f999291229484a5d9f702ef31d021",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267",
+    "canonical_slug": "pm-yasasvi-pm-young-achievers-scholarship-award-scheme-for-vibrant-india-159e97",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "obc-ebc-dnt",
+      "top-class-school",
+      "top-class-college",
+      "nsp-otr"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1",
+    "scheme_id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267",
+    "revision": 1,
+    "official_name": "PM YASASVI (PM Young Achievers Scholarship Award Scheme for Vibrant India)",
+    "aliases": {
+      "en-IN": [
+        "PM YASASVI Scholarship",
+        "PM Young Achievers OBC EBC DNT Scholarship"
+      ],
+      "hi-IN": [
+        "पीएम यशस्वी (PM YASASVI) छात्रवृत्ति योजना"
+      ],
+      "mr-IN": [
+        "पीएम यशस्वी (PM YASASVI) शिष्यवृत्ती योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "top_class_school_and_college_scholarship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "अधिसूचित टॉप क्लास शाळांमध्ये (इयत्ता 9–12) वार्षिक शिष्यवृत्ती तसेच उच्च शिक्षण संस्थांमध्ये पूर्ण शिक्षण शुल्क व निर्वाह भत्ता सहाय्य.",
+        "hi-IN": "अधिसूचित शीर्ष विद्यालयों (कक्षा 9–12) व उच्च शिक्षण संस्थानों में छात्रवृत्ति एवं शुल्क सहायता।",
+        "en-IN": "Scholarship covering top-class school tuition/hostel allowances (Classes IX–XII) and higher-education tuition/living allowances in notified institutions for OBC, EBC, and DNT students."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Social Justice & Empowerment, Government of India",
+    "source_version_ids": [
+      "msje_pm_yasasvi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1__mr_IN",
+      "scheme_version_id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1",
+      "locale": "mr-IN",
+      "title": "पीएम यशस्वी (PM YASASVI) शिष्यवृत्ती योजना",
+      "summary": "₹2.50 लाखांपेक्षा कमी कौटुंबिक उत्पन्न असलेल्या OBC, EBC आणि DNT प्रवर्गातील विद्यार्थ्यांसाठी अधिसूचित सर्वोच्च शाळा व महाविद्यालयांमधील शिष्यवृत्ती योजना.",
+      "eligibility_overview": "OBC / EBC / DNT प्रवर्ग, कौटुंबिक उत्पन्न <= ₹2,50,000, अधिसूचित टॉप-क्लास शाळा/महाविद्यालय प्रवेश, NSP OTR व नूतनीकरण अटी लागू.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "msje_pm_yasasvi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1__hi_IN",
+      "scheme_version_id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1",
+      "locale": "hi-IN",
+      "title": "पीएम यशस्वी (PM YASASVI) छात्रवृत्ति योजना",
+      "summary": "₹2.50 लाख से कम आय वाले OBC, EBC व DNT विद्यार्थियों हेतु अधिसूचित शीर्ष विद्यालयों व कॉलेजों में छात्रवृत्ति योजना।",
+      "eligibility_overview": "OBC/EBC/DNT श्रेणी, पारिवारिक आय <= ₹2,50,000, अधिसूचित शीर्ष स्कूल/कॉलेज प्रवेश।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "msje_pm_yasasvi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1__en_IN",
+      "scheme_version_id": "education_pm_yasasvi_pm_young_achievers_scholarship_award__4d1bd267__v1",
+      "locale": "en-IN",
+      "title": "PM YASASVI (PM Young Achievers Scholarship Award Scheme for Vibrant India)",
+      "summary": "Central Sector MSJE scholarship scheme on NSP for OBC, EBC, and DNT students with annual family income below INR 2,50,000 enrolled in notified top-class schools (Classes IX–XII) or notified top-class higher education institutions.",
+      "eligibility_overview": "OBC, EBC, or DNT category; annual family income <= INR 2,50,000; regular student in notified Top Class school or HEI; NSP OTR required; incompatible with overlapping central top-class scholarships.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "msje_pm_yasasvi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "c3d4c9a208aaa1ade5682cc70e6baed45b536151685a1c971322026ec9d977d2",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mwcd_shakti_sadan__v1",
+    "source_id": "mwcd_shakti_sadan",
+    "version": 1,
+    "url": "https://wcd.gov.in/#mwcd_shakti_sadan",
+    "publisher": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "document_title": "Shakti Sadan (Integrated Relief & Rehabilitation Home — Mission Shakti)",
+    "evidence_locator": "wcd.gov.in — Mission Shakti Samarthya Shakti Sadan Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "43b883b1e9155279c2f89335da6d5fcdcd6ba1e1e9ee5eb426349ab00d0bd26b",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7",
+    "canonical_slug": "shakti-sadan-integrated-relief-rehabilitation-home-mission-shakti-1723cc",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "shelter-rehabilitation",
+      "social-security",
+      "anti-trafficking",
+      "mission-shakti",
+      "vocational-training"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1",
+    "scheme_id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7",
+    "revision": 1,
+    "official_name": "Shakti Sadan (Integrated Relief & Rehabilitation Home — Mission Shakti)",
+    "aliases": {
+      "en-IN": [
+        "Mission Shakti Shakti Sadan",
+        "Integrated Relief Home for Women in Distress"
+      ],
+      "hi-IN": [
+        "शक्ति सदन (एकीकृत राहत एवं पुनर्वास गृह — मिशन शक्ति)"
+      ],
+      "mr-IN": [
+        "शक्ती सदन (महिला निवारा व पुनर्वसन गृह — मिशन शक्ती)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "service_centre",
+    "official_url": "https://wcd.gov.in/",
+    "benefit": {
+      "benefit_type": "residential_shelter_and_rehabilitation",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "निराधार, अत्याचारपीडित व तस्करीतून सुटका केलेल्या महिलांना मोफत निवारा, अन्न, वस्त्र, समुपदेशन, प्राथमिक आरोग्य व व्यावसायिक कौशल्य पुनर्वसन.",
+        "hi-IN": "बेसहारा, हिंसा पीड़ित व तस्करी से मुक्त महिलाओं को निःशुल्क आश्रय, भोजन, कपड़े, परामर्श, चिकित्सा व कौशल पुनर्वास।",
+        "en-IN": "Integrated residential relief and rehabilitation (merging erstwhile Swadhar Greh and Ujjawala): free shelter, food, clothing, counseling, primary healthcare, legal assistance, and vocational skill rehabilitation."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "source_version_ids": [
+      "mwcd_shakti_sadan__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1",
+      "locale": "mr-IN",
+      "title": "शक्ती सदन (महिला निवारा व पुनर्वसन गृह — मिशन शक्ती)",
+      "summary": "पूर्वीच्या स्वाधार गृह व उज्ज्वला योजनांचे एकत्रीकरण करून कुटुंबाने त्यागलेल्या, अत्याचारपीडित व तस्करीतून सुटका झालेल्या महिलांसाठी मिशन शक्ती अंतर्गत शक्ती सदन निवारा गृह.",
+      "eligibility_overview": "कुटुंबाचा आधार नसलेल्या निराधार महिला, घरगुती हिंसाचार/लैंगिक अत्याचार पीडित, तस्करीतून सुटका झालेल्या महिला व नैसर्गिक आपत्तीग्रस्त महिला.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_shakti_sadan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1",
+      "locale": "hi-IN",
+      "title": "शक्ति सदन (एकीकृत राहत एवं पुनर्वास गृह — मिशन शक्ति)",
+      "summary": "पूर्ववर्ती स्वाधार गृह व उज्ज्वला के एकीकरण से बेसहारा, घरेलू हिंसा पीड़ित एवं तस्करी से बची महिलाओं हेतु आश्रय व पुनर्वास गृह।",
+      "eligibility_overview": "परिवार से परित्यक्त, बेसहारा, हिंसा पीड़ित, आपदा प्रभावित एवं तस्करी से मुक्त महिलाएं।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_shakti_sadan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1__en_IN",
+      "scheme_version_id": "women_empowerment_shakti_sadan_integrated_relief_rehabilitation_ho_3bf7a3e7__v1",
+      "locale": "en-IN",
+      "title": "Shakti Sadan (Integrated Relief & Rehabilitation Home — Mission Shakti)",
+      "summary": "Mission Shakti Samarthya integrated residential home replacing erstwhile Swadhar Greh and Ujjawala schemes for destitute/deserted women, violence survivors, disaster-affected women, and rescued trafficking survivors.",
+      "eligibility_overview": "Destitute/deserted women without family/social support, survivors of domestic violence or sexual assault, rescued trafficking victims, or natural-disaster-affected destitute women referred via OSC/Police/DWCDO.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_shakti_sadan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

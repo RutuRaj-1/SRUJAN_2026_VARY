@@ -94,6 +94,8 @@ def build_consolidated_catalogue_report(
         for rev_path in sorted(reviewed_dir.rglob("*.json")):
             reviewed = ReviewedCatalogueRecord.model_validate_json(rev_path.read_text(encoding="utf-8"))
             reviewed_by_scheme[reviewed.scheme.id] = reviewed
+            if "live_http_snapshot_pending" in reviewed.source_version.evidence_locator:
+                drafts_pending_live_snapshot += 1
             domain = reviewed.scheme.primary_domain_id
             if domain in domain_status_matrix:
                 if reviewed.scheme_version.coverage_status == "REVIEWED_DISCOVERY":

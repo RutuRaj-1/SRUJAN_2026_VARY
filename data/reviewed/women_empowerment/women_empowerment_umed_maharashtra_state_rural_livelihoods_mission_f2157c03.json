@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "d258fe3c26d34da72c1966f01dab2b356ce879168805ce846a8a0882ca4ca6e4",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_msrlm_umed_shg__v1",
+    "source_id": "mh_msrlm_umed_shg",
+    "version": 1,
+    "url": "https://www.umed.in/#mh_msrlm_umed_shg",
+    "publisher": "Maharashtra State Rural Livelihoods Mission (MSRLM / UMED), Rural Development Dept",
+    "document_title": "UMED — Maharashtra State Rural Livelihoods Mission (SHG Revolving & Community Investment Fund)",
+    "evidence_locator": "umed.in — MSRLM UMED SHG RF & CIF Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "597440dbdc90101ded4b6e3d13e1126d4c9861e451beef4c749004d376a89cf6",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03",
+    "canonical_slug": "umed-maharashtra-state-rural-livelihoods-mission-shg-revolving-community-investment-fund-284aa8",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "shg-collective",
+      "lokos",
+      "revolving-fund",
+      "cif-fund",
+      "rural-maharashtra"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1",
+    "scheme_id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03",
+    "revision": 1,
+    "official_name": "UMED — Maharashtra State Rural Livelihoods Mission (SHG Revolving & Community Investment Fund)",
+    "aliases": {
+      "en-IN": [
+        "MSRLM UMED Women SHG Scheme",
+        "UMED SHG RF and CIF Assistance"
+      ],
+      "hi-IN": [
+        "उमेद — महाराष्ट्र राज्य ग्रामीण आजीविका मिशन (SHG RF व CIF)"
+      ],
+      "mr-IN": [
+        "उमेद — महाराष्ट्र राज्य ग्रामीण जीवनोन्नती अभियान (बचत गट RF व CIF)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.umed.in/",
+    "benefit": {
+      "benefit_type": "shg_revolving_and_community_investment_fund",
+      "amount_inr": 300000.0,
+      "amount_description": {
+        "mr-IN": "LokOS नोंदणीकृत महिला बचत गटांना 3 महिन्यांनंतर ₹30,000 फिरता निधी (RF), 6 महिन्यांनंतर ₹60,000 ते ₹3 लाखांपर्यंत समुदाय गुंतवणूक निधी (CIF) व 7% पासून बँक कर्ज जोडणी.",
+        "hi-IN": "LokOS पंजीकृत SHG को 3 माह बाद ₹30,000 रिवॉल्विंग फंड (RF), 6 माह बाद ₹60,000–₹3 लाख CIF एवं रियायती बैंक ऋण लिंकेज।",
+        "en-IN": "SHG Revolving Fund (INR 30,000 after 3 months of good governance), Community Investment Fund (INR 60,000 up to INR 3,00,000 after 6 months via micro-investment plan), and concessional institutional credit."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Maharashtra State Rural Livelihoods Mission (MSRLM / UMED), Rural Development Dept",
+    "source_version_ids": [
+      "mh_msrlm_umed_shg__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1",
+      "locale": "mr-IN",
+      "title": "उमेद — महाराष्ट्र राज्य ग्रामीण जीवनोन्नती अभियान (बचत गट RF व CIF)",
+      "summary": "महाराष्ट्रातील ग्रामीण गरीब व वंचित कुटुंबांतील 10 ते 20 महिलांच्या बचत गटांना LokOS नोंदणीद्वारे फिरता निधी, समुदाय गुंतवणूक निधी व उपजीविका कर्ज सहाय्य.",
+      "eligibility_overview": "ग्रामीण महाराष्ट्रातील गरीब/वंचित कुटुंबांतील 10–20 महिलांचा गट, LokOS पोर्टलवर डिजिटल नोंदणी, 3/6 महिने पंचसूत्री व सूक्ष्म-गुंतवणूक आराखडा आवश्यक.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_msrlm_umed_shg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1",
+      "locale": "hi-IN",
+      "title": "उमेद — महाराष्ट्र राज्य ग्रामीण आजीविका मिशन (SHG RF व CIF)",
+      "summary": "महाराष्ट्र के ग्रामीण निर्धन परिवारों की 10–20 महिलाओं के SHG को LokOS पंजीकरण द्वारा RF, CIF व आजीविका ऋण सहायता।",
+      "eligibility_overview": "ग्रामीण महाराष्ट्र की 10–20 महिलाओं का SHG, LokOS डिजिटल पंजीकरण, पंचसूत्र पालन व 3/6 माह की अवधि पूर्ण।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_msrlm_umed_shg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1__en_IN",
+      "scheme_version_id": "women_empowerment_umed_maharashtra_state_rural_livelihoods_mission_f2157c03__v1",
+      "locale": "en-IN",
+      "title": "UMED — Maharashtra State Rural Livelihoods Mission (SHG Revolving & Community Investment Fund)",
+      "summary": "Collective Self-Help Group (SHG) empowerment scheme across rural Maharashtra under MSRLM UMED, supporting 10–20-woman SHGs registered on LokOS with Revolving Fund, Community Investment Fund, and low-interest bank credit.",
+      "eligibility_overview": "Collective SHG beneficiary (10 to 20 rural women from poor/vulnerable households in Maharashtra); digital registration on LokOS app via CRP; 3 months active Panchasutra governance for INR 30k RF and 6 months + micro-investment plan for CIF.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_msrlm_umed_shg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

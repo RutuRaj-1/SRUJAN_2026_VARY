@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "06c58f0fffb0e90da25152e2e59cb94ee408948e1d77feda5068ab3fc866afe7",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_fcs_annapurna_lpg__v1",
+    "source_id": "mh_fcs_annapurna_lpg",
+    "version": 1,
+    "url": "https://www.maharashtra.gov.in/#mh_fcs_annapurna_lpg",
+    "publisher": "Food, Civil Supplies and Consumer Protection Department, Government of Maharashtra",
+    "document_title": "Mukhyamantri Annapurna Yojana (Maharashtra 3 Free LPG Refills)",
+    "evidence_locator": "maharashtra.gov.in — Food & Civil Supplies Mukhyamantri Annapurna GR [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8a5ae0b66a4dbe4e3d469d0bc9eb46adc1ecd7e8563a1418531fa1f77b9da576",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2024-07-30",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c",
+    "canonical_slug": "mukhyamantri-annapurna-yojana-maharashtra-3-free-lpg-refills-a39214",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "household-benefit",
+      "clean-cooking-lpg",
+      "pmuy-ladki-bahin-convergence",
+      "dbt"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1",
+    "scheme_id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c",
+    "revision": 1,
+    "official_name": "Mukhyamantri Annapurna Yojana (Maharashtra 3 Free LPG Refills)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra Mukhyamantri Annapurna LPG Scheme",
+        "MH 3 Free Gas Cylinders"
+      ],
+      "hi-IN": [
+        "मुख्यमंत्री अन्नपूर्णा योजना (महाराष्ट्र 3 मुफ्त गैस सिलेंडर)"
+      ],
+      "mr-IN": [
+        "मुख्यमंत्री अन्नपूर्णा योजना (महाराष्ट्र 3 मोफत गॅस सिलेंडर)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_lpg_refill_subsidy",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "पात्र कुटुंबांना प्रति वर्ष 3 घरगुती गॅस सिलेंडर (14.2 किलो) रिफिलचा संपूर्ण खर्च DBT द्वारे मोफत.",
+        "hi-IN": "पात्र परिवारों को प्रति वर्ष 3 घरेलू एलपीजी सिलेंडर (14.2 किग्रा) रीफिल की सब्सिडी DBT द्वारा।",
+        "en-IN": "3 free domestic 14.2 kg LPG cylinder refills per eligible household per year credited via Direct Benefit Transfer (DBT)."
+      },
+      "recurring": true
+    },
+    "effective_from": "2024-07-30",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Food, Civil Supplies and Consumer Protection Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_fcs_annapurna_lpg__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1",
+      "locale": "mr-IN",
+      "title": "मुख्यमंत्री अन्नपूर्णा योजना (महाराष्ट्र 3 मोफत गॅस सिलेंडर)",
+      "summary": "महाराष्ट्रातील PMUY व मुख्यमंत्री माझी लाडकी बहीण लाभार्थी कुटुंबांतील महिलेच्या नावे असलेल्या घरगुती गॅस जोडणीवर वर्षाला 3 मोफत सिलेंडर रिफिल.",
+      "eligibility_overview": "महाराष्ट्र रहिवासी, PMUY किंवा माझी लाडकी बहीण लाभार्थी कुटुंब, घरगुती गॅस जोडणी फक्त महिलेच्या नावावर, प्रति रेशनकार्ड एकच लाभार्थी (व्यावसायिक जोडणी अपात्र).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_fcs_annapurna_lpg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1",
+      "locale": "hi-IN",
+      "title": "मुख्यमंत्री अन्नपूर्णा योजना (महाराष्ट्र 3 मुफ्त गैस सिलेंडर)",
+      "summary": "महाराष्ट्र के PMUY एवं लाडकी बहिन लाभार्थी परिवारों में महिला के नाम घरेलू गैस कनेक्शन पर प्रतिवर्ष 3 मुफ्त सिलेंडर रीफिल।",
+      "eligibility_overview": "महाराष्ट्र निवासी, PMUY या लाडकी बहिन परिवार, गैस कनेक्शन महिला के नाम, प्रति राशन कार्ड 1 लाभार्थी।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_fcs_annapurna_lpg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1__en_IN",
+      "scheme_version_id": "women_empowerment_mukhyamantri_annapurna_yojana_maharashtra_3_free_5053420c__v1",
+      "locale": "en-IN",
+      "title": "Mukhyamantri Annapurna Yojana (Maharashtra 3 Free LPG Refills)",
+      "summary": "Maharashtra household cooking-gas subsidy integrated with PMUY and Majhi Ladki Bahin databases, granting 3 free 14.2 kg LPG refills annually per ration card when domestic connection is in the woman's name.",
+      "eligibility_overview": "MH resident household enrolled under PMUY and/or Mukhyamantri Majhi Ladki Bahin Yojana; domestic 14.2 kg LPG connection strictly in woman's name; limited to one beneficiary per ration card (commercial connections excluded).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_fcs_annapurna_lpg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

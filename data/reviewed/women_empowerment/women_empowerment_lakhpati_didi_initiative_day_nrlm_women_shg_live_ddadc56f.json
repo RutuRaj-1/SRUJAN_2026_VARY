@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "877b5c113c0737926fe55c3a1dfdb7b38309d646dda2e31e343804101593c261",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mord_lakhpati_didi__v1",
+    "source_id": "mord_lakhpati_didi",
+    "version": 1,
+    "url": "https://aajeevika.gov.in/#mord_lakhpati_didi",
+    "publisher": "Ministry of Rural Development (DAY-NRLM), Government of India",
+    "document_title": "Lakhpati Didi Initiative (DAY-NRLM Women SHG Livelihood Scaling)",
+    "evidence_locator": "aajeevika.gov.in — DAY-NRLM Lakhpati Didi Initiative Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "05c89f6e9d8b3262492cf44cd9b903f2b1d63ba604cb0ef0802b3f187481ba7e",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f",
+    "canonical_slug": "lakhpati-didi-initiative-day-nrlm-women-shg-livelihood-scaling-7351c0",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "shg-collective",
+      "lakhpati-didi",
+      "skill-training",
+      "micro-enterprise",
+      "day-nrlm"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1",
+    "scheme_id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f",
+    "revision": 1,
+    "official_name": "Lakhpati Didi Initiative (DAY-NRLM Women SHG Livelihood Scaling)",
+    "aliases": {
+      "en-IN": [
+        "Lakhpati Didi DAY-NRLM",
+        "SHG Lakhpati Didi Livelihood Programme"
+      ],
+      "hi-IN": [
+        "लखपति दीदी पहल (DAY-NRLM महिला SHG आजीविका)"
+      ],
+      "mr-IN": [
+        "लखपती दिदी उपक्रम (DAY-NRLM / उमेद बचत गट उपजीविका)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://aajeevika.gov.in/",
+    "benefit": {
+      "benefit_type": "livelihood_skilling_and_enterprise_convergence",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "SHG कुटुंबांचे वार्षिक निव्वळ उत्पन्न किमान ₹1,00,000 पर्यंत नेण्यासाठी व्यावसायिक कौशल्य प्रशिक्षण, शेती/पशुपालन/गैर-कृषी सूक्ष्म-उद्योग नियोजन व बँक कर्ज-बाजार जोडणी.",
+        "hi-IN": "SHG महिला परिवार की वार्षिक आय कम से कम ₹1,00,000 तक बढ़ाने हेतु कौशल प्रशिक्षण, आजीविका योजना एवं बैंक-बाजार लिंकेज।",
+        "en-IN": "Structured entrepreneurship skill training, diversified agriculture/livestock/non-farm livelihood planning, credit convergence, and market access to enable SHG households to earn >= INR 1,00,000 sustainably per year."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Rural Development (DAY-NRLM), Government of India",
+    "source_version_ids": [
+      "mord_lakhpati_didi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1",
+      "locale": "mr-IN",
+      "title": "लखपती दिदी उपक्रम (DAY-NRLM / उमेद बचत गट उपजीविका)",
+      "summary": "DAY-NRLM (महाराष्ट्रात UMED) संलग्न सक्रिय महिला बचत गट सदस्यांना बहुविध उपजीविका व उद्योगाद्वारे वार्षिक ₹1 लाख+ उत्पन्न मिळवून देणारा राष्ट्रीय उपक्रम.",
+      "eligibility_overview": "DAY-NRLM / उमेद संलग्न सक्रिय ग्रामीण महिला बचत गट (SHG) सदस्य कुटुंब; सूक्ष्म-उद्योग किंवा शेती-पूरक व्यवसायात वाढ करण्याची तयारी.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mord_lakhpati_didi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1",
+      "locale": "hi-IN",
+      "title": "लखपति दीदी पहल (DAY-NRLM महिला SHG आजीविका)",
+      "summary": "DAY-NRLM से जुड़ी सक्रिय महिला स्वयं सहायता समूह सदस्याओं की वार्षिक आय ₹1 लाख से अधिक करने हेतु कौशल व उद्यम पहल।",
+      "eligibility_overview": "DAY-NRLM के अंतर्गत सक्रिय ग्रामीण महिला SHG सदस्य परिवार; आजीविका विविधीकरण एवं प्रशिक्षण हेतु तैयार।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mord_lakhpati_didi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1__en_IN",
+      "scheme_version_id": "women_empowerment_lakhpati_didi_initiative_day_nrlm_women_shg_live_ddadc56f__v1",
+      "locale": "en-IN",
+      "title": "Lakhpati Didi Initiative (DAY-NRLM Women SHG Livelihood Scaling)",
+      "summary": "Central DAY-NRLM livelihood empowerment initiative (implemented via MSRLM UMED in Maharashtra) targeting active SHG women households to scale diversified income streams above INR 1,00,000/year.",
+      "eligibility_overview": "Woman must be an active member of a DAY-NRLM (or State SRLM like UMED in Maharashtra) Self-Help Group engaged in or scaling diversified agriculture, livestock, or non-farm micro-enterprises.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mord_lakhpati_didi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

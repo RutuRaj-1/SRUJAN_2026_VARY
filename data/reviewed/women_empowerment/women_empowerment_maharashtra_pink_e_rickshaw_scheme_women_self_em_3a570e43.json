@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "8b683d10d38998e3b47a1ccc06859ce4f37f9392bac68a53ec501c0c398eb598",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_wcd_pink_e_rickshaw__v1",
+    "source_id": "mh_wcd_pink_e_rickshaw",
+    "version": 1,
+    "url": "https://womenchild.maharashtra.gov.in/#mh_wcd_pink_e_rickshaw",
+    "publisher": "Women and Child Development Department, Government of Maharashtra",
+    "document_title": "Maharashtra Pink E-Rickshaw Scheme (Women Self-Employment)",
+    "evidence_locator": "womenchild.maharashtra.gov.in — Pink E-Rickshaw Scheme Circulars [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "99e52cf6ab094a97e711d8b9b34db1a98a6c848041aa6029cb2b15234039cc23",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43",
+    "canonical_slug": "maharashtra-pink-e-rickshaw-scheme-women-self-employment-98640e",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "self-employment",
+      "e-mobility",
+      "women-transport",
+      "subsidy-loan",
+      "maharashtra-wcd"
+    ],
+    "beneficiary_type": "woman",
+    "active_version_id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1",
+    "scheme_id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43",
+    "revision": 1,
+    "official_name": "Maharashtra Pink E-Rickshaw Scheme (Women Self-Employment)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra Pink E-Rickshaw Scheme",
+        "WCD Women Electric Rickshaw Subsidy"
+      ],
+      "hi-IN": [
+        "महाराष्ट्र पिंक ई-रिक्शा योजना"
+      ],
+      "mr-IN": [
+        "महाराष्ट्र पिंक ई-रिक्षा योजना (महिला स्वयंरोजगार)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "woman",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://womenchild.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "vehicle_acquisition_subsidy_and_loan",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "ई-रिक्षा किमतीवर 20% ते 40% (टप्प्यातील निर्णयानुसार) राज्य अनुदान, सुमारे 70% कमी व्याजाचे बँक कर्ज आणि लाभार्थीचा केवळ 10% हिस्सा.",
+        "hi-IN": "ई-रिक्शा लागत पर 20% से 40% राज्य सब्सिडी, ~70% रियायती बैंक ऋण एवं केवल 10% लाभार्थी अंशदान।",
+        "en-IN": "Electric three-wheeler self-employment package: 10% beneficiary contribution, ~70% low-interest bank loan, and 20%–40% state government subsidy (per active phase notification)."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_wcd_pink_e_rickshaw__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1",
+      "locale": "mr-IN",
+      "title": "महाराष्ट्र पिंक ई-रिक्षा योजना (महिला स्वयंरोजगार)",
+      "summary": "महाराष्ट्रातील 20 ते 50 वयोगटातील आर्थिकदृष्ट्या दुर्बल, विधवा व घटस्फोटित महिलांना प्राधान्य देत स्वयंरोजगारासाठी पिंक ई-रिक्षा खरेदीवर अनुदान व कर्ज सहाय्य.",
+      "eligibility_overview": "महाराष्ट्र कायमचे रहिवासी महिला, वय 20–50 वर्षे, वैध तीन-चाकी वाहन चालविण्याचा परवाना (Driving License) आवश्यक, EWS/विधवा/घटस्फोटितांना प्राधान्य.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_pink_e_rickshaw__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1",
+      "locale": "hi-IN",
+      "title": "महाराष्ट्र पिंक ई-रिक्शा योजना",
+      "summary": "महाराष्ट्र की 20–50 वर्ष आयु की आर्थिक रूप से कमजोर, विधवा व तलाकशुदा महिलाओं को प्राथमिकता के साथ पिंक ई-रिक्शा स्वरोजगार योजना।",
+      "eligibility_overview": "महाराष्ट्र स्थायी निवासी महिला, आयु 20–50 वर्ष, वैध ड्राइविंग लाइसेंस अनिवार्य, EWS/विधवा/तलाकशुदा को प्राथमिकता।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_pink_e_rickshaw__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1__en_IN",
+      "scheme_version_id": "women_empowerment_maharashtra_pink_e_rickshaw_scheme_women_self_em_3a570e43__v1",
+      "locale": "en-IN",
+      "title": "Maharashtra Pink E-Rickshaw Scheme (Women Self-Employment)",
+      "summary": "Maharashtra WCD self-employment scheme enabling women aged 20–50 (with priority to EWS, widows, and divorcees) in notified districts to acquire pink electric rickshaws with state capital subsidy and bank financing.",
+      "eligibility_overview": "Permanent MH woman resident aged 20–50 years holding a valid driving/learner license for commercial three-wheeler operation; priority to EWS, widows, and divorcees in notified rollout districts.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_wcd_pink_e_rickshaw__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

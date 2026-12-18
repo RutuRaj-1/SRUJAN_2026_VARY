@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "dc2f64a425407e15bc2463139ce68b6b5de8f64dde81ffb8659589e7b22791ac",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "ddws_gobardhan__v1",
+    "source_id": "ddws_gobardhan",
+    "version": 1,
+    "url": "https://gobardhan.sbm.gov.in/",
+    "publisher": "Dept. of Drinking Water & Sanitation (MoJS) / MoPNG / MNRE, Government of India",
+    "document_title": "GOBARdhan Initiative (Community Biogas & CBG Plants)",
+    "evidence_locator": "Unified GOBARdhan Portal (gobardhan.sbm.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "22e20d6242bb4863858657c9f6ec0a8611df3fe5b5675d3eff74b24a5a9be8cb",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a",
+    "canonical_slug": "gobardhan-initiative-community-biogas-cbg-plants-55fb8a",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "biogas",
+      "cbg",
+      "bioenergy",
+      "fpo",
+      "cooperative",
+      "business"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1",
+    "scheme_id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a",
+    "revision": 1,
+    "official_name": "GOBARdhan Initiative (Community Biogas & CBG Plants)",
+    "aliases": {
+      "en-IN": [
+        "GOBARdhan",
+        "Galvanizing Organic Bio-Agro Resources Dhan"
+      ],
+      "hi-IN": [
+        "गोबरधन (GOBARdhan) पहल"
+      ],
+      "mr-IN": [
+        "गोबरधन (GOBARdhan) उपक्रम"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://gobardhan.sbm.gov.in/",
+    "benefit": {
+      "benefit_type": "bioenergy_infrastructure_support",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Unified registration and convergence support across SBM-G, MNRE, and MoPNG SATAT/CBG frameworks for converting biodegradable/cattle/agri waste into Biogas, Compressed Biogas (CBG), and organic manure.",
+        "hi-IN": "जैविक व गोबर कचरे से बायोगैस, CBG और जैविक खाद उत्पादन हेतु SBM-G, MNRE व MoPNG योजनाओं के समन्वय एवं पंजीकरण का एकीकृत मंच।",
+        "mr-IN": "शेण व सेंद्रिय कचऱ्यापासून बायोगॅस, CBG व सेंद्रिय खत निर्मितीसाठी SBM-G, MNRE व MoPNG योजनांच्या मदतीसाठी एकसमान नोंदणी व्यासपीठ."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Dept. of Drinking Water & Sanitation (MoJS) / MoPNG / MNRE, Government of India",
+    "source_version_ids": [
+      "ddws_gobardhan__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1__mr_IN",
+      "scheme_version_id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1",
+      "locale": "mr-IN",
+      "title": "गोबरधन (GOBARdhan) उपक्रम",
+      "summary": "ग्रामपंचायती, सहकारी संस्था, FPO व उद्योजकांसाठी सामुदायिक बायोगॅस आणि CBG प्रकल्प उभारणीस मदत करणारा राष्ट्रीय उपक्रम.",
+      "eligibility_overview": "सामुदायिक बायोगॅस किंवा CBG प्रकल्प उभारणाऱ्या ग्रामपंचायती, सहकारी संस्था, FPO, बचत गट किंवा व्यावसायिक उद्योजक.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "ddws_gobardhan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1__hi_IN",
+      "scheme_version_id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1",
+      "locale": "hi-IN",
+      "title": "गोबरधन (GOBARdhan) पहल",
+      "summary": "ग्राम पंचायतों, सहकारी समितियों, FPO व उद्यमियों द्वारा सामुदायिक बायोगैस व CBG संयंत्र स्थापना हेतु बहु-मंत्रालयी चक्रीय जैव-ऊर्जा पहल।",
+      "eligibility_overview": "सामुदायिक बायोगैस या CBG संयंत्र लगाने वाली ग्राम पंचायतें, सहकारी समितियां, FPO, स्वयं सहायता समूह या वाणिज्यिक उद्यमी।",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "ddws_gobardhan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1__en_IN",
+      "scheme_version_id": "energy_ev_gobardhan_initiative_community_biogas_cbg_plants_75ddbb9a__v1",
+      "locale": "en-IN",
+      "title": "GOBARdhan Initiative (Community Biogas & CBG Plants)",
+      "summary": "Multi-ministerial circular bioenergy initiative registering and supporting Gram Panchayats, cooperatives, FPOs, and commercial entrepreneurs setting up community biogas and CBG plants.",
+      "eligibility_overview": "Gram Panchayats, cooperatives, FPOs, SHGs, or private/commercial CBG entrepreneurs setting up community biogas or Compressed Biogas plants with assured organic feedstock.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "ddws_gobardhan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

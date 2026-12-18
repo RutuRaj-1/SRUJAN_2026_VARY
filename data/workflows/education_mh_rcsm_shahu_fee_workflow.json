@@ -169,7 +169,7 @@
       {
         "id": "residency_state",
         "fact_key": "residency_state",
-        "value_type": "string",
+        "value_type": "enum",
         "units": null,
         "sensitivity": "high",
         "prompts": {
@@ -1067,7 +1067,7 @@
         "is_synthetic": false
       },
       {
-        "id": "step_aaple_income_1",
+        "id": "step_edu_aaple_income_1",
         "parent_type": "prerequisite_service",
         "parent_id": "svc_aaple_sarkar_income",
         "step_number": 1,

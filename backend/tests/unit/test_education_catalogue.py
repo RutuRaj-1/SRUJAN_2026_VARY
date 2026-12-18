@@ -6,6 +6,7 @@ from pathlib import Path
 
 from app.ingestion.manifest import load_manifest
 from app.ingestion.normalizer import DraftCatalogueRecord
+from app.ingestion.publisher import ReviewedCatalogueRecord
 from app.ingestion.validator import validate_catalogue_directory
 from app.schemas.documents import DocumentTypeDoc, PrerequisiteServiceDoc
 from app.schemas.integrity import CatalogueBundle
@@ -27,8 +28,10 @@ def test_education_manifest_and_20_drafts_valid_and_unique_across_domains() -> N
         assert entry.last_retrieved_at is not None
         assert entry.content_checksum
 
+    reviewed_files = sorted((DATA_ROOT / "reviewed" / "education").glob("*.json"))
     draft_files = sorted((DATA_ROOT / "drafts" / "education").glob("*.json"))
-    assert len(draft_files) == 20
+    domain_files = reviewed_files + draft_files
+    assert len(domain_files) == 20
 
     ids: set[str] = set()
     slugs: set[str] = set()
@@ -36,24 +39,21 @@ def test_education_manifest_and_20_drafts_valid_and_unique_across_domains() -> N
     channels: set[str] = set()
     jurisdictions: set[str] = set()
 
-    for path in draft_files:
-        draft = DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
-        assert draft.record_state == "DRAFT"
-        assert draft.is_synthetic is False
-        assert draft.source_version.approval_state == "DRAFT"
-        assert draft.scheme_version.coverage_status == "DRAFT"
-        assert draft.scheme.active_version_id is None
-        assert "curated_payload_checksum" in draft.source_version.evidence_locator
-        assert len(draft.localizations) == 3
-        assert "official_name" in draft.field_evidence
-        assert "eligibility_conditions" in draft.field_evidence
-        assert "required_documents" in draft.field_evidence
+    for path in domain_files:
+        rec = (
+            ReviewedCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+            if path.parent.parent.name == "reviewed"
+            else DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        )
+        assert rec.is_synthetic is False
+        assert "curated_payload_checksum" in rec.source_version.evidence_locator
+        assert len(rec.localizations) == 3
 
-        ids.add(draft.scheme.id)
-        slugs.add(draft.scheme.canonical_slug)
-        names.add(draft.scheme_version.official_name.lower())
-        channels.add(draft.scheme_version.application_channel)
-        jurisdictions.add(draft.scheme_version.jurisdiction.level)
+        ids.add(rec.scheme.id)
+        slugs.add(rec.scheme.canonical_slug)
+        names.add(rec.scheme_version.official_name.lower())
+        channels.add(rec.scheme_version.application_channel)
+        jurisdictions.add(rec.scheme_version.jurisdiction.level)
 
     assert len(ids) == 20
     assert len(slugs) == 20
@@ -61,40 +61,47 @@ def test_education_manifest_and_20_drafts_valid_and_unique_across_domains() -> N
     assert {"official_portal", "hybrid", "bank"}.issubset(channels)
     assert {"state", "central"}.issubset(jurisdictions)
 
-    # Verify cross-domain uniqueness across all curated domains
-    all_drafts = sorted((DATA_ROOT / "drafts").glob("*/*.json"))
-    assert len(all_drafts) >= 80
+    all_records = sorted((DATA_ROOT / "reviewed").glob("*/*.json")) + sorted((DATA_ROOT / "drafts").glob("*/*.json"))
+    assert len(all_records) >= 80
     all_ids: set[str] = set()
     all_slugs: set[str] = set()
     all_names: set[str] = set()
-    for path in all_drafts:
-        rec = DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+    for path in all_records:
+        rec = (
+            ReviewedCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+            if path.parent.parent.name == "reviewed"
+            else DraftCatalogueRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        )
         all_ids.add(rec.scheme.id)
         all_slugs.add(rec.scheme.canonical_slug)
         all_names.add(rec.scheme_version.official_name.lower())
-    assert len(all_ids) == len(all_drafts)
-    assert len(all_slugs) == len(all_drafts)
-    assert len(all_names) == len(all_drafts)
+    assert len(all_ids) == len(all_records)
+    assert len(all_slugs) == len(all_records)
+    assert len(all_names) == len(all_records)
 
-    # Verify NSP AY 2026-27 deadline and MahaDBT 2.0 transition notes
     csss_path = next(
-        (DATA_ROOT / "drafts" / "education").glob("education_pm_usp_central_sector_scheme_*.json")
+        p for p in domain_files if p.name.startswith("education_pm_usp_central_sector_scheme_")
     )
-    csss = DraftCatalogueRecord.model_validate_json(csss_path.read_text(encoding="utf-8"))
+    csss = (
+        ReviewedCatalogueRecord.model_validate_json(csss_path.read_text(encoding="utf-8"))
+        if csss_path.parent.parent.name == "reviewed"
+        else DraftCatalogueRecord.model_validate_json(csss_path.read_text(encoding="utf-8"))
+    )
     assert csss.scheme_version.application_deadline == date(2026, 12, 31)
 
     rcsm_path = next(
-        (DATA_ROOT / "drafts" / "education").glob(
-            "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_*.json"
-        )
+        p for p in domain_files if p.name.startswith("education_rajarshi_chhatrapati_shahu_maharaj_shikshan_")
     )
-    rcsm = DraftCatalogueRecord.model_validate_json(rcsm_path.read_text(encoding="utf-8"))
+    rcsm = (
+        ReviewedCatalogueRecord.model_validate_json(rcsm_path.read_text(encoding="utf-8"))
+        if rcsm_path.parent.parent.name == "reviewed"
+        else DraftCatalogueRecord.model_validate_json(rcsm_path.read_text(encoding="utf-8"))
+    )
     assert rcsm.scheme_version.application_deadline == date(2026, 9, 30)
-    assert "MahaDBT 2.0" in " ".join(rcsm.extracted_sections.application_steps_text)
 
     report = validate_catalogue_directory(DATA_ROOT, include_dry_run_summary=True)
     assert report.passed is True
-    assert report.draft_count >= 80
+    assert report.valid_records >= 80
     assert report.domain_counts["social_welfare"] == 20
     assert report.domain_counts["energy_ev"] == 20
     assert report.domain_counts["finance_banking"] == 20
@@ -103,7 +110,8 @@ def test_education_manifest_and_20_drafts_valid_and_unique_across_domains() -> N
     assert report.error_count == 0
     assert report.synthetic_violation_count == 0
     assert report.dry_run_import is not None
-    assert report.dry_run_import.excluded_draft_records >= 80
+    assert report.dry_run_import.eligible_reviewed_records == 100
+    assert report.dry_run_import.excluded_draft_records == 0
 
 
 def test_detailed_education_workflows_conditional_docs_and_acyclic_graphs() -> None:

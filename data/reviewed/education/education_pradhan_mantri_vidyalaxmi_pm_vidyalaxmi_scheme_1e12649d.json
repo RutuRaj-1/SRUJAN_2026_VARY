@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "03c8f8123d2d8cfe7c32585c1222bffa6b54d79ffe7d3ca28349fd1d28b7753f",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "moe_pm_vidyalaxmi__v1",
+    "source_id": "moe_pm_vidyalaxmi",
+    "version": 1,
+    "url": "https://pmvidyalaxmi.co.in/#moe_pm_vidyalaxmi",
+    "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+    "document_title": "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme",
+    "evidence_locator": "PM-Vidyalaxmi Official Portal (pmvidyalaxmi.co.in) — MoE Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "52dfd463748c0a09df8fade9eb71761dbc9ae72d9e1c0da8be2103fe150cae16",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2024-11-06",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d",
+    "canonical_slug": "pradhan-mantri-vidyalaxmi-pm-vidyalaxmi-scheme-71a2ab",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "education-loan",
+      "qhei",
+      "interest-subvention",
+      "collateral-free",
+      "credit-guarantee"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1",
+    "scheme_id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme",
+    "aliases": {
+      "en-IN": [
+        "PM-Vidyalaxmi Education Loan & Subvention Scheme",
+        "PM Vidyalaxmi QHEI Loan"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री विद्यालक्ष्मी (PM-Vidyalaxmi) योजना"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री विद्यालक्ष्मी (PM-Vidyalaxmi) योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://pmvidyalaxmi.co.in/",
+    "benefit": {
+      "benefit_type": "collateral_free_loan_and_interest_subvention",
+      "amount_inr": 1000000.0,
+      "amount_description": {
+        "mr-IN": "पात्र QHEI संस्थांमध्ये ₹7.5 लाखांपर्यंतच्या कर्जासाठी 75% क्रेडिट गॅरंटी, तारण/हमीदाराविना कर्ज आणि ₹4.5 लाख उत्पन्नापर्यंत 100% व ₹4.5–₹8 लाख उत्पन्नासाठी ₹10 लाखांपर्यंतच्या कर्जावर 3% व्याज सवलत.",
+        "hi-IN": "पात्र QHEI संस्थानों में बिना जमानत/गारंटर शिक्षा ऋण (₹7.5 लाख तक 75% क्रेडिट गारंटी) तथा ₹4.5 लाख आय तक 100% व ₹4.5–₹8 लाख आय पर ₹10 लाख तक के ऋण पर 3% ब्याज अनुदान।",
+        "en-IN": "Collateral-free & guarantor-free QHEI education loans (75% GoI credit guarantee up to INR 7.5 lakh) plus moratorium interest subvention on loans up to INR 10 lakh: 100% for income <= INR 4.5 lakh and 3% for income INR 4.5–8 lakh."
+      },
+      "recurring": false
+    },
+    "effective_from": "2024-11-06",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+    "source_version_ids": [
+      "moe_pm_vidyalaxmi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1__mr_IN",
+      "scheme_version_id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री विद्यालक्ष्मी (PM-Vidyalaxmi) योजना",
+      "summary": "गुणवत्तेवर अधिसूचित सर्वोच्च शैक्षणिक संस्थांमध्ये (QHEIs) प्रवेश घेतलेल्या विद्यार्थ्यांसाठी तारणमुक्त कर्ज, 75% हमी व उत्पन्न गटानुसार व्याज सवलत योजना.",
+      "eligibility_overview": "अधिसूचित QHEI मध्ये गुणवत्ता प्रवेश (मॅनेजमेंट/NRI कोटा अपात्र), तारण/हमीदार आवश्यक नाही; ₹4.5L–₹8L 3% सवलतीसाठी इतर कोणतीही शिष्यवृत्ती/व्याज सवलत नसावी.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_vidyalaxmi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1__hi_IN",
+      "scheme_version_id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री विद्यालक्ष्मी (PM-Vidyalaxmi) योजना",
+      "summary": "गुणवत्तापूर्ण उच्च शिक्षण संस्थानों (QHEIs) में मेरिट से प्रवेशित छात्रों हेतु बिना गारंटर शिक्षा ऋण एवं ब्याज अनुदान योजना।",
+      "eligibility_overview": "अधिसूचित QHEI में मेरिट प्रवेश (मैनेजमेंट/NRI कोटा अपात्र); ₹4.5–₹8 लाख वर्ग हेतु अन्य सरकारी छात्रवृत्ति/ब्याज अनुदान नहीं होना चाहिए।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_vidyalaxmi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1__en_IN",
+      "scheme_version_id": "education_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_scheme_1e12649d__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme",
+      "summary": "Central Sector scheme on pmvidyalaxmi.co.in offering collateral-free, guarantor-free bank education loans and tiered moratorium interest subvention for merit-admitted students in notified Quality Higher Educational Institutions (QHEIs).",
+      "eligibility_overview": "Merit admission to notified top-ranked QHEIs (management/NRI quotas excluded); <= INR 4.5L income gets full subvention while INR 4.5L–8L gets 3% subvention on loans up to INR 10L (INR 4.5L–8L subvention excluded if receiving any other govt scholarship/subvention). Informational guidance only.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_vidyalaxmi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

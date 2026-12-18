@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "b349c798ce0cdcfdddaa80b7e257926685fd96136ba4a604b72ec9cd9177c7cc",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_sjsa_swadhar_yojana__v1",
+    "source_id": "mh_sjsa_swadhar_yojana",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/#mh_sjsa_swadhar_yojana",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana (Maharashtra)",
+    "evidence_locator": "SJSA Maharashtra — Swadhar Yojana Official Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "f68d924e3a5cd305273cb5b233751cd0627ae2923ae9811448ff371ae1465e1a",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1",
+    "canonical_slug": "bharatratna-dr-babasaheb-ambedkar-swadhar-yojana-maharashtra-7cf3a3",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "hostel-alternative",
+      "sc-neo-buddhist",
+      "food-lodging-dbt",
+      "maharashtra"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1",
+    "scheme_id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1",
+    "revision": 1,
+    "official_name": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Dr Babasaheb Ambedkar Swadhar Yojana",
+        "Maharashtra SC Non-Hosteller DBT Allowance"
+      ],
+      "hi-IN": [
+        "भारतरत्न डॉ. बाबासाहेब आंबेडकर स्वाधार योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "भारतरत्न डॉ. बाबासाहेब आंबेडकर स्वाधार योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "boarding_lodging_educational_allowance",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "शासकीय वसतिगृहात प्रवेश न मिळालेल्या पात्र SC/नवबौद्ध विद्यार्थ्यांना भोजन, निवास व शैक्षणिक साहित्यासाठी थेट DBT आर्थिक सहाय्य (शहरांच्या दर्जानुसार).",
+        "hi-IN": "सरकारी छात्रावास में प्रवेश से वंचित पात्र SC/नवबौद्ध छात्रों को भोजन, आवास व शैक्षणिक सामग्री हेतु सीधे DBT सहायता।",
+        "en-IN": "Annual DBT financial assistance covering food, lodging, and study materials (city-tier based norms) for eligible SC/Neo-Buddhist students unable to get a government hostel seat."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_sjsa_swadhar_yojana__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1__mr_IN",
+      "scheme_version_id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1",
+      "locale": "mr-IN",
+      "title": "भारतरत्न डॉ. बाबासाहेब आंबेडकर स्वाधार योजना",
+      "summary": "शासकीय वसतिगृहात जागा न मिळालेल्या इयत्ता 11 वी, 12 वी व उच्च/व्यावसायिक शिक्षण घेणाऱ्या (उत्पन्न <= ₹2.5 लाख, >=50% गुण) SC/नवबौद्ध विद्यार्थ्यांसाठी स्वाधार योजना.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, SC/नवबौद्ध, उत्पन्न <= ₹2.50 लाख, मागील परीक्षेत >=50% गुण (दिव्यांगांसाठी 40%), 75% उपस्थिती, शासकीय वसतिगृहात प्रवेश नाकारलेला किंवा उपलब्ध नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_swadhar_yojana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1__hi_IN",
+      "scheme_version_id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1",
+      "locale": "hi-IN",
+      "title": "भारतरत्न डॉ. बाबासाहेब आंबेडकर स्वाधार योजना (महाराष्ट्र)",
+      "summary": "सरकारी छात्रावास में स्थान न मिलने वाले महाराष्ट्र के SC/नवबौद्ध विद्यार्थियों हेतु भोजन व आवास सहायता योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, SC/नवबौद्ध, आय <= ₹2.50 लाख, पिछले वर्ष >=50% अंक, 75% उपस्थिति, छात्रावास सीट अनुपलब्ध।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_swadhar_yojana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1__en_IN",
+      "scheme_version_id": "education_bharatratna_dr_babasaheb_ambedkar_swadhar_yojana_62f83ec1__v1",
+      "locale": "en-IN",
+      "title": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana (Maharashtra)",
+      "summary": "Maharashtra Social Justice DBT allowance for SC and Neo-Buddhist students enrolled in Class 11/12 or >=2-year higher/vocational courses who could not secure a government hostel seat (income <= INR 2,50,000).",
+      "eligibility_overview": "MH domicile; SC/Neo-Buddhist; income <= INR 2,50,000; enrolled in Class 11/12 or >=2-year higher/vocational course; >=50% prior marks (40% PwD) and >=75% attendance; cannot own residence within same municipal limit.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_swadhar_yojana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

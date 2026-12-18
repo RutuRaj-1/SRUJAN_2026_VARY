@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "6e93c17fe9c465012863d1492769636cae5d0de7dc7f80a5c1a796b0b00cdd1e",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msme_mse_gift__v1",
+    "source_id": "msme_mse_gift",
+    "version": 1,
+    "url": "https://www.pib.gov.in/#msme_mse_gift",
+    "publisher": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+    "document_title": "MSE-GIFT Scheme (MSME Green Investment & Financing for Transformation)",
+    "evidence_locator": "MoMSME MSE-GIFT Green Transition Scheme PIB Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "2956605c100b7138cf6310af2025f6072084019c4cc65e1a2cc3e7dd916d77fa",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11",
+    "canonical_slug": "mse-gift-scheme-msme-green-investment-financing-for-transformation-feb403",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "msme",
+      "green-tech",
+      "energy-efficiency",
+      "interest-subvention",
+      "business"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1",
+    "scheme_id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11",
+    "revision": 1,
+    "official_name": "MSE-GIFT Scheme (MSME Green Investment & Financing for Transformation)",
+    "aliases": {
+      "en-IN": [
+        "MSE-GIFT",
+        "MSME Green Technology Interest Subvention"
+      ],
+      "hi-IN": [
+        "MSE-GIFT (हरित निवेश एवं परिवर्तन वित्तपोषण) योजना"
+      ],
+      "mr-IN": [
+        "MSE-GIFT (हरित गुंतवणूक व ऊर्जा रूपांतरण अर्थसहाय्य) योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "bank",
+    "official_url": "https://www.msme.gov.in/",
+    "benefit": {
+      "benefit_type": "green_loan_interest_subvention",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Provides affordable green financing and interest subvention to Micro and Small Enterprises (MSEs) adopting green technologies, clean energy, and energy-efficient machinery.",
+        "hi-IN": "हरित प्रौद्योगिकी, स्वच्छ ऊर्जा व ऊर्जा-दक्ष मशीनरी अपनाने वाले सूक्ष्म एवं लघु उद्यमों (MSE) को सस्ता ऋण और ब्याज सब्सिडी।",
+        "mr-IN": "हरित तंत्रज्ञान, स्वच्छ ऊर्जा व ऊर्जा-कार्यक्षम यंत्रसामग्री वापरणाऱ्या सूक्ष्म व लघु उद्योगांना (MSE) सवलतीच्या दरात कर्ज व व्याज अनुदान."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+    "source_version_ids": [
+      "msme_mse_gift__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1__mr_IN",
+      "scheme_version_id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1",
+      "locale": "mr-IN",
+      "title": "MSE-GIFT (हरित गुंतवणूक व ऊर्जा रूपांतरण अर्थसहाय्य) योजना",
+      "summary": "सूक्ष्म व लघु उद्योगांना हरित व ऊर्जा-बचत तंत्रज्ञान स्वीकारण्यासाठी व्याज अनुदान देणारी केंद्राच्या MSME मंत्रालयाची योजना.",
+      "eligibility_overview": "हरित/ऊर्जा-कार्यक्षम तंत्रज्ञानासाठी पात्र बँकेकडून कर्ज घेणारे उद्यम-नोंदणीकृत सूक्ष्म व लघु उद्योग (MSE).",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msme_mse_gift__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1__hi_IN",
+      "scheme_version_id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1",
+      "locale": "hi-IN",
+      "title": "MSE-GIFT (हरित निवेश एवं परिवर्तन वित्तपोषण) योजना",
+      "summary": "सूक्ष्म एवं लघु उद्यमों को ऊर्जा-दक्ष और हरित प्रौद्योगिकी अपनाने में ब्याज सब्सिडी देने वाली MSME मंत्रालय की योजना।",
+      "eligibility_overview": "हरित/ऊर्जा-दक्ष तकनीक अपनाने हेतु पात्र बैंक/वित्तीय संस्थान से ऋण लेने वाले उद्यम-पंजीकृत सूक्ष्म व लघु उद्यम (MSE)।",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msme_mse_gift__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1__en_IN",
+      "scheme_version_id": "energy_ev_mse_gift_scheme_msme_green_investment_financing__88466d11__v1",
+      "locale": "en-IN",
+      "title": "MSE-GIFT Scheme (MSME Green Investment & Financing for Transformation)",
+      "summary": "Ministry of MSME green-transition financing scheme supporting Micro and Small Enterprises through interest subvention for energy-efficient and low-carbon technology upgrades.",
+      "eligibility_overview": "Udyam-registered Micro or Small Enterprise (MSE) seeking term financing from eligible lending institutions for green/energy-efficiency technology adoption (NOT individuals/households).",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msme_mse_gift__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

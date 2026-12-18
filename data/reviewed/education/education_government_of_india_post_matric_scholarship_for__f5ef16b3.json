@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "a1cb03ac9c8f0eb975084a4c50f5b4e34ce3758ba8a21199aab240b21a3abd9c",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_sjsa_post_matric_sc__v1",
+    "source_id": "mh_sjsa_post_matric_sc",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_sjsa_post_matric_sc",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Government of India Post-Matric Scholarship for SC Students (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — SJSA GOI Post-Matric Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "1326069466c843cac6d2993b4d9c5e65e53e0a0a2f0f5b4f3aa6f737872ed140",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3",
+    "canonical_slug": "government-of-india-post-matric-scholarship-for-sc-students-maharashtra-fd8707",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "sc-category",
+      "post-matric",
+      "maintenance-allowance",
+      "fee-reimbursement",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1",
+    "scheme_id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3",
+    "revision": 1,
+    "official_name": "Government of India Post-Matric Scholarship for SC Students (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "GOI Post-Matric Scholarship SC Maharashtra",
+        "MahaDBT SC Scholarship"
+      ],
+      "hi-IN": [
+        "अनुसूचित जाति (SC) भारत सरकार पोस्ट-मैट्रिक छात्रवृत्ति (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "अनुसूचित जाती (SC) भारत सरकार मॅट्रिकोत्तर शिष्यवृत्ती योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "full_fee_plus_maintenance_scholarship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "₹2.5 लाखांपर्यंत उत्पन्न असलेल्या SC/नवबौद्ध विद्यार्थ्यांना 100% शिक्षण, विकास व परीक्षा शुल्क प्रतिपूर्ती आणि मासिक निर्वाह भत्ता.",
+        "hi-IN": "₹2.5 लाख तक आय वाले SC छात्रों को 100% अनिवार्य शुल्क प्रतिपूर्ति एवं मासिक निर्वाह भत्ता।",
+        "en-IN": "100% reimbursement of compulsory tuition, development, and examination fees plus monthly hosteller/day-scholar maintenance allowance for SC/Neo-Buddhist students with income up to INR 2,50,000."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_sjsa_post_matric_sc__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1__mr_IN",
+      "scheme_version_id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1",
+      "locale": "mr-IN",
+      "title": "अनुसूचित जाती (SC) भारत सरकार मॅट्रिकोत्तर शिष्यवृत्ती योजना (महाराष्ट्र)",
+      "summary": "कौटुंबिक वार्षिक उत्पन्न ₹2.50 लाखांपर्यंत असलेल्या महाराष्ट्रातील SC/नवबौद्ध मॅट्रिकोत्तर विद्यार्थ्यांसाठी संपूर्ण शिक्षण शुल्क व निर्वाह भत्ता योजना.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, SC/नवबौद्ध जात प्रमाणपत्र, कौटुंबिक उत्पन्न <= ₹2,50,000, इयत्ता 10 वी नंतरचे मान्यताप्राप्त अभ्यासक्रम, इतर कोणतीही शिष्यवृत्ती नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_post_matric_sc__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1__hi_IN",
+      "scheme_version_id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1",
+      "locale": "hi-IN",
+      "title": "अनुसूचित जाति (SC) भारत सरकार पोस्ट-मैट्रिक छात्रवृत्ति (महाराष्ट्र)",
+      "summary": "₹2.50 लाख तक पारिवारिक आय वाले महाराष्ट्र के SC पोस्ट-मैट्रिक विद्यार्थियों हेतु शुल्क एवं निर्वाह भत्ता योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, SC जाति प्रमाणपत्र, आय <= ₹2,50,000, 10वीं के बाद मान्यताप्राप्त पाठ्यक्रम, अन्य छात्रवृत्ति नहीं।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_post_matric_sc__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1__en_IN",
+      "scheme_version_id": "education_government_of_india_post_matric_scholarship_for__f5ef16b3__v1",
+      "locale": "en-IN",
+      "title": "Government of India Post-Matric Scholarship for SC Students (Maharashtra)",
+      "summary": "Post-matric scholarship via MahaDBT for Maharashtra-domiciled SC/Neo-Buddhist students with family income <= INR 2,50,000, covering mandatory fees and monthly maintenance stipend.",
+      "eligibility_overview": "MH domicile; SC/Neo-Buddhist category; family income <= INR 2,50,000 (above INR 2.5L students fall under SC Freeship instead); Fresh requires Class X+ admission, Renewal requires promotion/exam pass; incompatible with other post-matric scholarships.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_sjsa_post_matric_sc__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

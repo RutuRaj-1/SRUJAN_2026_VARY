@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "d321348132432fd96404091e292e16dd3ad980721d56bf8a73e7b3e466ac27c6",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "depwd_adip__v1",
+    "source_id": "depwd_adip",
+    "version": 1,
+    "url": "https://adip.depwd.gov.in/#depwd_adip",
+    "publisher": "Department of Empowerment of Persons with Disabilities (DEPwD), Government of India",
+    "document_title": "ADIP Scheme (Assistance to Disabled Persons for Purchase/Fitting of Aids/Appliances)",
+    "evidence_locator": "DEPwD ADIP Guidelines & ARJUN Portal (adip.depwd.gov.in)",
+    "checksum": "5273ec7da178f9a303885634b256eab5e894385a208fa7c38fd8060e689b9c9e",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269",
+    "canonical_slug": "adip-scheme-assistance-to-disabled-persons-for-purchase-fitting-of-aids-appliances-a8a25a",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "disability",
+      "udid",
+      "assistive-devices",
+      "central"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1",
+    "scheme_id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269",
+    "revision": 1,
+    "official_name": "ADIP Scheme (Assistance to Disabled Persons for Purchase/Fitting of Aids/Appliances)",
+    "aliases": {
+      "en-IN": [
+        "ADIP Scheme",
+        "ARJUN Aids and Appliances Scheme"
+      ],
+      "hi-IN": [
+        "ADIP योजना (दिव्यांग सहायक उपकरण योजना)"
+      ],
+      "mr-IN": [
+        "ADIP योजना (दिव्यांगांसाठी सहाय्यक उपकरणे योजना)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://adip.depwd.gov.in/",
+    "benefit": {
+      "benefit_type": "assistive_devices_subsidy",
+      "amount_inr": 15000.0,
+      "amount_description": {
+        "en-IN": "100% subsidy (monthly income <= INR 22,500) or 50% subsidy (INR 22,501-30,000); ceiling INR 15,000 standard aids, INR 30,000 high-end prostheses, INR 50,000 motorized tricycles.",
+        "hi-IN": "₹22,500 तक मासिक आय पर 100% तथा ₹22,501-30,000 पर 50% सब्सिडी; मानक उपकरण ₹15,000, प्रोस्थेसिस ₹30,000, मोटराइज्ड ट्राइसाइकिल ₹50,000 तक सहायता।",
+        "mr-IN": "₹22,500 पर्यंत मासिक उत्पन्नावर 100% व ₹22,501-30,000 वर 50% अनुदान; मानक साधने ₹15,000, प्रोस्थेसिस ₹30,000, मोटरायझ्ड ट्रायसायकल ₹50,000 पर्यंत मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Empowerment of Persons with Disabilities (DEPwD), Government of India",
+    "source_version_ids": [
+      "depwd_adip__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1__mr_IN",
+      "scheme_version_id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1",
+      "locale": "mr-IN",
+      "title": "ADIP योजना (दिव्यांगांसाठी सहाय्यक उपकरणे योजना)",
+      "summary": "40% किंवा अधिक दिव्यांगत्व असलेल्या व्यक्तींना सहाय्यक साधने व कृत्रिम अवयव अनुदानावर देणारी केंद्र सरकारची योजना.",
+      "eligibility_overview": "कोणत्याही वयाचे भारतीय नागरिक, >= 40% दिव्यांगत्व व UDID, मासिक उत्पन्न ₹30,000 पर्यंत, मागील 3 वर्षांत समान लाभ घेतलेला नसावा (12 वर्षांखालील 1 वर्ष).",
+      "important_notes": [],
+      "source_version_ids": [
+        "depwd_adip__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1__hi_IN",
+      "scheme_version_id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1",
+      "locale": "hi-IN",
+      "title": "ADIP योजना (दिव्यांग सहायक उपकरण योजना)",
+      "summary": "40% या अधिक दिव्यांगता वाले नागरिकों को श्रवण यंत्र, ट्राइसाइकिल, कृत्रिम अंग आदि हेतु सब्सिडी प्रदान करने वाली केंद्रीय योजना।",
+      "eligibility_overview": "किसी भी आयु के भारतीय नागरिक, >= 40% दिव्यांगता एवं UDID, मासिक आय ₹30,000 तक, पिछले 3 वर्षों में समान सहायता न ली हो (12 वर्ष से कम हेतु 1 वर्ष)।",
+      "important_notes": [],
+      "source_version_ids": [
+        "depwd_adip__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1__en_IN",
+      "scheme_version_id": "social_welfare_adip_scheme_assistance_to_disabled_persons_for_p_8dbf0269__v1",
+      "locale": "en-IN",
+      "title": "ADIP Scheme (Assistance to Disabled Persons for Purchase/Fitting of Aids/Appliances)",
+      "summary": "Central Sector Scheme providing subsidized/free modern assistive devices (hearing aids, motorized tricycles, prostheses, TLM kits) to PwDs with >= 40% disability.",
+      "eligibility_overview": "Indian citizen of any age with >= 40% benchmark disability, valid UDID/enrollment, monthly income <= INR 30,000, and no same aid received in last 3 years (1 year for <12 yrs).",
+      "important_notes": [],
+      "source_version_ids": [
+        "depwd_adip__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

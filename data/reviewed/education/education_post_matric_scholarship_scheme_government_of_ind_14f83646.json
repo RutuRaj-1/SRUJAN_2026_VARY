@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "24e869bb1e3795ae4cc2f43eb4a014f5e7aa976b1d510a90cb92136b508b6bde",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_tdd_post_matric_st__v1",
+    "source_id": "mh_tdd_post_matric_st",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_tdd_post_matric_st",
+    "publisher": "Tribal Development Department, Government of Maharashtra",
+    "document_title": "Post-Matric Scholarship Scheme (Government of India) for ST Students (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — Tribal Development Department GOI Post-Matric Scholarship [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "59db2e09ef1b8b4d23d19ed6a41a61fbd16582573ef5cc57488f84c7dab759d4",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646",
+    "canonical_slug": "post-matric-scholarship-scheme-government-of-india-for-st-students-maharashtra-a3c684",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "st-category",
+      "tribal-development",
+      "post-matric",
+      "maintenance-allowance",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1",
+    "scheme_id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646",
+    "revision": 1,
+    "official_name": "Post-Matric Scholarship Scheme (Government of India) for ST Students (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra ST Post-Matric Scholarship",
+        "Tribal Development GOI Scholarship"
+      ],
+      "hi-IN": [
+        "अनुसूचित जनजाति (ST) भारत सरकार पोस्ट-मैट्रिक छात्रवृत्ति (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "अनुसूचित जमाती (ST) भारत सरकार मॅट्रिकोत्तर शिष्यवृत्ती योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "full_fee_plus_maintenance_scholarship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "₹2.50 लाखांपर्यंत उत्पन्न असलेल्या ST विद्यार्थ्यांना 100% शिक्षण व परीक्षा शुल्क आणि मासिक निर्वाह भत्ता.",
+        "hi-IN": "₹2.50 लाख तक आय वाले ST छात्रों को 100% शिक्षण/परीक्षा शुल्क एवं मासिक निर्वाह भत्ता।",
+        "en-IN": "Covers 100% approved tuition, examination, and mandatory fees plus monthly maintenance allowance for Maharashtra Scheduled Tribe students with family income up to INR 2,50,000."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_tdd_post_matric_st__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1__mr_IN",
+      "scheme_version_id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1",
+      "locale": "mr-IN",
+      "title": "अनुसूचित जमाती (ST) भारत सरकार मॅट्रिकोत्तर शिष्यवृत्ती योजना (महाराष्ट्र)",
+      "summary": "कौटुंबिक उत्पन्न ₹2.50 लाखांपर्यंत असलेल्या महाराष्ट्रातील अनुसूचित जमाती (ST) मॅट्रिकोत्तर विद्यार्थ्यांसाठी शुल्क व निर्वाह भत्ता योजना.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, ST जात प्रमाणपत्र व वैधता, उत्पन्न <= ₹2,50,000, मान्यताप्राप्त अभ्यासक्रम (नूतनीकरणासाठी मागील परीक्षा उत्तीर्ण).",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_post_matric_st__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1__hi_IN",
+      "scheme_version_id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1",
+      "locale": "hi-IN",
+      "title": "अनुसूचित जनजाति (ST) भारत सरकार पोस्ट-मैट्रिक छात्रवृत्ति (महाराष्ट्र)",
+      "summary": "₹2.50 लाख तक आय वाले महाराष्ट्र के अनुसूचित जनजाति (ST) विद्यार्थियों हेतु पोस्ट-मैट्रिक छात्रवृत्ति।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, ST जाति प्रमाणपत्र, आय <= ₹2,50,000, मान्यताप्राप्त पाठ्यक्रम।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_post_matric_st__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1__en_IN",
+      "scheme_version_id": "education_post_matric_scholarship_scheme_government_of_ind_14f83646__v1",
+      "locale": "en-IN",
+      "title": "Post-Matric Scholarship Scheme (Government of India) for ST Students (Maharashtra)",
+      "summary": "Tribal Development Department MahaDBT scholarship for Maharashtra ST students (family income <= INR 2,50,000) providing compulsory fee reimbursement and monthly maintenance.",
+      "eligibility_overview": "MH domicile; Scheduled Tribe (ST) certificate; family income <= INR 2,50,000; regular recognized post-matric institutions; Fresh vs Renewal requires prior year exam progression; no dual post-matric scholarship.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_post_matric_st__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

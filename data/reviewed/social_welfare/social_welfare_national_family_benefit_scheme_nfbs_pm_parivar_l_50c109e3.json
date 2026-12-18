@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "6b0aece6603cc3c672e148548534b95b1efba107f4b7f41785a01bbf53a7d695",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "nsap_nfbs__v1",
+    "source_id": "nsap_nfbs",
+    "version": 1,
+    "url": "https://nsap.nic.in/#nsap_nfbs",
+    "publisher": "Ministry of Rural Development, Government of India",
+    "document_title": "National Family Benefit Scheme (NFBS / PM Parivar Labh Yojana)",
+    "evidence_locator": "NSAP Portal & PIB Oct 14, 2026 Continuation Note",
+    "checksum": "c37454d1c809ae323731aa8b822365b00ccfc8aa6210cb411e72596c0b0965c7",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3",
+    "canonical_slug": "national-family-benefit-scheme-nfbs-pm-parivar-labh-yojana-20721a",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "nsap",
+      "bereavement",
+      "bpl",
+      "lump-sum",
+      "central"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1",
+    "scheme_id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3",
+    "revision": 1,
+    "official_name": "National Family Benefit Scheme (NFBS / PM Parivar Labh Yojana)",
+    "aliases": {
+      "en-IN": [
+        "NFBS",
+        "PM Parivar Labh Yojana"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय पारिवारिक लाभ योजना",
+        "प्रधानमंत्री पारिवार लाभ योजना"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय कुटुंब अर्थसहाय्य योजना",
+        "प्रधानमंत्री परिवार लाभ योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://nsap.nic.in/",
+    "benefit": {
+      "benefit_type": "lump_sum_grant",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "One-time lump sum financial assistance to a BPL household upon the death of the primary breadwinner aged 18 to 59.",
+        "hi-IN": "18 से 59 वर्ष के मुख्य कमाने वाले सदस्य की मृत्यु पर BPL परिवार को एकमुश्त वित्तीय सहायता।",
+        "mr-IN": "18 ते 59 वयोगटातील कुटुंबातील मुख्य कमावत्या व्यक्तीच्या निधनानंतर BPL कुटुंबाला एकरकमी अर्थसहाय्य."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Rural Development, Government of India",
+    "source_version_ids": [
+      "nsap_nfbs__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1__mr_IN",
+      "scheme_version_id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय कुटुंब अर्थसहाय्य योजना",
+      "summary": "कुटुंबातील मुख्य कमावत्या व्यक्तीच्या मृत्यूनंतर BPL कुटुंबांना एकरकमी मदत देणारी केंद्राची NSAP योजना.",
+      "eligibility_overview": "कुटुंब BPL श्रेणीतील असावे आणि मृत मुख्य कमावत्या व्यक्तीचे वय निधनाच्या वेळी 18 ते 59 वर्षे दरम्यान असावे.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_nfbs__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1__hi_IN",
+      "scheme_version_id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय पारिवारिक लाभ योजना",
+      "summary": "मुख्य कमाने वाले की मृत्यु पर BPL परिवारों को एकमुश्त राहत देने वाली केंद्रीय NSAP योजना।",
+      "eligibility_overview": "पीड़ित परिवार BPL श्रेणी का होना चाहिए तथा मृतक मुख्य कमाने वाले की आयु मृत्यु के समय 18 से 59 वर्ष के बीच होनी चाहिए।",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_nfbs__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1__en_IN",
+      "scheme_version_id": "social_welfare_national_family_benefit_scheme_nfbs_pm_parivar_l_50c109e3__v1",
+      "locale": "en-IN",
+      "title": "National Family Benefit Scheme (NFBS / PM Parivar Labh Yojana)",
+      "summary": "Central NSAP bereavement relief scheme (PM Parivar Labh Yojana) providing one-time lump-sum aid to bereaved BPL families.",
+      "eligibility_overview": "Bereaved household must be BPL and the deceased primary breadwinner must have been aged 18 to 59 years at the time of death.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_nfbs__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

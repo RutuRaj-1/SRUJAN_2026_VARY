@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "8d064f9a808e61ad401fc15b510a1bc3ded7dcad32ea92b141d5fc22928cf9f4",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msme_pmegp__v1",
+    "source_id": "msme_pmegp",
+    "version": 1,
+    "url": "https://pmegp.msme.gov.in/",
+    "publisher": "KVIC / Ministry of MSME, Government of India",
+    "document_title": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "evidence_locator": "MoMSME / KVIC PMEGP Official Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "cfdb5dfe6e0610538d60914684047b00b4a17ee67363a6dc80105ce0779b9047",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063",
+    "canonical_slug": "prime-minister-s-employment-generation-programme-pmegp-8512fa",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "micro-enterprise",
+      "margin-money-subsidy",
+      "kvic",
+      "new-unit"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1",
+    "scheme_id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063",
+    "revision": 1,
+    "official_name": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "aliases": {
+      "en-IN": [
+        "PMEGP Margin Money Subsidy",
+        "KVIC PMEGP Loan"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)"
+      ],
+      "mr-IN": [
+        "पंतप्रधान रोजगार निर्मिती कार्यक्रम (PMEGP)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://pmegp.msme.gov.in/",
+    "benefit": {
+      "benefit_type": "credit_linked_margin_money_subsidy",
+      "amount_inr": 5000000.0,
+      "amount_description": {
+        "en-IN": "Margin money subsidy on new bank-financed micro-enterprises (up to INR 50 lakh manufacturing / INR 20 lakh service): General 15% urban / 25% rural (10% own contribution); Special Category (SC/ST/OBC/Women/Minorities/PwD/Ex-servicemen) 25% urban / 35% rural (5% own contribution).",
+        "hi-IN": "नए सूक्ष्म उद्यमों (विनिर्माण ₹50 लाख / सेवा ₹20 लाख तक) पर मार्जिन मनी सब्सिडी: सामान्य 15% शहरी / 25% ग्रामीण; विशेष श्रेणी (SC/ST/OBC/महिला/अल्पसंख्यक/दिव्यांग) 25% शहरी / 35% ग्रामीण।",
+        "mr-IN": "नवीन सूक्ष्म उद्योगांवर (उत्पादन ₹50 लाख / सेवा ₹20 लाख) अनुदान: सर्वसाधारण 15% शहरी / 25% ग्रामीण; विशेष प्रवर्ग (SC/ST/OBC/महिला/अल्पसंख्याक/दिव्यांग) 25% शहरी / 35% ग्रामीण."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "KVIC / Ministry of MSME, Government of India",
+    "source_version_ids": [
+      "msme_pmegp__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1__mr_IN",
+      "scheme_version_id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1",
+      "locale": "mr-IN",
+      "title": "पंतप्रधान रोजगार निर्मिती कार्यक्रम (PMEGP)",
+      "summary": "KVIC/DIC मार्फत नवीन उत्पादन किंवा सेवा सूक्ष्म उद्योग सुरू करण्यासाठी बँक कर्जाशी जोडलेली अनुदान योजना.",
+      "eligibility_overview": "18+ व्यक्तीचा नवीन उद्योग प्रकल्प; >₹10 लाख उत्पादन / >₹5 लाख सेवा प्रकल्पासाठी 8 वी उत्तीर्ण आवश्यक; जुन्या उद्योगांना व पूर्वी अनुदान घेतलेल्यांना लागू नाही.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "msme_pmegp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1__hi_IN",
+      "scheme_version_id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)",
+      "summary": "KVIC/DIC के माध्यम से नए विनिर्माण या सेवा सूक्ष्म उद्यम स्थापित करने हेतु क्रेडिट-लिंक्ड मार्जिन मनी सब्सिडी योजना।",
+      "eligibility_overview": "18+ व्यक्ति द्वारा नया उद्यम; >₹10 लाख विनिर्माण / >₹5 लाख सेवा परियोजना हेतु 8वीं पास अनिवार्य; मौजूदा इकाइयां व पूर्व सब्सिडी लाभार्थी अपात्र।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "msme_pmegp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1__en_IN",
+      "scheme_version_id": "finance_banking_prime_minister_s_employment_generation_programme_cd16b063__v1",
+      "locale": "en-IN",
+      "title": "Prime Minister's Employment Generation Programme (PMEGP)",
+      "summary": "Central credit-linked margin money subsidy scheme administered via KVIC/DIC for setting up brand-new manufacturing or service micro-enterprises.",
+      "eligibility_overview": "New micro-enterprise by individual aged 18+; 8th pass required for manufacturing >INR 10L or service >INR 5L; existing units and prior govt subsidy beneficiaries excluded.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "msme_pmegp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

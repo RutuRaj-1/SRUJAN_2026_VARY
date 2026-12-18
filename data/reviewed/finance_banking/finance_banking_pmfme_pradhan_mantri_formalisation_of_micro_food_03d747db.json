@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "a2cae6c395025e893ee56eba11075eed0342711b9d98427353ff7077f0bed069",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mofpi_pmfme__v1",
+    "source_id": "mofpi_pmfme",
+    "version": 1,
+    "url": "https://pmfme.mofpi.gov.in/",
+    "publisher": "Ministry of Food Processing Industries (MoFPI), Government of India",
+    "document_title": "PMFME (Pradhan Mantri Formalisation of Micro Food Processing Enterprises)",
+    "evidence_locator": "MoFPI PMFME Official Portal (pmfme.mofpi.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8138906ff7c0b9b82e360ba214ce2a045f00b05b4b21e8856781291582e5e917",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db",
+    "canonical_slug": "pmfme-pradhan-mantri-formalisation-of-micro-food-processing-enterprises-d10055",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "food-processing",
+      "credit-linked-subsidy",
+      "shg",
+      "fpo",
+      "msme"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1",
+    "scheme_id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db",
+    "revision": 1,
+    "official_name": "PMFME (Pradhan Mantri Formalisation of Micro Food Processing Enterprises)",
+    "aliases": {
+      "en-IN": [
+        "PMFME Credit-Linked Subsidy",
+        "Micro Food Processing Subsidy"
+      ],
+      "hi-IN": [
+        "पीएमएफएमई (PMFME) सूक्ष्म खाद्य प्रसंस्करण योजना"
+      ],
+      "mr-IN": [
+        "पीएमएफएमई (PMFME) सूक्ष्म अन्न प्रक्रिया उद्योग योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://pmfme.mofpi.gov.in/",
+    "benefit": {
+      "benefit_type": "credit_linked_capital_subsidy",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "35% credit-linked capital subsidy on eligible project cost for micro food processing enterprises (plus convergence with AIF 3% interest subvention where eligible).",
+        "hi-IN": "सूक्ष्म खाद्य प्रसंस्करण उद्यमों को पात्र परियोजना लागत पर 35% क्रेडिट-लिंक्ड पूंजी सब्सिडी (पात्र मामलों में AIF के साथ समन्वय सहित)।",
+        "mr-IN": "सूक्ष्म अन्न प्रक्रिया उद्योगांना पात्र प्रकल्प खर्चावर 35% कर्ज-संलग्न भांडवली अनुदान (पात्र प्रकरणांत AIF व्याज सवलतीसह)."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Food Processing Industries (MoFPI), Government of India",
+    "source_version_ids": [
+      "mofpi_pmfme__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1",
+      "locale": "mr-IN",
+      "title": "पीएमएफएमई (PMFME) सूक्ष्म अन्न प्रक्रिया उद्योग योजना",
+      "summary": "सूक्ष्म अन्न प्रक्रिया उद्योग, FPO व बचत गटांना आधुनिकीकरणासाठी 35% कर्ज-संलग्न अनुदान देणारी योजना.",
+      "eligibility_overview": "अन्न प्रक्रिया प्रकल्प राबवणारे सूक्ष्म उद्योजक, बचत गट, FPO किंवा उत्पादक सहकारी संस्था.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mofpi_pmfme__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1",
+      "locale": "hi-IN",
+      "title": "पीएमएफएमई (PMFME) सूक्ष्म खाद्य प्रसंस्करण योजना",
+      "summary": "सूक्ष्म खाद्य प्रसंस्करण इकाइयों, FPO व SHG को तकनीकी उन्नयन हेतु 35% क्रेडिट-लिंक्ड सब्सिडी देने वाली योजना।",
+      "eligibility_overview": "पात्र खाद्य प्रसंस्करण परियोजना स्थापित करने वाले सूक्ष्म उद्यमी, SHG, FPO या उत्पादक सहकारी समितियां।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mofpi_pmfme__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1__en_IN",
+      "scheme_version_id": "finance_banking_pmfme_pradhan_mantri_formalisation_of_micro_food_03d747db__v1",
+      "locale": "en-IN",
+      "title": "PMFME (Pradhan Mantri Formalisation of Micro Food Processing Enterprises)",
+      "summary": "Centrally sponsored credit-linked subsidy scheme supporting micro food processing units, FPOs, SHGs, and cooperatives to upgrade machinery and formalize operations.",
+      "eligibility_overview": "Micro food processing entrepreneur, SHG, FPO, or producer cooperative undertaking an eligible food processing project; bank appraisal applies.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mofpi_pmfme__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

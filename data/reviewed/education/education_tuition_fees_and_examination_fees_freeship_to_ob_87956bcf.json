@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "f85d8c4310be767dbfd94e76f78164e1058cc65eca3cbeed4ab4683974d00dcb",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_obc_vjnt_tuition_freeship__v1",
+    "source_id": "mh_obc_vjnt_tuition_freeship",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_obc_vjnt_tuition_freeship",
+    "publisher": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+    "document_title": "Tuition Fees and Examination Fees (Freeship) to OBC / VJNT / SBC Students (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — OBC/VJNT/SBC Freeship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "109cbd2a19e3218b608c4e942a8b616679cfdee4b7d190f46e506257bb1b4c2c",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf",
+    "canonical_slug": "tuition-fees-and-examination-fees-freeship-to-obc-vjnt-sbc-students-maharashtra-941c6c",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "obc-vjnt-sbc",
+      "freeship",
+      "non-creamy-layer",
+      "tuition-fee",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1",
+    "scheme_id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf",
+    "revision": 1,
+    "official_name": "Tuition Fees and Examination Fees (Freeship) to OBC / VJNT / SBC Students (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra OBC VJNT SBC Freeship",
+        "OBC Tuition and Exam Fee Reimbursement"
+      ],
+      "hi-IN": [
+        "OBC / VJNT / SBC शिक्षण एवं परीक्षा शुल्क (फ्रीशिप) योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "इमाव / विजाभज / विमाप्र (OBC/VJNT/SBC) शिक्षण व परीक्षा शुल्क (फ्रीशिप) योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "tuition_and_exam_freeship",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "₹1.50 लाख ते ₹8.00 लाख उत्पन्न गटातील पात्र OBC/VJNT/SBC विद्यार्थ्यांना शासनमान्य दराने शिक्षण व परीक्षा शुल्क प्रतिपूर्ती (निर्वाह भत्ता नाही).",
+        "hi-IN": "₹1.50 लाख से ₹8.00 लाख आय वर्ग के पात्र OBC/VJNT/SBC छात्रों को स्वीकृत शिक्षण व परीक्षा शुल्क प्रतिपूर्ति (निर्वाह भत्ता नहीं)।",
+        "en-IN": "Reimbursement of approved tuition and examination fees (per Govt/CAP fee norms; no monthly maintenance allowance) for OBC/VJNT/SBC students with family income between INR 1,50,001 and INR 8,00,000."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_obc_vjnt_tuition_freeship__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1__mr_IN",
+      "scheme_version_id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1",
+      "locale": "mr-IN",
+      "title": "इमाव / विजाभज / विमाप्र (OBC/VJNT/SBC) शिक्षण व परीक्षा शुल्क (फ्रीशिप) योजना",
+      "summary": "वार्षिक उत्पन्न ₹1.50 लाख ते ₹8.00 लाख असलेल्या व वैध नॉन-क्रीमी लेयर धारक महाराष्ट्रातील OBC/VJNT/SBC विद्यार्थ्यांसाठी शिक्षण व परीक्षा शुल्क (फ्रीशिप).",
+      "eligibility_overview": "महाराष्ट्र अधिवास, OBC/VJNT/SBC जात व वैध नॉन-क्रीमी लेयर, उत्पन्न ₹1.50 लाख ते ₹8 लाख, CAP प्रवेश, केवळ शुल्क प्रतिपूर्ती.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_obc_vjnt_tuition_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1__hi_IN",
+      "scheme_version_id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1",
+      "locale": "hi-IN",
+      "title": "OBC / VJNT / SBC शिक्षण एवं परीक्षा शुल्क (फ्रीशिप) योजना (महाराष्ट्र)",
+      "summary": "₹1.50 लाख से ₹8.00 लाख तक आय व नॉन-क्रीमी लेयर वाले महाराष्ट्र के OBC/VJNT/SBC छात्रों हेतु फ्रीशिप।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, वैध NCL, आय ₹1.50 लाख से ₹8 लाख, CAP प्रवेश।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_obc_vjnt_tuition_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1__en_IN",
+      "scheme_version_id": "education_tuition_fees_and_examination_fees_freeship_to_ob_87956bcf__v1",
+      "locale": "en-IN",
+      "title": "Tuition Fees and Examination Fees (Freeship) to OBC / VJNT / SBC Students (Maharashtra)",
+      "summary": "Maharashtra freeship scheme on MahaDBT for OBC, VJNT, and SBC students with valid NCL and annual family income between INR 1,50,001 and INR 8,00,000 (above INR 8L ineligible for category freeship).",
+      "eligibility_overview": "MH domicile; OBC/VJNT/SBC with valid NCL; family income > INR 1,50,000 and <= INR 8,00,000; CAP/govt-approved seats; Fresh & Renewal require exam progression; incompatible with other fee schemes.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_obc_vjnt_tuition_freeship__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

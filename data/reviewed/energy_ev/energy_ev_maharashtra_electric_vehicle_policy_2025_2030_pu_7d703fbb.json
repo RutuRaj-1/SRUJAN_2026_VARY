@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "8b9d94a3255e53d10a39c9d7e44e5e57e64b8de705e93e81187462cd7e5ee15a",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_ev_policy_2025_purchase__v1",
+    "source_id": "mh_ev_policy_2025_purchase",
+    "version": 1,
+    "url": "https://maharashtra.gov.in/",
+    "publisher": "Transport Department & Industries/Energy Dept, Government of Maharashtra",
+    "document_title": "Maharashtra Electric Vehicle Policy (2025-2030) — Purchase, Road Tax & Toll Incentives",
+    "evidence_locator": "Government of Maharashtra EV Policy 2025-2030 GR & Transport Notifications [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "82177659fb443fa5e22a86707a90f45edc67492cea8425d08cbb3a769405f1af",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2025-04-01",
+    "effective_to": "2030-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb",
+    "canonical_slug": "maharashtra-electric-vehicle-policy-2025-2030-purchase-road-tax-toll-incentives-8addeb",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "ev",
+      "maharashtra",
+      "road-tax-waiver",
+      "toll-exemption",
+      "purchase-subsidy"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1",
+    "scheme_id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb",
+    "revision": 1,
+    "official_name": "Maharashtra Electric Vehicle Policy (2025-2030) — Purchase, Road Tax & Toll Incentives",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra EV Policy 2025",
+        "MH EV Subsidy & Road Tax Exemption"
+      ],
+      "hi-IN": [
+        "महाराष्ट्र इलेक्ट्रिक वाहन नीति (2025-2030)"
+      ],
+      "mr-IN": [
+        "महाराष्ट्र इलेक्ट्रिक वाहन धोरण (2025-2030)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "dealer",
+    "official_url": "https://maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "tax_toll_and_purchase_incentive",
+      "amount_inr": 10000.0,
+      "amount_description": {
+        "en-IN": "100% Motor Vehicle Road Tax & Registration fee waiver for all EVs in Maharashtra; 100% toll exemption for passenger EVs/e-buses on Mumbai-Pune Expressway, Samruddhi Mahamarg & Atal Setu; upfront OEM/dealer subsidies up to INR 10,000 (e-2W), INR 30,000 (e-3W), INR 1.5L-2L (commercial e-4W/taxi), and up to INR 20L (e-buses). Private e-cars excluded from upfront purchase subsidy.",
+        "hi-IN": "सभी EV पर 100% रोड टैक्स व पंजीकरण शुल्क छूट; मुंबई-पुणे एक्सप्रेसवे, समृद्धि महामार्ग व अटल सेतु पर टोल छूट; e-2W पर ₹10,000 तक, e-3W पर ₹30,000 तक, वाणिज्यिक e-4W पर ₹1.5-2 लाख और ई-बस पर ₹20 लाख तक प्रोत्साहन (निजी ई-कार को खरीद सब्सिडी नहीं)।",
+        "mr-IN": "सर्व ईव्ही वाहनांसाठी 100% मोटार वाहन कर व नोंदणी शुल्क माफी; मुंबई-पुणे एक्स्प्रेसवे, समृद्धी महामार्ग व अटल सेतूवर टोल माफी; e-2W ₹10,000, e-3W ₹30,000, व्यावसायिक e-4W ₹1.5-2 लाख व ई-बससाठी ₹20 लाखांपर्यंत अनुदान (खाजगी ई-कारला खरेदी अनुदान नाही)."
+      },
+      "recurring": false
+    },
+    "effective_from": "2025-04-01",
+    "effective_to": "2030-03-31",
+    "application_deadline": "2030-03-31",
+    "processing_time_text": {},
+    "issuing_authority": "Transport Department & Industries/Energy Dept, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_ev_policy_2025_purchase__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1__mr_IN",
+      "scheme_version_id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1",
+      "locale": "mr-IN",
+      "title": "महाराष्ट्र इलेक्ट्रिक वाहन धोरण (2025-2030)",
+      "summary": "महाराष्ट्र ईव्ही धोरण (2025-2030) अंतर्गत 100% रोड टॅक्स व नोंदणी माफी, महामार्ग टोल सूट आणि डीलर पातळीवरील खरेदी अनुदान.",
+      "eligibility_overview": "1 एप्रिल 2025 ते 31 मार्च 2030 दरम्यान महाराष्ट्रात नोंदणीकृत ईव्ही; कर माफी सर्वांना, परंतु खरेदी अनुदान खाजगी ई-कारसाठी लागू नाही.",
+      "important_notes": [
+        "Beneficiary scope: individual",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mh_ev_policy_2025_purchase__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1__hi_IN",
+      "scheme_version_id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1",
+      "locale": "hi-IN",
+      "title": "महाराष्ट्र इलेक्ट्रिक वाहन नीति (2025-2030)",
+      "summary": "महाराष्ट्र की 2025-2030 ईवी नीति जो सभी ईवी के लिए रोड टैक्स/पंजीकरण माफी, एक्सप्रेसवे टोल छूट और डीलर-स्तरीय खरीद सब्सिडी देती है।",
+      "eligibility_overview": "1 अप्रैल 2025 से 31 मार्च 2030 के बीच महाराष्ट्र में पंजीकृत EV; रोड टैक्स छूट सभी EV पर, किंतु खरीद सब्सिडी निजी ई-कारों पर लागू नहीं।",
+      "important_notes": [
+        "Beneficiary scope: individual",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mh_ev_policy_2025_purchase__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1__en_IN",
+      "scheme_version_id": "energy_ev_maharashtra_electric_vehicle_policy_2025_2030_pu_7d703fbb__v1",
+      "locale": "en-IN",
+      "title": "Maharashtra Electric Vehicle Policy (2025-2030) — Purchase, Road Tax & Toll Incentives",
+      "summary": "Maharashtra EV Policy (Apr 2025 - Mar 2030) offering universal EV road-tax/registration waivers, expressway toll exemptions, and segment-specific OEM-deducted purchase subsidies.",
+      "eligibility_overview": "EV must be registered in Maharashtra between 1 Apr 2025 and 31 Mar 2030. Road tax/registration waiver applies to all EVs; upfront purchase subsidies exclude private electric 4-wheelers.",
+      "important_notes": [
+        "Beneficiary scope: individual",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mh_ev_policy_2025_purchase__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

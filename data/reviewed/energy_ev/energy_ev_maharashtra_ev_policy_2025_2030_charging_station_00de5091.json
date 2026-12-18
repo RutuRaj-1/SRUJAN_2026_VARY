@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "dee3c09b675785ef59557150e0676fa035f6146773b6cc1b4f4885814c39f278",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "msedcl_mh_ev_charging_vgf__v1",
+    "source_id": "msedcl_mh_ev_charging_vgf",
+    "version": 1,
+    "url": "https://www.mahadiscom.in/#msedcl_mh_ev_charging_vgf",
+    "publisher": "MSEDCL & Energy/Transport Dept, Government of Maharashtra",
+    "document_title": "Maharashtra EV Policy (2025-2030) — Charging Station VGF & Special EV Tariff",
+    "evidence_locator": "Maharashtra EV Policy 2025 Charging VGF & MSEDCL EV Tariff Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "f105ecaaa310383febf4ccb0339a6ed9fec57126a67a9dc2a398fa335d852b9f",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2025-04-01",
+    "effective_to": "2030-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091",
+    "canonical_slug": "maharashtra-ev-policy-2025-2030-charging-station-vgf-special-ev-tariff-7a4c50",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "ev-charging",
+      "maharashtra",
+      "vgf",
+      "tariff",
+      "business"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1",
+    "scheme_id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091",
+    "revision": 1,
+    "official_name": "Maharashtra EV Policy (2025-2030) — Charging Station VGF & Special EV Tariff",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra EV Charging VGF",
+        "MSEDCL EV Charging Tariff"
+      ],
+      "hi-IN": [
+        "महाराष्ट्र ईवी चार्जिंग स्टेशन VGF व विशेष बिजली टैरिफ"
+      ],
+      "mr-IN": [
+        "महाराष्ट्र ईव्ही चार्जिंग केंद्र VGF व विशेष वीज दर"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "institutional",
+    "official_url": "https://www.mahadiscom.in/",
+    "benefit": {
+      "benefit_type": "vgf_and_concessional_tariff",
+      "amount_inr": 1000000.0,
+      "amount_description": {
+        "en-IN": "Viability Gap Funding (VGF) up to 15% of equipment cost (INR 5 lakh to INR 10 lakh per DC fast charger >= 50 kW to 250+ kW) plus MSEDCL single-part EV charging tariff with zero fixed/demand charges.",
+        "hi-IN": "50 kW से 250+ kW DC फास्ट चार्जर उपकरण लागत का 15% तक VGF (₹5 लाख से ₹10 लाख प्रति चार्जर) तथा MSEDCL द्वारा बिना फिक्स्ड/डिमांड चार्ज के सिंगल-पार्ट EV टैरिफ।",
+        "mr-IN": "50 kW ते 250+ kW DC फास्ट चार्जर उपकरण किमतीच्या 15% पर्यंत VGF (₹5 लाख ते ₹10 लाख प्रति चार्जर) तसेच MSEDCL चा फिक्स्ड/डिमांड चार्जशिवाय सिंगल-पार्ट EV वीज दर."
+      },
+      "recurring": false
+    },
+    "effective_from": "2025-04-01",
+    "effective_to": "2030-03-31",
+    "application_deadline": "2030-03-31",
+    "processing_time_text": {},
+    "issuing_authority": "MSEDCL & Energy/Transport Dept, Government of Maharashtra",
+    "source_version_ids": [
+      "msedcl_mh_ev_charging_vgf__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1__mr_IN",
+      "scheme_version_id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1",
+      "locale": "mr-IN",
+      "title": "महाराष्ट्र ईव्ही चार्जिंग केंद्र VGF व विशेष वीज दर",
+      "summary": "महाराष्ट्र ईव्ही धोरण 2025 अंतर्गत DC फास्ट चार्जिंग केंद्र चालकांसाठी VGF अनुदान व MSEDCL चा विशेष ईव्ही वीज दर.",
+      "eligibility_overview": "महाराष्ट्रात सार्वजनिक DC फास्ट चार्जर (>= 50 kW) उभारणारे व्यावसायिक CPO, पंप व उद्योग (MSEDCL EV कनेक्शन आवश्यक).",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_ev_charging_vgf__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1__hi_IN",
+      "scheme_version_id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1",
+      "locale": "hi-IN",
+      "title": "महाराष्ट्र ईवी चार्जिंग स्टेशन VGF व विशेष बिजली टैरिफ",
+      "summary": "महाराष्ट्र ईवी नीति 2025 के तहत DC फास्ट चार्जिंग स्टेशन ऑपरेटरों के लिए VGF अनुदान व MSEDCL विशेष ईवी टैरिफ।",
+      "eligibility_overview": "महाराष्ट्र में सार्वजनिक DC फास्ट चार्जर (>= 50 kW) स्थापित करने वाले वाणिज्यिक CPO, ईंधन पंप, डिपो और व्यवसाय।",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_ev_charging_vgf__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1__en_IN",
+      "scheme_version_id": "energy_ev_maharashtra_ev_policy_2025_2030_charging_station_00de5091__v1",
+      "locale": "en-IN",
+      "title": "Maharashtra EV Policy (2025-2030) — Charging Station VGF & Special EV Tariff",
+      "summary": "Maharashtra business/operator support under MH EV Policy 2025 providing VGF capital grants for DC fast chargers and special zero-demand-charge MSEDCL EV tariffs.",
+      "eligibility_overview": "Commercial Charge Point Operators (CPOs), fuel outlets, MSRTC depots, and businesses setting up public DC fast chargers (>= 50 kW) in Maharashtra with MSEDCL EV-category meter.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "msedcl_mh_ev_charging_vgf__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

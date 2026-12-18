@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "fe0fb86dc25943c890a9b6229932f8bf5b778bfaa7f95dd26af2fb050b493146",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_sukanya_samriddhi__v1",
+    "source_id": "dfs_sukanya_samriddhi",
+    "version": 1,
+    "url": "https://www.nsiindia.gov.in/#dfs_sukanya_samriddhi",
+    "publisher": "Department of Economic Affairs / National Savings Institute, Ministry of Finance, Govt of India",
+    "document_title": "Sukanya Samriddhi Yojana (SSY — Girl Child Small Savings Scheme)",
+    "evidence_locator": "nsiindia.gov.in — Sukanya Samriddhi Account Rules (MoF) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "61795dc97366c074fbbd0476aee66e1c3bf91df5e8b2692464a5ccb8dd606c2e",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f",
+    "canonical_slug": "sukanya-samriddhi-yojana-ssy-girl-child-small-savings-scheme-fedc4e",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "girl-child-savings",
+      "beti-bachao",
+      "8-2-percent-interest",
+      "india-post-bank"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1",
+    "scheme_id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f",
+    "revision": 1,
+    "official_name": "Sukanya Samriddhi Yojana (SSY — Girl Child Small Savings Scheme)",
+    "aliases": {
+      "en-IN": [
+        "Sukanya Samriddhi Account",
+        "SSY Beti Bachao Girl Savings"
+      ],
+      "hi-IN": [
+        "सुकन्या समृद्धि योजना (SSY)"
+      ],
+      "mr-IN": [
+        "सुकन्या समृद्धी योजना (SSY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "bank",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "benefit": {
+      "benefit_type": "government_small_savings_account",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "मुलीच्या उच्च शिक्षण व भविष्यासाठी भारत सरकारची लहान बचत योजना; वार्षिक चक्रवाढ व्याजदर 8.2% (अर्थ मंत्रालयाच्या त्रैमासिक पुनरावलोकनाधीन), 21 वर्षे परिपक्वता व 18 वर्षांनंतर उच्च शिक्षणासाठी 50% आंशिक पैसे काढण्याची मुभा.",
+        "hi-IN": "बालिका की उच्च शिक्षा/विवाह हेतु 8.2% वार्षिक चक्रवृद्धि ब्याज दर (त्रैमासिक समीक्षा के अधीन), 21 वर्ष परिपक्वता व 18 वर्ष के बाद उच्च शिक्षा हेतु 50% आंशिक निकासी।",
+        "en-IN": "Government-backed small savings account for a girl child earning 8.2% p.a. compounded annually (subject to quarterly Ministry of Finance review); matures at 21 years from opening with 50% partial withdrawal permitted at age 18 or Class 10 pass for higher education."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Economic Affairs / National Savings Institute, Ministry of Finance, Govt of India",
+    "source_version_ids": [
+      "dfs_sukanya_samriddhi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1",
+      "locale": "mr-IN",
+      "title": "सुकन्या समृद्धी योजना (SSY)",
+      "summary": "जन्मापासून ते 10 वर्षे वयापर्यंतच्या भारतीय रहिवासी मुलीच्या नावे पालकांना पोस्ट ऑफिस किंवा अधिकृत बँकेत उघडता येणारे कर-सवलत व उच्च व्याज बचत खाते.",
+      "eligibility_overview": "भारतीय रहिवासी मुलगी, खाते उघडताना वय 10 वर्षांपेक्षा कमी, एका कुटुंबात कमाल 2 मुलींची खाती (जुळ्या/तिळ्यांचा अपवाद लागू).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "dfs_sukanya_samriddhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1",
+      "locale": "hi-IN",
+      "title": "सुकन्या समृद्धि योजना (SSY)",
+      "summary": "जन्म से 10 वर्ष आयु तक की भारतीय निवासी बालिका के नाम माता-पिता/अभिभावक द्वारा डाकघर या अधिकृत बैंक में खोला जाने वाला बचत खाता।",
+      "eligibility_overview": "भारतीय निवासी बालिका (खाता खोलते समय आयु < 10 वर्ष), प्रति परिवार अधिकतम 2 खाते (जुड़वां/तीन बच्चों का अपवाद)।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "dfs_sukanya_samriddhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1__en_IN",
+      "scheme_version_id": "women_empowerment_sukanya_samriddhi_yojana_ssy_girl_child_small_sa_ddece54f__v1",
+      "locale": "en-IN",
+      "title": "Sukanya Samriddhi Yojana (SSY — Girl Child Small Savings Scheme)",
+      "summary": "Girl-child empowerment savings scheme under Beti Bachao Beti Padhao allowing parents/legal guardians of resident Indian girls under age 10 to open an account at India Post or authorized banks (informational summary; rates revised quarterly).",
+      "eligibility_overview": "Opened by parent/legal guardian in the name of a resident Indian girl child below age 10; maximum 2 accounts per family (exceptions for twins/triplets); informational savings overview only (no personalized investment advice).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "dfs_sukanya_samriddhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

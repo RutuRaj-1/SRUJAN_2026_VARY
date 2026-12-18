@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "04eb69ede7a3fa09ed50a47f7794d21e61628ad0704033cdd0cc50b9c7c1262f",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_dhe_eklavya_pg__v1",
+    "source_id": "mh_dhe_eklavya_pg",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_dhe_eklavya_pg",
+    "publisher": "Directorate of Higher Education (DHE), Government of Maharashtra",
+    "document_title": "Eklavya Scholarship Scheme (Maharashtra DHE)",
+    "evidence_locator": "MahaDBT Portal — DHE Eklavya Scholarship Scheme Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "e3cfb6d1e4339dcb4cd83fe06453631a2edbe377e8ba8fedeb728440563fe081",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180",
+    "canonical_slug": "eklavya-scholarship-scheme-maharashtra-dhe-b1452b",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "postgraduate",
+      "dhe-maharashtra",
+      "low-income",
+      "merit-cum-means",
+      "mahadbt"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1",
+    "scheme_id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180",
+    "revision": 1,
+    "official_name": "Eklavya Scholarship Scheme (Maharashtra DHE)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra DHE Eklavya PG Scholarship",
+        "Eklavya Arthik Sahayya"
+      ],
+      "hi-IN": [
+        "एकलव्य छात्रवृत्ति योजना (महाराष्ट्र उच्च शिक्षा निदेशालय)"
+      ],
+      "mr-IN": [
+        "एकलव्य शिष्यवृत्ती योजना (महाराष्ट्र उच्च शिक्षण संचालनालय)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_pg_scholarship",
+      "amount_inr": 5000.0,
+      "amount_description": {
+        "mr-IN": "पात्र पदव्युत्तर कला, वाणिज्य, विधी व विज्ञान विद्यार्थ्यांसाठी वार्षिक आर्थिक सहाय्य (₹75,000 पर्यंत उत्पन्न मर्यादेसह).",
+        "hi-IN": "पात्र स्नातकोत्तर कला, वाणिज्य, विधि व विज्ञान विद्यार्थियों हेतु वार्षिक वित्तीय सहायता (₹75,000 तक आय सीमा)।",
+        "en-IN": "Annual merit-cum-means postgraduate financial assistance (INR 5,000/year per DHE norms) for Maharashtra Arts/Commerce/Law/Science PG students from low-income families."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Directorate of Higher Education (DHE), Government of Maharashtra",
+    "source_version_ids": [
+      "mh_dhe_eklavya_pg__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1__mr_IN",
+      "scheme_version_id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1",
+      "locale": "mr-IN",
+      "title": "एकलव्य शिष्यवृत्ती योजना (महाराष्ट्र उच्च शिक्षण संचालनालय)",
+      "summary": "पदवी परीक्षेत कला/वाणिज्य/विधी (>=60%) किंवा विज्ञान (>=70%) गुण मिळवून महाराष्ट्रात पदव्युत्तर शिक्षण घेणाऱ्या व उत्पन्न <= ₹75,000 असलेल्या विद्यार्थ्यांसाठी योजना.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, पदवी गुण >=60% (कला/वाणिज्य/विधी) किंवा >=70% (विज्ञान), कौटुंबिक उत्पन्न <= ₹75,000, पूर्णवेळ रोजगार नाही व इतर शिष्यवृत्ती नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_dhe_eklavya_pg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1__hi_IN",
+      "scheme_version_id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1",
+      "locale": "hi-IN",
+      "title": "एकलव्य छात्रवृत्ति योजना (महाराष्ट्र उच्च शिक्षा निदेशालय)",
+      "summary": "स्नातक परीक्षा में कला/वाणिज्य/विधि (>=60%) या विज्ञान (>=70%) अंक व <= ₹75,000 आय वाले महाराष्ट्र के PG छात्रों हेतु योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, स्नातक में >=60%/70% अंक, आय <= ₹75,000, पूर्णकालिक नौकरी नहीं।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_dhe_eklavya_pg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1__en_IN",
+      "scheme_version_id": "education_eklavya_scholarship_scheme_maharashtra_dhe_3be1a180__v1",
+      "locale": "en-IN",
+      "title": "Eklavya Scholarship Scheme (Maharashtra DHE)",
+      "summary": "DHE Maharashtra postgraduate scholarship via MahaDBT for state-domiciled students with family income <= INR 75,000 who scored >=60% (Arts/Commerce/Law) or >=70% (Science) at graduation.",
+      "eligibility_overview": "MH domicile; Arts/Commerce/Law graduation >=60% or Science >=70%; family income <= INR 75,000; regular PG admission within Maharashtra; Fresh (PG Part-I) & Renewal (PG Part-II); excludes full-time employed students and dual scholarships.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_dhe_eklavya_pg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

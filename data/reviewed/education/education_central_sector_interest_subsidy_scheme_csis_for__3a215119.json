@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "3034193636e8ce4801d735b2c40941d721552a2f15053db16436399099c6b156",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "moe_csis_education_loan__v1",
+    "source_id": "moe_csis_education_loan",
+    "version": 1,
+    "url": "https://www.education.gov.in/#moe_csis_education_loan",
+    "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+    "document_title": "Central Sector Interest Subsidy Scheme (CSIS) for Education Loans",
+    "evidence_locator": "Ministry of Education (education.gov.in) — CSIS Interest Subsidy Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "f28b4bcb788b1fffb370c29ef250db6d6df64bb4517e48c24b5acb152159a075",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119",
+    "canonical_slug": "central-sector-interest-subsidy-scheme-csis-for-education-loans-46c118",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "education-loan",
+      "interest-subsidy",
+      "ews",
+      "technical-professional",
+      "iba-model"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1",
+    "scheme_id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119",
+    "revision": 1,
+    "official_name": "Central Sector Interest Subsidy Scheme (CSIS) for Education Loans",
+    "aliases": {
+      "en-IN": [
+        "CSIS Interest Subsidy Scheme",
+        "MoE Education Loan Interest Subsidy"
+      ],
+      "hi-IN": [
+        "केंद्रीय क्षेत्र ब्याज अनुदान योजना (CSIS) शिक्षा ऋण हेतु"
+      ],
+      "mr-IN": [
+        "शैक्षणिक कर्जासाठी केंद्रीय क्षेत्र व्याज सवलत योजना (CSIS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "bank",
+    "official_url": "https://www.education.gov.in/",
+    "benefit": {
+      "benefit_type": "moratorium_interest_subsidy",
+      "amount_inr": 1000000.0,
+      "amount_description": {
+        "mr-IN": "अभ्यासक्रम कालावधी + 1 वर्ष (मोरेटोरियम) या काळात ₹10 लाखांपर्यंतच्या IBA मॉडेल शैक्षणिक कर्जावर 100% व्याज अनुदान (₹7.5 लाखांपर्यंत तारणमुक्त कर्ज).",
+        "hi-IN": "मॉरेटोरियम अवधि में ₹10 लाख तक के IBA मॉडल शिक्षा ऋण पर 100% ब्याज सब्सिडी (₹7.5 लाख तक जमानत-मुक्त ऋण)।",
+        "en-IN": "100% interest subsidy during the moratorium period (course duration plus 1 year) on IBA Model education loans up to INR 10 lakh (loans above INR 10L get subsidy capped at INR 10L; collateral-free norm up to INR 7.5L under credit guarantee)."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+    "source_version_ids": [
+      "moe_csis_education_loan__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1__mr_IN",
+      "scheme_version_id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1",
+      "locale": "mr-IN",
+      "title": "शैक्षणिक कर्जासाठी केंद्रीय क्षेत्र व्याज सवलत योजना (CSIS)",
+      "summary": "₹4.50 लाखांपर्यंत कौटुंबिक उत्पन्न असलेल्या EWS विद्यार्थ्यांना मान्यताप्राप्त व्यावसायिक/तांत्रिक अभ्यासक्रमांच्या शैक्षणिक कर्जावर मोरेटोरियम व्याज सवलत.",
+      "eligibility_overview": "EWS कौटुंबिक उत्पन्न <= ₹4.50 लाख, भारतातील मान्यताप्राप्त तांत्रिक/व्यावसायिक अभ्यासक्रम, IBA मॉडेल कर्ज (मंजुरी बँकेच्या निर्णयावर अवलंबून).",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_csis_education_loan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1__hi_IN",
+      "scheme_version_id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1",
+      "locale": "hi-IN",
+      "title": "केंद्रीय क्षेत्र ब्याज अनुदान योजना (CSIS) शिक्षा ऋण हेतु",
+      "summary": "₹4.50 लाख तक आय वाले EWS छात्रों को मान्यताप्राप्त व्यावसायिक/तकनीकी पाठ्यक्रमों के शिक्षा ऋण पर ब्याज सब्सिडी।",
+      "eligibility_overview": "EWS पारिवारिक आय <= ₹4.50 लाख, मान्यताप्राप्त भारतीय तकनीकी/व्यावसायिक पाठ्यक्रम, IBA मॉडल शिक्षा ऋण।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_csis_education_loan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1__en_IN",
+      "scheme_version_id": "education_central_sector_interest_subsidy_scheme_csis_for__3a215119__v1",
+      "locale": "en-IN",
+      "title": "Central Sector Interest Subsidy Scheme (CSIS) for Education Loans",
+      "summary": "MoE Central Sector Interest Subsidy via scheduled banks for EWS students (gross family income <= INR 4,50,000) pursuing approved professional/technical UG or PG courses in recognized Indian institutions.",
+      "eligibility_overview": "Gross parental/family income <= INR 4,50,000; pursuing approved professional/technical UG/PG courses in recognized Indian institutions under IBA Model Education Loan Scheme; fresh loan once for UG or PG/integrated; disbursement subject to bank sanction.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_csis_education_loan__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

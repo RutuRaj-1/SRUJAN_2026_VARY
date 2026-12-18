@@ -1,0 +1,945 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "210a39d7817cc2381899b9a897fbe9b61cecccbabff7905162e9acafbc27778b",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "moe_pm_usp_csss__v1",
+    "source_id": "moe_pm_usp_csss",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+    "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+    "document_title": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+    "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [
+    {
+      "id": "aaple_sarkar_edu_certs__v1",
+      "source_id": "aaple_sarkar_mh",
+      "version": 1,
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "publisher": "Government of Maharashtra — Aaple Sarkar Service Portal",
+      "document_title": "Aaple Sarkar Domicile & Tahsildar Income Certificate Services",
+      "evidence_locator": "Aaple Sarkar Revenue Services Catalog [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "51ca8d7b79d7f98e6251e073ee2fcc970d944dc78090c22bca7893cb1957f85c",
+      "retrieved_at": "2026-12-18T09:55:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "uidai_nsp_otr_service__v1",
+      "source_id": "nsp_otr_uidai",
+      "version": 1,
+      "url": "https://scholarships.gov.in/",
+      "publisher": "National Scholarship Portal (NIC / MeitY) & UIDAI",
+      "document_title": "NSP One Time Registration (OTR) & Aadhaar Seeding Requirements",
+      "evidence_locator": "scholarships.gov.in OTR FAQ [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "3466ab8df614dc9f8ef58604d2f808cf496b0f388e3c0004a69e948afb55094d",
+      "retrieved_at": "2026-12-18T09:55:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "scheme": {
+    "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68",
+    "canonical_slug": "pm-usp-central-sector-scheme-of-scholarship-for-college-and-university-students-csss-c6af14",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "merit-cum-means",
+      "ug-pg",
+      "nsp-otr",
+      "80th-percentile",
+      "fresh-renewal"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+    "scheme_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68",
+    "revision": 1,
+    "official_name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+    "aliases": {
+      "en-IN": [
+        "PM-USP CSSS",
+        "Central Sector College University Scholarship"
+      ],
+      "hi-IN": [
+        "पीएम-यूएसपी कॉलेज और विश्वविद्यालय छात्रवृत्ति योजना (CSSS)"
+      ],
+      "mr-IN": [
+        "PM-USP महाविद्यालय व विद्यापीठ विद्यार्थी केंद्रीय क्षेत्र शिष्यवृत्ती (CSSS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "WORKFLOW_READY",
+    "coverage_level": "complete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_merit_scholarship",
+      "amount_inr": 20000.0,
+      "amount_description": {
+        "mr-IN": "पदवी स्तरावर पहिल्या 3 वर्षांसाठी ₹12,000 प्रति वर्ष आणि पदव्युत्तर किंवा तांत्रिक/व्यावसायिक अभ्यासक्रमाच्या 4थ्या व 5व्या वर्षासाठी ₹20,000 प्रति वर्ष.",
+        "hi-IN": "स्नातक स्तर के प्रथम 3 वर्षों हेतु ₹12,000 प्रति वर्ष तथा स्नातकोत्तर या 4थे/5वें वर्ष हेतु ₹20,000 प्रति वर्ष।",
+        "en-IN": "INR 12,000 per annum at graduation level (first 3 years) and INR 20,000 per annum at post-graduation level or 4th/5th year of professional/integrated courses."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+    "source_version_ids": [
+      "moe_pm_usp_csss__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1__mr_IN",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "locale": "mr-IN",
+      "title": "PM-USP महाविद्यालय व विद्यापीठ विद्यार्थी केंद्रीय क्षेत्र शिष्यवृत्ती (CSSS)",
+      "summary": "इयत्ता 12 वी मध्ये 80 व्या पर्सेंटाइलपेक्षा जास्त गुण व कौटुंबिक उत्पन्न <= ₹4.5 लाख असलेल्या नियमित महाविद्यालय/विद्यापीठ विद्यार्थ्यांसाठी NSP वर आधारित शिष्यवृत्ती.",
+      "eligibility_overview": "12 वी बोर्डात 80व्या पर्सेंटाइलपेक्षा जास्त गुण, कौटुंबिक उत्पन्न <= ₹4.5 लाख, नियमित पदवी/पदव्युत्तर प्रवेश (गॅप वर्ष/डिप्लोमा/दूरस्थ अभ्यासक्रम अपात्र), नूतनीकरणासाठी 50% गुण व 75% उपस्थिती.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1__hi_IN",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "locale": "hi-IN",
+      "title": "पीएम-यूएसपी कॉलेज और विश्वविद्यालय छात्रवृत्ति योजना (CSSS)",
+      "summary": "कक्षा 12 में 80वें पर्सेंटाइल से अधिक अंक व <= ₹4.5 लाख आय वाले नियमित कॉलेज/विश्वविद्यालय छात्रों हेतु NSP छात्रवृत्ति।",
+      "eligibility_overview": "कक्षा 12 में 80वां पर्सेंटाइल+, आय <= ₹4.5 लाख, नियमित डिग्री (गैप वर्ष/पत्राचार/डिप्लोमा अपात्र), नवीनीकरण हेतु 50% अंक व 75% उपस्थिति।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1__en_IN",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "locale": "en-IN",
+      "title": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+      "summary": "Merit-cum-means Central Sector scholarship on NSP (requiring One Time Registration) for above-80th-percentile Class XII graduates pursuing regular college/university degrees with family income up to INR 4.5 lakh.",
+      "eligibility_overview": "Fresh: above 80th percentile in Class XII stream, no gap year after Class XII, regular degree (correspondence/distance/diploma ineligible), family income <= INR 4,50,000; Renewal: consecutive NSP renewal with >=50% marks and >=75% attendance; incompatible with any other scholarship or fee reimbursement.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "application_type",
+      "fact_key": "application_type",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुम्ही NSP वर नवीन (Fresh) की नूतनीकरण (Renewal) अर्ज करत आहात?",
+        "hi-IN": "क्या आप NSP पर नया (Fresh) या नवीनीकरण (Renewal) आवेदन कर रहे हैं?",
+        "en-IN": "Is this a Fresh (1st-year UG) or Renewal application on NSP?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "fresh",
+          "labels": {
+            "mr-IN": "नवीन (Fresh)",
+            "hi-IN": "नया (Fresh)",
+            "en-IN": "Fresh"
+          }
+        },
+        {
+          "value": "renewal",
+          "labels": {
+            "mr-IN": "नूतनीकरण (Renewal)",
+            "hi-IN": "नवीनीकरण (Renewal)",
+            "en-IN": "Renewal"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "class_12_above_80th_percentile",
+      "fact_key": "class_12_above_80th_percentile",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुम्ही इयत्ता 12 वी बोर्डाच्या संबंधित शाखेत 80व्या पर्सेंटाइलपेक्षा जास्त गुण मिळवले आहेत का?",
+        "hi-IN": "क्या आपने कक्षा 12 की बोर्ड परीक्षा में अपनी स्ट्रीम में 80वें पर्सेंटाइल से अधिक अंक प्राप्त किए हैं?",
+        "en-IN": "Did you score above the 80th percentile in your Class XII board exam stream?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "gap_year_after_class_12",
+      "fact_key": "gap_year_after_class_12",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "इयत्ता 12 वी नंतर तुमच्या शिक्षणात गॅप वर्ष होते का?",
+        "hi-IN": "क्या कक्षा 12 उत्तीर्ण करने के बाद आपका कोई गैप वर्ष था?",
+        "en-IN": "Did you take any gap year after passing Class XII?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "course_mode",
+      "fact_key": "course_mode",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "तुमचा महाविद्यालयीन/विद्यापीठीय अभ्यासक्रम कोणत्या प्रकारचा आहे?",
+        "hi-IN": "आपका कॉलेज/विश्वविद्यालय पाठ्यक्रम किस प्रकार का है?",
+        "en-IN": "Which course mode are you enrolled in?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "regular_degree",
+          "labels": {
+            "mr-IN": "नियमित पूर्णवेळ पदवी/पदव्युत्तर",
+            "hi-IN": "नियमित पूर्णकालिक डिग्री/पीजी",
+            "en-IN": "Regular Full-Time UG/PG Degree"
+          }
+        },
+        {
+          "value": "distance_or_diploma",
+          "labels": {
+            "mr-IN": "दूरस्थ / पत्रव्यवहार / डिप्लोमा",
+            "hi-IN": "पत्राचार / दूरस्थ / डिप्लोमा",
+            "en-IN": "Correspondence / Distance / Diploma"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "family_annual_income_inr",
+      "fact_key": "family_annual_income_inr",
+      "value_type": "integer",
+      "units": "INR",
+      "sensitivity": "high",
+      "prompts": {
+        "mr-IN": "सर्व स्रोतांपासून कुटुंबाचे एकूण वार्षिक उत्पन्न (₹) किती आहे?",
+        "hi-IN": "सभी स्रोतों से परिवार की कुल वार्षिक आय (₹) कितनी है?",
+        "en-IN": "What is your total annual family income from all sources (in INR)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": null,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "receiving_other_govt_scholarship",
+      "fact_key": "receiving_other_govt_scholarship",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "तुम्ही इतर कोणतीही शिष्यवृत्ती किंवा शुल्क प्रतिपूर्ती घेत आहात का?",
+        "hi-IN": "क्या आप कोई अन्य छात्रवृत्ति या शुल्क प्रतिपूर्ति प्राप्त कर रहे हैं?",
+        "en-IN": "Are you receiving any other scholarship or fee reimbursement scheme?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "annual_exam_percentage",
+      "fact_key": "annual_exam_percentage",
+      "value_type": "number",
+      "units": "%",
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "नूतनीकरणासाठी मागील वार्षिक/सत्र परीक्षेतील टक्केवारी किती आहे?",
+        "hi-IN": "नवीनीकरण हेतु पिछली वार्षिक परीक्षा में आपका प्रतिशत कितना है?",
+        "en-IN": "What percentage did you secure in the previous annual college examination (Renewal)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "college_attendance_percentage",
+      "fact_key": "college_attendance_percentage",
+      "value_type": "number",
+      "units": "%",
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "महाविद्यालयातील तुमची उपस्थिती टक्केवारी किती आहे?",
+        "hi-IN": "कॉलेज में आपकी उपस्थिति प्रतिशत कितना है?",
+        "en-IN": "What is your verified college attendance percentage (Renewal)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "eligibility_rules": [
+    {
+      "id": "rule_moe_pm_usp_csss_v1",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "expression": {
+        "node_type": "logical",
+        "op": "AND",
+        "children": [
+          {
+            "node_type": "comparison",
+            "rule_id": "r_csss_regular",
+            "field_key": "course_mode",
+            "op": "EQ",
+            "value": "regular_degree",
+            "max_value": null,
+            "units": null,
+            "source_version_id": "moe_pm_usp_csss__v1",
+            "reason_code": "REQUIRES_REGULAR_DEGREE"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_csss_income",
+            "field_key": "family_annual_income_inr",
+            "op": "LTE",
+            "value": 450000,
+            "max_value": null,
+            "units": "INR",
+            "source_version_id": "moe_pm_usp_csss__v1",
+            "reason_code": "INCOME_WITHIN_4_5L"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_csss_no_dual",
+            "field_key": "receiving_other_govt_scholarship",
+            "op": "EQ",
+            "value": false,
+            "max_value": null,
+            "units": null,
+            "source_version_id": "moe_pm_usp_csss__v1",
+            "reason_code": "NO_DUAL_SCHOLARSHIP"
+          },
+          {
+            "node_type": "logical",
+            "op": "OR",
+            "children": [
+              {
+                "node_type": "logical",
+                "op": "AND",
+                "children": [
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_csss_fresh",
+                    "field_key": "application_type",
+                    "op": "EQ",
+                    "value": "fresh",
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "moe_pm_usp_csss__v1",
+                    "reason_code": "FRESH_TRACK"
+                  },
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_csss_80th",
+                    "field_key": "class_12_above_80th_percentile",
+                    "op": "EQ",
+                    "value": true,
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "moe_pm_usp_csss__v1",
+                    "reason_code": "ABOVE_80TH_PERCENTILE"
+                  },
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_csss_nogap",
+                    "field_key": "gap_year_after_class_12",
+                    "op": "EQ",
+                    "value": false,
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "moe_pm_usp_csss__v1",
+                    "reason_code": "NO_GAP_AFTER_CLASS12"
+                  }
+                ]
+              },
+              {
+                "node_type": "logical",
+                "op": "AND",
+                "children": [
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_csss_renew",
+                    "field_key": "application_type",
+                    "op": "EQ",
+                    "value": "renewal",
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "moe_pm_usp_csss__v1",
+                    "reason_code": "RENEWAL_TRACK"
+                  },
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_csss_marks",
+                    "field_key": "annual_exam_percentage",
+                    "op": "GTE",
+                    "value": 50.0,
+                    "max_value": null,
+                    "units": "%",
+                    "source_version_id": "moe_pm_usp_csss__v1",
+                    "reason_code": "RENEWAL_MIN_50_PCT"
+                  },
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_csss_attend",
+                    "field_key": "college_attendance_percentage",
+                    "op": "GTE",
+                    "value": 75.0,
+                    "max_value": null,
+                    "units": "%",
+                    "source_version_id": "moe_pm_usp_csss__v1",
+                    "reason_code": "RENEWAL_MIN_75_ATTEND"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coverage_level": "complete",
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "reason_code": "PM_USP_CSSS_ELIGIBILITY_ALL",
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_edu_nsp_otr_id",
+      "code": "nsp_otr_aadhaar_id",
+      "labels": {
+        "mr-IN": "NSP वन-टाईम रजिस्ट्रेशन (OTR) क्रमांक",
+        "hi-IN": "NSP वन-टाइम रजिस्ट्रेशन (OTR) आईडी",
+        "en-IN": "NSP One Time Registration (OTR) ID"
+      },
+      "issuer": "National Scholarship Portal (via Aadhaar FaceAuth)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_nsp_otr_service__v1",
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_aadhaar_seeded_bank",
+      "code": "aadhaar_seeded_bank_account",
+      "labels": {
+        "mr-IN": "आधार-सीडेड बँक खाते पासबुक",
+        "hi-IN": "आधार-सीडेड बैंक खाता पासबुक",
+        "en-IN": "Aadhaar-Seeded Savings Bank Account Passbook"
+      },
+      "issuer": "Scheduled Bank Branch (NPCI Mapper)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_nsp_otr_service__v1",
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_income_cert",
+      "code": "tahsildar_income_certificate",
+      "labels": {
+        "mr-IN": "सक्षम अधिकाऱ्याचा वार्षिक उत्पन्न दाखला",
+        "hi-IN": "सक्षम प्राधिकारी वार्षिक आय प्रमाणपत्र",
+        "en-IN": "Competent Authority Annual Family Income Certificate"
+      },
+      "issuer": "Tahsildar / Revenue Competent Authority",
+      "validity_days": 365,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1",
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_class12_marksheet",
+      "code": "class_12_board_marksheet",
+      "labels": {
+        "mr-IN": "इयत्ता 12 वी बोर्ड गुणपत्रिका (80वा पर्सेंटाइल+)",
+        "hi-IN": "कक्षा 12 बोर्ड अंकतालिका (80वां पर्सेंटाइल+)",
+        "en-IN": "Class XII Board Marksheet (Above 80th Percentile)"
+      },
+      "issuer": "CBSE / State / Recognized Class XII Examination Board",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_csss_renewal_perf",
+      "code": "csss_renewal_marks_attendance",
+      "labels": {
+        "mr-IN": "मागील वर्ष >=50% गुणपत्रिका व >=75% उपस्थिती प्रमाणपत्र",
+        "hi-IN": "पिछला वर्ष >=50% अंकतालिका एवं >=75% उपस्थिति प्रमाणपत्र",
+        "en-IN": "Previous Annual Marksheet (>=50%) & >=75% Attendance Certificate"
+      },
+      "issuer": "College / University Principal / Registrar",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "document_groups": [
+    {
+      "id": "grp_csss_otr_and_bank",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "title": {
+        "mr-IN": "NSP OTR नोंदणी व आधार-सीडेड बँक खाते",
+        "hi-IN": "NSP OTR आईडी एवं आधार-सीडेड बैंक खाता",
+        "en-IN": "NSP One Time Registration (OTR) & Aadhaar-Seeded Bank Account"
+      },
+      "min_required": 2,
+      "condition_expression": null,
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_income",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "title": {
+        "mr-IN": "सक्षम अधिकाऱ्याचा उत्पन्न दाखला (<= ₹4.5 लाख)",
+        "hi-IN": "सक्षम प्राधिकारी आय प्रमाणपत्र (<= ₹4.5 लाख)",
+        "en-IN": "Authorized Family Income Certificate (<= INR 4.5 Lakh)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_fresh_class12",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "title": {
+        "mr-IN": "इयत्ता 12 वी गुणपत्रिका (नवीन अर्जासाठी)",
+        "hi-IN": "कक्षा 12 बोर्ड अंकतालिका (नये आवेदन हेतु)",
+        "en-IN": "Class XII Board Marksheet (Conditional for Fresh Application)"
+      },
+      "min_required": 1,
+      "condition_expression": {
+        "node_type": "comparison",
+        "rule_id": "c_csss_fresh_12",
+        "field_key": "application_type",
+        "op": "EQ",
+        "value": "fresh",
+        "max_value": null,
+        "units": null,
+        "source_version_id": "moe_pm_usp_csss__v1",
+        "reason_code": "CLASS12_FOR_FRESH"
+      },
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_mandatory": false,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_renewal_perf",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "title": {
+        "mr-IN": ">=50% गुणपत्रिका व >=75% उपस्थिती (नूतनीकरणासाठी)",
+        "hi-IN": ">=50% अंकतालिका व >=75% उपस्थिति (नवीनीकरण हेतु)",
+        "en-IN": "Previous Exam Marksheet (>=50%) & >=75% Attendance (Conditional for Renewal)"
+      },
+      "min_required": 1,
+      "condition_expression": {
+        "node_type": "comparison",
+        "rule_id": "c_csss_renew_perf",
+        "field_key": "application_type",
+        "op": "EQ",
+        "value": "renewal",
+        "max_value": null,
+        "units": null,
+        "source_version_id": "moe_pm_usp_csss__v1",
+        "reason_code": "PERF_FOR_RENEWAL"
+      },
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_mandatory": false,
+      "is_synthetic": false
+    }
+  ],
+  "document_group_members": [
+    {
+      "id": "grp_csss_otr_and_bank__doc_edu_nsp_otr_id",
+      "group_id": "grp_csss_otr_and_bank",
+      "document_type_id": "doc_edu_nsp_otr_id",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_otr_and_bank__doc_edu_aadhaar_seeded_bank",
+      "group_id": "grp_csss_otr_and_bank",
+      "document_type_id": "doc_edu_aadhaar_seeded_bank",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_income__doc_edu_income_cert",
+      "group_id": "grp_csss_income",
+      "document_type_id": "doc_edu_income_cert",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_fresh_class12__doc_edu_class12_marksheet",
+      "group_id": "grp_csss_fresh_class12",
+      "document_type_id": "doc_edu_class12_marksheet",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_csss_renewal_perf__doc_edu_csss_renewal_perf",
+      "group_id": "grp_csss_renewal_perf",
+      "document_type_id": "doc_edu_csss_renewal_perf",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_nsp_otr_registration",
+      "title": {
+        "mr-IN": "NSP वन-टाईम रजिस्ट्रेशन (OTR) व आधार-सीडिंग",
+        "hi-IN": "NSP वन-टाइम रजिस्ट्रेशन (OTR) एवं आधार-सीडिंग",
+        "en-IN": "NSP One Time Registration (OTR) & Aadhaar Face-Auth"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "National Scholarship Portal (NIC) / Bank Branch (for Aadhaar-NPCI Seeding)",
+      "official_url": "https://scholarships.gov.in/",
+      "offline_channel": {
+        "mr-IN": "बँक शाखा (खात्याशी आधार लिंक करण्यासाठी) किंवा आधार सेवा केंद्र",
+        "hi-IN": "बैंक शाखा (आधार-एनपीसीआई सीडिंग हेतु) या आधार सेवा केंद्र",
+        "en-IN": "Bank branch for Aadhaar-NPCI account seeding or nearest CSC/Institute desk"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "mr-IN": "OTR प्रक्रिया पोर्टलवर तात्काळ/काही मिनिटांत पूर्ण होते",
+        "hi-IN": "OTR ऑनलाइन तुरंत उत्पन्न होता है",
+        "en-IN": "Digital OTR generation on NSP app/portal completes immediately after eKYC/face-auth"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "uidai_nsp_otr_service__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_aaple_sarkar_income",
+      "title": {
+        "mr-IN": "आपले सरकार तहसीलदार वार्षिक उत्पन्न प्रमाणपत्र सेवा",
+        "hi-IN": "आपले सरकार तहसीलदार वार्षिक आय प्रमाणपत्र सेवा",
+        "en-IN": "Aaple Sarkar Tahsildar Family Income Certificate Issuance"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Tahsildar (Revenue Department, Government of Maharashtra)",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "तहसील कार्यालय / महा-ई-सेवा केंद्र",
+        "hi-IN": "तहसील कार्यालय / महा-ई-सेवा केंद्र",
+        "en-IN": "Tehsil Office or Maha-e-Seva Kendra"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "महाराष्ट्र लोकसेवा हक्क कायद्यानुसार सामान्यतः 15 कामकाजाचे दिवस",
+        "hi-IN": "सामान्यतः 15 कार्य दिवस",
+        "en-IN": "Typically 15 working days under Maharashtra Right to Public Services Act"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "dependency_edges": [
+    {
+      "id": "edge_csss_otr_service",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_edu_nsp_otr_id",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_nsp_otr_registration",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "uidai_nsp_otr_service__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "edge_csss_income_aaple",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_edu_income_cert",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_aaple_sarkar_income",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "aaple_sarkar_edu_certs__v1",
+      "is_synthetic": false
+    }
+  ],
+  "application_steps": [
+    {
+      "id": "step_csss_1_otr",
+      "parent_type": "scheme_version",
+      "parent_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "NSP वन-टाईम रजिस्ट्रेशन (OTR) व बँक आधार-सीडिंग पूर्ण करा",
+        "hi-IN": "NSP वन-टाइम रजिस्ट्रेशन (OTR) एवं आधार-सीडिंग पूर्ण करें",
+        "en-IN": "Generate Mandatory NSP OTR & Confirm Aadhaar-Seeded Bank Account"
+      },
+      "description": {
+        "mr-IN": "scholarships.gov.in किंवा NSP OTR अॅपवरून फेस-ऑथेंटिकेशनद्वारे OTR क्रमांक काढा आणि बँक खाते NPCI आधार-सीडेड असल्याची खात्री करा.",
+        "hi-IN": "scholarships.gov.in पर आधार फेस-ऑथ से OTR नंबर जनरेट करें और बैंक खाता आधार-सीडेड होने की पुष्टि करें।",
+        "en-IN": "Complete Aadhaar eKYC / FaceAuth on scholarships.gov.in to generate your mandatory OTR number and confirm your bank account is Aadhaar-seeded."
+      },
+      "completion_criteria": {
+        "mr-IN": "OTR क्रमांक तयार",
+        "hi-IN": "OTR आईडी तैयार",
+        "en-IN": "NSP OTR ID obtained and bank seeding checked"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://scholarships.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_csss_2_submit",
+      "parent_type": "scheme_version",
+      "parent_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "PM-USP CSSS Fresh किंवा Renewal अर्ज 31 डिसेंबरपूर्वी भरा",
+        "hi-IN": "31 दिसंबर से पूर्व PM-USP CSSS Fresh या Renewal आवेदन जमा करें",
+        "en-IN": "Submit PM-USP CSSS Fresh or Renewal Application Before Dec 31"
+      },
+      "description": {
+        "mr-IN": "Fresh साठी 12 वी गुणपत्रिका व उत्पन्न दाखला (<= ₹4.5 लाख), किंवा Renewal साठी मागील वर्ष >=50% गुण व 75% उपस्थिती जोडून अंतिम सादरीकरण करा.",
+        "hi-IN": "Fresh हेतु 12वीं अंकतालिका व आय प्रमाणपत्र (<= ₹4.5 लाख), या Renewal हेतु >=50% अंक व 75% उपस्थिति विवरण जमा करें।",
+        "en-IN": "Select PM-USP Central Sector Scheme on NSP using OTR (Fresh or consecutive Renewal), enter Class XII / annual marks and <= INR 4.5L income certificate details, and lock submission by AY 2026-27 deadline (December 31, 2026)."
+      },
+      "completion_criteria": {
+        "mr-IN": "NSP अर्ज सबमिट केला",
+        "hi-IN": "NSP आवेदन सबमिट किया",
+        "en-IN": "NSP application submitted and Application ID saved"
+      },
+      "depends_on_step_ids": [
+        "step_csss_1_otr"
+      ],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://scholarships.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_csss_3_ino_verify",
+      "parent_type": "scheme_version",
+      "parent_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "step_number": 3,
+      "title": {
+        "mr-IN": "15 जानेवारीपूर्वी महाविद्यालयीन (INO) पडताळणी पूर्ण करा",
+        "hi-IN": "15 जनवरी से पूर्व संस्थान (INO) सत्यापन पूर्ण कराएं",
+        "en-IN": "Complete Institute Nodal Officer (INO) Verification Before Jan 15"
+      },
+      "description": {
+        "mr-IN": "महाविद्यालयाच्या INO कार्यालयात गुणपत्रिका, प्रवेश पावती व उत्पन्न दाखला जमा करा (INO अंतिम तारीख 15 जानेवारी 2027; राज्य बोर्ड/SNO तपासणी 31 जानेवारी 2027).",
+        "hi-IN": "संस्थान के INO डेस्क पर दस्तावेज़ सत्यापित कराएं (INO अंतिम तिथि: 15 जनवरी 2027; राज्य बोर्ड सत्यापन: 31 जनवरी 2027)।",
+        "en-IN": "Submit printed application and documents to your College INO for verification before Jan 15, 2027 (followed by State Board/SNO verification by Jan 31, 2027); PFMS disburses ₹12k/₹20k via DBT upon merit-slot confirmation."
+      },
+      "completion_criteria": {
+        "mr-IN": "INO पडताळणीची स्थिती तपासली",
+        "hi-IN": "INO सत्यापन स्थिति जांची",
+        "en-IN": "INO submission and verification tracking recorded"
+      },
+      "depends_on_step_ids": [
+        "step_csss_2_submit"
+      ],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_nsp_otr_prereq_1",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_nsp_otr_registration",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "NSP OTR पोर्टलवर आधार eKYC व फेस-ऑथेंटिकेशन पूर्ण करा",
+        "hi-IN": "NSP OTR पोर्टल पर आधार eKYC व फेस-ऑथेंटिकेशन पूर्ण करें",
+        "en-IN": "Complete NSP OTR eKYC & Aadhaar Seeding Check"
+      },
+      "description": {
+        "mr-IN": "scholarships.gov.in वरील OTR पर्यायावर आधार क्रमांक व मोबाइल OTP देऊन OTR तयार करा व बँकेत NPCI आधार मॅपिंग तपासा.",
+        "hi-IN": "scholarships.gov.in पर OTR पंजीकरण पूर्ण करें एवं बैंक में आधार-एनपीसीआई सीडिंग सुनिश्चित करें।",
+        "en-IN": "Register via Aadhaar on scholarships.gov.in / NSP OTR mobile app and confirm Aadhaar-NPCI mapping at your bank branch."
+      },
+      "completion_criteria": {
+        "mr-IN": "NSP OTR जनरेट झाले",
+        "hi-IN": "NSP OTR जनरेट हुआ",
+        "en-IN": "Active NSP OTR ID confirmed"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://scholarships.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "uidai_nsp_otr_service__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_csss_aaple_income_1",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_aaple_sarkar_income",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "तहसीलदार किंवा सक्षम अधिकाऱ्याकडून उत्पन्न प्रमाणपत्र घ्या",
+        "hi-IN": "सक्षम प्राधिकारी से वार्षिक आय प्रमाणपत्र प्राप्त करें",
+        "en-IN": "Obtain Competent Authority Income Certificate (<= INR 4.5L)"
+      },
+      "description": {
+        "mr-IN": "महाराष्ट्रासाठी aaplesarkar.mahaonline.gov.in वरून किंवा आपल्या राज्याच्या ई-डिस्ट्रिक्ट पोर्टलवरून तहसीलदार उत्पन्न दाखला काढा.",
+        "hi-IN": "महाराष्ट्र में aaplesarkar.mahaonline.gov.in या संबंधित राज्य के ई-डिस्ट्रिक्ट पोर्टल से आय प्रमाणपत्र बनवाएं।",
+        "en-IN": "Apply via aaplesarkar.mahaonline.gov.in (for Maharashtra residents) or your state revenue portal for a valid family income certificate <= INR 4,50,000."
+      },
+      "completion_criteria": {
+        "mr-IN": "उत्पन्न दाखला प्राप्त",
+        "hi-IN": "आय प्रमाणपत्र प्राप्त",
+        "en-IN": "Authorized income certificate obtained"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "aaple_sarkar_edu_certs__v1",
+      "is_synthetic": false
+    }
+  ]
+}

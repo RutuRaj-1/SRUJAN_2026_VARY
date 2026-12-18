@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "54b4a1b966caa0ebf97bafbfe5c753700f56079f3c1666b634ae788ad8765a1c",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_mavim_nav_tejaswini__v1",
+    "source_id": "mh_mavim_nav_tejaswini",
+    "version": 1,
+    "url": "https://www.mavimindia.org/#mh_mavim_nav_tejaswini",
+    "publisher": "Mahila Arthik Vikas Mahamandal (MAVIM), Government of Maharashtra",
+    "document_title": "Nav Tejaswini — Maharashtra Rural Women Enterprise Development Scheme (MAVIM)",
+    "evidence_locator": "mavimindia.org — MAVIM Nav Tejaswini Project Framework [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "0ba761add98c0c7d6f0e958094e7323d8f669a166f4151b9ab0b60b244f8a3cb",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553",
+    "canonical_slug": "nav-tejaswini-maharashtra-rural-women-enterprise-development-scheme-mavim-b64861",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "shg-collective",
+      "cmrc",
+      "rural-enterprise",
+      "vikel-to-pikel",
+      "mavim"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1",
+    "scheme_id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553",
+    "revision": 1,
+    "official_name": "Nav Tejaswini — Maharashtra Rural Women Enterprise Development Scheme (MAVIM)",
+    "aliases": {
+      "en-IN": [
+        "MAVIM Nav Tejaswini",
+        "Maharashtra Rural Women Enterprise Project"
+      ],
+      "hi-IN": [
+        "नव तेजस्विनी — महाराष्ट्र ग्रामीण महिला उद्यम विकास योजना (MAVIM)"
+      ],
+      "mr-IN": [
+        "नव तेजस्विनी — ग्रामीण महिला उपजीविका व उद्यम विकास प्रकल्प (MAVIM)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.mavimindia.org/",
+    "benefit": {
+      "benefit_type": "shg_enterprise_credit_and_market_linkage",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "MAVIM च्या CMRC समूहांद्वारे ग्रामीण महिला बचत गटांना सूक्ष्म-उद्योगासाठी बँक कर्ज जोडणी, व्यवसाय प्रशिक्षण व 'विकेल ते पिकेल' बाजारपेठ जोडणी.",
+        "hi-IN": "MAVIM के CMRC नेटवर्क द्वारा महिला स्वयं सहायता समूहों को बैंक ऋण लिंकेज, कौशल प्रशिक्षण व बाजार संपर्क सहायता।",
+        "en-IN": "Enterprise development, institutional credit linkage, capacity building, and 'Vikel to Pikel' market-chain integration for rural women SHGs and micro-enterprises via MAVIM CMRCs."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Mahila Arthik Vikas Mahamandal (MAVIM), Government of Maharashtra",
+    "source_version_ids": [
+      "mh_mavim_nav_tejaswini__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1",
+      "locale": "mr-IN",
+      "title": "नव तेजस्विनी — ग्रामीण महिला उपजीविका व उद्यम विकास प्रकल्प (MAVIM)",
+      "summary": "महाराष्ट्रातील ग्रामीण बचत गट (SHG), ग्रामसंघ व CMRC मधील महिलांना शेती, दुग्धव्यवसाय, अन्न प्रक्रिया व लघू उद्योगांद्वारे स्वावलंबी बनवणारी MAVIM योजना.",
+      "eligibility_overview": "महाराष्ट्रातील ग्रामीण भागातील महिला, MAVIM संलग्न बचत गट (SHG) किंवा CMRC सदस्य, अतिगरीब/SC/ST/NT व तरुण महिला उद्योजकांना प्राधान्य.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_mavim_nav_tejaswini__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1",
+      "locale": "hi-IN",
+      "title": "नव तेजस्विनी — महाराष्ट्र ग्रामीण महिला उद्यम विकास योजना (MAVIM)",
+      "summary": "महाराष्ट्र के ग्रामीण SHG और CMRC से जुड़ी महिलाओं को कृषि/डेयरी/लघु उद्यम के माध्यम से सशक्त बनाने हेतु MAVIM की नव तेजस्विनी योजना।",
+      "eligibility_overview": "महाराष्ट्र की ग्रामीण महिला, MAVIM संबद्ध SHG/VO/CMRC सदस्य, अति-निर्धन/SC/ST/NT व युवा महिला उद्यमियों को प्राथमिकता।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_mavim_nav_tejaswini__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1__en_IN",
+      "scheme_version_id": "women_empowerment_nav_tejaswini_maharashtra_rural_women_enterprise_dc213553__v1",
+      "locale": "en-IN",
+      "title": "Nav Tejaswini — Maharashtra Rural Women Enterprise Development Scheme (MAVIM)",
+      "summary": "MAVIM and IFAD-supported Maharashtra rural women SHG collective programme connecting Community Managed Resource Centres (CMRCs) to institutional credit, nano/micro-enterprises, and value-chain markets.",
+      "eligibility_overview": "Women residing in rural districts of Maharashtra affiliated with MAVIM Self-Help Groups (SHGs), Village Organizations (VOs), or CMRCs; priority to ultra-poor, SC/ST/NT households and viable nano/micro-enterprises.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mh_mavim_nav_tejaswini__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

@@ -1,0 +1,1094 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "47f23d3d1dfecdbf2fc483b75d78cdec4b5d7fe70bec38dc734efe36411d29bb",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_rcsm_ebc_tuition__v1",
+    "source_id": "mh_rcsm_ebc_tuition",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_rcsm_ebc_tuition",
+    "publisher": "Directorate of Higher Education / Directorate of Technical Education, Government of Maharashtra",
+    "document_title": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — DHE/DTE RCSM Shikshan Shulkh Shishyavrutti Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "7a626a8957b1a415b1e9d6edd1f64f0675d7c51af8ffc8163ed5dbdcf9c386dc",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [
+    {
+      "id": "aaple_sarkar_edu_certs__v1",
+      "source_id": "aaple_sarkar_mh",
+      "version": 1,
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "publisher": "Government of Maharashtra — Aaple Sarkar Service Portal",
+      "document_title": "Aaple Sarkar Domicile & Tahsildar Income Certificate Services",
+      "evidence_locator": "Aaple Sarkar Revenue Services Catalog [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "51ca8d7b79d7f98e6251e073ee2fcc970d944dc78090c22bca7893cb1957f85c",
+      "retrieved_at": "2026-12-18T09:55:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "scheme": {
+    "id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606",
+    "canonical_slug": "rajarshi-chhatrapati-shahu-maharaj-shikshan-shulkh-shishyavrutti-scheme-maharashtra-90d462",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "tuition-fee",
+      "ebc-ews-sebc",
+      "cap-admission",
+      "mahadbt",
+      "technical-education",
+      "fresh-renewal"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+    "scheme_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606",
+    "revision": 1,
+    "official_name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "RCSM EBC Tuition Fee Reimbursement",
+        "Shahu Maharaj Shikshan Shulkh Shishyavrutti"
+      ],
+      "hi-IN": [
+        "राजर्षि छत्रपति शाहू महाराज शिक्षण शुल्क शिष्यवृत्ति योजना"
+      ],
+      "mr-IN": [
+        "राजर्षी छत्रपती शाहू महाराज शिक्षण शुल्क शिष्यवृत्ती योजना (EBC)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "WORKFLOW_READY",
+    "coverage_level": "complete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "tuition_and_exam_fee_reimbursement",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "व्यावसायिक अभ्यासक्रमांसाठी साधारणपणे 50% शिक्षण व परीक्षा शुल्क (शासकीय निकषांनुसार काही प्रवर्गांना अधिक सूट) आणि अव्यावसायिक अभ्यासक्रमांसाठी 100% शिक्षण व परीक्षा शुल्क प्रतिपूर्ती.",
+        "hi-IN": "व्यावसायिक पाठ्यक्रमों के लिए सामान्यतः 50% शिक्षण व परीक्षा शुल्क तथा गैर-व्यावसायिक पाठ्यक्रमों के लिए 100% शिक्षण व परीक्षा शुल्क प्रतिपूर्ती।",
+        "en-IN": "Tuition and examination fee reimbursement (typically 50% for CAP-admitted professional courses and up to 100% for eligible non-professional regular courses) via DBT."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Directorate of Higher Education / Directorate of Technical Education, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_rcsm_ebc_tuition__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1__mr_IN",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "locale": "mr-IN",
+      "title": "राजर्षी छत्रपती शाहू महाराज शिक्षण शुल्क शिष्यवृत्ती योजना (EBC)",
+      "summary": "महाराष्ट्रातील जनरल (Open), EWS व SEBC प्रवर्गातील कुटुंबाचे वार्षिक उत्पन्न ₹8 लाखांपर्यंत असलेल्या CAP प्रवेशित नियमित विद्यार्थ्यांसाठी शिक्षण व परीक्षा शुल्क प्रतिपूर्ती.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, Open/EWS/SEBC प्रवर्ग, कौटुंबिक उत्पन्न <= ₹8 लाख, केवळ CAP प्रवेश (मॅनेजमेंट/दूरस्थ कोटा अपात्र), कुटुंबातील पहिली 2 अपत्ये, इतर शासकीय शिष्यवृत्ती नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1__hi_IN",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "locale": "hi-IN",
+      "title": "राजर्षि छत्रपति शाहू महाराज शिक्षण शुल्क शिष्यवृत्ति योजना",
+      "summary": "महाराष्ट्र के सामान्य/EWS/SEBC वर्ग के ₹8 लाख तक पारिवारिक आय वाले CAP प्रवेशित नियमित विद्यार्थियों हेतु शिक्षण व परीक्षा शुल्क प्रतिपूर्ति योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, Open/EWS/SEBC श्रेणी, पारिवारिक आय <= ₹8 लाख, CAP प्रवेश, प्रथम दो संतानें, अन्य छात्रवृत्ति नहीं।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1__en_IN",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "locale": "en-IN",
+      "title": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme (Maharashtra)",
+      "summary": "Maharashtra fee reimbursement scheme via MahaDBT for domiciled General/EWS/SEBC students admitted through CAP to approved regular professional or higher education courses with annual family income up to INR 8,00,000.",
+      "eligibility_overview": "MH domicile; Open/EWS/SEBC; family income <= INR 8,00,000; full-time regular CAP admission only (distance/part-time/management quota excluded); first two children in family; Fresh requires CAP & prior qualifying marks, Renewal requires passing prior year exams; incompatible with other state/central scholarships.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "residency_state",
+      "fact_key": "residency_state",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "high",
+      "prompts": {
+        "mr-IN": "तुमचे कायमचे अधिवास राज्य कोणते आहे?",
+        "hi-IN": "आपका स्थायी अधिवास राज्य कौन सा है?",
+        "en-IN": "What is your domicile state (separate from birthplace)?"
+      },
+      "help_text": {
+        "mr-IN": "अधिवास प्रमाणपत्र महाराष्ट्राचे किंवा सीमाभागातील असणे आवश्यक आहे.",
+        "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र आवश्यक है।",
+        "en-IN": "Requires Maharashtra Domicile Certificate (domicile is distinct from birthplace)."
+      },
+      "options": [
+        {
+          "value": "MH",
+          "labels": {
+            "mr-IN": "महाराष्ट्र",
+            "hi-IN": "महाराष्ट्र",
+            "en-IN": "Maharashtra"
+          }
+        },
+        {
+          "value": "OTHER",
+          "labels": {
+            "mr-IN": "इतर राज्य",
+            "hi-IN": "अन्य राज्य",
+            "en-IN": "Other State"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "applicant_category",
+      "fact_key": "applicant_category",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "high",
+      "prompts": {
+        "mr-IN": "प्रवेश घेतलेला प्रवर्ग कोणता आहे?",
+        "hi-IN": "प्रवेश की श्रेणी कौन सी है?",
+        "en-IN": "Which admission category applies to you?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "OPEN",
+          "labels": {
+            "mr-IN": "खुला (Open)",
+            "hi-IN": "सामान्य (Open)",
+            "en-IN": "General (Open)"
+          }
+        },
+        {
+          "value": "EWS",
+          "labels": {
+            "mr-IN": "EWS",
+            "hi-IN": "EWS",
+            "en-IN": "EWS"
+          }
+        },
+        {
+          "value": "SEBC",
+          "labels": {
+            "mr-IN": "SEBC",
+            "hi-IN": "SEBC",
+            "en-IN": "SEBC"
+          }
+        },
+        {
+          "value": "RESERVED_OTHER",
+          "labels": {
+            "mr-IN": "SC/ST/OBC/VJNT/SBC",
+            "hi-IN": "SC/ST/OBC/VJNT/SBC",
+            "en-IN": "SC / ST / OBC / VJNT / SBC"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "admission_mode",
+      "fact_key": "admission_mode",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "तुमचा प्रवेश CAP (केंद्रीकृत प्रवेश प्रक्रिया) द्वारे झाला आहे का?",
+        "hi-IN": "क्या आपका प्रवेश CAP (केंद्रीकृत प्रवेश प्रक्रिया) के माध्यम से हुआ है?",
+        "en-IN": "How was your regular full-time course admission secured?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "CAP",
+          "labels": {
+            "mr-IN": "CAP फेरीतून नियमित प्रवेश",
+            "hi-IN": "CAP से नियमित प्रवेश",
+            "en-IN": "CAP Regular Full-Time Admission"
+          }
+        },
+        {
+          "value": "MANAGEMENT_OR_DISTANCE",
+          "labels": {
+            "mr-IN": "मॅनेजमेंट कोटा / दूरस्थ शिक्षण",
+            "hi-IN": "मैनेजमेंट कोटा / पत्राचार",
+            "en-IN": "Management Quota / Part-Time / Distance"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "family_annual_income_inr",
+      "fact_key": "family_annual_income_inr",
+      "value_type": "integer",
+      "units": "INR",
+      "sensitivity": "high",
+      "prompts": {
+        "mr-IN": "तुमच्या कुटुंबाचे सर्व स्रोतांपासून वार्षिक उत्पन्न (₹) किती आहे?",
+        "hi-IN": "सभी स्रोतों से आपके परिवार की वार्षिक आय (₹) कितनी है?",
+        "en-IN": "What is your total annual family income from all sources (in INR)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 0.0,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "family_eligible_child_rank",
+      "fact_key": "family_eligible_child_rank",
+      "value_type": "integer",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "कुटुंबात ही योजना घेणाऱ्या अपत्यांमध्ये तुमचा क्रमांक कितवा आहे?",
+        "hi-IN": "परिवार में इस योजना के अंतर्गत संतानों में आपका क्रम कौन सा है?",
+        "en-IN": "Which child number in the family are you (scheme applies to first two children)?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": 1.0,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "receiving_other_govt_scholarship",
+      "fact_key": "receiving_other_govt_scholarship",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "तुम्ही सध्या इतर कोणतीही शासकीय शिष्यवृत्ती किंवा स्टायपेंड घेत आहात का?",
+        "hi-IN": "क्या आप वर्तमान में कोई अन्य सरकारी छात्रवृत्ति या वजीफा प्राप्त कर रहे हैं?",
+        "en-IN": "Are you currently receiving any other state or central government scholarship?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "application_type",
+      "fact_key": "application_type",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "हा अर्ज नवीन (Fresh) आहे की नूतनीकरण (Renewal)?",
+        "hi-IN": "यह आवेदन नया (Fresh) है या नवीनीकरण (Renewal)?",
+        "en-IN": "Are you applying as a Fresh applicant or Renewal applicant?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "fresh",
+          "labels": {
+            "mr-IN": "नवीन (Fresh)",
+            "hi-IN": "नया (Fresh)",
+            "en-IN": "Fresh Application"
+          }
+        },
+        {
+          "value": "renewal",
+          "labels": {
+            "mr-IN": "नूतनीकरण (Renewal)",
+            "hi-IN": "नवीनीकरण (Renewal)",
+            "en-IN": "Renewal Application"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "previous_exam_passed",
+      "fact_key": "previous_exam_passed",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुम्ही मागील शैक्षणिक वर्षाची परीक्षा उत्तीर्ण केली आहे का?",
+        "hi-IN": "क्या आपने पिछली वार्षिक परीक्षा उत्तीर्ण कर ली है?",
+        "en-IN": "Have you passed the previous qualifying/academic year examination?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "has_education_gap",
+      "fact_key": "has_education_gap",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुमच्या शिक्षणात शैक्षणिक अंतर (Gap Year) आहे का?",
+        "hi-IN": "क्या आपकी शिक्षा में कोई अंतराल (Gap Year) रहा है?",
+        "en-IN": "Have you had an academic gap year prior to this course?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "eligibility_rules": [
+    {
+      "id": "rule_mh_rcsm_ebc_v1",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "expression": {
+        "node_type": "logical",
+        "op": "AND",
+        "children": [
+          {
+            "node_type": "comparison",
+            "rule_id": "r_rcsm_domicile",
+            "field_key": "residency_state",
+            "op": "EQ",
+            "value": "MH",
+            "max_value": null,
+            "units": null,
+            "source_version_id": "mh_rcsm_ebc_tuition__v1",
+            "reason_code": "REQUIRES_MH_DOMICILE"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_rcsm_cat",
+            "field_key": "applicant_category",
+            "op": "IN",
+            "value": [
+              "OPEN",
+              "EWS",
+              "SEBC"
+            ],
+            "max_value": null,
+            "units": null,
+            "source_version_id": "mh_rcsm_ebc_tuition__v1",
+            "reason_code": "REQUIRES_OPEN_EWS_SEBC"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_rcsm_cap",
+            "field_key": "admission_mode",
+            "op": "EQ",
+            "value": "CAP",
+            "max_value": null,
+            "units": null,
+            "source_version_id": "mh_rcsm_ebc_tuition__v1",
+            "reason_code": "REQUIRES_CAP_REGULAR"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_rcsm_income",
+            "field_key": "family_annual_income_inr",
+            "op": "LTE",
+            "value": 800000,
+            "max_value": null,
+            "units": "INR",
+            "source_version_id": "mh_rcsm_ebc_tuition__v1",
+            "reason_code": "INCOME_WITHIN_8L"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_rcsm_child_rank",
+            "field_key": "family_eligible_child_rank",
+            "op": "LTE",
+            "value": 2,
+            "max_value": null,
+            "units": null,
+            "source_version_id": "mh_rcsm_ebc_tuition__v1",
+            "reason_code": "FIRST_TWO_CHILDREN_ONLY"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "r_rcsm_no_dual",
+            "field_key": "receiving_other_govt_scholarship",
+            "op": "EQ",
+            "value": false,
+            "max_value": null,
+            "units": null,
+            "source_version_id": "mh_rcsm_ebc_tuition__v1",
+            "reason_code": "NO_DUAL_SCHOLARSHIP"
+          },
+          {
+            "node_type": "logical",
+            "op": "OR",
+            "children": [
+              {
+                "node_type": "comparison",
+                "rule_id": "r_rcsm_fresh",
+                "field_key": "application_type",
+                "op": "EQ",
+                "value": "fresh",
+                "max_value": null,
+                "units": null,
+                "source_version_id": "mh_rcsm_ebc_tuition__v1",
+                "reason_code": "FRESH_CAP_APPLICANT"
+              },
+              {
+                "node_type": "logical",
+                "op": "AND",
+                "children": [
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_rcsm_renew",
+                    "field_key": "application_type",
+                    "op": "EQ",
+                    "value": "renewal",
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "mh_rcsm_ebc_tuition__v1",
+                    "reason_code": "RENEWAL_APPLICANT"
+                  },
+                  {
+                    "node_type": "comparison",
+                    "rule_id": "r_rcsm_prev_pass",
+                    "field_key": "previous_exam_passed",
+                    "op": "EQ",
+                    "value": true,
+                    "max_value": null,
+                    "units": null,
+                    "source_version_id": "mh_rcsm_ebc_tuition__v1",
+                    "reason_code": "RENEWAL_PRIOR_EXAM_PASSED"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coverage_level": "complete",
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "reason_code": "RCSM_SHAHU_ELIGIBILITY_ALL",
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_edu_mh_domicile",
+      "code": "mh_domicile_certificate",
+      "labels": {
+        "mr-IN": "महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र",
+        "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+        "en-IN": "Maharashtra Domicile Certificate"
+      },
+      "issuer": "Revenue Authority (Tahsildar/SDO), Government of Maharashtra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1",
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_income_cert",
+      "code": "tahsildar_income_certificate",
+      "labels": {
+        "mr-IN": "सक्षम अधिकाऱ्याचा वार्षिक उत्पन्न दाखला",
+        "hi-IN": "सक्षम प्राधिकारी वार्षिक आय प्रमाणपत्र",
+        "en-IN": "Competent Authority Annual Family Income Certificate"
+      },
+      "issuer": "Tahsildar / Revenue Competent Authority",
+      "validity_days": 365,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1",
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_cap_allotment",
+      "code": "cap_seat_allotment_letter",
+      "labels": {
+        "mr-IN": "CAP केंद्रीकृत प्रवेश वाटप पत्र",
+        "hi-IN": "CAP केंद्रीकृत प्रवेश आवंटन पत्र",
+        "en-IN": "CAP Seat Allotment Letter"
+      },
+      "issuer": "CET Cell / Directorate of Technical/Higher Education",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_prev_marksheet",
+      "code": "previous_exam_marksheet",
+      "labels": {
+        "mr-IN": "मागील उत्तीर्ण परीक्षेची गुणपत्रिका",
+        "hi-IN": "पिछली उत्तीर्ण परीक्षा की अंकतालिका",
+        "en-IN": "Previous Qualifying Examination Marksheet"
+      },
+      "issuer": "Recognized Board / University",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_fee_receipt",
+      "code": "current_year_fee_receipt",
+      "labels": {
+        "mr-IN": "चालू वर्षाची शुल्क पावती व बोनाफाईड प्रमाणपत्र",
+        "hi-IN": "वर्तमान वर्ष शुल्क रसीद एवं बोनाफाइड प्रमाणपत्र",
+        "en-IN": "Current Academic Year Fee Receipt & Institute Bonafide"
+      },
+      "issuer": "Current Admitting College / Institution",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_two_child_decl",
+      "code": "two_child_family_declaration",
+      "labels": {
+        "mr-IN": "कुटुंबातील पहिली 2 अपत्ये घोषणापत्र",
+        "hi-IN": "परिवार की प्रथम दो संतान घोषणा पत्र",
+        "en-IN": "Family Undertaking for First Two Children Policy"
+      },
+      "issuer": "Parent / Guardian Self-Declaration in Prescribed MahaDBT Format",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_gap_affidavit",
+      "code": "education_gap_affidavit",
+      "labels": {
+        "mr-IN": "शैक्षणिक अंतर (Gap) प्रमाणपत्र / प्रतिज्ञापत्र",
+        "hi-IN": "शैक्षणिक अंतराल (Gap) शपथ पत्र",
+        "en-IN": "Education Gap Affidavit (conditional)"
+      },
+      "issuer": "Executive Magistrate / Notary Affidavit",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "document_groups": [
+    {
+      "id": "grp_rcsm_domicile",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "title": {
+        "mr-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+        "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+        "en-IN": "Maharashtra Domicile Certificate"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_income",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "title": {
+        "mr-IN": "तहसीलदार वार्षिक उत्पन्न प्रमाणपत्र (<= ₹8 लाख)",
+        "hi-IN": "तहसीलदार वार्षिक आय प्रमाणपत्र (<= ₹8 लाख)",
+        "en-IN": "Tahsildar Annual Family Income Certificate (<= INR 8 Lakh)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_academic_core",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "title": {
+        "mr-IN": "गुणपत्रिका, शुल्क पावती व दोन अपत्यांचे घोषणापत्र",
+        "hi-IN": "अंकतालिका, शुल्क रसीद एवं दो संतान घोषणा",
+        "en-IN": "Qualifying Marksheet, Current Fee Receipt & Two-Child Undertaking"
+      },
+      "min_required": 3,
+      "condition_expression": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_cap_fresh",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "title": {
+        "mr-IN": "CAP प्रवेश वाटप पत्र (नवीन अर्जासाठी)",
+        "hi-IN": "CAP प्रवेश आवंटन पत्र (नये आवेदन हेतु)",
+        "en-IN": "CAP Seat Allotment Letter (Conditional for Fresh Application)"
+      },
+      "min_required": 1,
+      "condition_expression": {
+        "node_type": "comparison",
+        "rule_id": "c_rcsm_cap_fresh",
+        "field_key": "application_type",
+        "op": "EQ",
+        "value": "fresh",
+        "max_value": null,
+        "units": null,
+        "source_version_id": "mh_rcsm_ebc_tuition__v1",
+        "reason_code": "CAP_REQUIRED_FOR_FRESH"
+      },
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_mandatory": false,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_gap_conditional",
+      "scheme_version_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "title": {
+        "mr-IN": "शैक्षणिक अंतर (Gap) प्रतिज्ञापत्र (आवश्यक असल्यास)",
+        "hi-IN": "शैक्षणिक अंतराल शपथ पत्र (यदि लागू हो)",
+        "en-IN": "Education Gap Affidavit (Conditional if Gap Year Present)"
+      },
+      "min_required": 1,
+      "condition_expression": {
+        "node_type": "comparison",
+        "rule_id": "c_rcsm_gap_doc",
+        "field_key": "has_education_gap",
+        "op": "EQ",
+        "value": true,
+        "max_value": null,
+        "units": null,
+        "source_version_id": "mh_rcsm_ebc_tuition__v1",
+        "reason_code": "GAP_AFFIDAVIT_WHEN_GAP"
+      },
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_mandatory": false,
+      "is_synthetic": false
+    }
+  ],
+  "document_group_members": [
+    {
+      "id": "grp_rcsm_domicile__doc_edu_mh_domicile",
+      "group_id": "grp_rcsm_domicile",
+      "document_type_id": "doc_edu_mh_domicile",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_income__doc_edu_income_cert",
+      "group_id": "grp_rcsm_income",
+      "document_type_id": "doc_edu_income_cert",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_academic_core__doc_edu_prev_marksheet",
+      "group_id": "grp_rcsm_academic_core",
+      "document_type_id": "doc_edu_prev_marksheet",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_academic_core__doc_edu_fee_receipt",
+      "group_id": "grp_rcsm_academic_core",
+      "document_type_id": "doc_edu_fee_receipt",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_academic_core__doc_edu_two_child_decl",
+      "group_id": "grp_rcsm_academic_core",
+      "document_type_id": "doc_edu_two_child_decl",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_cap_fresh__doc_edu_cap_allotment",
+      "group_id": "grp_rcsm_cap_fresh",
+      "document_type_id": "doc_edu_cap_allotment",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_rcsm_gap_conditional__doc_edu_gap_affidavit",
+      "group_id": "grp_rcsm_gap_conditional",
+      "document_type_id": "doc_edu_gap_affidavit",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_aaple_sarkar_domicile",
+      "title": {
+        "mr-IN": "आपले सरकार महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र सेवा",
+        "hi-IN": "आपले सरकार महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र सेवा",
+        "en-IN": "Aaple Sarkar Maharashtra Domicile Certificate Issuance"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Tahsildar / Sub-Divisional Officer (Revenue Dept, Govt of Maharashtra)",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे महा-ई-सेवा केंद्र किंवा सेतू सुविधा केंद्र",
+        "hi-IN": "निकटतम महा-ई-सेवा केंद्र या सेतु सुविधा केंद्र",
+        "en-IN": "Nearest Maha-e-Seva Kendra or Setu Suvidha Kendra"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "महाराष्ट्र लोकसेवा हक्क कायद्यानुसार सामान्यतः 15 कामकाजाचे दिवस (तपशील अधिकृत पोर्टलवर पहा)",
+        "hi-IN": "महाराष्ट्र लोक सेवा अधिकार अधिनियम के अंतर्गत सामान्यतः 15 कार्य दिवस",
+        "en-IN": "Standard statutory service window typically up to 15 working days (verify on portal)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_aaple_sarkar_income",
+      "title": {
+        "mr-IN": "आपले सरकार तहसीलदार वार्षिक उत्पन्न प्रमाणपत्र सेवा",
+        "hi-IN": "आपले सरकार तहसीलदार वार्षिक आय प्रमाणपत्र सेवा",
+        "en-IN": "Aaple Sarkar Tahsildar Family Income Certificate Issuance"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Tahsildar (Revenue Department, Government of Maharashtra)",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "तहसील कार्यालय / महा-ई-सेवा केंद्र",
+        "hi-IN": "तहसील कार्यालय / महा-ई-सेवा केंद्र",
+        "en-IN": "Tehsil Office or Maha-e-Seva Kendra"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "महाराष्ट्र लोकसेवा हक्क कायद्यानुसार सामान्यतः 15 कामकाजाचे दिवस",
+        "hi-IN": "सामान्यतः 15 कार्य दिवस",
+        "en-IN": "Typically 15 working days under Maharashtra Right to Public Services Act"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "dependency_edges": [
+    {
+      "id": "edge_rcsm_domicile_aaple",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_edu_mh_domicile",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_aaple_sarkar_domicile",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "aaple_sarkar_edu_certs__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "edge_rcsm_income_aaple",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_edu_income_cert",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_aaple_sarkar_income",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "aaple_sarkar_edu_certs__v1",
+      "is_synthetic": false
+    }
+  ],
+  "application_steps": [
+    {
+      "id": "step_rcsm_1_certs",
+      "parent_type": "scheme_version",
+      "parent_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "अधिवास, उत्पन्न व CAP कागदपत्रे तपासा",
+        "hi-IN": "अधिवास, आय एवं CAP दस्तावेज़ जांचें",
+        "en-IN": "Verify Domicile, Tahsildar Income & Academic Documents"
+      },
+      "description": {
+        "mr-IN": "महाराष्ट्र अधिवास, तहसीलदार उत्पन्न प्रमाणपत्र (<= ₹8 लाख), CAP पत्र (Fresh), गुणपत्रिका, दोन अपत्य घोषणापत्र व असल्यास गॅप प्रतिज्ञापत्र तयार ठेवा.",
+        "hi-IN": "महाराष्ट्र अधिवास, तहसीलदार आय प्रमाणपत्र (<= ₹8 लाख), CAP पत्र, अंकतालिका व दो संतान घोषणा पत्र तैयार रखें।",
+        "en-IN": "Ensure Maharashtra Domicile, valid Tahsildar Income Certificate (<= INR 8L), fee receipt, qualifying marksheet, two-child declaration, and CAP letter (fresh) or gap affidavit (if applicable) are ready."
+      },
+      "completion_criteria": {
+        "mr-IN": "सर्व आवश्यक कागदपत्रे तयार",
+        "hi-IN": "सभी आवश्यक दस्तावेज़ तैयार",
+        "en-IN": "All applicable documents verified"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "document_check",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_rcsm_2_mahadbt_profile",
+      "parent_type": "scheme_version",
+      "parent_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "MahaDBT / MahaDBT 2.0 प्रोफाइल व आधार संलग्नता पूर्ण करा",
+        "hi-IN": "MahaDBT / MahaDBT 2.0 प्रोफाइल व आधार लिंकिंग पूर्ण करें",
+        "en-IN": "Complete MahaDBT / MahaDBT 2.0 Profile & Aadhaar Seeding Check"
+      },
+      "description": {
+        "mr-IN": "शैक्षणिक वर्ष 2026-27 साठी महाडीबीटी 2.0 पोर्टलवर प्रोफाइल अपडेट करून आधार-सीडेड बँक खाते निश्चित करा.",
+        "hi-IN": "शैक्षणिक वर्ष 2026-27 हेतु MahaDBT 2.0 पोर्टल पर प्रोफाइल अपडेट कर आधार-सीडेड बैंक खाता जांचें।",
+        "en-IN": "Log in on active MahaDBT / MahaDBT 2.0 portal, verify personal/academic profile, and confirm bank account is Aadhaar-seeded."
+      },
+      "completion_criteria": {
+        "mr-IN": "प्रोफाइल 100% पूर्ण",
+        "hi-IN": "प्रोफाइल 100% पूर्ण",
+        "en-IN": "Profile updated with active Aadhaar-seeded account"
+      },
+      "depends_on_step_ids": [
+        "step_rcsm_1_certs"
+      ],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://mahadbt.maharashtra.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_rcsm_3_apply_scheme",
+      "parent_type": "scheme_version",
+      "parent_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "step_number": 3,
+      "title": {
+        "mr-IN": "योग्य विभागांतर्गत (DTE/DHE) Fresh किंवा Renewal अर्ज भरा",
+        "hi-IN": "संबंधित विभाग (DTE/DHE) के अंतर्गत Fresh या Renewal आवेदन करें",
+        "en-IN": "Submit Fresh or Renewal Application Under Relevant Department"
+      },
+      "description": {
+        "mr-IN": "तांत्रिक अभ्यासक्रमासाठी DTE आणि पारंपरिक पदवीसाठी DHE विभागाची राजर्षी छत्रपती शाहू महाराज शिक्षण शुल्क शिष्यवृत्ती निवडा व दस्तऐवज अपलोड करा.",
+        "hi-IN": "तकनीकी पाठ्यक्रम हेतु DTE और सामान्य डिग्री हेतु DHE विभाग की योजना चुनकर दस्तावेज़ अपलोड करें।",
+        "en-IN": "Select the matching department (DTE for technical/professional, DHE for non-professional higher education), choose Fresh or Renewal, upload documents, and record your Application ID."
+      },
+      "completion_criteria": {
+        "mr-IN": "MahaDBT अर्ज क्रमांक जतन केला",
+        "hi-IN": "आवेदन संदर्भ संख्या सहेजी",
+        "en-IN": "Application ID generated and saved"
+      },
+      "depends_on_step_ids": [
+        "step_rcsm_2_mahadbt_profile"
+      ],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://mahadbt.maharashtra.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_rcsm_4_institute_scrutiny",
+      "parent_type": "scheme_version",
+      "parent_id": "education_rajarshi_chhatrapati_shahu_maharaj_shikshan_shul_f8639606__v1",
+      "step_number": 4,
+      "title": {
+        "mr-IN": "महाविद्यालय तपासणी व शुल्क प्रतिपूर्ती ट्रॅक करा",
+        "hi-IN": "संस्थान सत्यापन व शुल्क प्रतिपूर्ति ट्रैक करें",
+        "en-IN": "Submit Hardcopy/Verification at College Clerk & Track Scrutiny"
+      },
+      "description": {
+        "mr-IN": "अर्जाची प्रत व प्रमाणपत्रे महाविद्यालयाच्या शिष्यवृत्ती कक्षाकडे तपासून घ्या जेणेकरून विभाग मंजुरीसाठी अर्ज पाठवला जाईल.",
+        "hi-IN": "आवेदन की प्रति व प्रमाणपत्र कॉलेज छात्रवृत्ति डेस्क पर सत्यापित कराएं।",
+        "en-IN": "Present printed application and originals to college scholarship clerk so Institute Login forwards your claim to DTE/DHE scrutiny; official approval depends on department verification."
+      },
+      "completion_criteria": {
+        "mr-IN": "महाविद्यालय पडताळणी पूर्ण झाली",
+        "hi-IN": "संस्थान द्वारा आवेदन अग्रेषित",
+        "en-IN": "Institute scrutiny and forwarding confirmed"
+      },
+      "depends_on_step_ids": [
+        "step_rcsm_3_apply_scheme"
+      ],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "mh_rcsm_ebc_tuition__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_aaple_domicile_1",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_aaple_sarkar_domicile",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "आपले सरकारवर अधिवास प्रमाणपत्रासाठी अर्ज करा",
+        "hi-IN": "आपले सरकार पोर्टल पर अधिवास प्रमाणपत्र आवेदन करें",
+        "en-IN": "Apply for Maharashtra Domicile Certificate on Aaple Sarkar"
+      },
+      "description": {
+        "mr-IN": "aaplesarkar.mahaonline.gov.in वर किंवा महा-ई-सेवा केंद्रात रेशन कार्ड/मतदार ओळखपत्र/शाळा दाखला जोडून अधिवास प्रमाणपत्र मिळवा.",
+        "hi-IN": "aaplesarkar.mahaonline.gov.in या सेतु केंद्र के माध्यम से निवास प्रमाण जोड़कर अधिवास प्रमाणपत्र प्राप्त करें।",
+        "en-IN": "Log in to aaplesarkar.mahaonline.gov.in (or visit Maha-e-Seva Kendra), submit proof of Maharashtra residence and identity, and download digitally signed Domicile Certificate."
+      },
+      "completion_criteria": {
+        "mr-IN": "अधिवास प्रमाणपत्र डाउनलोड केले",
+        "hi-IN": "अधिवास प्रमाणपत्र प्राप्त हुआ",
+        "en-IN": "Signed Maharashtra Domicile Certificate downloaded"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "aaple_sarkar_edu_certs__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_edu_aaple_income_1",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_aaple_sarkar_income",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "तहसीलदार उत्पन्न प्रमाणपत्रासाठी अर्ज करा",
+        "hi-IN": "तहसीलदार आय प्रमाणपत्र हेतु आवेदन करें",
+        "en-IN": "Obtain Tahsildar Annual Family Income Certificate"
+      },
+      "description": {
+        "mr-IN": "तलाठी/सर्कल ऑफिसर अहवाल व उत्पन्नाचा पुरावा (Form 16/पगार स्लिप) जोडून aaplesarkar.mahaonline.gov.in वरून चालू वर्षाचा उत्पन्न दाखला मिळवा.",
+        "hi-IN": "aaplesarkar.mahaonline.gov.in या तहसील कार्यालय से चालू वित्तीय वर्ष का आय प्रमाणपत्र प्राप्त करें।",
+        "en-IN": "Submit Talathi/employer income proof via aaplesarkar.mahaonline.gov.in or Tehsil/Setu Kendra to obtain current-year Tahsildar Income Certificate."
+      },
+      "completion_criteria": {
+        "mr-IN": "तहसीलदार उत्पन्न प्रमाणपत्र प्राप्त",
+        "hi-IN": "तहसीलदार आय प्रमाणपत्र प्राप्त",
+        "en-IN": "Valid Tahsildar Income Certificate downloaded"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://aaplesarkar.mahaonline.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "aaple_sarkar_edu_certs__v1",
+      "is_synthetic": false
+    }
+  ]
+}

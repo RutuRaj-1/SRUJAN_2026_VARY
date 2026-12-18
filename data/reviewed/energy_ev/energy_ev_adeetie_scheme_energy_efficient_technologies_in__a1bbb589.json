@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "33f0257f327a4eeb3cca027a1e45fd8619f8d16e62a9d3744e8cc4c369e5890f",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "bee_adeetie__v1",
+    "source_id": "bee_adeetie",
+    "version": 1,
+    "url": "https://adeetie.beeindia.gov.in/",
+    "publisher": "Bureau of Energy Efficiency (BEE), Ministry of Power, Government of India",
+    "document_title": "ADEETIE Scheme (Energy Efficient Technologies in MSMEs)",
+    "evidence_locator": "BEE ADEETIE Portal (adeetie.beeindia.gov.in) & MoP PIB Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "f86e5e2ad6546ca99ed86f2b4d8dc29cd38aae342a14be5307b99078a1b2d921",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589",
+    "canonical_slug": "adeetie-scheme-energy-efficient-technologies-in-msmes-58329c",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "energy-efficiency",
+      "msme",
+      "interest-subvention",
+      "business",
+      "bee"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1",
+    "scheme_id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589",
+    "revision": 1,
+    "official_name": "ADEETIE Scheme (Energy Efficient Technologies in MSMEs)",
+    "aliases": {
+      "en-IN": [
+        "ADEETIE MSME Energy Efficiency Scheme",
+        "BEE ADEETIE"
+      ],
+      "hi-IN": [
+        "अदीति (ADEETIE) MSME ऊर्जा दक्षता योजना"
+      ],
+      "mr-IN": [
+        "अदीती (ADEETIE) MSME ऊर्जा कार्यक्षमता योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://adeetie.beeindia.gov.in/",
+    "benefit": {
+      "benefit_type": "interest_subvention_and_audit_support",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "INR 1,000 crore BEE scheme offering technical support (Investment Grade Energy Audits & DPRs) plus interest subvention on eligible loans: 5% for Micro & Small Enterprises and 3% for Medium Enterprises.",
+        "hi-IN": "₹1,000 करोड़ की BEE योजना: ऊर्जा ऑडिट व DPR सहायता के साथ ऋण पर ब्याज सब्सिडी—सूक्ष्म व लघु उद्यमों हेतु 5% तथा मध्यम उद्यमों हेतु 3%।",
+        "mr-IN": "₹1,000 कोटींची BEE योजना: ऊर्जा लेखापरीक्षण व DPR मदतीसह कर्जावर व्याज अनुदान—सूक्ष्म व लघु उद्योगांसाठी 5% आणि मध्यम उद्योगांसाठी 3%."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Bureau of Energy Efficiency (BEE), Ministry of Power, Government of India",
+    "source_version_ids": [
+      "bee_adeetie__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1__mr_IN",
+      "scheme_version_id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1",
+      "locale": "mr-IN",
+      "title": "अदीती (ADEETIE) MSME ऊर्जा कार्यक्षमता योजना",
+      "summary": "ऊर्जा-केंद्रित क्लस्टरमधील MSME उद्योगांसाठी ऊर्जा लेखापरीक्षण व 3%-5% कर्ज व्याज सवलत देणारी BEE योजना.",
+      "eligibility_overview": "पात्र औद्योगिक क्लस्टरमधील नोंदणीकृत सूक्ष्म, लघु किंवा मध्यम उद्योग (MSME) — वैयक्तिक/घरगुती ग्राहक पात्र नाहीत.",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "bee_adeetie__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1__hi_IN",
+      "scheme_version_id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1",
+      "locale": "hi-IN",
+      "title": "अदीति (ADEETIE) MSME ऊर्जा दक्षता योजना",
+      "summary": "ऊर्जा-गहन क्लस्टरों के MSMEs के लिए ऊर्जा ऑडिट एवं 3%-5% ऋण ब्याज अनुदान प्रदान करने वाली विद्युत मंत्रालय / BEE योजना।",
+      "eligibility_overview": "पात्र ऊर्जा-गहन औद्योगिक क्लस्टर में कार्यरत पंजीकृत सूक्ष्म, लघु या मध्यम उद्यम (MSME) — व्यक्तिगत/घरेलू उपभोक्ता पात्र नहीं।",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "bee_adeetie__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1__en_IN",
+      "scheme_version_id": "energy_ev_adeetie_scheme_energy_efficient_technologies_in__a1bbb589__v1",
+      "locale": "en-IN",
+      "title": "ADEETIE Scheme (Energy Efficient Technologies in MSMEs)",
+      "summary": "Ministry of Power / BEE scheme exclusively for MSMEs in energy-intensive clusters, combining Investment Grade Energy Audits with 3%-5% loan interest subvention for energy-saving equipment.",
+      "eligibility_overview": "Registered Micro, Small, or Medium Enterprise (MSME) operating in eligible energy-intensive industrial clusters (NOT individuals/households).",
+      "important_notes": [
+        "Beneficiary scope: business",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "bee_adeetie__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

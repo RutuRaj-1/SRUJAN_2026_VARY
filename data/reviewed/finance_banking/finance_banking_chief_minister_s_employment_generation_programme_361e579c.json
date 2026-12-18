@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "dc76ddbd1edcd4d1ff87a76266b80c95561677d1125031ed884a2d4aaa40c502",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_industries_cmegp__v1",
+    "source_id": "mh_industries_cmegp",
+    "version": 1,
+    "url": "https://maha-cmegp.gov.in/",
+    "publisher": "Directorate of Industries / KVIB, Government of Maharashtra",
+    "document_title": "Chief Minister's Employment Generation Programme (CMEGP — Maharashtra)",
+    "evidence_locator": "Government of Maharashtra CMEGP Official Portal (maha-cmegp.gov.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8c45f2bb802455b86b775eb12e780529500ece21b0518d7ee9532320bf71387d",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c",
+    "canonical_slug": "chief-minister-s-employment-generation-programme-cmegp-maharashtra-e3bdb0",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "maharashtra",
+      "micro-enterprise",
+      "margin-money-subsidy",
+      "domicile"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1",
+    "scheme_id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c",
+    "revision": 1,
+    "official_name": "Chief Minister's Employment Generation Programme (CMEGP — Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "CMEGP Maharashtra",
+        "Mukhyamantri Rojgar Nirmiti Karyakram"
+      ],
+      "hi-IN": [
+        "मुख्यमंत्री रोजगार सृजन कार्यक्रम (CMEGP महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "मुख्यमंत्री रोजगार निर्मिती कार्यक्रम (CMEGP महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://maha-cmegp.gov.in/",
+    "benefit": {
+      "benefit_type": "credit_linked_margin_money_subsidy",
+      "amount_inr": 5000000.0,
+      "amount_description": {
+        "en-IN": "State margin money subsidy for new units in Maharashtra (up to INR 50L manufacturing / INR 20L service/agro/e-vehicle): General 25% urban / 30% rural; Special Category (Women/SC/ST/OBC/DT-NT/PwD/Ex-servicemen) 35% urban / 40% rural; bank term loan covers 60%-80%.",
+        "hi-IN": "महाराष्ट्र में नए उद्यमों (विनिर्माण ₹50 लाख / सेवा ₹20 लाख) पर सब्सिडी: सामान्य 25% शहरी / 30% ग्रामीण; विशेष वर्ग (महिला/SC/ST/OBC/दिव्यांग) 35% शहरी / 40% ग्रामीण।",
+        "mr-IN": "महाराष्ट्रातील नवीन उद्योगांवर (उत्पादन ₹50 लाख / सेवा ₹20 लाख) अनुदान: सर्वसाधारण 25% शहरी / 30% ग्रामीण; विशेष प्रवर्ग 35% शहरी / 40% ग्रामीण."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Directorate of Industries / KVIB, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_industries_cmegp__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1__mr_IN",
+      "scheme_version_id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1",
+      "locale": "mr-IN",
+      "title": "मुख्यमंत्री रोजगार निर्मिती कार्यक्रम (CMEGP महाराष्ट्र)",
+      "summary": "महाराष्ट्रातील अधिवास प्रमाणपत्रधारक उद्योजकांना नवीन उद्योग/सेवा/ई-वाहन व्यवसाय सुरू करण्यासाठी राज्य शासनाची अनुदान योजना.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, वय 18-45 (विशेष प्रवर्गासाठी 50); 7 वी (>₹10L) / 10 वी (>₹25L) उत्तीर्ण; कुटुंबातून 1 व्यक्ती; पूर्वी PMEGP/REGP/PMRY लाभार्थी अपात्र.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_industries_cmegp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1__hi_IN",
+      "scheme_version_id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1",
+      "locale": "hi-IN",
+      "title": "मुख्यमंत्री रोजगार सृजन कार्यक्रम (CMEGP महाराष्ट्र)",
+      "summary": "महाराष्ट्र के अधिवासी उद्यमियों को नया विनिर्माण, सेवा, कृषि-आधारित या ई-वाहन उद्यम स्थापित करने हेतु राज्य मार्जिन मनी सब्सिडी योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवासी, आयु 18-45 (विशेष वर्ग हेतु 50 वर्ष); 7वीं (>₹10L) / 10वीं (>₹25L) उत्तीर्ण; प्रति परिवार 1 व्यक्ति; पूर्व PMEGP/REGP/PMRY लाभार्थी अपात्र।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_industries_cmegp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1__en_IN",
+      "scheme_version_id": "finance_banking_chief_minister_s_employment_generation_programme_361e579c__v1",
+      "locale": "en-IN",
+      "title": "Chief Minister's Employment Generation Programme (CMEGP — Maharashtra)",
+      "summary": "Maharashtra state credit-linked self-employment subsidy scheme for domiciled entrepreneurs setting up new manufacturing, service, agro-based, or e-vehicle enterprises.",
+      "eligibility_overview": "Maharashtra domicile aged 18-45 (up to 50 for special categories); 7th pass (>INR 10L) / 10th pass (>INR 25L); 1 per family; excludes prior PMEGP/REGP/PMRY beneficiaries.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "mh_industries_cmegp__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

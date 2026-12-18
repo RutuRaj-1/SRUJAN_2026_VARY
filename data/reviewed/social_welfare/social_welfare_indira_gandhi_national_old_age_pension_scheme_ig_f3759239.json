@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "ff7966ee298703fe02ac38fa890229076dea958546dd4365bdffa38aaa24a287",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "nsap_ignoaps__v1",
+    "source_id": "nsap_ignoaps",
+    "version": 1,
+    "url": "https://nsap.nic.in/",
+    "publisher": "Ministry of Rural Development, Government of India",
+    "document_title": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS / PM Vridhavastha Pension Yojana)",
+    "evidence_locator": "NSAP Portal & PIB Press Release 14 Oct 2026 (NSAP Continuation 2026-27 to 2030-31)",
+    "checksum": "3f7b9426d172d9498d86fbf705515bb8511b68250faf21b4b8d82008be24785e",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239",
+    "canonical_slug": "indira-gandhi-national-old-age-pension-scheme-ignoaps-pm-vridhavastha-pension-yojana-c1ebad",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "nsap",
+      "senior-citizen",
+      "bpl",
+      "pension",
+      "central"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1",
+    "scheme_id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239",
+    "revision": 1,
+    "official_name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS / PM Vridhavastha Pension Yojana)",
+    "aliases": {
+      "en-IN": [
+        "IGNOAPS",
+        "PM Vridhavastha Pension Yojana",
+        "NSAP Old Age Pension"
+      ],
+      "hi-IN": [
+        "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+        "प्रधानमंत्री वृद्धावस्था पेंशन योजना"
+      ],
+      "mr-IN": [
+        "इंदिरा गांधी राष्ट्रीय वृद्धावस्था निवृत्तीवेतन योजना",
+        "प्रधानमंत्री वृद्धावस्था पेन्शन योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://nsap.nic.in/",
+    "benefit": {
+      "benefit_type": "monthly_pension",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Monthly central DBT old-age pension (higher tier for age 80+), often supplemented by state top-ups; continued for 2026-27 to 2030-31 per Oct 2026 PIB approval.",
+        "hi-IN": "BPL वरिष्ठ नागरिकों के लिए मासिक केंद्रीय DBT वृद्धावस्था पेंशन (80+ आयु हेतु उच्च दर), राज्य टॉप-अप सहित।",
+        "mr-IN": "BPL ज्येष्ठ नागरिकांसाठी केंद्राची मासिक DBT वृद्धावस्था पेन्शन (80+ वयोगटासाठी वाढीव दर), राज्य अनुदानासह."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Rural Development, Government of India",
+    "source_version_ids": [
+      "nsap_ignoaps__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1__mr_IN",
+      "scheme_version_id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1",
+      "locale": "mr-IN",
+      "title": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था निवृत्तीवेतन योजना",
+      "summary": "60 वर्षे व त्यावरील BPL ज्येष्ठ नागरिकांसाठी NSAP अंतर्गत केंद्र सरकारची मुख्य वृद्धावस्था पेन्शन योजना (ऑक्टोबर 2026 मध्ये मुदतवाढ).",
+      "eligibility_overview": "वय 60 वर्षे किंवा त्यापेक्षा जास्त आणि भारत सरकारच्या निकषांनुसार BPL कुटुंबातील सदस्य.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_ignoaps__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1__hi_IN",
+      "scheme_version_id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1",
+      "locale": "hi-IN",
+      "title": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+      "summary": "NSAP की प्रमुख केंद्रीय पेंशन योजना (अक्टूबर 2026 में प्रधानमंत्री वृद्धावस्था पेंशन योजना के रूप में निरंतर स्वीकृत) जो 60+ BPL बुजुर्गों को सहायता देती है।",
+      "eligibility_overview": "आयु 60 वर्ष या उससे अधिक तथा भारत सरकार के मानदंडों के अनुसार BPL परिवार से संबंधित।",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_ignoaps__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1__en_IN",
+      "scheme_version_id": "social_welfare_indira_gandhi_national_old_age_pension_scheme_ig_f3759239__v1",
+      "locale": "en-IN",
+      "title": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS / PM Vridhavastha Pension Yojana)",
+      "summary": "Flagship NSAP central pension scheme (renamed PM Vridhavastha Pension Yojana in Oct 2026 approval) supporting BPL senior citizens aged 60+.",
+      "eligibility_overview": "Age 60 years or older and belonging to a Below Poverty Line (BPL) household per Government of India criteria.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_ignoaps__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

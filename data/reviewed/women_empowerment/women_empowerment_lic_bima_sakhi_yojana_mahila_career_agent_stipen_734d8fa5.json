@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "22838afbd8b52cfa297dd4178f5d11db358029320c2d20955c422e7776ebd1e4",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "lic_bima_sakhi__v1",
+    "source_id": "lic_bima_sakhi",
+    "version": 1,
+    "url": "https://licindia.in/#lic_bima_sakhi",
+    "publisher": "Life Insurance Corporation of India (LIC), DFS / Ministry of Finance",
+    "document_title": "LIC Bima Sakhi Yojana (Mahila Career Agent Stipendiary Scheme)",
+    "evidence_locator": "licindia.in — LIC Bima Sakhi (Mahila Career Agent) Official Terms [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "f23fe9988a508c4e321093481947845b21fa0db357bfd896007f827832e94437",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2024-12-09",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5",
+    "canonical_slug": "lic-bima-sakhi-yojana-mahila-career-agent-stipendiary-scheme-202189",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "women-employment",
+      "skill-training",
+      "3-year-stipend",
+      "insurance-agent",
+      "lic"
+    ],
+    "beneficiary_type": "woman",
+    "active_version_id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1",
+    "scheme_id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5",
+    "revision": 1,
+    "official_name": "LIC Bima Sakhi Yojana (Mahila Career Agent Stipendiary Scheme)",
+    "aliases": {
+      "en-IN": [
+        "LIC Bima Sakhi Yojana",
+        "LIC Mahila Career Agent MCA Scheme"
+      ],
+      "hi-IN": [
+        "एलआईसी बीमा सखी योजना (महिला करियर एजेंट)"
+      ],
+      "mr-IN": [
+        "LIC विमा सखी योजना (महिला करिअर एजंट मानधन योजना)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "woman",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://licindia.in/",
+    "benefit": {
+      "benefit_type": "stipendiary_agent_employment_scheme",
+      "amount_inr": 7000.0,
+      "amount_description": {
+        "mr-IN": "निवड झालेल्या महिला विमा सखींना पहिल्या वर्षी ₹7,000/महिना, दुसऱ्या वर्षी ₹6,000/महिना व तिसऱ्या वर्षी ₹5,000/महिना मानधन (व्यवसाय व पॉलिसी टिकवणुकीच्या अटींवर) + नियमित कमिशन.",
+        "hi-IN": "चयनित महिला बीमा सखियों को प्रथम वर्ष ₹7,000/माह, द्वितीय वर्ष ₹6,000/माह एवं तृतीय वर्ष ₹5,000/माह स्टाइपेंड (लक्ष्य/पर्सिस्टेंसी शर्तों पर) + कमीशन।",
+        "en-IN": "Monthly performance-linked stipend alongside standard agent commissions for 3 years: INR 7,000/month (Year 1), INR 6,000/month (Year 2, >=65% Yr-1 policy persistency), and INR 5,000/month (Year 3)."
+      },
+      "recurring": true
+    },
+    "effective_from": "2024-12-09",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Life Insurance Corporation of India (LIC), DFS / Ministry of Finance",
+    "source_version_ids": [
+      "lic_bima_sakhi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1",
+      "locale": "mr-IN",
+      "title": "LIC विमा सखी योजना (महिला करिअर एजंट मानधन योजना)",
+      "summary": "18 ते 70 वयोगटातील 10 वी उत्तीर्ण महिलांना विमा सखी करिअर एजंट म्हणून प्रशिक्षण व पहिल्या 3 वर्षांसाठी मानधन + कमिशन रोजगार संधी देणारी LIC योजना.",
+      "eligibility_overview": "फक्त महिला उमेदवार, वय 18 ते 70 वर्षे, किमान 10 वी उत्तीर्ण, IRDAI पूर्व-भरती परीक्षा उत्तीर्ण; केंद्र/राज्य सरकार किंवा PSU कर्मचारी अपात्र; नातेवाईक नियमानुसार काही अपवाद लागू.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "lic_bima_sakhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1",
+      "locale": "hi-IN",
+      "title": "एलआईसी बीमा सखी योजना (महिला करियर एजेंट)",
+      "summary": "18 से 70 वर्ष आयु की 10वीं उत्तीर्ण महिलाओं को बीमा सखी एजेंट प्रशिक्षण व 3 वर्षीय मासिक स्टाइपेंड रोजगार योजना।",
+      "eligibility_overview": "केवल महिला, आयु 18–70 वर्ष, न्यूनतम 10वीं उत्तीर्ण, IRDAI परीक्षा उत्तीर्ण; सरकारी/PSU कर्मचारी एवं निर्धारित रिश्तेदार वर्ग अपात्र।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "lic_bima_sakhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1__en_IN",
+      "scheme_version_id": "women_empowerment_lic_bima_sakhi_yojana_mahila_career_agent_stipen_734d8fa5__v1",
+      "locale": "en-IN",
+      "title": "LIC Bima Sakhi Yojana (Mahila Career Agent Stipendiary Scheme)",
+      "summary": "Women-only 3-year stipendiary career-agent programme by LIC enabling Class 10 passed women aged 18–70 to qualify via IRDAI pre-recruitment exam and earn monthly stipends plus commissions.",
+      "eligibility_overview": "Exclusively women aged 18 to 70 years; minimum Class 10 pass; must clear IRDAI pre-recruitment test; excludes regular Central/State/PSU employees and restricted existing LIC employee/agent close relatives; stipends linked to business & persistency milestones.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "lic_bima_sakhi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

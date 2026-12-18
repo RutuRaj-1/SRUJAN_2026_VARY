@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "b0a6b77b0364d1e383c57fbc075a583ae1756e9bdad1183e16f9f4eabec0b52c",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_minority_higher_prof__v1",
+    "source_id": "mh_minority_higher_prof",
+    "version": 1,
+    "url": "https://mahadbt.maharashtra.gov.in/#mh_minority_higher_prof",
+    "publisher": "Minority Development Department, Government of Maharashtra",
+    "document_title": "Scholarship for Students of Minority Communities Pursuing Higher and Professional Courses (Maharashtra)",
+    "evidence_locator": "MahaDBT Portal — Minority Development Department Higher & Professional Scholarship [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "3138c6f6ba4aed78f5abe8e32d256af60da1e622d3b376e7dbc3c1d31f78de50",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_scholarship_for_students_of_minority_communities_82294cfb",
+    "canonical_slug": "scholarship-for-students-of-minority-communities-pursuing-higher-and-professional-courses-mahara-e38bd9",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "minority-communities",
+      "tuition-fee",
+      "mahadbt",
+      "cap-or-institute"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1",
+    "scheme_id": "education_scholarship_for_students_of_minority_communities_82294cfb",
+    "revision": 1,
+    "official_name": "Scholarship for Students of Minority Communities Pursuing Higher and Professional Courses (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Maharashtra State Minority Scholarship",
+        "MahaDBT Minority Technical Scholarship"
+      ],
+      "hi-IN": [
+        "अल्पसंख्यक उच्च व व्यावसायिक शिक्षा छात्रवृत्ति योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "अल्पसंख्याक उच्च व व्यावसायिक अभ्यासक्रम शिष्यवृत्ती योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "tuition_and_exam_scholarship_capped",
+      "amount_inr": 50000.0,
+      "amount_description": {
+        "mr-IN": "प्रति वर्ष कमाल ₹50,000 किंवा प्रत्यक्ष वार्षिक शिक्षण व परीक्षा शुल्क यापैकी जे कमी असेल ती रक्कम.",
+        "hi-IN": "अधिकतम ₹50,000 प्रति वर्ष अथवा वास्तविक वार्षिक शिक्षण व परीक्षा शुल्क, जो भी कम हो।",
+        "en-IN": "Up to INR 50,000 per annum or the actual annual tuition and examination fees, whichever is less."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": "2026-09-30",
+    "processing_time_text": {},
+    "issuing_authority": "Minority Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_minority_higher_prof__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1__mr_IN",
+      "scheme_version_id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1",
+      "locale": "mr-IN",
+      "title": "अल्पसंख्याक उच्च व व्यावसायिक अभ्यासक्रम शिष्यवृत्ती योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्रातून 10 वी उत्तीर्ण व कौटुंबिक उत्पन्न <= ₹8 लाख असलेल्या अधिसूचित अल्पसंख्याक (मुस्लिम, बौद्ध, ख्रिश्चन, शीख, पारशी, जैन, ज्यू) विद्यार्थ्यांसाठी व्यावसायिक/उच्च शिक्षण शिष्यवृत्ती.",
+      "eligibility_overview": "महाराष्ट्र अधिवास व महाराष्ट्रातून 10 वी उत्तीर्ण, अधिसूचित अल्पसंख्याक समाज, उत्पन्न <= ₹8 लाख, इतर कोणतीही शासकीय शिष्यवृत्ती नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_minority_higher_prof__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1__hi_IN",
+      "scheme_version_id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1",
+      "locale": "hi-IN",
+      "title": "अल्पसंख्यक उच्च व व्यावसायिक शिक्षा छात्रवृत्ति योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्र से 10वीं उत्तीर्ण व ₹8 लाख तक आय वाले अधिसूचित अल्पसंख्यक छात्रों हेतु उच्च व व्यावसायिक छात्रवृत्ति।",
+      "eligibility_overview": "महाराष्ट्र अधिवास व महाराष्ट्र से SSC उत्तीर्ण, अधिसूचित अल्पसंख्यक वर्ग, आय <= ₹8 लाख, अन्य छात्रवृत्ति नहीं।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_minority_higher_prof__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1__en_IN",
+      "scheme_version_id": "education_scholarship_for_students_of_minority_communities_82294cfb__v1",
+      "locale": "en-IN",
+      "title": "Scholarship for Students of Minority Communities Pursuing Higher and Professional Courses (Maharashtra)",
+      "summary": "Maharashtra Minority Development Department scholarship via MahaDBT for notified minority students domiciled in Maharashtra (passed SSC from Maharashtra, income <= INR 8,00,000) enrolled in technical/medical/higher professional courses.",
+      "eligibility_overview": "MH domicile + passed SSC from Maharashtra; Muslim/Buddhist/Christian/Sikh/Parsi/Jain/Jewish communities; family income <= INR 8,00,000; DTE/DMER/DHE approved diploma/degree/PG professional courses; Fresh & Renewal subject to promotion; no dual state/central scholarship.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_minority_higher_prof__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

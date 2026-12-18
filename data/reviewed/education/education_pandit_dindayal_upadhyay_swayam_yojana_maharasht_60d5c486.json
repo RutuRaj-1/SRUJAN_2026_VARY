@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "c6bfdd5279679b3f13f934ba047a82eee1a953e70737e96b54689205b9c411c5",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mh_tdd_swayam_yojana__v1",
+    "source_id": "mh_tdd_swayam_yojana",
+    "version": 1,
+    "url": "https://tribal.maharashtra.gov.in/#mh_tdd_swayam_yojana",
+    "publisher": "Tribal Development Department, Government of Maharashtra",
+    "document_title": "Pandit Dindayal Upadhyay Swayam Yojana (Maharashtra)",
+    "evidence_locator": "Tribal Development Department Maharashtra — Swayam Yojana Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "8082adc8911a10165eb8e1c2c3f5442ffc65fa08ec1d3127eb14f104c427f00e",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486",
+    "canonical_slug": "pandit-dindayal-upadhyay-swayam-yojana-maharashtra-5d4eae",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "st-category",
+      "hostel-alternative",
+      "food-lodging-dbt",
+      "tribal-development"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1",
+    "scheme_id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486",
+    "revision": 1,
+    "official_name": "Pandit Dindayal Upadhyay Swayam Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Pandit Dindayal Upadhyay Swayam Yojana",
+        "Maharashtra ST Hostel Alternative Allowance"
+      ],
+      "hi-IN": [
+        "पंडित दीनदयाल उपाध्याय स्वयं योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "पंडित दीनदयाळ उपाध्याय स्वयं योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://tribal.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "boarding_lodging_educational_allowance",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "शासकीय आदिवासी वसतिगृहात प्रवेश न मिळालेल्या पात्र ST विद्यार्थ्यांना भोजन, निवास व शैक्षणिक खर्चासाठी थेट DBT आर्थिक सहाय्य.",
+        "hi-IN": "सरकारी आदिवासी छात्रावास में सीट न मिलने वाले पात्र ST छात्रों को भोजन, आवास व शैक्षणिक सहायता हेतु DBT भत्ता।",
+        "en-IN": "Annual DBT boarding, lodging, and study-material allowance (city-tier based) for eligible Maharashtra ST students enrolled in higher/technical courses who could not secure a government hostel seat."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-04-01",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "mh_tdd_swayam_yojana__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1__mr_IN",
+      "scheme_version_id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1",
+      "locale": "mr-IN",
+      "title": "पंडित दीनदयाळ उपाध्याय स्वयं योजना",
+      "summary": "शासकीय वसतिगृहात जागा न मिळालेल्या उच्च/तांत्रिक/व्यावसायिक शिक्षण घेणाऱ्या महाराष्ट्रातील (उत्पन्न <= ₹2.5 लाख) ST विद्यार्थ्यांसाठी स्वयं योजना.",
+      "eligibility_overview": "महाराष्ट्र अधिवास, ST प्रमाणपत्र, उत्पन्न <= ₹2.50 लाख, शासकीय वसतिगृहात जागा अनुपलब्ध, नियमित उच्च/तांत्रिक प्रवेश व 75% उपस्थिती.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_swayam_yojana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1__hi_IN",
+      "scheme_version_id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1",
+      "locale": "hi-IN",
+      "title": "पंडित दीनदयाल उपाध्याय स्वयं योजना (महाराष्ट्र)",
+      "summary": "सरकारी छात्रावास से वंचित महाराष्ट्र के उच्च/तकनीकी पाठ्यक्रमों के ST विद्यार्थियों (आय <= ₹2.5 लाख) हेतु स्वयं योजना।",
+      "eligibility_overview": "महाराष्ट्र अधिवास, ST प्रमाणपत्र, आय <= ₹2.50 लाख, छात्रावास सीट अनुपलब्ध, नियमित 75% उपस्थिति।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_swayam_yojana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1__en_IN",
+      "scheme_version_id": "education_pandit_dindayal_upadhyay_swayam_yojana_maharasht_60d5c486__v1",
+      "locale": "en-IN",
+      "title": "Pandit Dindayal Upadhyay Swayam Yojana (Maharashtra)",
+      "summary": "Tribal Development Department DBT assistance for Maharashtra ST students (family income <= INR 2,50,000) pursuing recognized higher/technical/professional degrees or diplomas who missed government hostel admission.",
+      "eligibility_overview": "MH domicile; ST category (and notified extensions where applicable); family income <= INR 2,50,000; regular higher/technical/professional admission; missed govt hostel seat; >=75% attendance & Fresh/Renewal academic progression.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "mh_tdd_swayam_yojana__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

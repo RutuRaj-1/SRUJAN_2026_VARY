@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "24f50da782e8d3476ad8937eaa9d4be26eb02260d9dfd562cbfeefd73d9a0d56",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "nsap_ignwps__v1",
+    "source_id": "nsap_ignwps",
+    "version": 1,
+    "url": "https://nsap.nic.in/#nsap_ignwps",
+    "publisher": "Ministry of Rural Development, Government of India",
+    "document_title": "Indira Gandhi National Widow Pension Scheme (IGNWPS / PM Vidhawa Pension Yojana)",
+    "evidence_locator": "NSAP Guidelines & PIB 14 Oct 2026 Release",
+    "checksum": "afb07479c004a2e4437df23ad918ae88e9537554f3806ce7cc9d4dd7ae81aca7",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6",
+    "canonical_slug": "indira-gandhi-national-widow-pension-scheme-ignwps-pm-vidhawa-pension-yojana-ae9dd3",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "nsap",
+      "widow",
+      "bpl",
+      "pension",
+      "central"
+    ],
+    "beneficiary_type": "woman",
+    "active_version_id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1",
+    "scheme_id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6",
+    "revision": 1,
+    "official_name": "Indira Gandhi National Widow Pension Scheme (IGNWPS / PM Vidhawa Pension Yojana)",
+    "aliases": {
+      "en-IN": [
+        "IGNWPS",
+        "PM Vidhawa Pension Yojana"
+      ],
+      "hi-IN": [
+        "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना",
+        "प्रधानमंत्री विधवा पेंशन योजना"
+      ],
+      "mr-IN": [
+        "इंदिरा गांधी राष्ट्रीय विधवा निवृत्तीवेतन योजना",
+        "प्रधानमंत्री विधवा पेन्शन योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "woman",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://nsap.nic.in/",
+    "benefit": {
+      "benefit_type": "monthly_pension",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Monthly central DBT widow pension (with state top-up where applicable); transitioned to IGNOAPS enhanced rate upon reaching age 80.",
+        "hi-IN": "BPL विधवा महिलाओं के लिए मासिक केंद्रीय DBT पेंशन; 80 वर्ष पूर्ण होने पर वृद्धावस्था पेंशन की उच्च दर लागू होती है।",
+        "mr-IN": "BPL विधवा महिलांसाठी केंद्राची मासिक DBT पेन्शन; वय 80 वर्षे पूर्ण झाल्यावर वृद्धावस्था पेन्शनचा लाभ."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Rural Development, Government of India",
+    "source_version_ids": [
+      "nsap_ignwps__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1__mr_IN",
+      "scheme_version_id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1",
+      "locale": "mr-IN",
+      "title": "इंदिरा गांधी राष्ट्रीय विधवा निवृत्तीवेतन योजना",
+      "summary": "40 ते 79 वयोगटातील BPL विधवा महिलांना मासिक अर्थसहाय्य देणारी केंद्र सरकारची NSAP योजना.",
+      "eligibility_overview": "BPL कुटुंबातील 40 ते 79 वयोगटातील विधवा महिला.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_ignwps__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1__hi_IN",
+      "scheme_version_id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1",
+      "locale": "hi-IN",
+      "title": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना",
+      "summary": "40 से 79 वर्ष की BPL विधवा महिलाओं को मासिक सहायता प्रदान करने वाली केंद्रीय NSAP योजना।",
+      "eligibility_overview": "BPL परिवार से संबंधित 40 से 79 वर्ष की विधवा महिला।",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_ignwps__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1__en_IN",
+      "scheme_version_id": "social_welfare_indira_gandhi_national_widow_pension_scheme_ignw_fd2ad9f6__v1",
+      "locale": "en-IN",
+      "title": "Indira Gandhi National Widow Pension Scheme (IGNWPS / PM Vidhawa Pension Yojana)",
+      "summary": "Central NSAP social assistance pension (PM Vidhawa Pension Yojana) providing monthly support to BPL widows aged 40 to 79 years.",
+      "eligibility_overview": "Widow aged 40 to 79 years belonging to a BPL household.",
+      "important_notes": [],
+      "source_version_ids": [
+        "nsap_ignwps__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

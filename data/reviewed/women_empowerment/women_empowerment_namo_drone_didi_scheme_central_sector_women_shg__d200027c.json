@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "a0965e65510251cc2f458b46ea734fa08542b6e4576056aa8667b9449db3f60d",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "agri_namo_drone_didi__v1",
+    "source_id": "agri_namo_drone_didi",
+    "version": 1,
+    "url": "https://agriwelfare.gov.in/#agri_namo_drone_didi",
+    "publisher": "Department of Agriculture & Farmers Welfare / DAY-NRLM, Government of India",
+    "document_title": "Namo Drone Didi Scheme (Central Sector Women SHG Agri-Drone Scheme)",
+    "evidence_locator": "agriwelfare.gov.in — Namo Drone Didi Operational Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "c2c803ff4a8b37bc857760ef89d563852f09a642da76ac950cca4b92ab30a2a7",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": "2024-01-01",
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c",
+    "canonical_slug": "namo-drone-didi-scheme-central-sector-women-shg-agri-drone-scheme-07b9db",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "shg-collective",
+      "agri-drone",
+      "80-percent-subsidy",
+      "remote-pilot-skill",
+      "day-nrlm"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1",
+    "scheme_id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c",
+    "revision": 1,
+    "official_name": "Namo Drone Didi Scheme (Central Sector Women SHG Agri-Drone Scheme)",
+    "aliases": {
+      "en-IN": [
+        "Namo Drone Didi Scheme",
+        "SHG Agri Drone Subsidy Scheme"
+      ],
+      "hi-IN": [
+        "नमो ड्रोन दीदी योजना (महिला स्वयं सहायता समूह)"
+      ],
+      "mr-IN": [
+        "नमो ड्रोन दिदी योजना (महिला बचत गट कृषी ड्रोन अनुदान)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://agriwelfare.gov.in/",
+    "benefit": {
+      "benefit_type": "capital_subsidy_and_drone_pilot_training",
+      "amount_inr": 800000.0,
+      "amount_description": {
+        "mr-IN": "निवडलेल्या महिला बचत गटांना कृषी ड्रोन खरेदीवर 80% केंद्रीय अनुदान (कमाल ₹8,00,000), उर्वरित रकमेसाठी AIF कर्ज व पात्र सदस्याला ड्रोन पायलट प्रशिक्षण.",
+        "hi-IN": "चयनित महिला SHG को कृषि ड्रोन लागत पर 80% केंद्रीय सब्सिडी (अधिकतम ₹8 लाख), शेष हेतु AIF ऋण तथा ड्रोन पायलट प्रशिक्षण।",
+        "en-IN": "80% Central Financial Assistance up to INR 8,00,000 on agricultural spraying drone package for selected Women SHGs, remaining balance supportable via AIF loan (3% subvention), plus DGCA remote pilot skill training for selected SHG member."
+      },
+      "recurring": false
+    },
+    "effective_from": "2024-01-01",
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Agriculture & Farmers Welfare / DAY-NRLM, Government of India",
+    "source_version_ids": [
+      "agri_namo_drone_didi__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1",
+      "locale": "mr-IN",
+      "title": "नमो ड्रोन दिदी योजना (महिला बचत गट कृषी ड्रोन अनुदान)",
+      "summary": "DAY-NRLM अंतर्गत सक्रिय महिला बचत गट / प्रभाग संघांना (CLF) शेतीमध्ये फवारणी सेवा देण्यासाठी 80% अनुदानावर (₹8 लाखांपर्यंत) कृषी ड्रोन व महिला पायलट प्रशिक्षण.",
+      "eligibility_overview": "फक्त DAY-NRLM अंतर्गत सक्रिय महिला बचत गट (SHG) किंवा CLF ला लागू (वैयक्तिक अर्ज पात्र नाही); प्रशिक्षणार्थी महिला सदस्य सामान्यतः 10 वी उत्तीर्ण व वैद्यकीयदृष्ट्या तंदुरुस्त.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "agri_namo_drone_didi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1",
+      "locale": "hi-IN",
+      "title": "नमो ड्रोन दीदी योजना (महिला स्वयं सहायता समूह)",
+      "summary": "DAY-NRLM के अंतर्गत चयनित महिला SHG/CLF को कृषि छिड़काव सेवा व्यवसाय हेतु 80% सब्सिडी पर ड्रोन एवं पायलट प्रशिक्षण।",
+      "eligibility_overview": "केवल DAY-NRLM के सक्रिय महिला SHG/CLF हेतु (व्यक्तिगत आवेदन अपात्र); पायलट प्रशिक्षण हेतु चयनित सदस्या 10वीं उत्तीर्ण व फिट।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "agri_namo_drone_didi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1__en_IN",
+      "scheme_version_id": "women_empowerment_namo_drone_didi_scheme_central_sector_women_shg__d200027c__v1",
+      "locale": "en-IN",
+      "title": "Namo Drone Didi Scheme (Central Sector Women SHG Agri-Drone Scheme)",
+      "summary": "Central Sector collective SHG scheme empowering selected DAY-NRLM Women SHGs/CLFs (individuals cannot apply independently) with 80% subsidy up to INR 8 lakh for agri-spraying drones and pilot skilling.",
+      "eligibility_overview": "Collective-only eligibility: active Women SHG or Cluster Level Federation (CLF) under DAY-NRLM in viable agricultural clusters (individuals cannot apply independently); nominated member for remote pilot training typically Class 10+ passed and medically fit per civil aviation norms.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "agri_namo_drone_didi__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

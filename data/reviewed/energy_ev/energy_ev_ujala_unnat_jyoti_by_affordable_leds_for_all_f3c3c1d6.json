@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "7c99418c39aebd8e81360c7354e95d518183ce21856639ec05363ddea3fab04c",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "eesl_ujala__v1",
+    "source_id": "eesl_ujala",
+    "version": 1,
+    "url": "https://www.pib.gov.in/",
+    "publisher": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+    "document_title": "UJALA (Unnat Jyoti by Affordable LEDs for All)",
+    "evidence_locator": "MoP / EESL UJALA National Energy Efficiency Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "19ef9c87413e48644a96939ab50c01685ef2bf05be2e8bd494b76a80bd842c7a",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6",
+    "canonical_slug": "ujala-unnat-jyoti-by-affordable-leds-for-all-157d2e",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "energy-efficiency",
+      "led",
+      "household",
+      "eesl"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1",
+    "scheme_id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6",
+    "revision": 1,
+    "official_name": "UJALA (Unnat Jyoti by Affordable LEDs for All)",
+    "aliases": {
+      "en-IN": [
+        "UJALA LED Programme",
+        "EESL UJALA"
+      ],
+      "hi-IN": [
+        "उजाला (UJALA) एलईडी ऊर्जा दक्षता योजना"
+      ],
+      "mr-IN": [
+        "उजाला (UJALA) एलईडी ऊर्जा बचत योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://www.eeslindia.org/",
+    "benefit": {
+      "benefit_type": "subsidized_efficient_appliances",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Subsidized BEE-certified energy-efficient LED bulbs, LED tube lights, and 5-star ceiling fans for domestic electricity consumers to cut household power bills.",
+        "hi-IN": "घरेलू बिजली उपभोक्ताओं को बिजली बिल घटाने हेतु सब्सिडी दर पर LED बल्ब, ट्यूबलाइट और 5-स्टार सीलिंग फैन।",
+        "mr-IN": "घरगुती वीज बिल कमी करण्यासाठी ग्राहकांना सवलतीच्या दरात LED बल्ब, ट्यूबलाइट आणि 5-स्टार पंखे."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+    "source_version_ids": [
+      "eesl_ujala__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1__mr_IN",
+      "scheme_version_id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1",
+      "locale": "mr-IN",
+      "title": "उजाला (UJALA) एलईडी ऊर्जा बचत योजना",
+      "summary": "मीटर असलेल्या घरगुती ग्राहकांना परवडणारे LED बल्ब व 5-स्टार पंखे देणारी EESL ची राष्ट्रीय ऊर्जा बचत योजना.",
+      "eligibility_overview": "स्थानिक DISCOM चे वैध मीटर असलेले कोणतेही घरगुती वीज ग्राहक कुटुंब.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "eesl_ujala__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1__hi_IN",
+      "scheme_version_id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1",
+      "locale": "hi-IN",
+      "title": "उजाला (UJALA) एलईडी ऊर्जा दक्षता योजना",
+      "summary": "EESL द्वारा संचालित राष्ट्रीय ऊर्जा दक्षता योजना जो मीटर युक्त घरेलू उपभोक्ताओं को किफायती LED व 5-स्टार पंखे उपलब्ध कराती है।",
+      "eligibility_overview": "अपने DISCOM से वैध मीटर युक्त घरेलू बिजली कनेक्शन वाला कोई भी भारतीय परिवार।",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "eesl_ujala__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1__en_IN",
+      "scheme_version_id": "energy_ev_ujala_unnat_jyoti_by_affordable_leds_for_all_f3c3c1d6__v1",
+      "locale": "en-IN",
+      "title": "UJALA (Unnat Jyoti by Affordable LEDs for All)",
+      "summary": "National household energy-efficiency campaign implemented by EESL offering affordable LED lighting and 5-star fans to metered domestic electricity consumers.",
+      "eligibility_overview": "Any domestic household in India with an active metered electricity connection from its DISCOM.",
+      "important_notes": [
+        "Beneficiary scope: household",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "eesl_ujala__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

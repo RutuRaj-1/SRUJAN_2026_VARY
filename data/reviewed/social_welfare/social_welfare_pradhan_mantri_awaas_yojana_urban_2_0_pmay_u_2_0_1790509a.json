@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "244d9b6ddaa5fdb3aad9f1c085896715942cf7ab99cd4b5a951eeead6e747d03",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mohua_pmay_u2__v1",
+    "source_id": "mohua_pmay_u2",
+    "version": 1,
+    "url": "https://pmaymis.gov.in/",
+    "publisher": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+    "document_title": "Pradhan Mantri Awaas Yojana - Urban 2.0 (PMAY-U 2.0)",
+    "evidence_locator": "PMAY-U 2.0 Official Portal (pmaymis.gov.in)",
+    "checksum": "6a6be3967115a560c6f1d98222b019eb259633f14dc083d1cc30bdade719b54a",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a",
+    "canonical_slug": "pradhan-mantri-awaas-yojana-urban-2-0-pmay-u-2-0-510a2a",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "housing",
+      "urban",
+      "ews",
+      "lig",
+      "central"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1",
+    "scheme_id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Awaas Yojana - Urban 2.0 (PMAY-U 2.0)",
+    "aliases": {
+      "en-IN": [
+        "PMAY-U 2.0",
+        "PMAY Urban Housing"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री आवास योजना - शहरी 2.0 (PMAY-U 2.0)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री आवास योजना - शहरी 2.0 (PMAY-U 2.0)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://pmaymis.gov.in/",
+    "benefit": {
+      "benefit_type": "housing_assistance",
+      "amount_inr": 250000.0,
+      "amount_description": {
+        "en-IN": "Central financial assistance up to INR 2.50 lakh per unit across BLC, AHP, ISS, and ARH verticals for urban EWS/LIG/MIG families without a pucca house.",
+        "hi-IN": "शहरी EWS/LIG/MIG परिवारों के लिए BLC, AHP, ISS और ARH घटकों के तहत प्रति इकाई ₹2.50 लाख तक की केंद्रीय सहायता।",
+        "mr-IN": "शहरी भागातील पक्के घर नसलेल्या EWS/LIG/MIG कुटुंबांसाठी BLC, AHP, ISS व ARH घटकांद्वारे प्रति घरकुल ₹2.50 लाखांपर्यंत केंद्रीय मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+    "source_version_ids": [
+      "mohua_pmay_u2__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1__mr_IN",
+      "scheme_version_id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री आवास योजना - शहरी 2.0 (PMAY-U 2.0)",
+      "summary": "पक्के घर नसलेल्या शहरी EWS/LIG/MIG कुटुंबांसाठी (ज्येष्ठ नागरिक, विधवा, दिव्यांग यांना प्राधान्य) केंद्राची शहरी आवास योजना.",
+      "eligibility_overview": "शहरी EWS (उत्पन्न <= ₹3 लाख), LIG (₹3-6 लाख) किंवा MIG कुटुंब, ज्यांच्याकडे भारतात कोठेही पक्के घर नाही.",
+      "important_notes": [],
+      "source_version_ids": [
+        "mohua_pmay_u2__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1__hi_IN",
+      "scheme_version_id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री आवास योजना - शहरी 2.0 (PMAY-U 2.0)",
+      "summary": "पक्के घर से वंचित शहरी EWS/LIG/MIG परिवारों (वरिष्ठ नागरिकों, विधवाओं, दिव्यांगों को प्राथमिकता) के लिए शहरी आवास योजना।",
+      "eligibility_overview": "शहरी EWS (आय <= ₹3 लाख), LIG (₹3-6 लाख) या MIG परिवार जिसके पास भारत में कहीं पक्का मकान न हो और पूर्व आवास सब्सिडी न ली हो।",
+      "important_notes": [],
+      "source_version_ids": [
+        "mohua_pmay_u2__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1__en_IN",
+      "scheme_version_id": "social_welfare_pradhan_mantri_awaas_yojana_urban_2_0_pmay_u_2_0_1790509a__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Awaas Yojana - Urban 2.0 (PMAY-U 2.0)",
+      "summary": "Urban housing mission supporting EWS, LIG, and MIG households without a pucca house, prioritizing seniors, widows, PwDs, slum dwellers, and informal workers.",
+      "eligibility_overview": "Urban EWS (income <= INR 3 lakh), LIG (INR 3-6 lakh), or MIG family owning no pucca house anywhere in India and no prior central/state housing subsidy.",
+      "important_notes": [],
+      "source_version_ids": [
+        "mohua_pmay_u2__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

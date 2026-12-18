@@ -1,0 +1,855 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "e43ef698f3706cbb547268282612e2ceddacc658492bc4a1f63e44cf61f6d659",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "dfs_pmmy_mudra__v1",
+    "source_id": "dfs_pmmy_mudra",
+    "version": 1,
+    "url": "https://www.mudra.org.in/",
+    "publisher": "Department of Financial Services (DFS) / MUDRA Ltd., Government of India",
+    "document_title": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+    "evidence_locator": "DFS & MUDRA Official Guidelines including Tarun Plus ₹20 Lakh Tier [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [
+    {
+      "id": "msme_udyam_reg__v1",
+      "source_id": "msme_udyam_reg",
+      "version": 1,
+      "url": "https://udyamregistration.gov.in/",
+      "publisher": "Ministry of MSME, Government of India",
+      "document_title": "Udyam MSME Registration Portal",
+      "evidence_locator": "Udyam Registration Zero-Fee Online Portal [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "6abe471ffa76fe96aed49135f9fa9b6985282604872774771f354f185fb7e9c1",
+      "retrieved_at": "2026-12-18T09:45:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "uidai_aadhaar_ovd__v1",
+      "source_id": "uidai_aadhaar_ovd",
+      "version": 1,
+      "url": "https://uidai.gov.in/",
+      "publisher": "Unique Identification Authority of India (UIDAI)",
+      "document_title": "Aadhaar Enrolment / Address Update (Officially Valid Document)",
+      "evidence_locator": "UIDAI Enrolment & Update Services [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "549a99f79df39a60e632a9e3e1d951b0958799b9d8912bb0a0148bb73c60986d",
+      "retrieved_at": "2026-12-18T09:45:00Z",
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "reviewer_id": "reviewer_human_owner",
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "APPROVED",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "scheme": {
+    "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0",
+    "canonical_slug": "pradhan-mantri-mudra-yojana-pmmy-shishu-kishor-tarun-tarun-plus-acb36b",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "micro-enterprise",
+      "msme",
+      "collateral-free-credit",
+      "jansamarth",
+      "tarun-plus"
+    ],
+    "beneficiary_type": "business",
+    "active_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+    "scheme_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0",
+    "revision": 1,
+    "official_name": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+    "aliases": {
+      "en-IN": [
+        "PM MUDRA Loan",
+        "PMMY Tarun Plus",
+        "MUDRA Micro Enterprise Credit"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री मुद्रा योजना (PMMY)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री मुद्रा योजना (PMMY)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "business",
+    "coverage_status": "WORKFLOW_READY",
+    "coverage_level": "complete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.jansamarth.in/",
+    "benefit": {
+      "benefit_type": "collateral_free_credit_framework",
+      "amount_inr": 2000000.0,
+      "amount_description": {
+        "en-IN": "Collateral-free institutional business credit tiers: Shishu (up to INR 50,000), Kishor (INR 50,001 to 5 lakh), Tarun (INR 5 lakh to 10 lakh), and Tarun Plus (INR 10 lakh to 20 lakh for entrepreneurs who repaid a prior Tarun loan). Loan sanction is solely at the participating bank/MLI's credit discretion.",
+        "hi-IN": "बिना गारंटी व्यावसायिक ऋण श्रेणियां: शिशु (₹50,000 तक), किशोर (₹50,001 से ₹5 लाख), तरुण (₹5 लाख से ₹10 लाख) व तरुण प्लस (₹10 लाख से ₹20 लाख — पूर्व तरुण ऋण चुकता करने वालों हेतु)। ऋण स्वीकृति बैंक मूल्यांकन के अधीन है।",
+        "mr-IN": "तारणमुक्त व्यवसाय कर्ज श्रेणी: शिशु (₹50,000 पर्यंत), किशोर (₹50,001 ते ₹5 लाख), तरुण (₹5 लाख ते ₹10 लाख) व तरुण प्लस (₹10 लाख ते ₹20 लाख — मागील तरुण कर्ज पूर्ण फेडलेल्यांसाठी). कर्ज मंजुरी बँकेच्या मूल्यमापनावर अवलंबून असते."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Department of Financial Services (DFS) / MUDRA Ltd., Government of India",
+    "source_version_ids": [
+      "dfs_pmmy_mudra__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1__mr_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री मुद्रा योजना (PMMY)",
+      "summary": "बिगर-कॉर्पोरेट व बिगर-शेती सूक्ष्म उद्योगांसाठी बँका व JanSamarth पोर्टलद्वारे ₹20 लाखांपर्यंत तारणमुक्त कर्ज देणारी केंद्रीय योजना.",
+      "eligibility_overview": "बिगर-कॉर्पोरेट उत्पादन/व्यापार/सेवा किंवा पूरक कृषी व्यवसाय, थकबाकीदार नसावा; तरुण प्लससाठी पूर्वीचे तरुण कर्ज परतफेड केलेले आवश्यक.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1__hi_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री मुद्रा योजना (PMMY)",
+      "summary": "गैर-कॉर्पोरेट, गैर-कृषि आय-सृजन उद्यमों हेतु बैंकों व JanSamarth के माध्यम से ₹20 लाख तक बिना गारंटी ऋण की केंद्रीय योजना।",
+      "eligibility_overview": "गैर-कॉर्पोरेट गैर-कृषि विनिर्माण/व्यापार/सेवा या संबद्ध कृषि उद्यम, बैंक डिफॉल्टर न हो; तरुण प्लस हेतु पूर्व तरुण ऋण चुकता होना आवश्यक।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1__en_IN",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+      "summary": "Central micro-enterprise credit programme facilitating collateral-free loans up to INR 20 lakh for non-corporate, non-farm income-generating activities via banks, RRBs, SFBs, and JanSamarth.",
+      "eligibility_overview": "Indian citizen/proprietorship/partnership/enterprise in non-corporate, non-farm manufacturing, trading, services, or allied agri activities, with non-defaulter credit history; Tarun Plus requires full repayment of prior Tarun loan.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "is_indian_citizen",
+      "fact_key": "is_indian_citizen",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "अर्जदार / प्रवर्तक भारतीय नागरिक आहेत का?",
+        "hi-IN": "क्या आवेदक / प्रवर्तक भारतीय नागरिक हैं?",
+        "en-IN": "Is the applicant/promoter an Indian citizen?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "is_non_corporate_non_farm_enterprise",
+      "fact_key": "is_non_corporate_non_farm_enterprise",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "हा बिगर-कॉर्पोरेट व बिगर-शेती (उत्पादन, व्यापार, सेवा किंवा पूरक कृषी) व्यवसाय आहे का?",
+        "hi-IN": "क्या यह गैर-कॉर्पोरेट एवं गैर-कृषि (विनिर्माण, व्यापार, सेवा या कृषि-संबद्ध) उद्यम है?",
+        "en-IN": "Is this a non-corporate, non-farm (manufacturing, trading, service, or allied agri) enterprise?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "is_bank_defaulter",
+      "fact_key": "is_bank_defaulter",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "medium",
+      "prompts": {
+        "mr-IN": "अर्जदाराकडे कोणत्याही बँक किंवा वित्तीय संस्थेची थकबाकी (Default) आहे का?",
+        "hi-IN": "क्या आवेदक किसी बैंक या वित्तीय संस्थान का डिफॉल्टर है?",
+        "en-IN": "Is the applicant currently in default with any bank or financial institution?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "requested_mudra_tier",
+      "fact_key": "requested_mudra_tier",
+      "value_type": "enum",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुम्हाला कोणती MUDRA कर्ज श्रेणी पाहायची आहे?",
+        "hi-IN": "आप किस MUDRA ऋण श्रेणी के बारे में जानकारी चाहते हैं?",
+        "en-IN": "Which MUDRA loan tier corresponds to your requirement?"
+      },
+      "help_text": {},
+      "options": [
+        {
+          "value": "shishu",
+          "labels": {
+            "mr-IN": "शिशु (₹50,000 पर्यंत)",
+            "hi-IN": "शिशु (₹50,000 तक)",
+            "en-IN": "Shishu (up to INR 50,000)"
+          }
+        },
+        {
+          "value": "kishor",
+          "labels": {
+            "mr-IN": "किशोर (₹50,001 ते ₹5 लाख)",
+            "hi-IN": "किशोर (₹50,001 से ₹5 लाख)",
+            "en-IN": "Kishor (INR 50,001 to 5 Lakh)"
+          }
+        },
+        {
+          "value": "tarun",
+          "labels": {
+            "mr-IN": "तरुण (₹5 लाख ते ₹10 लाख)",
+            "hi-IN": "तरुण (₹5 लाख से ₹10 लाख)",
+            "en-IN": "Tarun (INR 5 Lakh to 10 Lakh)"
+          }
+        },
+        {
+          "value": "tarun_plus",
+          "labels": {
+            "mr-IN": "तरुण प्लस (₹10 लाख ते ₹20 लाख)",
+            "hi-IN": "तरुण प्लस (₹10 लाख से ₹20 लाख)",
+            "en-IN": "Tarun Plus (INR 10 Lakh to 20 Lakh)"
+          }
+        }
+      ],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "repaid_previous_tarun_loan",
+      "fact_key": "repaid_previous_tarun_loan",
+      "value_type": "boolean",
+      "units": null,
+      "sensitivity": "low",
+      "prompts": {
+        "mr-IN": "तुम्ही यापूर्वी घेतलेले MUDRA तरुण श्रेणीचे कर्ज पूर्णपणे परतफेड केले आहे का?",
+        "hi-IN": "क्या आपने पहले लिया गया MUDRA तरुण श्रेणी का ऋण सफलतापूर्वक पूरा चुका दिया है?",
+        "en-IN": "Have you previously availed and fully repaid a MUDRA Tarun category loan?"
+      },
+      "help_text": {},
+      "options": [],
+      "min_value": null,
+      "max_value": null,
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "eligibility_rules": [
+    {
+      "id": "rule_pmmy_mudra_v1",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "expression": {
+        "node_type": "logical",
+        "op": "AND",
+        "children": [
+          {
+            "node_type": "comparison",
+            "rule_id": "mudra_citizen",
+            "field_key": "is_indian_citizen",
+            "op": "EQ",
+            "value": true,
+            "max_value": null,
+            "units": null,
+            "source_version_id": "dfs_pmmy_mudra__v1",
+            "reason_code": "INDIAN_CITIZEN"
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "mudra_enterprise",
+            "field_key": "is_non_corporate_non_farm_enterprise",
+            "op": "EQ",
+            "value": true,
+            "max_value": null,
+            "units": null,
+            "source_version_id": "dfs_pmmy_mudra__v1",
+            "reason_code": "NON_CORPORATE_NON_FARM_ENTERPRISE"
+          },
+          {
+            "node_type": "logical",
+            "op": "NOT",
+            "children": [
+              {
+                "node_type": "comparison",
+                "rule_id": "mudra_no_default",
+                "field_key": "is_bank_defaulter",
+                "op": "EQ",
+                "value": true,
+                "max_value": null,
+                "units": null,
+                "source_version_id": "dfs_pmmy_mudra__v1",
+                "reason_code": "CLEAN_CREDIT_REQUIRED"
+              }
+            ]
+          },
+          {
+            "node_type": "comparison",
+            "rule_id": "mudra_valid_tier",
+            "field_key": "requested_mudra_tier",
+            "op": "IN",
+            "value": [
+              "shishu",
+              "kishor",
+              "tarun",
+              "tarun_plus"
+            ],
+            "max_value": null,
+            "units": null,
+            "source_version_id": "dfs_pmmy_mudra__v1",
+            "reason_code": "VALID_PMMY_TIER"
+          },
+          {
+            "node_type": "logical",
+            "op": "OR",
+            "children": [
+              {
+                "node_type": "comparison",
+                "rule_id": "mudra_not_tarun_plus",
+                "field_key": "requested_mudra_tier",
+                "op": "NEQ",
+                "value": "tarun_plus",
+                "max_value": null,
+                "units": null,
+                "source_version_id": "dfs_pmmy_mudra__v1",
+                "reason_code": "STANDARD_PMMY_TIER"
+              },
+              {
+                "node_type": "comparison",
+                "rule_id": "mudra_prior_tarun_repaid",
+                "field_key": "repaid_previous_tarun_loan",
+                "op": "EQ",
+                "value": true,
+                "max_value": null,
+                "units": null,
+                "source_version_id": "dfs_pmmy_mudra__v1",
+                "reason_code": "TARUN_PLUS_PRIOR_REPAYMENT"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage_level": "complete",
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "reason_code": "PMMY_MUDRA_ELIGIBLE",
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_ovd_aadhaar",
+      "code": "ovd_aadhaar",
+      "labels": {
+        "mr-IN": "आधार कार्ड (OVD ओळख व पत्ता पुरावा)",
+        "hi-IN": "आधार कार्ड (OVD पहचान व पता प्रमाण)",
+        "en-IN": "Aadhaar Card (OVD Identity & Address Proof)"
+      },
+      "issuer": "UIDAI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_aadhaar_ovd__v1",
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_pan_card",
+      "code": "pan_card",
+      "labels": {
+        "mr-IN": "पॅन कार्ड (PAN)",
+        "hi-IN": "पैन कार्ड (PAN)",
+        "en-IN": "PAN Card"
+      },
+      "issuer": "Income Tax Department",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_ovd_voter_id",
+      "code": "ovd_voter_id",
+      "labels": {
+        "mr-IN": "मतदार ओळखपत्र (पर्यायी OVD)",
+        "hi-IN": "मतदाता पहचान पत्र (वैकल्पिक OVD)",
+        "en-IN": "Voter ID Card (Alternative OVD)"
+      },
+      "issuer": "Election Commission of India",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_udyam_registration",
+      "code": "udyam_registration",
+      "labels": {
+        "mr-IN": "उद्यम (Udyam) MSME नोंदणी प्रमाणपत्र",
+        "hi-IN": "उद्यम (Udyam) MSME पंजीकरण प्रमाणपत्र",
+        "en-IN": "Udyam MSME Registration Certificate"
+      },
+      "issuer": "Ministry of MSME",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "msme_udyam_reg__v1",
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_shop_act_or_trade_license",
+      "code": "shop_act_or_trade_license",
+      "labels": {
+        "mr-IN": "शॉप ॲक्ट / व्यवसाय परवाना (पर्याय)",
+        "hi-IN": "शॉप एक्ट / व्यापार लाइसेंस (विकल्प)",
+        "en-IN": "Shop & Establishment / Trade License (Alternative)"
+      },
+      "issuer": "State Labour Dept / Municipal Authority",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mudra_business_plan",
+      "code": "mudra_business_plan",
+      "labels": {
+        "mr-IN": "व्यवसाय प्रकल्प अहवाल व कोटेशन",
+        "hi-IN": "व्यवसाय परियोजना रिपोर्ट व कोटेशन",
+        "en-IN": "Business Plan / Project Report & Equipment Quotation"
+      },
+      "issuer": "Applicant / Enterprise",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_tarun_loan_closure_cert",
+      "code": "tarun_loan_closure_cert",
+      "labels": {
+        "mr-IN": "मागील तरुण कर्ज पूर्ण परतफेड प्रमाणपत्र",
+        "hi-IN": "पिछले तरुण ऋण की पूर्ण चुकौती प्रमाणपत्र",
+        "en-IN": "Previous Tarun Loan Full Repayment / Closure Certificate"
+      },
+      "issuer": "Previous Lending Bank / MLI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "dfs_pmmy_mudra__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "document_groups": [
+    {
+      "id": "grp_mudra_identity_kyc",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "title": {
+        "mr-IN": "ओळख व KYC पुरावा (कोणताही एक)",
+        "hi-IN": "पहचान व KYC प्रमाण (कोई एक)",
+        "en-IN": "Applicant Identity Proof (Any 1)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_business_proof",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "title": {
+        "mr-IN": "व्यवसाय नोंदणी प्रमाणपत्र (कोणताही एक)",
+        "hi-IN": "व्यवसाय पंजीकरण प्रमाण (कोई एक)",
+        "en-IN": "Business Registration Proof (Any 1)"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_project_plan",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "title": {
+        "mr-IN": "व्यवसाय प्रकल्प अहवाल व कोटेशन",
+        "hi-IN": "व्यवसाय परियोजना रिपोर्ट व कोटेशन",
+        "en-IN": "Business Plan & Equipment/Working Capital Quotation"
+      },
+      "min_required": 1,
+      "condition_expression": null,
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_tarun_plus_repayment",
+      "scheme_version_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "title": {
+        "mr-IN": "मागील तरुण कर्ज पूर्ण परतफेड प्रमाणपत्र (तरुण प्लससाठी)",
+        "hi-IN": "पिछले तरुण ऋण की चुकौती प्रमाणपत्र (तरुण प्लस हेतु)",
+        "en-IN": "Prior Tarun Loan Full Repayment Certificate (Required for Tarun Plus)"
+      },
+      "min_required": 1,
+      "condition_expression": {
+        "node_type": "comparison",
+        "rule_id": "mudra_cond_tp",
+        "field_key": "requested_mudra_tier",
+        "op": "EQ",
+        "value": "tarun_plus",
+        "max_value": null,
+        "units": null,
+        "source_version_id": "dfs_pmmy_mudra__v1",
+        "reason_code": "TARUN_PLUS_TRACK_RECORD"
+      },
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_mandatory": true,
+      "is_synthetic": false
+    }
+  ],
+  "document_group_members": [
+    {
+      "id": "grp_mudra_identity_kyc__doc_ovd_aadhaar",
+      "group_id": "grp_mudra_identity_kyc",
+      "document_type_id": "doc_ovd_aadhaar",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_identity_kyc__doc_pan_card",
+      "group_id": "grp_mudra_identity_kyc",
+      "document_type_id": "doc_pan_card",
+      "is_preferred": false,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_identity_kyc__doc_ovd_voter_id",
+      "group_id": "grp_mudra_identity_kyc",
+      "document_type_id": "doc_ovd_voter_id",
+      "is_preferred": false,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_business_proof__doc_udyam_registration",
+      "group_id": "grp_mudra_business_proof",
+      "document_type_id": "doc_udyam_registration",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_business_proof__doc_shop_act_or_trade_license",
+      "group_id": "grp_mudra_business_proof",
+      "document_type_id": "doc_shop_act_or_trade_license",
+      "is_preferred": false,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_project_plan__doc_mudra_business_plan",
+      "group_id": "grp_mudra_project_plan",
+      "document_type_id": "doc_mudra_business_plan",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    },
+    {
+      "id": "grp_mudra_tarun_plus_repayment__doc_tarun_loan_closure_cert",
+      "group_id": "grp_mudra_tarun_plus_repayment",
+      "document_type_id": "doc_tarun_loan_closure_cert",
+      "is_preferred": true,
+      "notes": {},
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_udyam_msme_registration",
+      "title": {
+        "mr-IN": "उद्यम (Udyam) MSME ऑनलाइन नोंदणी",
+        "hi-IN": "उद्यम (Udyam) MSME ऑनलाइन पंजीकरण",
+        "en-IN": "Udyam MSME Online Registration (Free Official Portal)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "Ministry of MSME, Government of India",
+      "official_url": "https://udyamregistration.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जिल्हा उद्योग केंद्र (DIC) / CSC केंद्र",
+        "hi-IN": "जिला उद्योग केंद्र (DIC) / CSC केंद्र",
+        "en-IN": "District Industries Centre (DIC) / CSC"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "en-IN": "Free of cost; instant online certificate on official portal"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "msme_udyam_reg__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_uidai_aadhaar_ovd",
+      "title": {
+        "mr-IN": "आधार नोंदणी / पत्ता अद्ययावत सेवा (UIDAI)",
+        "hi-IN": "आधार नामांकन / पता अपडेट सेवा (UIDAI)",
+        "en-IN": "Aadhaar Enrolment / Address Update (UIDAI)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "UIDAI / Aadhaar Seva Kendra",
+      "official_url": "https://uidai.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आधार सेवा केंद्र / बँक किंवा पोस्ट ऑफिस केंद्र",
+        "hi-IN": "आधार सेवा केंद्र / बैंक या डाकघर केंद्र",
+        "en-IN": "Aadhaar Seva Kendra / Designated Bank or Post Office"
+      },
+      "known_fee_inr": 50.0,
+      "known_timeline_text": {
+        "en-IN": "Enrolment free; demographic update INR 50 (~7-30 days)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "uidai_aadhaar_ovd__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "dependency_edges": [
+    {
+      "id": "edge_mudra_udyam_portal",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_udyam_registration",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_udyam_msme_registration",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "msme_udyam_reg__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "edge_mudra_aadhaar_uidai",
+      "from_node_type": "document_type",
+      "from_node_id": "doc_ovd_aadhaar",
+      "to_node_type": "prerequisite_service",
+      "to_node_id": "svc_uidai_aadhaar_ovd",
+      "relation": "ISSUED_BY",
+      "condition_expression": null,
+      "source_version_id": "uidai_aadhaar_ovd__v1",
+      "is_synthetic": false
+    }
+  ],
+  "application_steps": [
+    {
+      "id": "step_mudra_1_docs",
+      "parent_type": "scheme_version",
+      "parent_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "KYC व व्यवसाय नोंदणी तपासा",
+        "hi-IN": "KYC व व्यवसाय पंजीकरण जांचें",
+        "en-IN": "Verify KYC, Business Registration & Project Plan"
+      },
+      "description": {
+        "mr-IN": "आधार/पॅन, उद्यम नोंदणी किंवा व्यवसाय परवाना आणि प्रकल्प अहवाल तयार ठेवा (बँक पासवर्ड/OTP शेअर करू नका).",
+        "hi-IN": "आधार/पैन, उद्यम पंजीकरण या ट्रेड लाइसेंस और परियोजना रिपोर्ट तैयार रखें।",
+        "en-IN": "Ensure KYC OVD, Udyam/Trade license, and business plan/quotations are ready."
+      },
+      "completion_criteria": {
+        "mr-IN": "कागदपत्रे तयार",
+        "hi-IN": "दस्तावेज़ तैयार",
+        "en-IN": "Required documents verified"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "document_check",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_mudra_2_apply",
+      "parent_type": "scheme_version",
+      "parent_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "step_number": 2,
+      "title": {
+        "mr-IN": "JanSamarth पोर्टल किंवा बँक शाखेत अर्ज करा",
+        "hi-IN": "JanSamarth पोर्टल या बैंक शाखा में आवेदन करें",
+        "en-IN": "Apply via JanSamarth Portal or Participating Bank Branch"
+      },
+      "description": {
+        "mr-IN": "jansamarth.in वर पात्रता तपासून अर्ज सादर करा किंवा थेट बँक शाखेशी संपर्क साधा; अनधिकृत मध्यस्थ टाळा.",
+        "hi-IN": "jansamarth.in पर डिजिटल आवेदन करें या सीधे बैंक शाखा से संपर्क करें; अनधिकृत एजेंटों से बचें।",
+        "en-IN": "Apply online via jansamarth.in or directly at a participating bank/RRB/SFB branch; avoid third-party agents."
+      },
+      "completion_criteria": {
+        "mr-IN": "अर्ज क्रमांक नोंदवला",
+        "hi-IN": "आवेदन संदर्भ संख्या दर्ज की",
+        "en-IN": "Application reference recorded"
+      },
+      "depends_on_step_ids": [
+        "step_mudra_1_docs"
+      ],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://www.jansamarth.in/",
+      "illustration_ref": null,
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_mudra_3_appraisal",
+      "parent_type": "scheme_version",
+      "parent_id": "finance_banking_pradhan_mantri_mudra_yojana_pmmy_shishu_kishor_t_d3d08bd0__v1",
+      "step_number": 3,
+      "title": {
+        "mr-IN": "बँक मूल्यांकन व अधिकृत निर्णय",
+        "hi-IN": "बैंक मूल्यांकन व आधिकारिक निर्णय",
+        "en-IN": "Track Bank Credit Appraisal"
+      },
+      "description": {
+        "mr-IN": "कर्ज मंजुरी ही पूर्णतः संबंधित बँक/MLI च्या पत मूल्यमापनावर अवलंबून असते (मंजुरीची कोणतीही हमी नाही).",
+        "hi-IN": "ऋण स्वीकृति पूर्णतः संबंधित बैंक/MLI के क्रेडिट मूल्यांकन पर निर्भर करती है।",
+        "en-IN": "Loan approval is solely at the participating bank/lender's credit appraisal discretion."
+      },
+      "completion_criteria": {
+        "mr-IN": "अर्ज स्थिती नोंदवली",
+        "hi-IN": "स्थिति दर्ज की",
+        "en-IN": "Self-reported lender review status recorded"
+      },
+      "depends_on_step_ids": [
+        "step_mudra_2_apply"
+      ],
+      "expected_input_type": "self_confirm",
+      "official_deep_link": null,
+      "illustration_ref": null,
+      "source_version_id": "dfs_pmmy_mudra__v1",
+      "is_synthetic": false
+    },
+    {
+      "id": "step_udyam_1_register",
+      "parent_type": "prerequisite_service",
+      "parent_id": "svc_udyam_msme_registration",
+      "step_number": 1,
+      "title": {
+        "mr-IN": "अधिकृत Udyam पोर्टलवर मोफत नोंदणी करा",
+        "hi-IN": "आधिकारिक Udyam पोर्टल पर निःशुल्क पंजीकरण करें",
+        "en-IN": "Complete Free Udyam Registration Online"
+      },
+      "description": {
+        "mr-IN": "udyamregistration.gov.in वर आधार व पॅन वापरून उद्यम MSME प्रमाणपत्र मोफत मिळवा.",
+        "hi-IN": "udyamregistration.gov.in पर आधार व पैन द्वारा निःशुल्क उद्यम MSME प्रमाणपत्र प्राप्त करें।",
+        "en-IN": "Register free on udyamregistration.gov.in using promoter Aadhaar and PAN to download Udyam Certificate."
+      },
+      "completion_criteria": {
+        "mr-IN": "उद्यम प्रमाणपत्र प्राप्त",
+        "hi-IN": "उद्यम प्रमाणपत्र प्राप्त",
+        "en-IN": "Udyam Certificate downloaded"
+      },
+      "depends_on_step_ids": [],
+      "expected_input_type": "portal_action",
+      "official_deep_link": "https://udyamregistration.gov.in/",
+      "illustration_ref": null,
+      "source_version_id": "msme_udyam_reg__v1",
+      "is_synthetic": false
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "ec45680eb2cb1f2cfd6f2548d3199c046227473e7b6aa33809921b294689e2f4",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "pfrda_nps_all_citizen__v1",
+    "source_id": "pfrda_nps_all_citizen",
+    "version": 1,
+    "url": "https://www.npstrust.org.in/",
+    "publisher": "Pension Fund Regulatory and Development Authority (PFRDA), Government of India",
+    "document_title": "National Pension System (NPS) — All Citizen Model",
+    "evidence_locator": "PFRDA / NPS Trust Official Guidelines (npstrust.org.in) [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "5a083dbcb68d653979173c47b7cfab40c5eec4460cac598195ee6f1d2815996f",
+    "retrieved_at": "2026-12-18T09:45:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b",
+    "canonical_slug": "national-pension-system-nps-all-citizen-model-5ab6e9",
+    "primary_domain_id": "finance_banking",
+    "secondary_tags": [
+      "pension",
+      "retirement",
+      "pfrda",
+      "e-nps"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1",
+    "scheme_id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b",
+    "revision": 1,
+    "official_name": "National Pension System (NPS) — All Citizen Model",
+    "aliases": {
+      "en-IN": [
+        "NPS All Citizen",
+        "e-NPS Retirement Account"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय पेंशन प्रणाली (NPS)"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय निवृत्तीवेतन प्रणाली (NPS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://www.npstrust.org.in/",
+    "benefit": {
+      "benefit_type": "voluntary_pension_account",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "Voluntary market-linked retirement pension system with flexible asset allocation and Section 80CCD tax deductions; informational eligibility only (no investment recommendations).",
+        "hi-IN": "स्वैच्छिक दीर्घकालिक सेवानिवृत्ति पेंशन प्रणाली जिसमें परिसंपत्ति आवंटन विकल्प और धारा 80CCD कर लाभ उपलब्ध हैं।",
+        "mr-IN": "ऐच्छिक दीर्घकालीन निवृत्तीवेतन प्रणाली (कलम 80CCD कर सवलतीसह); केवळ माहितीपर मार्गदर्शन."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Pension Fund Regulatory and Development Authority (PFRDA), Government of India",
+    "source_version_ids": [
+      "pfrda_nps_all_citizen__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1__mr_IN",
+      "scheme_version_id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय निवृत्तीवेतन प्रणाली (NPS)",
+      "summary": "18 ते 70 वयोगटातील भारतीय नागरिकांसाठी (निवासी व NRI) e-NPS किंवा बँकांमार्फत उपलब्ध ऐच्छिक पेन्शन खाते.",
+      "eligibility_overview": "KYC पूर्ण करणारे 18 ते 70 वयोगटातील भारतीय नागरिक (निवासी किंवा NRI).",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "pfrda_nps_all_citizen__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1__hi_IN",
+      "scheme_version_id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय पेंशन प्रणाली (NPS)",
+      "summary": "18 से 70 वर्ष के भारतीय नागरिकों (निवासी व NRI) के लिए e-NPS या बैंक POP द्वारा संचालित स्वैच्छिक पेंशन योजना।",
+      "eligibility_overview": "KYC मानदंड पूरा करने वाले 18 से 70 वर्ष के भारतीय नागरिक (निवासी या NRI)।",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "pfrda_nps_all_citizen__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1__en_IN",
+      "scheme_version_id": "finance_banking_national_pension_system_nps_all_citizen_model_fee6548b__v1",
+      "locale": "en-IN",
+      "title": "National Pension System (NPS) — All Citizen Model",
+      "summary": "Voluntary PFRDA-regulated retirement pension account open to Indian citizens (resident or NRI) aged 18 to 70 via e-NPS or Points of Presence.",
+      "eligibility_overview": "Indian citizen (resident or NRI) aged 18 to 70 years complying with KYC norms.",
+      "important_notes": [
+        "Informational eligibility & official channel guidance only; no financial/investment advice or approval guarantee.",
+        "Never share bank account PINs, passwords, or OTPs."
+      ],
+      "source_version_ids": [
+        "pfrda_nps_all_citizen__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

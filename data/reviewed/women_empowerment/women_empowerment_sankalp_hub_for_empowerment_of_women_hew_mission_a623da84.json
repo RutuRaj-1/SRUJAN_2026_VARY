@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "a9328ddc23c3381973ed98b94d871b7a911d7a3fc3d7d833fc9cd60503945693",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mwcd_sankalp_hew__v1",
+    "source_id": "mwcd_sankalp_hew",
+    "version": 1,
+    "url": "https://wcd.gov.in/#mwcd_sankalp_hew",
+    "publisher": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "document_title": "SANKALP: Hub for Empowerment of Women (HEW — Mission Shakti)",
+    "evidence_locator": "wcd.gov.in — Mission Shakti SANKALP HEW Framework [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "96ee57518962226c52236628ae1e2e2213c55915a614cc0247e9606b3c19d820",
+    "retrieved_at": "2026-12-18T10:05:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84",
+    "canonical_slug": "sankalp-hub-for-empowerment-of-women-hew-mission-shakti-0fbddc",
+    "primary_domain_id": "women_empowerment",
+    "secondary_tags": [
+      "scheme-convergence",
+      "skill-referral",
+      "financial-literacy",
+      "mission-shakti",
+      "dhew"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1",
+    "scheme_id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84",
+    "revision": 1,
+    "official_name": "SANKALP: Hub for Empowerment of Women (HEW — Mission Shakti)",
+    "aliases": {
+      "en-IN": [
+        "SANKALP HEW",
+        "District Hub for Empowerment of Women DHEW"
+      ],
+      "hi-IN": [
+        "संकल्प: महिला सशक्तिकरण केंद्र (HEW / DHEW — मिशन शक्ति)"
+      ],
+      "mr-IN": [
+        "संकल्प: महिला सक्षमीकरण केंद्र (HEW / DHEW — मिशन शक्ती)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "service_centre",
+    "official_url": "https://wcd.gov.in/",
+    "benefit": {
+      "benefit_type": "institutional_facilitation_and_convergence",
+      "amount_inr": null,
+      "amount_description": {
+        "mr-IN": "जिल्हास्तरीय DHEW केंद्रांद्वारे शासकीय योजनांची माहिती, डिजिटल/आर्थिक साक्षरता, कौशल्य विकास व रोजगार जोडणी तसेच कायदेशीर मार्गदर्शन.",
+        "hi-IN": "जिला स्तरीय DHEW के माध्यम से सरकारी योजनाओं का मार्गदर्शन, वित्तीय व डिजिटल साक्षरता एवं कौशल/रोजगार लिंकेज।",
+        "en-IN": "District Hub for Empowerment of Women (DHEW) facilitation service bridging information gaps on welfare schemes, legal/social guidance, digital/financial literacy, and skill/livelihood referrals (no direct cash transfer)."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+    "source_version_ids": [
+      "mwcd_sankalp_hew__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1__mr_IN",
+      "scheme_version_id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1",
+      "locale": "mr-IN",
+      "title": "संकल्प: महिला सक्षमीकरण केंद्र (HEW / DHEW — मिशन शक्ती)",
+      "summary": "महिलांना सर्व केंद्र व राज्य शासकीय योजना, कौशल्य प्रशिक्षण, कर्ज व कायदेशीर हक्कांची एकत्रित माहिती व सहाय्य मिळवून देणारे मिशन शक्ती अंतर्गत जिल्हा सक्षमीकरण केंद्र.",
+      "eligibility_overview": "शासकीय योजना, कौशल्य विकास, कायदेशीर किंवा उपजीविका मार्गदर्शन शोधणारी कोणतीही महिला व तरुणी (कोणतीही उत्पन्न किंवा वयाची अट नाही).",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_sankalp_hew__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1__hi_IN",
+      "scheme_version_id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1",
+      "locale": "hi-IN",
+      "title": "संकल्प: महिला सशक्तिकरण केंद्र (HEW / DHEW — मिशन शक्ति)",
+      "summary": "महिलाओं को सरकारी योजनाओं, कौशल प्रशिक्षण, ऋण व कानूनी अधिकारों की जानकारी एवं सहायता प्रदान करने हेतु जिला स्तरीय नेटवर्क।",
+      "eligibility_overview": "सरकारी योजनाओं, कौशल विकास, वित्तीय साक्षरता या कानूनी सहायता की इच्छुक कोई भी महिला।",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_sankalp_hew__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1__en_IN",
+      "scheme_version_id": "women_empowerment_sankalp_hub_for_empowerment_of_women_hew_mission_a623da84__v1",
+      "locale": "en-IN",
+      "title": "SANKALP: Hub for Empowerment of Women (HEW — Mission Shakti)",
+      "summary": "Mission Shakti Samarthya institutional network operating District Hubs for Empowerment of Women (DHEW) to guide women across welfare entitlements, skill training, entrepreneurship, and financial literacy.",
+      "eligibility_overview": "Open institutional support and facilitation hub accessible to all women and adolescent girls seeking government scheme navigation, skill referrals, or digital/financial literacy.",
+      "important_notes": [
+        "Verify active official portal notices (Ladki Bahin e-KYC / PMMVY 2.0 / Mission Shakti / SHG LokOS) before applying.",
+        "Informational guidance only; final sanction rests with the competent department or bank."
+      ],
+      "source_version_ids": [
+        "mwcd_sankalp_hew__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

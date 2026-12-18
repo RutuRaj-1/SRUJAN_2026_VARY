@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "ae6de3639b2190c6ee020e3f90f7b1c053375d80985b26e8537baccc646490a7",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mnre_pm_kusum_comp_c__v1",
+    "source_id": "mnre_pm_kusum_comp_c",
+    "version": 1,
+    "url": "https://pmkusum.mnre.gov.in/#mnre_pm_kusum_comp_c",
+    "publisher": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "document_title": "PM-KUSUM Component C — Solarisation of Grid-Connected Agri Pumps & Feeders",
+    "evidence_locator": "MNRE PM-KUSUM Component C (IPS & FLS) Official Framework [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "519136b7c3dacf9b3459dd21c6189d6256406519f3191bc04a6fcec83e922598",
+    "retrieved_at": "2026-12-18T09:00:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c",
+    "canonical_slug": "pm-kusum-component-c-solarisation-of-grid-connected-agri-pumps-feeders-c30f1c",
+    "primary_domain_id": "energy_ev",
+    "secondary_tags": [
+      "pm-kusum",
+      "farmer",
+      "feeder-solarisation",
+      "cfa"
+    ],
+    "beneficiary_type": "farmer",
+    "active_version_id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1",
+    "scheme_id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c",
+    "revision": 1,
+    "official_name": "PM-KUSUM Component C — Solarisation of Grid-Connected Agri Pumps & Feeders",
+    "aliases": {
+      "en-IN": [
+        "PM-KUSUM Component C",
+        "Feeder Level Solarisation FLS"
+      ],
+      "hi-IN": [
+        "पीएम-कुसुम घटक C (कृषि पंप व फीडर सोलराइजेशन)"
+      ],
+      "mr-IN": [
+        "पीएम-कुसुम घटक C (कृषी पंप व फीडर सोलरायझेशन)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "farmer",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "institutional",
+    "official_url": "https://pmkusum.mnre.gov.in/",
+    "benefit": {
+      "benefit_type": "central_financial_assistance",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "30% Central Financial Assistance (up to 50% in NE/hilly states) of benchmark/tender cost to solarise existing grid-connected agricultural pumps or agricultural feeders; surplus solar power sold to DISCOM.",
+        "hi-IN": "मौजूदा ग्रिड कृषि पंपों या कृषि फीडरों के सोलराइजेशन हेतु 30% केंद्रीय सहायता (पहाड़ी/पूर्वोत्तर राज्यों में 50% तक); अतिरिक्त बिजली DISCOM को बिक्री योग्य।",
+        "mr-IN": "अस्तित्वातील ग्रिड कृषी पंप किंवा कृषी फीडर सौर ऊर्जेवर चालवण्यासाठी 30% केंद्रीय अनुदान (डोंगराळ/ईशान्य राज्यांत 50% पर्यंत); अतिरिक्त वीज DISCOM ला विकता येते."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "source_version_ids": [
+      "mnre_pm_kusum_comp_c__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1__mr_IN",
+      "scheme_version_id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1",
+      "locale": "mr-IN",
+      "title": "पीएम-कुसुम घटक C (कृषी पंप व फीडर सोलरायझेशन)",
+      "summary": "शेतकऱ्यांना दिवसा सिंचनासाठी वीज मिळवून देण्यासाठी ग्रिड कृषी पंप (IPS) व कृषी फीडर (FLS) सौर ऊर्जेवर नेणारी केंद्रीय योजना.",
+      "eligibility_overview": "अस्तित्वातील ग्रिड कृषी पंप असलेले शेतकरी (IPS) किंवा राज्य DISCOM च्या फीडर सोलरायझेशन (FLS) अंतर्गत येणारे शेतकरी.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_kusum_comp_c__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1__hi_IN",
+      "scheme_version_id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1",
+      "locale": "hi-IN",
+      "title": "पीएम-कुसुम घटक C (कृषि पंप व फीडर सोलराइजेशन)",
+      "summary": "किसानों को दिन में सिंचाई बिजली उपलब्ध कराने हेतु मौजूदा ग्रिड पंपों (IPS) और कृषि फीडरों (FLS) के सोलराइजेशन की केंद्रीय योजना।",
+      "eligibility_overview": "मौजूदा ग्रिड-कनेक्टेड कृषि पंप धारक किसान (IPS) या राज्य DISCOM के फीडर-स्तरीय सोलराइजेशन (FLS) परियोजना क्षेत्र के किसान।",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_kusum_comp_c__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1__en_IN",
+      "scheme_version_id": "energy_ev_pm_kusum_component_c_solarisation_of_grid_connec_f3f30c3c__v1",
+      "locale": "en-IN",
+      "title": "PM-KUSUM Component C — Solarisation of Grid-Connected Agri Pumps & Feeders",
+      "summary": "MNRE central programme solarising existing grid-connected farm pumps (IPS) and entire agricultural feeders (FLS) via DISCOMs for reliable daytime irrigation power.",
+      "eligibility_overview": "Farmers holding existing grid-connected agricultural pumps (Individual Pump Solarisation) or covered under State DISCOM Feeder-Level Solarisation (FLS) projects.",
+      "important_notes": [
+        "Beneficiary scope: farmer",
+        "Checksum reflects curated structured payload; live HTTP snapshot review pending."
+      ],
+      "source_version_ids": [
+        "mnre_pm_kusum_comp_c__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}

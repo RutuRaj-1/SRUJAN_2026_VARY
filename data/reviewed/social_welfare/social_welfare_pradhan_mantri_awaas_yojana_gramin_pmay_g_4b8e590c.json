@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "is_synthetic": false,
+  "content_hash": "b0f30644023a460cef6d16eda7e7c062723af6e597b3cdacdb7820b9175bea7c",
+  "reviewer_id": "reviewer_human_owner",
+  "reviewed_at": "2026-12-18T18:06:08.441734Z",
+  "source_version": {
+    "id": "mord_pmayg__v1",
+    "source_id": "mord_pmayg",
+    "version": 1,
+    "url": "https://pmayg.nic.in/",
+    "publisher": "Ministry of Rural Development, Government of India",
+    "document_title": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+    "evidence_locator": "PMAY-G Portal (pmayg.nic.in) Official Guidelines",
+    "checksum": "37025ddd5e0b14ca7bcd6653b649a93a3e65bbc49f076e216c992270690c9a59",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": "2026-12-18T18:06:08.441734Z",
+    "reviewer_id": "reviewer_human_owner",
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "APPROVED",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "extra_source_versions": [],
+  "scheme": {
+    "id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c",
+    "canonical_slug": "pradhan-mantri-awaas-yojana-gramin-pmay-g-7f27ec",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "housing",
+      "rural",
+      "secc",
+      "central"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1",
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1",
+    "scheme_id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c",
+    "revision": 1,
+    "official_name": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+    "aliases": {
+      "en-IN": [
+        "PMAY-G Rural Housing"
+      ],
+      "hi-IN": [
+        "प्रधानमंत्री आवास योजना - ग्रामीण (PMAY-G)"
+      ],
+      "mr-IN": [
+        "प्रधानमंत्री आवास योजना - ग्रामीण (PMAY-G)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "REVIEWED_DISCOVERY",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://pmayg.nic.in/",
+    "benefit": {
+      "benefit_type": "housing_grant",
+      "amount_inr": 120000.0,
+      "amount_description": {
+        "en-IN": "INR 1,20,000 in plain areas (INR 1,30,000 in hilly/IAP districts) plus INR 12,000 toilet aid (SBM-G) and 90-95 days MGNREGA unskilled wage support.",
+        "hi-IN": "मैदानी क्षेत्रों में ₹1,20,000 (पहाड़ी/IAP क्षेत्रों में ₹1,30,000), शौचालय हेतु ₹12,000 (SBM-G) एवं 90-95 दिन मनरेगा मजदूरी सहायता।",
+        "mr-IN": "सपाट भागात ₹1,20,000 (डोंगराळ/IAP भागात ₹1,30,000), शौचालयासाठी ₹12,000 (SBM-G) व 90-95 दिवस मनरेगा मजुरी मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Ministry of Rural Development, Government of India",
+    "source_version_ids": [
+      "mord_pmayg__v1"
+    ],
+    "published_at": "2026-12-18T18:06:08.441734Z",
+    "is_immutable": true,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1__mr_IN",
+      "scheme_version_id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1",
+      "locale": "mr-IN",
+      "title": "प्रधानमंत्री आवास योजना - ग्रामीण (PMAY-G)",
+      "summary": "ग्रामीण भागातील बेघर व कच्च्या घरातील कुटुंबांना (SECC व ग्रामसभेद्वारे सत्यापित) पक्के घर बांधण्यासाठी केंद्रीय अर्थसहाय्य योजना.",
+      "eligibility_overview": "भारतात कोठेही पक्के घर नसलेले, 0/1/2 खोल्यांच्या कच्च्या घरात राहणारे आणि SECC व ग्रामसभेद्वारे निवडलेले ग्रामीण कुटुंब.",
+      "important_notes": [],
+      "source_version_ids": [
+        "mord_pmayg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1__hi_IN",
+      "scheme_version_id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1",
+      "locale": "hi-IN",
+      "title": "प्रधानमंत्री आवास योजना - ग्रामीण (PMAY-G)",
+      "summary": "ग्रामीण आवासहीन व कच्चे मकान वाले परिवारों (SECC व ग्राम सभा सत्यापित) को पक्का घर बनाने हेतु सहायता देने वाली केंद्रीय योजना।",
+      "eligibility_overview": "भारत में कहीं भी पक्का घर न हो, 0/1/2 कमरों के कच्चे मकान में निवास, SECC व ग्राम सभा सूची में शामिल (मोटर वाहन/सरकारी कर्मचारी/आयकरदाता अपात्र)।",
+      "important_notes": [],
+      "source_version_ids": [
+        "mord_pmayg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1__en_IN",
+      "scheme_version_id": "social_welfare_pradhan_mantri_awaas_yojana_gramin_pmay_g_4b8e590c__v1",
+      "locale": "en-IN",
+      "title": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+      "summary": "Central rural housing programme assisting houseless and kutcha-house rural families (SECC/Gram Sabha verified) to build a pucca house with basic amenities.",
+      "eligibility_overview": "Rural household with no pucca house anywhere in India, living in 0/1/2-room kutcha house, prioritized via SECC data and Gram Sabha approval (excludes motorized vehicle/govt-employee/taxpayer households).",
+      "important_notes": [],
+      "source_version_ids": [
+        "mord_pmayg__v1"
+      ],
+      "reviewed_at": "2026-12-18T18:06:08.441734Z",
+      "is_synthetic": false
+    }
+  ],
+  "fields": [],
+  "eligibility_rules": [],
+  "document_types": [],
+  "document_groups": [],
+  "document_group_members": [],
+  "prerequisite_services": [],
+  "dependency_edges": [],
+  "application_steps": []
+}
