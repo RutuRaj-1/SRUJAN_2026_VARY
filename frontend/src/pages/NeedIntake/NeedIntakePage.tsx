@@ -17,6 +17,7 @@ import {
 } from "../../components/ui/ConversationLayout";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { LoadingState } from "../../components/ui/LoadingState";
+import { PwaInstallGuide } from "../../components/pwa/PwaInstallGuide";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 import type { VoiceInteractionMode } from "../../components/VoiceRecorder/VoiceRecorder";
 import { getStageByKey, JOURNEY_STAGES } from "../../state/routes";
@@ -890,6 +891,11 @@ export function NeedIntakePage() {
             </Card>
           </section>
         </div>
+
+        {/* Mobile App Install Instructions & Verified HTTPS QR Code */}
+        <section aria-label={t("pwa.installSectionTitle")}>
+          <PwaInstallGuide />
+        </section>
       </div>
     </div>
   );

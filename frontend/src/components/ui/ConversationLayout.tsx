@@ -169,7 +169,7 @@ export function ConversationLayout({
   return (
     <section
       aria-label={t("conversation.assistantHeader")}
-      className="border border-[#CAD9E4] rounded-[16px] bg-white shadow-md flex flex-col md:flex-row overflow-hidden max-w-[1380px] mx-auto"
+      className="border border-[#CAD9E4] rounded-[16px] bg-white shadow-md flex flex-col md:flex-row overflow-x-clip max-w-[1380px] mx-auto"
     >
       {/* Optional Context Rail (preserved for stage copilot, omitted in distraction-free root workspace) */}
       {!hideRail ? (
@@ -230,16 +230,16 @@ export function ConversationLayout({
           </span>
         </div>
 
-        <div className="flex-1 p-4 sm:p-6 space-y-5 min-w-0">
+        <div className="flex-1 p-3 sm:p-6 space-y-4 sm:space-y-5 min-w-0">
           {/* Welcome Prompt Bubble with Sarvam AudioPlayer */}
-          <div className="flex items-start gap-3 max-w-[98%] sm:max-w-[92%]">
+          <div className="flex items-start gap-2.5 sm:gap-3 max-w-full sm:max-w-[92%]">
             <div
-              className="w-9 h-9 shrink-0 rounded-[10px] bg-[#E3F2FD] border border-[#CAD9E4] flex items-center justify-center font-mono text-xs font-bold text-[#075A92]"
+              className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-[10px] bg-[#E3F2FD] border border-[#CAD9E4] flex items-center justify-center font-mono text-xs font-bold text-[#075A92]"
               aria-hidden="true"
             >
               JS
             </div>
-            <div className="bg-[#F5F9FC] text-[#1B365D] font-sans border border-[#CAD9E4] rounded-[12px] shadow-sm px-4 py-3.5 text-base sm:text-lg leading-relaxed min-w-0 flex-1">
+            <div className="bg-[#F5F9FC] text-[#1B365D] font-sans border border-[#CAD9E4] rounded-[12px] shadow-sm px-3.5 py-3 sm:px-4 sm:py-3.5 text-base sm:text-lg leading-relaxed min-w-0 flex-1">
               <p className="font-sans text-xs font-bold uppercase tracking-wider text-[#475569] mb-1">
                 {t("conversation.assistantLabel")}
               </p>
@@ -440,15 +440,15 @@ export function ConversationLayout({
           </div>
         ) : null}
 
-        {/* Minimal Always-Available Text Fallback & Editable Transcript Composer */}
+        {/* Mobile-Friendly Sticky Bottom Conversation Composer & Desktop Inline Form */}
         <form
           onSubmit={handleSubmitTurn}
-          className="border-t border-[#CAD9E4] p-4 sm:p-5 bg-white flex flex-col sm:flex-row sm:items-end gap-3"
+          className="sticky bottom-0 z-30 sm:static border-t border-[#CAD9E4] p-3 sm:p-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur flex flex-col sm:flex-row sm:items-end gap-2.5 sm:gap-3"
         >
           <div className="flex-1 min-w-0">
             <label
               htmlFor={composerInputId}
-              className="block font-sans text-xs font-semibold text-[#475569] mb-1.5"
+              className="block font-sans text-xs font-semibold text-[#475569] mb-1"
             >
               {t("speech.textComposerLabel")}
             </label>
@@ -460,7 +460,7 @@ export function ConversationLayout({
               onKeyDown={handleKeyDown}
               disabled={isSubmitting || composerDisabled}
               placeholder={resolvedPlaceholder}
-              className="w-full px-4 py-2.5 text-base border border-[#CAD9E4] rounded-[10px] bg-[#F5F9FC] text-[#1B365D] focus:bg-white focus:border-[#075A92] resize-none font-sans disabled:opacity-60"
+              className="w-full px-3.5 py-2.5 text-base border border-[#CAD9E4] rounded-[10px] bg-[#F5F9FC] text-[#1B365D] focus:bg-white focus:border-[#075A92] resize-none font-sans disabled:opacity-60"
             />
           </div>
           <Button
@@ -474,7 +474,7 @@ export function ConversationLayout({
               composerDisabled ||
               submitBlockedByMissingSession
             }
-            className="shrink-0 h-[48px]"
+            className="w-full sm:w-auto shrink-0 min-h-[46px]"
           >
             ↵ {resolvedSubmitLabel}
           </Button>

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import { AppLayout } from "./components/layout/AppLayout";
 import { LoadingState } from "./components/ui/LoadingState";
+import { PwaProvider } from "./state/PwaContext";
 import { SessionProvider } from "./state/SessionContext";
 
 const NeedIntakePage = lazy(() =>
@@ -63,8 +64,10 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <SessionProvider>
-      <AppRoutes />
-    </SessionProvider>
+    <PwaProvider>
+      <SessionProvider>
+        <AppRoutes />
+      </SessionProvider>
+    </PwaProvider>
   );
 }

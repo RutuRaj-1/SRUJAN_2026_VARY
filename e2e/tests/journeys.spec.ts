@@ -16,16 +16,19 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     }
     const firstLoadMs = Date.now() - tStart;
 
-    // Verify modal responsive layout on mobile (375x812), tablet (768x1024), desktop (1280x800)
-    await page.setViewportSize({ width: 375, height: 812 });
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
-    ).toBe(false);
-    await page.setViewportSize({ width: 768, height: 1024 });
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
-    ).toBe(false);
-    await page.setViewportSize({ width: 1280, height: 800 });
+    // Verify modal responsive layout on smartphones (320px, 375px, 430px), tablet (768px), desktop (1280px)
+    for (const vp of [
+      { width: 320, height: 640 },
+      { width: 375, height: 812 },
+      { width: 430, height: 932 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(vp);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+      ).toBe(false);
+    }
 
     // Pick Marathi in welcome modal -> Continue reveals unified voice-first home (/) without creating a session yet
     await welcomeDialog.locator('button[lang="mr-IN"]').click();
@@ -46,24 +49,36 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
     await expect(page.locator("main#main-content")).toBeVisible();
     await expect(page.locator('[role="progressbar"]').first()).toBeVisible();
 
-    // Check mobile (375x812), tablet (768x1024) & desktop (1280x800) zero-overflow responsiveness on unified /
-    await page.setViewportSize({ width: 375, height: 812 });
-    const mobileOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth
-    );
-    expect(mobileOverflow).toBe(false);
+    // Check smartphones (320x640, 375x812, 430x932), tablet (768x1024) & desktop (1280x800) zero-overflow on unified /
+    for (const vp of [
+      { width: 320, height: 640 },
+      { width: 375, height: 812 },
+      { width: 430, height: 932 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(vp);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      );
+      expect(hasOverflow).toBe(false);
+    }
 
-    await page.setViewportSize({ width: 768, height: 1024 });
-    const tabletOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth
-    );
-    expect(tabletOverflow).toBe(false);
-
-    await page.setViewportSize({ width: 1280, height: 800 });
-    const desktopOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth
-    );
-    expect(desktopOverflow).toBe(false);
+    // Verify PWA web manifest and standalone icons served cleanly from production build
+    const manifestRes = await page.request.get("/manifest.webmanifest");
+    expect(manifestRes.status()).toBe(200);
+    const manifestJson = (await manifestRes.json()) as {
+      display: string;
+      theme_color: string;
+      background_color: string;
+      icons: Array<{ src: string }>;
+    };
+    expect(manifestJson.display).toBe("standalone");
+    expect(manifestJson.theme_color).toBe("#075A92");
+    expect(manifestJson.background_color).toBe("#F5F9FC");
+    expect(manifestJson.icons.length).toBeGreaterThanOrEqual(3);
+    const iconRes = await page.request.get("/icons/icon-192.png");
+    expect(iconRes.status()).toBe(200);
 
     // Toggle between Voice Dictation and Voice Conversation modes cleanly
     const modeRadios = page.locator('[role="radiogroup"] [role="radio"]');
@@ -85,6 +100,13 @@ test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Fi
 
     await expect(page.locator("main")).toContainText("ई२ई श्रावण बाळ ज्येष्ठ नागरिक पेन्शन");
     await expect(page.locator("main")).not.toContainText("E2E HIDDEN UNREVIEWED DRAFT PENSION");
+
+    // Verify offline connectivity banner & restoration while preserving session
+    await page.context().setOffline(true);
+    await page.evaluate(() => window.dispatchEvent(new Event("offline")));
+    await expect(page.locator("main")).toContainText("ऑफलाइन");
+    await page.context().setOffline(false);
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
 
     // Reload / to verify Firestore conversation_turns persistence restores cards & turns cleanly
     const histWait = page.waitForResponse(

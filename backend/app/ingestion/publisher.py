@@ -124,6 +124,7 @@ class ReviewedCatalogueRecord(BaseModel):
     reviewer_id: str = Field(min_length=1, max_length=128)
     reviewed_at: datetime
     source_version: SourceVersionDoc
+    extra_source_versions: list[SourceVersionDoc] = Field(default_factory=list)
     scheme: SchemeDoc
     scheme_version: SchemeVersionDoc
     localizations: list[SchemeLocalizationDoc] = Field(min_length=1)
@@ -141,6 +142,13 @@ class ReviewedCatalogueRecord(BaseModel):
         validate_identifier(self.reviewer_id, "reviewer_id")
         if self.source_version.approval_state != "APPROVED":
             raise ValueError("ReviewedCatalogueRecord requires an APPROVED source_version.")
+        for extra_src in self.extra_source_versions:
+            if extra_src.approval_state != "APPROVED":
+                raise ValueError(
+                    f"Extra source_version '{extra_src.id}' in ReviewedCatalogueRecord must be APPROVED."
+                )
+            if extra_src.is_synthetic:
+                raise ValueError("Synthetic records are forbidden in ReviewedCatalogueRecord.")
         if self.source_version.is_synthetic or self.scheme.is_synthetic or self.scheme_version.is_synthetic:
             raise ValueError("Synthetic records are forbidden in ReviewedCatalogueRecord.")
         if self.scheme_version.coverage_status not in ("REVIEWED_DISCOVERY", "WORKFLOW_READY"):
@@ -170,7 +178,7 @@ class ReviewedCatalogueRecord(BaseModel):
                 )
 
         bundle = CatalogueBundle(
-            source_versions=[self.source_version],
+            source_versions=[self.source_version, *self.extra_source_versions],
             schemes=[self.scheme],
             scheme_versions=[self.scheme_version],
             scheme_localizations=self.localizations,
@@ -271,6 +279,7 @@ def promote_draft_to_reviewed(
     manifest: SourceManifest | None = None,
     effective_from: date | None = None,
     effective_to: date | None = None,
+    extra_source_versions: list[SourceVersionDoc] | None = None,
     fields: list[QuestionFieldDoc] | None = None,
     eligibility_rules: list[EligibilityRuleDoc] | None = None,
     document_types: list[DocumentTypeDoc] | None = None,
@@ -307,6 +316,17 @@ def promote_draft_to_reviewed(
             "effective_to": effective_to or draft.source_version.effective_to,
         }
     )
+    approved_extra_sources = [
+        src.model_copy(
+            update={
+                "approval_state": "APPROVED",
+                "reviewed_at": src.reviewed_at or reviewed_at,
+                "reviewer_id": src.reviewer_id or reviewer_id,
+            }
+        )
+        for src in (extra_source_versions or [])
+        if src.id != approved_source.id
+    ]
 
     updated_localizations = [
         loc.model_copy(update={"reviewed_at": reviewed_at}) for loc in draft.localizations
@@ -342,6 +362,7 @@ def promote_draft_to_reviewed(
         reviewer_id=reviewer_id,
         reviewed_at=reviewed_at,
         source_version=approved_source,
+        extra_source_versions=approved_extra_sources,
         scheme=published_scheme,
         scheme_version=published_sv,
         localizations=updated_localizations,
@@ -461,10 +482,9 @@ def import_reviewed_records_transactional(
             domain_id = record.scheme.primary_domain_id
             if domain_id not in existing_domains:
                 existing_domains[domain_id] = txn.get("domains", domain_id)
-            if record.source_version.id not in existing_sources:
-                existing_sources[record.source_version.id] = txn.get(
-                    "source_versions", record.source_version.id
-                )
+            for src_doc in (record.source_version, *record.extra_source_versions):
+                if src_doc.id not in existing_sources:
+                    existing_sources[src_doc.id] = txn.get("source_versions", src_doc.id)
             if record.scheme.id not in existing_schemes:
                 existing_schemes[record.scheme.id] = txn.get("schemes", record.scheme.id)
             if record.scheme_version.id not in existing_versions:
@@ -484,13 +504,14 @@ def import_reviewed_records_transactional(
         skipped = 0
 
         for record in records:
-            existing_src = existing_sources[record.source_version.id]
-            if existing_src is not None:
-                existing_src_model = SourceVersionDoc.model_validate(existing_src)
-                if existing_src_model.checksum != record.source_version.checksum:
-                    raise VersionConflictError(
-                        f"SourceVersion '{record.source_version.id}' checksum conflict."
-                    )
+            for src_doc in (record.source_version, *record.extra_source_versions):
+                existing_src = existing_sources[src_doc.id]
+                if existing_src is not None:
+                    existing_src_model = SourceVersionDoc.model_validate(existing_src)
+                    if existing_src_model.checksum != src_doc.checksum:
+                        raise VersionConflictError(
+                            f"SourceVersion '{src_doc.id}' checksum conflict."
+                        )
 
             existing_sv = existing_versions[record.scheme_version.id]
             if existing_sv is not None:
@@ -545,16 +566,17 @@ def import_reviewed_records_transactional(
                 txn.create("domains", domain_doc.id, domain_doc.model_dump(mode="json"))
                 written_domains.add(domain_slug)
 
-            if (
-                existing_sources[record.source_version.id] is None
-                and record.source_version.id not in written_sources
-            ):
-                txn.create(
-                    "source_versions",
-                    record.source_version.id,
-                    record.source_version.model_dump(mode="json"),
-                )
-                written_sources.add(record.source_version.id)
+            for src_doc in (record.source_version, *record.extra_source_versions):
+                if (
+                    existing_sources[src_doc.id] is None
+                    and src_doc.id not in written_sources
+                ):
+                    txn.create(
+                        "source_versions",
+                        src_doc.id,
+                        src_doc.model_dump(mode="json"),
+                    )
+                    written_sources.add(src_doc.id)
 
             existing_scheme = existing_schemes[record.scheme.id]
             scheme_payload = record.scheme.model_dump(mode="json")

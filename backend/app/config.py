@@ -68,6 +68,18 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_chat_model: str = "gemini-2.5-flash"
 
+    def validate_production_cors(self) -> None:
+        """Enforce explicit HTTPS CORS origins in production without wildcard openness."""
+        if self.app_env.strip().lower() == "production":
+            origins = self.cors_origins
+            if not origins:
+                raise ValueError("FRONTEND_ORIGINS must specify explicit HTTPS origins in production.")
+            for origin in origins:
+                if origin == "*" or not origin.startswith("https://"):
+                    raise ValueError(
+                        f"Production FRONTEND_ORIGINS requires explicit HTTPS origins (invalid: '{origin}')."
+                    )
+
     @property
     def cors_origins(self) -> list[str]:
         """Parse comma-separated allowed CORS origins."""

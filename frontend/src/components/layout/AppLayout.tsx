@@ -9,8 +9,10 @@ import {
   type SupportedLocale,
 } from "../../i18n";
 import { getStageByPath, isStageUnlocked, JOURNEY_STAGES } from "../../state/routes";
+import { usePwa } from "../../state/PwaContext";
 import { useSession } from "../../state/SessionContext";
 import { LanguageSelectionModal } from "../LanguageSelectionModal/LanguageSelectionModal";
+import { PwaStatusBar } from "../pwa/PwaStatusBar";
 import { Button } from "../ui/Button";
 import { DisclaimerBanner } from "../ui/DisclaimerBanner";
 import { ErrorBanner } from "../ui/ErrorBanner";
@@ -32,6 +34,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
+  const pwa = usePwa();
 
   const {
     session,
@@ -96,13 +99,13 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* Minimal Unified Top Header */}
       <header
         aria-label={t("nav.headerLabel")}
-        className="sticky top-0 z-40 border-b border-[#CAD9E4] bg-white/95 backdrop-blur"
+        className="sticky top-0 z-40 border-b border-[#CAD9E4] bg-white/95 backdrop-blur pt-[env(safe-area-inset-top)]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           {/* Brand Identity */}
           <Link
             to="/"
-            className="flex items-center gap-3 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#075A92] rounded-[10px]"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#075A92] rounded-[10px]"
           >
             <div
               className="w-10 h-10 rounded-[10px] bg-[#075A92] text-white shadow-sm flex items-center justify-center font-mono font-bold text-base shrink-0"
@@ -111,7 +114,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               JS
             </div>
             <div className="min-w-0">
-              <p className="font-sans text-lg sm:text-xl font-extrabold tracking-tight leading-none text-[#1B365D] group-hover:text-[#075A92] transition-colors truncate">
+              <p className="font-sans text-base sm:text-xl font-extrabold tracking-tight leading-none text-[#1B365D] group-hover:text-[#075A92] transition-colors truncate">
                 {t("app.name")}
               </p>
               <p className="font-sans text-xs font-semibold text-[#475569] mt-0.5 truncate">
@@ -120,10 +123,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
           </Link>
 
-          {/* Right Header Utilities: Language Switcher + Session + Health */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 max-w-full">
+          {/* Right Header Utilities: Scrollable 7-Language Strip on Mobile + Session + Health + PWA Install */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto max-w-full">
             <div
-              className="inline-flex flex-wrap items-center gap-1 rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] p-1 max-w-full"
+              className="flex items-center gap-1 overflow-x-auto no-scrollbar sm:flex-wrap rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] p-1 w-full sm:w-auto max-w-full"
               role="group"
               aria-label={t("locales.label")}
             >
@@ -135,7 +138,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     type="button"
                     onClick={() => handleLocaleSwitch(loc)}
                     aria-pressed={isCurrent}
-                    className={`px-2 py-1 text-xs sm:text-sm font-sans font-semibold rounded-[8px] transition-colors ${
+                    className={`shrink-0 min-h-[38px] sm:min-h-[36px] px-2.5 py-1 text-xs sm:text-sm font-sans font-semibold rounded-[8px] transition-colors ${
                       isCurrent
                         ? "bg-[#075A92] text-white shadow-sm"
                         : "bg-white text-[#1B365D] hover:bg-[#E3F2FD]"
@@ -149,7 +152,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 type="button"
                 onClick={() => setLanguageModalOpen(true)}
                 aria-label={t("languageModal.reopenAriaLabel")}
-                className="px-2.5 py-1 text-xs sm:text-sm font-sans font-semibold rounded-[8px] border border-[#0D6862]/30 bg-[#A8E6DB]/35 text-[#0D6862] hover:bg-[#A8E6DB]/60 transition-colors inline-flex items-center gap-1"
+                className="shrink-0 min-h-[38px] sm:min-h-[36px] px-2.5 py-1 text-xs sm:text-sm font-sans font-semibold rounded-[8px] border border-[#0D6862]/30 bg-[#A8E6DB]/35 text-[#0D6862] hover:bg-[#A8E6DB]/60 transition-colors inline-flex items-center gap-1"
               >
                 <span aria-hidden="true">🌐</span>
                 <span>{t("languageModal.reopenButton")}</span>
@@ -157,6 +160,17 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {pwa.canInstall && !pwa.isStandalone ? (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => void pwa.promptInstall()}
+                  className="!min-h-[38px] sm:!min-h-[40px] !py-1.5"
+                >
+                  ⬇ {t("pwa.installButton")}
+                </Button>
+              ) : null}
+
               <StatusBadge tone={session ? "active" : "neutral"} size="sm">
                 {syncing
                   ? t("session.badgeSyncing")
@@ -171,6 +185,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                   size="sm"
                   onClick={() => void handleResetSession()}
                   isLoading={syncing}
+                  className="!min-h-[38px] sm:!min-h-[40px] !py-1.5"
                 >
                   {t("languageScreen.startFreshButton")}
                 </Button>
@@ -187,15 +202,15 @@ export function AppLayout({ children }: AppLayoutProps) {
         </div>
       </header>
 
-      {/* Horizontal Seven-Step Navigation Box */}
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
+      {/* Horizontal Seven-Step Navigation Box (compact horizontal swipe strip on mobile, grid on tablet/desktop) */}
+      <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5">
         <nav
           aria-label={t("nav.journeyGroup")}
-          className="rounded-[16px] border border-[#CAD9E4] bg-white p-3.5 sm:p-4 shadow-sm space-y-3"
+          className="rounded-[16px] border border-[#CAD9E4] bg-white p-3 sm:p-4 shadow-sm space-y-2.5 sm:space-y-3"
         >
           <ProgressIndicator currentStage={activeRoute.stage} />
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-2 pb-1 sm:grid sm:grid-cols-4 lg:grid-cols-7 sm:pb-0">
             {JOURNEY_STAGES.map((item) => {
               const isCurrent = item.index === activeRoute.index;
               const unlocked = isStageUnlocked(item, session, location.pathname);
@@ -209,7 +224,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                     disabled
                     aria-disabled="true"
                     title={t("nav.stepLockedHint")}
-                    className="flex items-center justify-between gap-1.5 px-3 py-2 text-left rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] text-[#475569]/75 cursor-not-allowed min-w-0"
+                    className="min-w-[148px] sm:min-w-0 min-h-[44px] shrink-0 snap-start flex items-center justify-between gap-1.5 px-3 py-2 text-left rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] text-[#475569]/75 cursor-not-allowed"
                   >
                     <span className="truncate font-sans text-xs sm:text-sm font-semibold">
                       {t(`nav.stages.${item.i18nKey}.nav`)}
@@ -230,7 +245,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                   to={item.path}
                   end={item.path === "/"}
                   aria-current={isCurrent ? "step" : undefined}
-                  className={`flex items-center justify-between gap-1.5 px-3 py-2 rounded-[10px] border font-sans text-xs sm:text-sm font-semibold transition-all min-w-0 ${
+                  className={`min-w-[148px] sm:min-w-0 min-h-[44px] shrink-0 snap-start flex items-center justify-between gap-1.5 px-3 py-2 rounded-[10px] border font-sans text-xs sm:text-sm font-semibold transition-all ${
                     isCurrent
                       ? "bg-[#075A92] text-white border-[#075A92] shadow-sm ring-2 ring-[#94CAF0]/50"
                       : isCompleted
@@ -260,8 +275,10 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* Main Centered Content */}
       <main
         id="main-content"
-        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6"
+        className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-5 sm:space-y-6"
       >
+        <PwaStatusBar pwa={pwa} onRetryConnectivity={() => void refreshHealth()} />
+
         {sessionError ? (
           <ErrorBanner
             message={t(`session.errors.${sessionError}`)}

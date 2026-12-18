@@ -394,3 +394,70 @@ def test_freshness_anomaly_detection_stale_flagging_and_catalogue_stats() -> Non
         reason="Superseded scheme closed.",
     )
     assert archived.coverage_status == "ARCHIVED"
+
+
+def test_workflow_extra_source_versions_promote_and_import_transactionally(tmp_path: Path) -> None:
+    draft, manifest = _make_draft(source_id="mh_edu_primary", domain="education")
+    reviewer_ctx = AccessContext(actor_role="reviewer", owner_id="rev_multi")
+    reviewed_sv_id = draft.scheme_version.id
+    fields, rules, steps = _workflow_artifacts(reviewed_sv_id, draft.source_version.id)
+
+    extra_source = draft.source_version.model_copy(
+        update={
+            "id": "mh_aaple_cert__v1",
+            "source_id": "mh_aaple_cert",
+            "url": "https://aaplesarkar.mahaonline.gov.in/",
+            "document_title": "Aaple Sarkar Certificate Issuance",
+            "checksum": "b" * 64,
+            "approval_state": "DRAFT",
+            "reviewer_id": None,
+            "reviewed_at": None,
+        }
+    )
+    extra_step = ApplicationStepDoc(
+        id="step_extra_aaple_1",
+        parent_type="scheme_version",
+        parent_id=reviewed_sv_id,
+        step_number=2,
+        title={
+            "mr-IN": "आवश्यक प्रमाणपत्र मिळवा",
+            "hi-IN": "आवश्यक प्रमाणपत्र प्राप्त करें",
+            "en-IN": "Obtain prerequisite certificate",
+        },
+        description={
+            "mr-IN": "आपले सरकार पोर्टलवरून आवश्यक प्रमाणपत्र तपासा किंवा मिळवा.",
+            "hi-IN": "आपले सरकार पोर्टल से आवश्यक प्रमाणपत्र जांचें या प्राप्त करें।",
+            "en-IN": "Verify or obtain certificate on Aaple Sarkar.",
+        },
+        completion_criteria={
+            "mr-IN": "प्रमाणपत्र प्राप्त",
+            "hi-IN": "प्रमाणपत्र प्राप्त",
+            "en-IN": "Certificate issued",
+        },
+        depends_on_step_ids=[steps[0].id],
+        expected_input_type="portal_action",
+        official_deep_link="https://aaplesarkar.mahaonline.gov.in/",
+        source_version_id=extra_source.id,
+    )
+
+    reviewed = promote_draft_to_reviewed(
+        draft,
+        reviewer_ctx,
+        reviewer_id="rev_multi",
+        reviewed_at=datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc),
+        target_status="WORKFLOW_READY",
+        manifest=manifest,
+        extra_source_versions=[extra_source],
+        fields=fields,
+        eligibility_rules=rules,
+        application_steps=[steps[0], extra_step],
+    )
+    assert len(reviewed.extra_source_versions) == 1
+    assert reviewed.extra_source_versions[0].approval_state == "APPROVED"
+
+    write_reviewed_record(reviewed, tmp_path)
+    repo, fake_client = _make_repo()
+    result = import_reviewed_catalogue(tmp_path, repo, reviewer_ctx, operator_id="rev_multi")
+    assert result.published_count == 1
+    assert extra_source.id in fake_client.collections["source_versions"]
+    assert fake_client.collections["source_versions"][extra_source.id]["approval_state"] == "APPROVED"

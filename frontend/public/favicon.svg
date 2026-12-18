@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="JANSETU AI">
+  <rect width="512" height="512" rx="112" fill="#075A92"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#94CAF0" stroke-opacity="0.35" stroke-width="10"/>
+  <circle cx="392" cy="120" r="46" fill="#0D6862" stroke="#A8E6DB" stroke-width="8"/>
+  <text x="256" y="314" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="210" fill="#FFFFFF" letter-spacing="-8">JS</text>
+</svg>

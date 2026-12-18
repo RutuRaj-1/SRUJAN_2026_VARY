@@ -832,5 +832,26 @@
     "voiceBody": "મોકલતા પહેલા લખાણ સુધારવા વોઇસ ડિક્ટેશન અથવા બોલીને જવાબ સાંભળવા વોઇસ સંવાદનો ઉપયોગ કરો; ટેક્સ્ટ વિકલ્પ હંમેશા ઉપલબ્ધ છે.",
     "privacyHeading": "ગોપનીયતા અને સલામતી",
     "privacyBody": "ઓડિયો ક્લિપ્સ કાયમી ધોરણે સાચવવામાં આવતી નથી. સંવેદનશીલ નંબરો માસ્ક થાય છે, PIN કે OTP ક્યારેય પૂછવામાં આવતા નથી અને તમે ગમે ત્યારે સત્ર કાઢી શકો છો."
+  },
+  "pwa": {
+    "offlineBannerTitle": "તમે હાલમાં ઑફલાઇન છો",
+    "offlineBannerBody": "તમારું સક્રિય સત્ર અને પુષ્ટિ કરેલ વિગતો સુરક્ષિત છે. ઇન્ટરનેટ પાછું આવતા વૉઇસ AI ફરી શરૂ થશે.",
+    "retryConnection": "ફરી પ્રયાસ કરો",
+    "updateAvailableTitle": "JANSETU AI નું નવું સંસ્કરણ ઉપલબ્ધ છે",
+    "updateAvailableBody": "અપડેટ કરવાથી તમારું ચાલુ સત્ર અને પ્રગતિ સુરક્ષિત રહેશે.",
+    "updateNowBtn": "સુરક્ષિત અપડેટ કરો",
+    "dismissUpdateBtn": "પછી",
+    "installSectionTitle": "તમારા સ્માર્ટફોન પર JANSETU AI ઇન્સ્ટોલ કરો",
+    "installSectionSubtitle": "ઝડપી ઉપયોગ અને ફુલ-સ્ક્રીન વૉઇસ સહાય માટે હોમ સ્ક્રીન પર ઉમેરો.",
+    "installButton": "એપ ઇન્સ્ટોલ કરો",
+    "installedBadge": "ઇન્સ્ટોલ કરેલ એપ",
+    "androidTitle": "Android (Chrome / Edge)",
+    "androidSteps": "1. HTTPS પર Chrome અથવા Edge માં JANSETU AI ખોલો.\n2. ઉપર 'એપ ઇન્સ્ટોલ કરો' પર ટૅપ કરો અથવા મેનુ (⋮) → 'Install app' પસંદ કરો.\n3. ખાતરી કરીને હોમ સ્ક્રીન પરથી ખોલો.",
+    "iosTitle": "iPhone / iPad (Safari)",
+    "iosSteps": "1. HTTPS પર Apple Safari માં JANSETU AI ખોલો.\n2. Share બટન (□↑) પર ટૅપ કરો.\n3. 'Add to Home Screen' પસંદ કરી 'Add' પર ટૅપ કરો.",
+    "qrTitle": "સ્માર્ટફોન QR કોડ",
+    "qrSubtitle": "ચકાસાયેલ HTTPS એપ ખોલવા ફોન કેમેરાથી સ્કેન કરો.",
+    "qrHttpsRequired": "ચકાસાયેલ HTTPS ડિપ્લોયમેન્ટ URL ઉપલબ્ધ થતાં જ QR કોડ આપમેળે દેખાશે.",
+    "tapPlayFallback": "સાંભળવા માટે ઉપરનું Play બટન દબાવો."
   }
 }

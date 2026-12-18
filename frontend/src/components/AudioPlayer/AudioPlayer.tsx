@@ -100,8 +100,18 @@ export function AudioPlayer({
         setState("error");
       };
       audioRef.current = audio;
-      await audio.play();
-      setState("playing");
+      try {
+        await audio.play();
+        setState("playing");
+      } catch (playErr) {
+        notifySpeechPlaybackStopped(playerId);
+        if (playErr instanceof DOMException && playErr.name === "NotAllowedError") {
+          setErrorText(t("pwa.tapPlayFallback"));
+          setState("paused");
+          return;
+        }
+        throw playErr;
+      }
     },
     [playerId, t]
   );
@@ -176,6 +186,7 @@ export function AudioPlayer({
   const handleResume = () => {
     if (audioRef.current) {
       notifySpeechPlaybackStarting(playerId);
+      setErrorText(null);
       void audioRef.current
         .play()
         .then(() => setState("playing"))
@@ -302,6 +313,15 @@ export function AudioPlayer({
           </Button>
         </div>
       </div>
+
+      {state === "paused" && errorText ? (
+        <div
+          role="status"
+          className="bg-[#E3F2FD] border border-[#94CAF0] rounded-[10px] px-3 py-2 text-xs sm:text-sm font-sans text-[#075A92] font-semibold"
+        >
+          ℹ {errorText}
+        </div>
+      ) : null}
 
       {state === "error" && errorText ? (
         <div

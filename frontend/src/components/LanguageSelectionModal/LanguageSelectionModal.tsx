@@ -182,7 +182,7 @@ export function LanguageSelectionModal({
         aria-labelledby={titleId}
         aria-describedby={descId}
         aria-label={t("languageModal.dialogAriaLabel")}
-        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[16px] bg-white border border-[#CAD9E4] shadow-xl p-5 sm:p-7 space-y-5 text-[#1B365D]"
+        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[16px] bg-white border border-[#CAD9E4] shadow-xl p-4 sm:p-7 space-y-4 sm:space-y-5 text-[#1B365D]"
       >
         {/* Top Welcome Badge & Controls */}
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#CAD9E4] pb-4">
@@ -239,7 +239,7 @@ export function LanguageSelectionModal({
               type="button"
               onClick={onClose}
               aria-label={t("languageModal.closeAriaLabel")}
-              className="w-10 h-10 rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] hover:bg-[#E3F2FD] hover:border-[#075A92] flex items-center justify-center font-sans font-bold text-base shrink-0"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] hover:bg-[#E3F2FD] hover:border-[#075A92] flex items-center justify-center font-sans font-bold text-base shrink-0"
             >
               ✕
             </button>

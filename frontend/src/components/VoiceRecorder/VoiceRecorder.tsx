@@ -42,7 +42,14 @@ function chooseSupportedRecorderMime(): string | undefined {
   if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
     return undefined;
   }
-  const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
+  const candidates = [
+    "audio/webm;codecs=opus",
+    "audio/webm",
+    "audio/ogg;codecs=opus",
+    "audio/mp4;codecs=mp4a.40.2",
+    "audio/mp4",
+    "audio/aac",
+  ];
   return candidates.find((mime) => MediaRecorder.isTypeSupported(mime));
 }
 
@@ -212,6 +219,15 @@ export function VoiceRecorder({
     }
 
     if (
+      typeof window !== "undefined" &&
+      window.isSecureContext === false
+    ) {
+      setErrorMessage(t("speech.errors.unsupportedBrowser"));
+      setPhase("error");
+      return;
+    }
+
+    if (
       typeof navigator === "undefined" ||
       !navigator.mediaDevices ||
       typeof navigator.mediaDevices.getUserMedia !== "function" ||
@@ -229,7 +245,25 @@ export function VoiceRecorder({
     setPhase("requesting_mic");
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+      } catch (constraintErr) {
+        if (
+          constraintErr instanceof DOMException &&
+          constraintErr.name === "OverconstrainedError"
+        ) {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } else {
+          throw constraintErr;
+        }
+      }
       streamRef.current = stream;
 
       const mimeType = chooseSupportedRecorderMime();
@@ -256,9 +290,11 @@ export function VoiceRecorder({
         }
         const ext = resolvedMime.includes("ogg")
           ? "ogg"
-          : resolvedMime.includes("mp4")
-            ? "m4a"
-            : "webm";
+          : resolvedMime.includes("aac")
+            ? "aac"
+            : resolvedMime.includes("mp4")
+              ? "m4a"
+              : "webm";
         void uploadBlobForTranscription(recordedBlob, `voice-clip.${ext}`);
       };
 
@@ -348,7 +384,7 @@ export function VoiceRecorder({
 
       {showModeSelector && onVoiceModeChange ? (
         <div
-          className="flex flex-wrap items-center gap-2 bg-white border border-[#CAD9E4] rounded-[12px] p-2"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white border border-[#CAD9E4] rounded-[12px] p-2"
           role="radiogroup"
           aria-label={t("speech.modes.groupLabel")}
         >
@@ -357,7 +393,7 @@ export function VoiceRecorder({
             role="radio"
             aria-checked={voiceMode === "dictation"}
             onClick={() => onVoiceModeChange("dictation")}
-            className={`flex-1 min-w-[180px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
+            className={`min-h-[52px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
               voiceMode === "dictation"
                 ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D] shadow-sm"
                 : "bg-white border-transparent text-[#475569] hover:bg-[#F5F9FC]"
@@ -375,7 +411,7 @@ export function VoiceRecorder({
             role="radio"
             aria-checked={voiceMode === "conversation"}
             onClick={() => onVoiceModeChange("conversation")}
-            className={`flex-1 min-w-[180px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
+            className={`min-h-[52px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
               voiceMode === "conversation"
                 ? "bg-[#A8E6DB]/45 border-[#0D6862] text-[#1B365D] shadow-sm"
                 : "bg-white border-transparent text-[#475569] hover:bg-[#F5F9FC]"
@@ -405,7 +441,7 @@ export function VoiceRecorder({
             disabled={blocked}
             isLoading={phase === "requesting_mic"}
             onClick={() => void startRecording()}
-            className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
+            className="w-full sm:w-auto min-h-[48px] !bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
           >
             ● {t("speech.startRecording")}
           </Button>

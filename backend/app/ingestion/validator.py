@@ -309,7 +309,11 @@ def validate_catalogue_directory(
                     report.workflow_ready_count += 1
                 reviewed_counts["schemes"] += 1
                 reviewed_counts["scheme_versions"] += 1
-                reviewed_counts["source_versions"] += 1
+                reviewed_counts["source_versions"] += 1 + (
+                    len(reviewed_record.extra_source_versions)
+                    if reviewed_record is not None
+                    else 0
+                )
                 reviewed_counts["scheme_localizations"] += len(locs)
                 reviewed_counts["audit"] += 1
                 if reviewed_record is not None:

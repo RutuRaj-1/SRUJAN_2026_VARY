@@ -24,7 +24,7 @@ JANSETU AI pairs multilingual voice and text interactions across **7 supported I
 
 ## Architecture & Tech Stack
 
-- **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + per-locale `manualChunks`), Tailwind CSS v4 (Civic Azure theme with `Noto Sans` regional typography), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), Playwright E2E, Vitest.
+- **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + per-locale `manualChunks`, `vite-plugin-pwa` standalone PWA manifest, `#075A92` theme, static-only Workbox cache + `NetworkOnly` `/api/*` isolation, safe update & offline banners, verified-HTTPS QR generator via `qrcode`), Tailwind CSS v4 (Soft Civic Minimalism with `Noto Sans` regional typography across `320px–430px` smartphone & desktop viewports), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), Playwright E2E, Vitest.
 - **Backend (`backend/`):** Python 3.11+ (tested on 3.14), FastAPI, Pydantic v2, HTTPX (async + `SafeHttpFetcher`), BeautifulSoup4, `pypdf`, `firebase-admin`, Uvicorn, Pytest.
 - **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL), 22 collections (including `conversation_turns`), 15 compound indexes, deny-by-default client rules, FastAPI-enforced session Bearer token ownership & RBAC (`AccessContext`).
 - **AI & Speech Providers (Server-Only):**
@@ -98,7 +98,7 @@ Key configuration variables:
 - **Runtime & CORS:** `APP_ENV=development`, `DEMO_MODE=false`, `DEFAULT_LOCALE=mr-IN`, `VOICE_ENABLED=true`, `OCR_ENABLED=false`, `FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
 - **Firestore (Live Cloud Mode):** `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS=<path-to-local-service-account-json>` (never set `FIRESTORE_EMULATOR_HOST` in live runtime; fails closed on missing credentials, project-ID mismatch, or RPC failure)
 - **AI Credentials (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
-- **Frontend Public Config Only:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_DEFAULT_LOCALE=mr-IN`
+- **Frontend Public Config Only:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_PUBLIC_APP_URL=` (optional verified HTTPS URL for QR generation), `VITE_DEFAULT_LOCALE=mr-IN`
 
 > Never commit `.env`, `.env.local`, service account JSONs, or put server keys in `VITE_*` variables. `.gitignore` blocks credential patterns automatically.
 
@@ -172,20 +172,27 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.ven
 
 ---
 
-## Production Deployment Configuration
+## Production Deployment Configuration (HTTPS + PWA)
 
-1. **Firebase Cloud Firestore Security Rules & Indexes (`.firebaserc` defaults to `jansetu-ai-6bbcb`):**
-   - Deploy `firestore.rules` (strictly `allow read, write: if false;` for direct clients) and `firestore.indexes.json` (`15` compound indexes including `conversation_turns`) via Firebase CLI:
+1. **Firebase Cloud Firestore & Firebase Hosting (`firebase.json` & `.firebaserc` -> `jansetu-ai-6bbcb`):**
+   - `firebase.json` configures Firestore rules (`allow read, write: if false;`), `15` compound indexes (`firestore.indexes.json`), and Firebase Hosting (`frontend/dist`) with SPA rewrites, `no-cache, no-store` headers on `/sw.js`, `/registerSW.js`, and `/index.html`, `Permissions-Policy: microphone=(self)`, and `X-Frame-Options: DENY`.
+   - Deploy rules/indexes (and optionally the built PWA once `VITE_API_BASE_URL` points to your live HTTPS backend):
      ```powershell
+     firebase login --reauth
      firebase deploy --only firestore:rules,firestore:indexes --project jansetu-ai-6bbcb
+     firebase deploy --only hosting --project jansetu-ai-6bbcb
      ```
    - Do **not** commit service-account JSON keys. On Cloud Run / GKE / managed VMs, prefer attached **Application Default Credentials (ADC)** with least-privilege Firestore IAM roles and `FIREBASE_PROJECT_ID` set; or mount an external secret at `GOOGLE_APPLICATION_CREDENTIALS`.
-2. **Backend Container (`backend/Dockerfile`):**
-   - Configure server-only secrets from `.env.production.example` (`APP_ENV=production`, `DEMO_MODE=false`, `HTTPS` `FRONTEND_ORIGINS`, `SARVAM_API_KEY`, optional `GEMINI_API_KEY`).
+2. **Backend HTTPS Container (`backend/Dockerfile`):**
+   - Configure server-only secrets from `.env.production.example` (`APP_ENV=production`, `DEMO_MODE=false`, explicit `https://` `FRONTEND_ORIGINS` — enforced fail-closed by `Settings`, `SARVAM_API_KEY`, optional `GEMINI_API_KEY`).
    - Expose port `8000` behind TLS termination (`--proxy-headers`); built-in `HEALTHCHECK` probes `GET /api/v1/health`. Swagger UI (`/docs`) disables automatically when `APP_ENV=production`.
-3. **Frontend Hosting (`vercel.json` & `frontend/.env.production.example`):**
-   - Set `VITE_API_BASE_URL` to your HTTPS backend origin and `VITE_DEFAULT_LOCALE=mr-IN`.
-   - `vercel.json` configures SPA routing (`/(.*) -> /index.html`) and strict security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: microphone=(self)`).
+3. **Frontend PWA Hosting (`vercel.json` / Firebase Hosting & `frontend/.env.production.example`):**
+   - Set `VITE_API_BASE_URL` to your HTTPS backend origin, `VITE_PUBLIC_APP_URL` to your HTTPS frontend origin, and `VITE_DEFAULT_LOCALE=mr-IN`, then run `cd frontend; npm run build`.
+   - `vercel.json` and `firebase.json` configure SPA routing (`/(.*) -> /index.html`), non-cached service-worker scripts (`/sw.js`, `/registerSW.js`), and strict security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: microphone=(self)`).
+4. **Smartphone QR Code Generation (Verified HTTPS Only):**
+   ```powershell
+   node scripts/generate_pwa_qr.mjs https://<your-verified-deployed-domain>
+   ```
 
 ---
 
@@ -218,3 +225,4 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -
 - Catalogue coverage, NFR audit & release gates: [RELEASE_READINESS.md](RELEASE_READINESS.md)
 - Catalogue statistics, URL probe & human review checklist: [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.md), [data/SOURCE_VERIFICATION_REPORT.md](data/SOURCE_VERIFICATION_REPORT.md), [data/HUMAN_REVIEW_CHECKLIST.md](data/HUMAN_REVIEW_CHECKLIST.md)
 - Prompt-by-prompt build log: [BUILD_STATUS.md](BUILD_STATUS.md)
+- Smartphone physical-device PWA testing checklist: [PHYSICAL_DEVICE_CHECKLIST.md](PHYSICAL_DEVICE_CHECKLIST.md)

@@ -832,5 +832,26 @@
     "voiceBody": "Switch effortlessly between Voice Dictation (edit your spoken transcript before sending) and Voice Conversation (speak naturally and listen to grounded replies), with full text input always available.",
     "privacyHeading": "Privacy & Safety Practices",
     "privacyBody": "Audio clips are processed ephemerally in memory and never stored permanently. Sensitive identifiers are masked automatically, banking PINs or OTPs are never requested, and you can delete your session data anytime."
+  },
+  "pwa": {
+    "offlineBannerTitle": "You are currently offline",
+    "offlineBannerBody": "Your active session ID and confirmed facts stay saved safely. Voice AI, scheme discovery, and Firestore sync will resume once internet returns.",
+    "retryConnection": "Retry Connection",
+    "updateAvailableTitle": "A newer version of JANSETU AI is ready",
+    "updateAvailableBody": "Updating refreshes static interface assets while keeping your active guest session and progress intact.",
+    "updateNowBtn": "Update App Safely",
+    "dismissUpdateBtn": "Later",
+    "installSectionTitle": "Install JANSETU AI on Your Smartphone",
+    "installSectionSubtitle": "Add JANSETU AI to your home screen for fast app-style launch, full-screen voice assistance, and static interface caching.",
+    "installButton": "Install App",
+    "installedBadge": "Installed App Mode",
+    "androidTitle": "Android (Chrome / Edge)",
+    "androidSteps": "1. Open JANSETU AI in Chrome or Microsoft Edge over HTTPS.\n2. Tap the 'Install App' button above, or open Browser Menu (⋮) → 'Install app' / 'Add to Home screen'.\n3. Confirm installation and launch JANSETU AI from your home screen.",
+    "iosTitle": "iPhone / iPad (Safari)",
+    "iosSteps": "1. Open JANSETU AI directly in Apple Safari over HTTPS.\n2. Tap the Share button (□↑) at the bottom/top toolbar.\n3. Scroll and tap 'Add to Home Screen', then tap 'Add'.",
+    "qrTitle": "Smartphone QR Access",
+    "qrSubtitle": "Scan with your phone camera to open the verified HTTPS app.",
+    "qrHttpsRequired": "QR installation code activates automatically once the app is served from a verified HTTPS deployment URL (VITE_PUBLIC_APP_URL or live HTTPS origin).",
+    "tapPlayFallback": "Tap Play above to listen (browser paused auto-playback)."
   }
 }

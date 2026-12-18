@@ -390,7 +390,7 @@ export function DocumentChecklist({
 
                           {/* Optional Local Upload & OCR Check */}
                           {requirements.ocr_enabled ? (
-                            <label className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase px-3 py-1.5 bg-white border border-[#CAD9E4] shadow-sm cursor-pointer hover:bg-[#E3F2FD]">
+                            <label className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-bold uppercase px-3.5 py-2 bg-white border border-[#CAD9E4] rounded-[10px] shadow-sm cursor-pointer hover:bg-[#E3F2FD]">
                               <span>
                                 {ocrBusyDoc === docId
                                   ? t("docChecklist.ocrBusy")
@@ -398,7 +398,7 @@ export function DocumentChecklist({
                               </span>
                               <input
                                 type="file"
-                                accept=".pdf,.png,.jpg,.jpeg,.webp"
+                                accept="application/pdf,image/png,image/jpeg,image/webp"
                                 disabled={ocrBusyDoc === docId || submitting}
                                 className="sr-only"
                                 onChange={(e) => {

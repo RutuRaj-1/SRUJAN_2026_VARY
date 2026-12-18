@@ -1,20 +1,28 @@
 # JANSETU AI — Consolidated Catalogue Report
 
-- **Generated At (UTC):** 2026-12-18T13:25:58.617463+00:00
+- **Generated At (UTC):** 2026-12-18T17:00:20.446816+00:00
+- **Audit Reference Date:** `2026-12-18`
 - **Catalogue Validation:** PASSED (`errors=0`, `duplicates=0`, `synthetic_violations=0`)
 - **Total Unique Curated Schemes (`DRAFT`):** 100
-- **Published / Reviewed (`REVIEWED_DISCOVERY` + `WORKFLOW_READY`):** 0 + 0 = 0 (human reviewer sign-off pending)
-- **Detailed Workflow Bundles (`DRAFT`):** 10 (2 per domain)
+- **Published / Reviewed (`REVIEWED_DISCOVERY` + `WORKFLOW_READY`):** 0 + 0 = **0**
+- **Detailed Workflow Bundles:** 10 total (`0` promoted/reviewed)
 
 ## Domain Breakdown
 
-| Domain | `DRAFT` Schemes | Detailed Workflows (`DRAFT`) | `REVIEWED_DISCOVERY` | `WORKFLOW_READY` |
+| Domain | `DRAFT` Schemes | Detailed Workflows (Published) | `REVIEWED_DISCOVERY` | `WORKFLOW_READY` |
 |---|---|---|---|---|
-| `social_welfare` | 20 | 2 | 0 | 0 |
-| `energy_ev` | 20 | 2 | 0 | 0 |
-| `finance_banking` | 20 | 2 | 0 | 0 |
-| `education` | 20 | 2 | 0 | 0 |
-| `women_empowerment` | 20 | 2 | 0 | 0 |
+| `social_welfare` | 20 | 2 (0 published) | 0 | 0 |
+| `energy_ev` | 20 | 2 (0 published) | 0 | 0 |
+| `finance_banking` | 20 | 2 (0 published) | 0 | 0 |
+| `education` | 20 | 2 (0 published) | 0 | 0 |
+| `women_empowerment` | 20 | 2 (0 published) | 0 | 0 |
+
+## Audit Classification Breakdown
+
+- `inaccessible_draft`: **33**
+- `incomplete_snapshot_pending_draft`: **37**
+- `outdated_draft`: **10**
+- `verified_source_captured_draft`: **20**
 
 ## Workflow Coverage
 

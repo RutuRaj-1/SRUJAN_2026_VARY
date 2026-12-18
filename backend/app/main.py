@@ -14,6 +14,7 @@ from app.schemas.common import ErrorEnvelope
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     resolved_settings = settings or get_settings()
+    resolved_settings.validate_production_cors()
 
     app = FastAPI(
         title=resolved_settings.app_name,
