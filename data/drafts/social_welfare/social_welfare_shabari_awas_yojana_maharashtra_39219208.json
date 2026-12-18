@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "5e2776327b271834b4700d6dea2491f8caf53c2c1aa7d54ca105f8623d460e66",
+  "source_version": {
+    "id": "tribal_mh_shabari_awas__v1",
+    "source_id": "tribal_mh_shabari_awas",
+    "version": 1,
+    "url": "https://tribal.maharashtra.gov.in/",
+    "publisher": "Tribal Development Department, Government of Maharashtra",
+    "document_title": "Shabari Awas Yojana (Maharashtra)",
+    "evidence_locator": "Tribal Development Department Maharashtra Shabari Awas Guidelines",
+    "checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "social_welfare_shabari_awas_yojana_maharashtra_39219208",
+    "canonical_slug": "shabari-awas-yojana-maharashtra-1a9774",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "housing",
+      "tribal",
+      "st",
+      "maharashtra",
+      "rural"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1",
+    "scheme_id": "social_welfare_shabari_awas_yojana_maharashtra_39219208",
+    "revision": 1,
+    "official_name": "Shabari Awas Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Shabari Tribal Housing Yojana Maharashtra"
+      ],
+      "hi-IN": [
+        "शबरी आवास योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "शबरी आदिवासी घरकुल योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://tribal.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "housing_grant",
+      "amount_inr": 120000.0,
+      "amount_description": {
+        "en-IN": "INR 1,20,000 in plain areas (INR 1,30,000 hilly/Naxal/difficult areas) plus INR 12,000 SBM toilet support and 90-95 days MGNREGA wage convergence.",
+        "hi-IN": "मैदानी क्षेत्रों में ₹1,20,000 (दुर्गम/पहाड़ी क्षेत्रों में ₹1,30,000), शौचालय हेतु ₹12,000 एवं 90-95 दिन मनरेगा मजदूरी सहायता।",
+        "mr-IN": "सपाट भागात ₹1,20,000 (डोंगराळ/दुर्गम भागात ₹1,30,000), शौचालयासाठी ₹12,000 व 90-95 दिवस मनरेगा मजुरी मदत."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+    "source_version_ids": [
+      "tribal_mh_shabari_awas__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1__mr_IN",
+      "scheme_version_id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1",
+      "locale": "mr-IN",
+      "title": "शबरी आदिवासी घरकुल योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्रातील ग्रामीण भागातील बेघर किंवा कच्च्या घरातील अनुसूचित जमाती (ST) कुटुंबांसाठी (उत्पन्न <= ₹1,20,000) घरकुल योजना.",
+      "eligibility_overview": "ग्रामीण महाराष्ट्रातील ST कुटुंब (>= 15 वर्षे वास्तव्य), वार्षिक उत्पन्न <= ₹1,20,000, किमान 269 चौ.फू. जागा व ग्रामसभा यादीत नाव.",
+      "important_notes": [],
+      "source_version_ids": [
+        "tribal_mh_shabari_awas__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1__hi_IN",
+      "scheme_version_id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1",
+      "locale": "hi-IN",
+      "title": "शबरी आवास योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्र के ग्रामीण क्षेत्रों में अनुसूचित जनजाति (ST) के बेघर या कच्चे मकान वाले परिवारों (आय <= ₹1,20,000) के लिए घरकुल योजना।",
+      "eligibility_overview": "ग्रामीण महाराष्ट्र के ST परिवार (>= 15 वर्ष निवास), वार्षिक आय <= ₹1,20,000, >= 269 वर्ग फुट भूखंड/कच्चा घर, ग्राम सभा प्रतीक्षा सूची में नाम।",
+      "important_notes": [],
+      "source_version_ids": [
+        "tribal_mh_shabari_awas__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1__en_IN",
+      "scheme_version_id": "social_welfare_shabari_awas_yojana_maharashtra_39219208__v1",
+      "locale": "en-IN",
+      "title": "Shabari Awas Yojana (Maharashtra)",
+      "summary": "Maharashtra rural housing scheme for Scheduled Tribe (ST) families living in kutcha houses or homeless, with annual income up to INR 1,20,000.",
+      "eligibility_overview": "Scheduled Tribe (ST) family in rural Maharashtra (>= 15 years resident), annual family income <= INR 1,20,000, owning >= 269 sq. ft. plot/kutcha house, on Gram Sabha waiting list.",
+      "important_notes": [],
+      "source_version_ids": [
+        "tribal_mh_shabari_awas__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Applicant must belong to Scheduled Tribe (ST).",
+      "Permanent resident of Maharashtra for at least 15 years.",
+      "Annual family income up to INR 1,20,000 and homeless or living in kutcha house.",
+      "Must own >= 269 sq. ft. land/site, appear on Gram Sabha waiting list, and not have availed prior housing aid."
+    ],
+    "required_documents": [
+      "Scheduled Tribe (ST) Caste Certificate",
+      "15-Year Maharashtra Residence / Domicile Proof",
+      "Income Certificate (<= INR 1,20,000)",
+      "Land Ownership / 7/12 / Gram Panchayat Property Extract",
+      "Aadhaar Card & Bank Passbook"
+    ],
+    "application_steps_text": [
+      "Verify inclusion on Gram Sabha-approved priority list.",
+      "Submit application with ST, income, domicile, and land proofs at Gram Panchayat / Zilla Parishad Tribal cell.",
+      "Receive construction tranches via DBT upon physical verification."
+    ],
+    "raw_deadline_text": "Ongoing / subject to state or district notification",
+    "candidate_application_links": [
+      "https://tribal.maharashtra.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "tribal_mh_shabari_awas",
+      "source_version_id": "tribal_mh_shabari_awas__v1",
+      "source_url": "https://tribal.maharashtra.gov.in/",
+      "evidence_locator": "Tribal Development Department Maharashtra Shabari Awas Guidelines",
+      "checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Shabari Awas Yojana (Maharashtra)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "tribal_mh_shabari_awas",
+      "source_version_id": "tribal_mh_shabari_awas__v1",
+      "source_url": "https://tribal.maharashtra.gov.in/",
+      "evidence_locator": "Tribal Development Department Maharashtra Shabari Awas Guidelines",
+      "checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "INR 1,20,000 in plain areas (INR 1,30,000 hilly/Naxal/difficult areas) plus INR 12,000 SBM toilet support and 90-95 days MGNREGA wage convergence."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "tribal_mh_shabari_awas",
+      "source_version_id": "tribal_mh_shabari_awas__v1",
+      "source_url": "https://tribal.maharashtra.gov.in/",
+      "evidence_locator": "Tribal Development Department Maharashtra Shabari Awas Guidelines",
+      "checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Applicant must belong to Scheduled Tribe (ST).; Permanent resident of Maharashtra for at least 15 years.; Annual family income up to INR 1,20,000 and homeless or living in kutcha house.; Must own >= 269 sq. ft. land/site, appear on Gram Sabha waiting list, and not have availed prior housing aid."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "tribal_mh_shabari_awas",
+      "source_version_id": "tribal_mh_shabari_awas__v1",
+      "source_url": "https://tribal.maharashtra.gov.in/",
+      "evidence_locator": "Tribal Development Department Maharashtra Shabari Awas Guidelines",
+      "checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Scheduled Tribe (ST) Caste Certificate; 15-Year Maharashtra Residence / Domicile Proof; Income Certificate (<= INR 1,20,000); Land Ownership / 7/12 / Gram Panchayat Property Extract; Aadhaar Card & Bank Passbook"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "tribal_mh_shabari_awas",
+      "source_version_id": "tribal_mh_shabari_awas__v1",
+      "source_url": "https://tribal.maharashtra.gov.in/",
+      "evidence_locator": "Tribal Development Department Maharashtra Shabari Awas Guidelines",
+      "checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Verify inclusion on Gram Sabha-approved priority list.; Submit application with ST, income, domicile, and land proofs at Gram Panchayat / Zilla Parishad Tribal cell.; Receive construction tranches via DBT upon physical verification."
+    }
+  }
+}

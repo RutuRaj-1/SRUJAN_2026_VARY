@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "e099546a8ee5ee5aac4f4cbd3745e130b27e46503617f1aa3e4a83c5efb004d3",
+  "source_version": {
+    "id": "sjsa_mh_ramai_awas__v1",
+    "source_id": "sjsa_mh_ramai_awas",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Ramai Awas Yojana (Maharashtra)",
+    "evidence_locator": "SJSA Maharashtra Ramai Awas Yojana Guidelines",
+    "checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa",
+    "canonical_slug": "ramai-awas-yojana-maharashtra-f4c52e",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "housing",
+      "maharashtra",
+      "sc",
+      "neo-buddhist"
+    ],
+    "beneficiary_type": "household",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1",
+    "scheme_id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa",
+    "revision": 1,
+    "official_name": "Ramai Awas Yojana (Maharashtra)",
+    "aliases": {
+      "en-IN": [
+        "Ramai Awas Gharkul Yojana Maharashtra"
+      ],
+      "hi-IN": [
+        "रमाई आवास योजना (महाराष्ट्र)"
+      ],
+      "mr-IN": [
+        "रमाई आवास (घरकुल) योजना (महाराष्ट्र)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "household",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "offline",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "benefit": {
+      "benefit_type": "housing_grant",
+      "amount_inr": null,
+      "amount_description": {
+        "en-IN": "State housing construction grant (up to INR 2.50 lakh in urban municipal guidelines; structured rural norms) for SC and Neo-Buddhist families.",
+        "hi-IN": "अनुसूचित जाति (SC) एवं नव-बौद्ध परिवारों को पक्का घर बनाने हेतु राज्य आवास अनुदान (शहरी क्षेत्रों में ₹2.50 लाख तक, ग्रामीण मानदंड अनुसार)।",
+        "mr-IN": "अनुसूचित जाती (SC) व नवबौद्ध कुटुंबांना पक्के घरकुल बांधण्यासाठी राज्य शासनाचे घरकुल अनुदान."
+      },
+      "recurring": false
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "sjsa_mh_ramai_awas__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1__mr_IN",
+      "scheme_version_id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1",
+      "locale": "mr-IN",
+      "title": "रमाई आवास (घरकुल) योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्रातील बेघर किंवा कच्च्या घरात राहणाऱ्या अनुसूचित जाती व नवबौद्ध कुटुंबांसाठी पक्के घरकुल बांधण्याची राज्य योजना.",
+      "eligibility_overview": "SC किंवा नवबौद्ध कुटुंब, महाराष्ट्रात किमान 15 वर्षे वास्तव्य, स्वतःची जागा/कच्चे घर आणि यापूर्वी इतर घरकुल योजनेचा लाभ न घेतलेला.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_ramai_awas__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1__hi_IN",
+      "scheme_version_id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1",
+      "locale": "hi-IN",
+      "title": "रमाई आवास योजना (महाराष्ट्र)",
+      "summary": "महाराष्ट्र के बेघर या कच्चे मकान वाले अनुसूचित जाति एवं नव-बौद्ध परिवारों को पक्का घर निर्माण सहायता प्रदान करने वाली योजना।",
+      "eligibility_overview": "अनुसूचित जाति या नव-बौद्ध परिवार, महाराष्ट्र में >= 15 वर्ष निवास, स्वयं का भूखंड या कच्चा घर, निर्धारित आय सीमा व पूर्व आवास लाभ न लिया हो।",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_ramai_awas__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1__en_IN",
+      "scheme_version_id": "social_welfare_ramai_awas_yojana_maharashtra_21821afa__v1",
+      "locale": "en-IN",
+      "title": "Ramai Awas Yojana (Maharashtra)",
+      "summary": "Maharashtra state housing scheme providing pucca house construction support to homeless or kutcha-house Scheduled Caste and Neo-Buddhist households.",
+      "eligibility_overview": "Scheduled Caste or Neo-Buddhist family residing in Maharashtra for >= 15 years, owning a plot/kutcha house, meeting state income limit, and without prior govt housing benefit.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_ramai_awas__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Applicant must belong to Scheduled Caste (SC) or Neo-Buddhist category.",
+      "Permanent resident of Maharashtra for at least 15 years.",
+      "Must own a land plot or live in a kutcha house and not have availed prior government housing benefits."
+    ],
+    "required_documents": [
+      "Caste Certificate (SC / Neo-Buddhist)",
+      "Maharashtra Domicile / 15-Year Residence Proof",
+      "Income Certificate",
+      "Land Ownership / 7/12 / Property Extract",
+      "Aadhaar Card & Bank Passbook"
+    ],
+    "application_steps_text": [
+      "Submit application with caste, domicile, income, and land documents to Gram Panchayat (rural) or Municipal Corporation/Council (urban).",
+      "Approval through Zilla Parishad / Urban Local Body priority list.",
+      "Receive construction installments into bank account."
+    ],
+    "raw_deadline_text": "Ongoing / subject to state or district notification",
+    "candidate_application_links": [
+      "https://sjsa.maharashtra.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "sjsa_mh_ramai_awas",
+      "source_version_id": "sjsa_mh_ramai_awas__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "evidence_locator": "SJSA Maharashtra Ramai Awas Yojana Guidelines",
+      "checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Ramai Awas Yojana (Maharashtra)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "sjsa_mh_ramai_awas",
+      "source_version_id": "sjsa_mh_ramai_awas__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "evidence_locator": "SJSA Maharashtra Ramai Awas Yojana Guidelines",
+      "checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "State housing construction grant (up to INR 2.50 lakh in urban municipal guidelines; structured rural norms) for SC and Neo-Buddhist families."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "sjsa_mh_ramai_awas",
+      "source_version_id": "sjsa_mh_ramai_awas__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "evidence_locator": "SJSA Maharashtra Ramai Awas Yojana Guidelines",
+      "checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Applicant must belong to Scheduled Caste (SC) or Neo-Buddhist category.; Permanent resident of Maharashtra for at least 15 years.; Must own a land plot or live in a kutcha house and not have availed prior government housing benefits."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "sjsa_mh_ramai_awas",
+      "source_version_id": "sjsa_mh_ramai_awas__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "evidence_locator": "SJSA Maharashtra Ramai Awas Yojana Guidelines",
+      "checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Caste Certificate (SC / Neo-Buddhist); Maharashtra Domicile / 15-Year Residence Proof; Income Certificate; Land Ownership / 7/12 / Property Extract; Aadhaar Card & Bank Passbook"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "sjsa_mh_ramai_awas",
+      "source_version_id": "sjsa_mh_ramai_awas__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "evidence_locator": "SJSA Maharashtra Ramai Awas Yojana Guidelines",
+      "checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Submit application with caste, domicile, income, and land documents to Gram Panchayat (rural) or Municipal Corporation/Council (urban).; Approval through Zilla Parishad / Urban Local Body priority list.; Receive construction installments into bank account."
+    }
+  }
+}

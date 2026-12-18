@@ -4,9 +4,9 @@ Tracks the locked 25-prompt implementation sequence defined in `context.md` (Sec
 
 ## Summary
 
-- **Current Phase:** Prompt 05 Complete (Ready for Prompt 06)
-- **Completed Prompts:** 5 / 25
-- **Active Blockers:** None (production Firestore credentials intentionally not configured for local dev/test; emulator verified)
+- **Current Phase:** Prompt 06 Complete (Ready for Prompt 07)
+- **Completed Prompts:** 6 / 25
+- **Active Blockers:** Human reviewer sign-off required before promoting the 20 `DRAFT` `social_welfare` records (and 2 workflow bundles) to `data/reviewed/social_welfare/` and importing into Firestore; production Firestore credentials remain unconfigured by design
 
 ## Prompt Tracker
 
@@ -17,7 +17,7 @@ Tracks the locked 25-prompt implementation sequence defined in `context.md` (Sec
 | 03 | Pydantic & TypeScript models, Firestore collection/document design, typed rule/doc/task schemas, indexes & validation fixtures | `COMPLETED` | Strict Pydantic + TypeScript schemas (`catalogue`, `documents`, `rules`, `session`, `integrity`), 14 compound indexes in `firestore.indexes.json`, `ValidatedFirestoreStore` owner/session/immutability/synthetic guards, synthetic fixtures; backend `pytest` inside Firestore Emulator (`23 passed`), frontend `tsc`, `vitest` (`3 passed`), `vite build` passed |
 | 04 | Controlled data ingestion pipeline, source manifest, JSON extraction/validation, dedup, coverage levels & CLI import dry run | `COMPLETED` | Implemented `app/ingestion/` (HTTPX `SafeHttpFetcher` with allowlist/`robots.txt`/rate-limit/CAPTCHA checks, BeautifulSoup HTML + `pypdf` PDF extractors with field-level `FieldEvidence`, `DRAFT`-only normalizer, deduplication, SHA-256 hashing, validator), extended `data/sources/manifest.json`, implemented `scripts/validate_catalogue.py` & `scripts/import_catalogue.py --dry-run`; backend `pytest` inside Firestore Emulator (`30 passed`), CLI dry-run & validation passed, frontend `tsc`/`vitest` (`3 passed`)/`vite build` passed |
 | 05 | Reviewer publishing workflow, transactional Firestore import, immutable versions, stale/conflict checks & coverage counters | `COMPLETED` | Implemented `TransactionSession`/`run_transaction` in `FirestoreRepository`, `app/ingestion/publisher.py` (state transitions, explicit reviewer/evidence gates, `ReviewedCatalogueRecord`, transactional idempotent import + atomic `audit` records, checksum/expiry/rule/conflict detection & `STALE` flagging, `CatalogueStats`), and `scripts/import_catalogue.py --execute --stats --check-freshness`; backend `pytest` inside Firestore Emulator (`36 passed`), CLI emulator verification passed, frontend `tsc`/`vitest` (`3 passed`)/`vite build` passed |
-| 06 | Curate up to 20 verified social-welfare schemes (senior-citizen focus) & priority workflow | `PENDING` | — |
+| 06 | Curate up to 20 verified social-welfare schemes (senior-citizen focus) & priority workflow | `COMPLETED` | Curated 20 distinct `social_welfare` `DRAFT` schemes under `data/drafts/social_welfare/` (MH + Central, prioritizing senior citizens & vulnerable households, Oct 2026 NSAP update included), populated 20 manifest sources in `data/sources/manifest.json`, authored 2 detailed `DRAFT` workflows (`Shravan Bal` senior-citizen pension + `Sanjay Gandhi Niradhar` with Aaple Sarkar/UDID dependency graphs) and `data/document_services/maharashtra_social_welfare_services.json`; `validate_catalogue.py` & `import_catalogue.py --dry-run` passed (`20` valid `DRAFT`, `0` errors/duplicates, `0` reviewer-approved imported into Emulator because reviewer approval was not simulated); backend `pytest` inside Firestore Emulator (`38 passed`), frontend `tsc`/`vitest` (`3 passed`)/`vite build` passed |
 | 07 | Curate up to 20 verified energy/EV schemes (citizen vs business distinction) | `PENDING` | — |
 | 08 | Curate up to 20 verified finance/banking government programmes (informational only) | `PENDING` | — |
 | 09 | Curate up to 20 verified education schemes & Maharashtra scholarship + prerequisite journey | `PENDING` | — |

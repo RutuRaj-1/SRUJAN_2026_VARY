@@ -1,11 +1,666 @@
 {
   "schema_version": "1.1",
   "project": "jansetu-ai",
-  "description": "Authoritative source manifest for controlled scheme ingestion. Populated with verified sources in Prompts 06-10.",
+  "description": "Authoritative source manifest for controlled scheme ingestion (Prompt 06 social_welfare sources populated).",
   "allowed_host_suffixes": [
     ".gov.in",
     ".nic.in"
   ],
   "allowed_hosts": [],
-  "sources": []
+  "sources": [
+    {
+      "source_id": "sjsa_mh_shravanbal",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Sanjay Gandhi Niradhar Anudan Yojana",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_ignoaps",
+      "canonical_url": "https://nsap.nic.in/",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS / PM Vridhavastha Pension Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "3f7b9426d172d9498d86fbf705515bb8511b68250faf21b4b8d82008be24785e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_ignwps",
+      "canonical_url": "https://nsap.nic.in/#nsap_ignwps",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Indira Gandhi National Widow Pension Scheme (IGNWPS / PM Vidhawa Pension Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "afb07479c004a2e4437df23ad918ae88e9537554f3806ce7cc9d4dd7ae81aca7",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_igndps",
+      "canonical_url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160529&id=160529&lang=1&reg=6",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Indira Gandhi National Disability Pension Scheme (IGNDPS / PM Divyangjan Pension Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "e416b0f3cd6da6c6d9ff237991882dc7945371f0a5d3aa0d6108ede86eeb6f66",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_nfbs",
+      "canonical_url": "https://nsap.nic.in/#nsap_nfbs",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "National Family Benefit Scheme (NFBS / PM Parivar Labh Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "c37454d1c809ae323731aa8b822365b00ccfc8aa6210cb411e72596c0b0965c7",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_annapurna",
+      "canonical_url": "https://nsap.nic.in/#nsap_annapurna",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Annapurna Scheme (NSAP)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "3c9198b7a9db9bcb503782d1382eec9c5256bec0ecc2111c9c5af2760a2327ee",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_vayoshree",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_vayoshree",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Vayoshree Yojana (Maharashtra)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "4d21a232b6bab1be5aca37320a5610ce40f0c2bfb3cccd46a9b3458c672b0ea5",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dosje_rvy",
+      "canonical_url": "https://adip.depwd.gov.in/",
+      "issuing_authority": "Ministry of Social Justice and Empowerment (via ALIMCO), Government of India",
+      "document_title": "Rashtriya Vayoshri Yojana (RVY)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "096a1772e4e58d71067e057cc1a1eab64254feb551a08c77c4c42e79285ecb79",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nha_vaya_vandana",
+      "canonical_url": "https://beneficiary.nha.gov.in/",
+      "issuing_authority": "National Health Authority (MoHFW), Government of India",
+      "document_title": "Ayushman Bharat Vaya Vandana Card (AB PM-JAY 70+)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "350863ae8ecaae3170578c1d639a230ff45831cc1efc560c2966fbce9384ea38",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "depwd_adip",
+      "canonical_url": "https://adip.depwd.gov.in/#depwd_adip",
+      "issuing_authority": "Department of Empowerment of Persons with Disabilities (DEPwD), Government of India",
+      "document_title": "ADIP Scheme (Assistance to Disabled Persons for Purchase/Fitting of Aids/Appliances)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "5273ec7da178f9a303885634b256eab5e894385a208fa7c38fd8060e689b9c9e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "national_trust_niramaya",
+      "canonical_url": "https://thenationaltrust.gov.in/",
+      "issuing_authority": "The National Trust (MoSJE), Government of India",
+      "document_title": "Niramaya Health Insurance Scheme",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "0e4c7818751135b0d00fe7bbbff0bd525b13cd91e267d3d4a9e95a083f28747c",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mosje_avyay_elderline",
+      "canonical_url": "https://socialjustice.gov.in/",
+      "issuing_authority": "Ministry of Social Justice and Empowerment & NISD, Government of India",
+      "document_title": "Atal Vayo Abhyuday Yojana (AVYAY) & Elderline (14567)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "81196306a97553ff94a560be4f01c345c1d4ac121d6f3105c9021008764c3b72",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_mjpjay",
+      "canonical_url": "https://www.jeevandayee.gov.in/",
+      "issuing_authority": "State Health Assurance Society, Government of Maharashtra",
+      "document_title": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "5620e258114d5bffbe3cacf32476a4b9ea1c394d9d04cbda172d37e8470f0eda",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nfsa_aay_pmgkay",
+      "canonical_url": "https://nfsa.gov.in/",
+      "issuing_authority": "Department of Food and Public Distribution, Government of India",
+      "document_title": "Antyodaya Anna Yojana (AAY) & PMGKAY Free Foodgrains",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "328f00eebbe7eab959cff2539933acf9e418d1c1b05e82764d08598ffca6adf8",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mord_pmayg",
+      "canonical_url": "https://pmayg.nic.in/",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "37025ddd5e0b14ca7bcd6653b649a93a3e65bbc49f076e216c992270690c9a59",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mohua_pmay_u2",
+      "canonical_url": "https://pmaymis.gov.in/",
+      "issuing_authority": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+      "document_title": "Pradhan Mantri Awaas Yojana - Urban 2.0 (PMAY-U 2.0)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "6a6be3967115a560c6f1d98222b019eb259633f14dc083d1cc30bdade719b54a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_ramai_awas",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Ramai Awas Yojana (Maharashtra)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "tribal_mh_shabari_awas",
+      "canonical_url": "https://tribal.maharashtra.gov.in/",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Shabari Awas Yojana (Maharashtra)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_gaikwad_sabalikaran",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_gaikwad_sabalikaran",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Karmaveer Dadasaheb Gaikwad Sabalikaran & Swabhiman Yojana",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "4db5d4352de807c65b869d72d845511f026e14f514c762c7c37e0f39f3f6082a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    }
+  ]
 }

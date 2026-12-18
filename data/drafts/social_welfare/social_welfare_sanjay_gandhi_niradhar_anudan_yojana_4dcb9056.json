@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "683b46d71359b8f0cefd27e8a8d9d1449efa500f252036c0a49377277588a54d",
+  "source_version": {
+    "id": "sjsa_mh_sanjay_gandhi__v1",
+    "source_id": "sjsa_mh_sanjay_gandhi",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Sanjay Gandhi Niradhar Anudan Yojana",
+    "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+    "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056",
+    "canonical_slug": "sanjay-gandhi-niradhar-anudan-yojana-24e17c",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "destitute",
+      "disability",
+      "widow",
+      "maharashtra"
+    ],
+    "beneficiary_type": "individual",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+    "scheme_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056",
+    "revision": 1,
+    "official_name": "Sanjay Gandhi Niradhar Anudan Yojana",
+    "aliases": {
+      "en-IN": [
+        "Sanjay Gandhi Destitute Grant Maharashtra"
+      ],
+      "hi-IN": [
+        "संजय गांधी निराधार अनुदान योजना"
+      ],
+      "mr-IN": [
+        "संजय गांधी निराधार अनुदान योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "individual",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "benefit": {
+      "benefit_type": "monthly_pension",
+      "amount_inr": 1500.0,
+      "amount_description": {
+        "en-IN": "Monthly financial sustenance grant (INR 1,500 per month) for destitute persons, orphans, PwDs, widows, and critically ill individuals below 65.",
+        "hi-IN": "65 वर्ष से कम आयु के निराश्रित व्यक्तियों, अनाथों, दिव्यांगों, विधवाओं और गंभीर रूप से बीमार नागरिकों को ₹1,500 प्रति माह सहायता।",
+        "mr-IN": "65 वर्षांखालील निराधार व्यक्ती, अनाथ, दिव्यांग, विधवा आणि गंभीर आजारी नागरिकांसाठी दरमहा ₹1,500 आर्थिक मदत."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "sjsa_mh_sanjay_gandhi__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1__mr_IN",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "locale": "mr-IN",
+      "title": "संजय गांधी निराधार अनुदान योजना",
+      "summary": "65 वर्षांखालील निराधार, दिव्यांग, अनाथ, विधवा व गंभीर आजारी महाराष्ट्र रहिवाशांसाठी मासिक अर्थसहाय्य योजना.",
+      "eligibility_overview": "वय 65 वर्षांखालील, महाराष्ट्राचे कायमचे रहिवासी, पात्र प्रवर्ग (निराधार, अनाथ, दिव्यांग, विधवा किंवा गंभीर आजार), BPL किंवा उत्पन्न ₹21,000 पर्यंत (दिव्यांगांसाठी ₹50,000).",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1__hi_IN",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "locale": "hi-IN",
+      "title": "संजय गांधी निराधार अनुदान योजना",
+      "summary": "महाराष्ट्र की मासिक सहायता योजना जो 65 वर्ष से कम आयु के निराश्रित, दिव्यांग, अनाथ, विधवा और गंभीर बीमारियों से पीड़ित नागरिकों को सहारा देती है।",
+      "eligibility_overview": "आयु 65 वर्ष से कम, महाराष्ट्र के स्थायी निवासी, पात्र श्रेणी (निराश्रित, अनाथ, दिव्यांग, विधवा या गंभीर बीमारी), BPL या आय ₹21,000 तक (दिव्यांगों हेतु ₹50,000)।",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1__en_IN",
+      "scheme_version_id": "social_welfare_sanjay_gandhi_niradhar_anudan_yojana_4dcb9056__v1",
+      "locale": "en-IN",
+      "title": "Sanjay Gandhi Niradhar Anudan Yojana",
+      "summary": "Maharashtra monthly financial grant for destitute persons, persons with disabilities, orphans, destitute widows, and citizens with critical illnesses under age 65.",
+      "eligibility_overview": "Age below 65 years, permanent resident of Maharashtra, vulnerable category (destitute, orphan, PwD, destitute widow, or critical illness), BPL or annual income <= INR 21,000 (<= INR 50,000 for PwDs).",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Age below 65 years (typically 18 to 64 years for adults; orphans also covered).",
+      "Permanent resident of Maharashtra.",
+      "Belongs to eligible vulnerable group: destitute, orphan, PwD, destitute widow/abandoned woman, transgender, or critical illness.",
+      "BPL household OR annual family income up to INR 21,000 (up to INR 50,000 for Persons with Disabilities)."
+    ],
+    "required_documents": [
+      "Aadhaar Card",
+      "Age Proof",
+      "Maharashtra Domicile / Residence Proof",
+      "Income Certificate from Tahsildar (<= INR 21,000 or <= INR 50,000 for PwD) OR BPL Card",
+      "Category Proof: Disability Certificate / UDID (for PwD), Medical Certificate from Civil Surgeon (for critical illness), or Spouse Death Certificate (for widow)",
+      "Bank Passbook for DBT"
+    ],
+    "application_steps_text": [
+      "Gather category-specific certificate (Disability/Medical/Widow) and Income/Domicile certificate.",
+      "Submit application via Aaple Sarkar portal, Setu Kendra, or Tahsildar Office (Sanjay Gandhi Niradhar Branch).",
+      "Verification by Talathi/committee and monthly DBT payout after approval."
+    ],
+    "raw_deadline_text": "Ongoing / subject to state or district notification",
+    "candidate_application_links": [
+      "https://aaplesarkar.mahaonline.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+      "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Sanjay Gandhi Niradhar Anudan Yojana"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+      "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Monthly financial sustenance grant (INR 1,500 per month) for destitute persons, orphans, PwDs, widows, and critically ill individuals below 65."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+      "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Age below 65 years (typically 18 to 64 years for adults; orphans also covered).; Permanent resident of Maharashtra.; Belongs to eligible vulnerable group: destitute, orphan, PwD, destitute widow/abandoned woman, transgender, or critical illness.; BPL household OR annual family income up to INR 21,000 (up to INR 50,000 for Persons with Disabilities)."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+      "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Aadhaar Card; Age Proof; Maharashtra Domicile / Residence Proof; Income Certificate from Tahsildar (<= INR 21,000 or <= INR 50,000 for PwD) OR BPL Card; Category Proof: Disability Certificate / UDID (for PwD), Medical Certificate from Civil Surgeon (for critical illness), or Spouse Death Certificate (for widow); Bank Passbook for DBT"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "source_version_id": "sjsa_mh_sanjay_gandhi__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "evidence_locator": "SJSA Maharashtra & District Collectorate Special Assistance Guidelines",
+      "checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Gather category-specific certificate (Disability/Medical/Widow) and Income/Domicile certificate.; Submit application via Aaple Sarkar portal, Setu Kendra, or Tahsildar Office (Sanjay Gandhi Niradhar Branch).; Verification by Talathi/committee and monthly DBT payout after approval."
+    }
+  }
+}

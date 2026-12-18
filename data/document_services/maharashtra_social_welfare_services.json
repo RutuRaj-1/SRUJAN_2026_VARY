@@ -1,0 +1,291 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "source_version": {
+    "id": "mh_aaple_sarkar_revenue__v1",
+    "source_id": "mh_aaple_sarkar_revenue",
+    "version": 1,
+    "url": "https://aaplesarkar.mahaonline.gov.in/",
+    "publisher": "Revenue Department / MahaIT, Government of Maharashtra",
+    "document_title": "Aaple Sarkar Citizen Revenue Services (Income, Domicile, Senior Citizen Certificates)",
+    "evidence_locator": "Revenue Services — Income Certificate (15 days), Age/Domicile (15-30 days), Senior Citizen Certificate (7 days)",
+    "checksum": "9adaca38b6d42bc24d875541d58988be7d80d0742885406e30139f06b2cd58d3",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "document_types": [
+    {
+      "id": "doc_aadhaar_card",
+      "code": "aadhaar_card",
+      "labels": {
+        "mr-IN": "आधार कार्ड",
+        "hi-IN": "आधार कार्ड",
+        "en-IN": "Aadhaar Card"
+      },
+      "issuer": "UIDAI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mh_income_certificate",
+      "code": "mh_income_certificate",
+      "labels": {
+        "mr-IN": "उत्पन्नाचा दाखला (तहसीलदार)",
+        "hi-IN": "आय प्रमाण पत्र (तहसीलदार)",
+        "en-IN": "Income Certificate (Tahsildar)"
+      },
+      "issuer": "Revenue Department, Maharashtra (Tahsildar / Nayab Tahsildar)",
+      "validity_days": 365,
+      "metadata_fields": [
+        "annual_income_inr",
+        "issue_date"
+      ],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_bpl_ration_card",
+      "code": "bpl_ration_card",
+      "labels": {
+        "mr-IN": "BPL / पिवळे रेशन कार्ड",
+        "hi-IN": "BPL / पीला राशन कार्ड",
+        "en-IN": "BPL List / Yellow Ration Card"
+      },
+      "issuer": "Food, Civil Supplies and Consumer Protection Dept, Maharashtra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mh_domicile_certificate",
+      "code": "mh_domicile_certificate",
+      "labels": {
+        "mr-IN": "अधिवास प्रमाणपत्र (महाराष्ट्र)",
+        "hi-IN": "अधिवास / निवास प्रमाण पत्र",
+        "en-IN": "Maharashtra Domicile Certificate"
+      },
+      "issuer": "Revenue Department, Maharashtra (Tahsildar / SDO)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_mh_residence_alt",
+      "code": "mh_residence_alt",
+      "labels": {
+        "mr-IN": "रेशन कार्ड / वीज बिल / मतदार ओळखपत्र",
+        "hi-IN": "राशन कार्ड / बिजली बिल / मतदाता पहचान पत्र",
+        "en-IN": "Ration Card / Electricity Bill / Voter ID"
+      },
+      "issuer": "Municipal / DISCOM / ECI",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_senior_citizen_or_age_cert",
+      "code": "senior_citizen_or_age_cert",
+      "labels": {
+        "mr-IN": "वय प्रमाणपत्र / ज्येष्ठ नागरिक प्रमाणपत्र",
+        "hi-IN": "आयु प्रमाण पत्र / वरिष्ठ नागरिक प्रमाण पत्र",
+        "en-IN": "Age Proof / Senior Citizen Certificate"
+      },
+      "issuer": "Tahsildar / School / Municipal Birth Registry",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1",
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_bank_passbook_dbt",
+      "code": "bank_passbook_dbt",
+      "labels": {
+        "mr-IN": "आधार संलग्न बँक पासबुक",
+        "hi-IN": "आधार लिंक्ड बैंक पासबुक",
+        "en-IN": "Aadhaar-linked Bank Passbook"
+      },
+      "issuer": "Scheduled Bank / Post Office",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_udid_disability_cert",
+      "code": "udid_disability_cert",
+      "labels": {
+        "mr-IN": "UDID कार्ड / दिव्यांग प्रमाणपत्र",
+        "hi-IN": "UDID कार्ड / दिव्यांगता प्रमाण पत्र",
+        "en-IN": "UDID Card / Disability Certificate"
+      },
+      "issuer": "Civil Surgeon / Medical Board via Swavlamban Portal",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "depwd_udid__v1",
+        "sjsa_mh_sanjay_gandhi__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_mh_income_certificate",
+      "title": {
+        "mr-IN": "महाराष्ट्र उत्पन्नाचा दाखला (आपले सरकार)",
+        "hi-IN": "महाराष्ट्र आय प्रमाण पत्र (आपले सरकार)",
+        "en-IN": "Maharashtra Income Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar / Nayab Tahsildar), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे आपले सरकार सेवा केंद्र / सेतू कार्यालय",
+        "hi-IN": "निकटतम आपले सरकार सेवा केंद्र / सेतु कार्यालय",
+        "en-IN": "Nearest Aaple Sarkar Seva Kendra / Setu Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "15 दिवस (महाराष्ट्र लोकसेवा हक्क कायदा)",
+        "hi-IN": "15 दिन (महाराष्ट्र लोक सेवा अधिकार अधिनियम)",
+        "en-IN": "15 days (Maharashtra Right to Public Services Act)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_mh_domicile_certificate",
+      "title": {
+        "mr-IN": "महाराष्ट्र वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्र (आपले सरकार)",
+        "hi-IN": "महाराष्ट्र आयु, राष्ट्रीयता एवं अधिवास प्रमाण पत्र",
+        "en-IN": "Maharashtra Age, Nationality & Domicile Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar / SDO), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "hi-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "en-IN": "Aaple Sarkar Seva Kendra / Tahsildar Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "15 ते 30 दिवस",
+        "hi-IN": "15 से 30 दिन",
+        "en-IN": "15 to 30 days"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_mh_senior_citizen_certificate",
+      "title": {
+        "mr-IN": "ज्येष्ठ नागरिक प्रमाणपत्र (आपले सरकार)",
+        "hi-IN": "वरिष्ठ नागरिक प्रमाण पत्र (आपले सरकार)",
+        "en-IN": "Maharashtra Senior Citizen Certificate (Aaple Sarkar)"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Revenue Department (Tahsildar), Maharashtra",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "hi-IN": "आपले सरकार सेवा केंद्र / तहसीलदार कार्यालय",
+        "en-IN": "Aaple Sarkar Seva Kendra / Tahsildar Office"
+      },
+      "known_fee_inr": 30.0,
+      "known_timeline_text": {
+        "mr-IN": "7 दिवस",
+        "hi-IN": "7 दिन",
+        "en-IN": "7 days"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "mh_aaple_sarkar_revenue__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_national_udid_registration",
+      "title": {
+        "mr-IN": "UDID कार्ड व दिव्यांगत्व प्रमाणपत्र नोंदणी (स्वावलंबन)",
+        "hi-IN": "UDID कार्ड एवं दिव्यांगता प्रमाण पत्र पंजीकरण",
+        "en-IN": "UDID Card & Disability Certificate (Swavlamban Portal)"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "DEPwD / District Civil Surgeon Medical Board",
+      "official_url": "https://www.swavlambancard.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जिल्हा रुग्णालय / सिव्हिल सर्जन कार्यालय",
+        "hi-IN": "जिला अस्पताल / सिविल सर्जन कार्यालय",
+        "en-IN": "District Hospital / Civil Surgeon Office"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "mr-IN": "जिल्हा वैद्यकीय मंडळ तपासणीनुसार",
+        "hi-IN": "जिला मेडिकल बोर्ड मूल्यांकन के अनुसार",
+        "en-IN": "Depends on District Medical Board assessment schedule"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "depwd_udid__v1"
+      ],
+      "is_synthetic": false
+    }
+  ]
+}

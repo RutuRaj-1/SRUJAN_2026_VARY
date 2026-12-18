@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "b79b516d19f795e56f581b56513259914333dfc613db92219c0c3e1da397165d",
+  "source_version": {
+    "id": "sjsa_mh_shravanbal__v1",
+    "source_id": "sjsa_mh_shravanbal",
+    "version": 1,
+    "url": "https://sjsa.maharashtra.gov.in/",
+    "publisher": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "document_title": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+    "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+    "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+    "retrieved_at": "2026-12-18T08:30:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": null,
+    "effective_to": null,
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29",
+    "canonical_slug": "shravan-bal-seva-rajya-nivruttivetan-yojana-04aafe",
+    "primary_domain_id": "social_welfare",
+    "secondary_tags": [
+      "senior-citizen",
+      "pension",
+      "maharashtra",
+      "bpl"
+    ],
+    "beneficiary_type": "senior_citizen",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+    "scheme_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29",
+    "revision": 1,
+    "official_name": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+    "aliases": {
+      "en-IN": [
+        "Shravan Bal Old Age Pension Maharashtra",
+        "Shravanbal Seva Rajya Nivruttivetan"
+      ],
+      "hi-IN": [
+        "श्रवणबाल सेवा राज्य निवृत्तिवेतन योजना"
+      ],
+      "mr-IN": [
+        "श्रवणबाळ सेवा राज्य निवृत्तीवेतन योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_codes": [
+        "MH"
+      ],
+      "district_codes": []
+    },
+    "beneficiary_type": "senior_citizen",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "hybrid",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "benefit": {
+      "benefit_type": "monthly_pension",
+      "amount_inr": 1500.0,
+      "amount_description": {
+        "en-IN": "Monthly financial pension of INR 1,500 via DBT for destitute senior citizens.",
+        "hi-IN": "निराश्रित वरिष्ठ नागरिकों को DBT के माध्यम से ₹1,500 प्रति माह पेंशन।",
+        "mr-IN": "निराधार ज्येष्ठ नागरिकांना DBT द्वारे दरमहा ₹1,500 निवृत्तीवेतन."
+      },
+      "recurring": true
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "application_deadline": null,
+    "processing_time_text": {},
+    "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "source_version_ids": [
+      "sjsa_mh_shravanbal__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1__mr_IN",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "locale": "mr-IN",
+      "title": "श्रवणबाळ सेवा राज्य निवृत्तीवेतन योजना",
+      "summary": "महाराष्ट्रातील 65 वर्षे व त्यावरील निराधार ज्येष्ठ नागरिकांना दरमहा ₹1,500 आर्थिक सहाय्य देणारी राज्य योजना.",
+      "eligibility_overview": "वय 65+ वर्षे, महाराष्ट्राचे कायमचे रहिवासी (सामान्यतः 15+ वर्षे) आणि BPL यादीत नाव किंवा वार्षिक कौटुंबिक उत्पन्न ₹21,000 पर्यंत.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1__hi_IN",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "locale": "hi-IN",
+      "title": "श्रवणबाल सेवा राज्य निवृत्तिवेतन योजना",
+      "summary": "महाराष्ट्र राज्य की पेंशन योजना जो 65 वर्ष और उससे अधिक आयु के निराश्रित बुजुर्ग निवासियों को ₹1,500 प्रति माह प्रदान करती है।",
+      "eligibility_overview": "आयु 65+ वर्ष, महाराष्ट्र के स्थायी निवासी (सामान्यतः 15+ वर्ष), तथा BPL सूची में नाम या वार्षिक पारिवारिक आय ₹21,000 तक।",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1__en_IN",
+      "scheme_version_id": "social_welfare_shravan_bal_seva_rajya_nivruttivetan_yojana_53e0bb29__v1",
+      "locale": "en-IN",
+      "title": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+      "summary": "Maharashtra state pension scheme providing INR 1,500 per month to destitute elderly residents aged 65 years and above.",
+      "eligibility_overview": "Age 65+ years, permanent resident of Maharashtra (typically 15+ years), and BPL list inclusion or annual family income up to INR 21,000.",
+      "important_notes": [],
+      "source_version_ids": [
+        "sjsa_mh_shravanbal__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Age must be 65 years or above.",
+      "Permanent resident of Maharashtra (typically 15 years minimum).",
+      "Name on Below Poverty Line (BPL) list OR annual family income up to INR 21,000."
+    ],
+    "required_documents": [
+      "Aadhaar Card",
+      "Age Proof (School Leaving Certificate, Birth Certificate, Voter ID, or Age Certificate)",
+      "Maharashtra Residence / Domicile Proof (Domicile Certificate, Ration Card, Voter ID, or Electricity Bill)",
+      "Income Certificate from Tahsildar (<= INR 21,000) OR BPL Ration Card",
+      "Bank Passbook linked with Aadhaar for DBT",
+      "Passport-size Photograph"
+    ],
+    "application_steps_text": [
+      "Verify age (65+), Maharashtra residence, and income/BPL proofs.",
+      "Apply online via Aaple Sarkar (aaplesarkar.mahaonline.gov.in) or Setu / Maha E-Seva Kendra, or submit physically at Tahsildar Office (Sanjay Gandhi Niradhar branch).",
+      "Track application status and receive monthly DBT upon Tahsildar sanction."
+    ],
+    "raw_deadline_text": "Ongoing / subject to state or district notification",
+    "candidate_application_links": [
+      "https://aaplesarkar.mahaonline.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "sjsa_mh_shravanbal",
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/",
+      "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+      "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Shravan Bal Seva Rajya Nivruttivetan Yojana"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "sjsa_mh_shravanbal",
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/",
+      "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+      "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Monthly financial pension of INR 1,500 via DBT for destitute senior citizens."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "sjsa_mh_shravanbal",
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/",
+      "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+      "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Age must be 65 years or above.; Permanent resident of Maharashtra (typically 15 years minimum).; Name on Below Poverty Line (BPL) list OR annual family income up to INR 21,000."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "sjsa_mh_shravanbal",
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/",
+      "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+      "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Aadhaar Card; Age Proof (School Leaving Certificate, Birth Certificate, Voter ID, or Age Certificate); Maharashtra Residence / Domicile Proof (Domicile Certificate, Ration Card, Voter ID, or Electricity Bill); Income Certificate from Tahsildar (<= INR 21,000) OR BPL Ration Card; Bank Passbook linked with Aadhaar for DBT; Passport-size Photograph"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "sjsa_mh_shravanbal",
+      "source_version_id": "sjsa_mh_shravanbal__v1",
+      "source_url": "https://sjsa.maharashtra.gov.in/",
+      "evidence_locator": "SJSA Maharashtra Senior Citizen Special Assistance Schemes",
+      "checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "extracted_at": "2026-12-18T08:30:00Z",
+      "snippet": "Verify age (65+), Maharashtra residence, and income/BPL proofs.; Apply online via Aaple Sarkar (aaplesarkar.mahaonline.gov.in) or Setu / Maha E-Seva Kendra, or submit physically at Tahsildar Office (Sanjay Gandhi Niradhar branch).; Track application status and receive monthly DBT upon Tahsildar sanction."
+    }
+  }
+}
