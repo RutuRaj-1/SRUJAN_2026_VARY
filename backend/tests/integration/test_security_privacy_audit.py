@@ -120,17 +120,20 @@ def _seed_isolated_scheme(repo: FirestoreRepository, prefix: str) -> list[tuple[
     return created_keys
 
 
+@pytest.mark.skipif(
+    not os.getenv("FIRESTORE_EMULATOR_HOST"),
+    reason="Requires FIRESTORE_EMULATOR_HOST for isolated security/latency audit.",
+)
 def test_security_privacy_cascading_delete_and_emulator_latency_audit() -> None:
     get_settings.cache_clear()
-    base = get_settings()
-    settings = base.model_copy(
-        update={
-            "app_env": "test",
-            "firebase_project_id": os.getenv("FIREBASE_PROJECT_ID", "demo-jansetu-ai"),
-            "firestore_emulator_host": os.getenv("FIRESTORE_EMULATOR_HOST"),
-            "sarvam_api_key": None,
-            "gemini_api_key": None,
-        }
+    settings = Settings(
+        _env_file=None,
+        app_env="test",
+        firebase_project_id=os.getenv("FIREBASE_PROJECT_ID", "demo-jansetu-ai"),
+        google_application_credentials=None,
+        firestore_emulator_host=os.getenv("FIRESTORE_EMULATOR_HOST"),
+        sarvam_api_key=None,
+        gemini_api_key=None,
     )
     app = create_app(settings)
     client = TestClient(app)

@@ -1,6 +1,7 @@
-"""Lazy Firebase Admin SDK client manager supporting credentials, ADC, and emulator."""
+"""Lazy Firebase Admin SDK client manager supporting credentials, ADC, and test emulator."""
 
 from dataclasses import dataclass
+import json
 import os
 from pathlib import Path
 import threading
@@ -54,14 +55,54 @@ class FirestoreClientManager:
         """Return runtime settings bound to this manager."""
         return self._settings
 
+    def _validate_service_account_file(self) -> tuple[Path, str | None]:
+        """Validate existence, JSON structure, and project-ID consistency without leaking keys."""
+        cred_path = self._settings.resolved_credentials_path
+        if not cred_path or not cred_path.is_file():
+            raise FirestoreUnavailableError(
+                "Configured Firebase service-account credential file is missing."
+            )
+        try:
+            raw = json.loads(cred_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise FirestoreUnavailableError(
+                "Configured Firebase service-account credential is invalid."
+            ) from exc
+
+        if not isinstance(raw, dict) or raw.get("type") != "service_account":
+            raise FirestoreUnavailableError(
+                "Configured Firebase credential must be a valid service account."
+            )
+
+        cred_project = raw.get("project_id")
+        if cred_project is not None:
+            if not isinstance(cred_project, str) or not cred_project.strip():
+                raise FirestoreUnavailableError(
+                    "Configured Firebase service-account credential lacks a valid project_id."
+                )
+            if (
+                self._settings.firebase_project_id
+                and cred_project.strip() != self._settings.firebase_project_id
+            ):
+                raise FirestoreUnavailableError(
+                    "Configured FIREBASE_PROJECT_ID does not match service-account project_id."
+                )
+            return cred_path, cred_project.strip()
+        return cred_path, None
+
     def _validate_local_config(self) -> bool:
         """Verify local non-network configuration prerequisites without leaking secrets."""
         if not self._settings.firestore_configured:
             return False
 
+        if self._settings.app_env == "production" and self._settings.firestore_emulator_host:
+            self._last_state = "unavailable"
+            return False
+
         if self._settings.firestore_auth_mode == "service_account":
-            cred_path = self._settings.google_application_credentials
-            if not cred_path or not Path(cred_path).is_file():
+            try:
+                self._validate_service_account_file()
+            except FirestoreUnavailableError:
                 self._last_state = "unavailable"
                 return False
 
@@ -71,6 +112,22 @@ class FirestoreClientManager:
         """Initialize Firebase Admin App and Firestore client lazily."""
         if not self._settings.firestore_configured:
             raise FirestoreNotConfiguredError("Cloud Firestore is not configured.")
+
+        if self._settings.app_env == "production" and self._settings.firestore_emulator_host:
+            raise FirestoreUnavailableError(
+                "FIRESTORE_EMULATOR_HOST is forbidden when APP_ENV=production."
+            )
+
+        if os.getenv("PYTEST_BLOCK_REAL_FIRESTORE_PROJECT") and self._settings.firestore_auth_mode != "emulator":
+            blocked_proj = os.getenv("PYTEST_BLOCK_REAL_FIRESTORE_PROJECT", "").strip()
+            target_proj = self._settings.firebase_project_id or ""
+            if not target_proj and self._settings.firestore_auth_mode == "service_account":
+                _, target_proj_opt = self._validate_service_account_file()
+                target_proj = target_proj_opt or ""
+            if blocked_proj and (target_proj == blocked_proj or self._settings.firestore_auth_mode == "adc"):
+                raise FirestoreUnavailableError(
+                    "Live Firestore connections are blocked during isolated automated tests."
+                )
 
         auth_mode = self._settings.firestore_auth_mode
         options: dict[str, str] = {}
@@ -84,13 +141,11 @@ class FirestoreClientManager:
             options.setdefault("projectId", "demo-jansetu-ai")
             cred: credentials.Base = _EmulatorCredential()
         elif auth_mode == "service_account":
-            cred_path = self._settings.google_application_credentials
-            if not cred_path or not Path(cred_path).is_file():
-                raise FirestoreUnavailableError(
-                    "Configured Firebase service-account credential file is missing."
-                )
+            cred_path, cred_project_id = self._validate_service_account_file()
+            if cred_project_id and "projectId" not in options:
+                options["projectId"] = cred_project_id
             try:
-                cred = credentials.Certificate(cred_path)
+                cred = credentials.Certificate(str(cred_path))
             except Exception as exc:
                 raise FirestoreUnavailableError(
                     "Configured Firebase service-account credential is invalid."
@@ -143,7 +198,7 @@ class FirestoreClientManager:
             self._client = client
             return self._client
 
-    def verify_connection(self, timeout_seconds: float = 1.5) -> FirestoreHealthStatus:
+    def verify_connection(self, timeout_seconds: float = 8.0) -> FirestoreHealthStatus:
         """Run a read-only check against Firestore without writing any documents."""
         auth_mode = self._settings.firestore_auth_mode
         emulator = bool(self._settings.firestore_emulator_host)
@@ -156,10 +211,17 @@ class FirestoreClientManager:
                 state="unconfigured",
             )
 
+        if not self._validate_local_config():
+            return FirestoreHealthStatus(
+                configured=True,
+                emulator=emulator,
+                auth_mode=auth_mode,
+                state="unavailable",
+            )
+
         try:
             client = self.get_client()
             client.collection("_jansetu_health").limit(1).get(
-                retry=None,
                 timeout=timeout_seconds,
             )
         except (FirestoreNotConfiguredError, FirestoreUnavailableError, Exception):
@@ -181,7 +243,7 @@ class FirestoreClientManager:
             state="connected",
         )
 
-    def get_status(self, probe: bool = False, timeout_seconds: float = 1.5) -> FirestoreHealthStatus:
+    def get_status(self, probe: bool = False, timeout_seconds: float = 8.0) -> FirestoreHealthStatus:
         """Return current Firestore state: unconfigured, configured, connected, or unavailable."""
         if not self._settings.firestore_configured:
             return FirestoreHealthStatus(

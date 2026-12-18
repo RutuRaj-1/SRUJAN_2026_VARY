@@ -7,6 +7,9 @@
 *serviceAccount*.json
 *firebase-adminsdk*.json
 *credentials*.json
+Secret key.json
+*secret*.json
+*Secret*.json
 
 # Python
 __pycache__/

@@ -5,6 +5,12 @@ $backendDir = Join-Path $root "backend"
 $frontendDir = Join-Path $root "frontend"
 $e2eDir = Join-Path $root "e2e"
 
+# Isolate automated E2E strictly to Firestore Emulator & demo project
+$env:FIREBASE_PROJECT_ID = "demo-jansetu-ai"
+$env:GOOGLE_APPLICATION_CREDENTIALS = ""
+$env:DEMO_MODE = "true"
+$env:APP_ENV = "test"
+
 & $pyExe (Join-Path $root "scripts\seed_e2e_emulator.py")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

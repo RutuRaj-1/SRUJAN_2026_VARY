@@ -15,9 +15,10 @@ JANSETU AI pairs multilingual voice and text interactions across **7 supported I
 
 | Dimension | Status | Details |
 |---|---|---|
-| **Software Implementation (`Prompts 01–25`)** | **25 / 25 Complete** | Full React/TS/Tailwind UI (Screens 0–7), FastAPI API v1 (`/api/v1/*`), Firestore repository/security boundary, Sarvam STT/TTS/LLM, Gemini fallback, rule/doc/graph/planner/orchestrator engines, and security/E2E verification. See [BUILD_STATUS.md](BUILD_STATUS.md). |
-| **Controlled Emulator Demo Readiness** | **Ready** | Isolated emulator demonstration via `scripts/seed_e2e_emulator.py` & `scripts/run_e2e_emulator.ps1` + live Sarvam AI & Gemini keys configured in local gitignored `.env`. |
-| **Production Catalogue & Public Release** | **Gated (`0` Published)** | `100` unique `DRAFT` schemes (`20` × 5 domains) + `10` workflow bundles validated; human reviewer sign-off, live verification of 33 inaccessible/gated portals, and production cloud secrets remain release blockers. See [RELEASE_READINESS.md](RELEASE_READINESS.md). |
+| **Software Implementation (`Prompts 01–25` + Unified Voice-First UI)** | **Complete** | React/TS/Tailwind unified `/` & `/need` workspace, horizontal 7-step navigation (`Steps 1–7`), rotating 7-language welcome modal, dual Voice Dictation / Voice Conversation modes, FastAPI API v1 (`/api/v1/*`), Firestore repository/security boundary, Sarvam STT/TTS/LLM, Gemini fallback, rule/doc/graph/planner/orchestrator engines, and security/E2E verification. See [BUILD_STATUS.md](BUILD_STATUS.md). |
+| **Live Cloud Firestore Connection** | **Connected (`jansetu-ai-6bbcb`)** | Live runtime uses `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb` + server-side `GOOGLE_APPLICATION_CREDENTIALS` (`DEMO_MODE=false`, no `FIRESTORE_EMULATOR_HOST`) with fail-closed project-ID validation and deny-by-default rules (`allow read, write: if false;`). |
+| **Automated Test & E2E Isolation** | **Isolated** | Unit, security/privacy, and Playwright E2E regression tests stay strictly isolated in memory or via local Firestore Emulator (`demo-jansetu-ai`) guarded by `backend/tests/conftest.py`. |
+| **Production Catalogue & Public Release** | **Gated (`0` Published)** | `100` unique `DRAFT` schemes (`20` × 5 domains) + `10` workflow bundles validated; `0` promoted in `data/reviewed/`, human reviewer sign-off remains a strict prerequisite before live import. See [RELEASE_READINESS.md](RELEASE_READINESS.md). |
 
 ---
 
@@ -25,7 +26,7 @@ JANSETU AI pairs multilingual voice and text interactions across **7 supported I
 
 - **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + per-locale `manualChunks`), Tailwind CSS v4 (Civic Azure theme with `Noto Sans` regional typography), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), Playwright E2E, Vitest.
 - **Backend (`backend/`):** Python 3.11+ (tested on 3.14), FastAPI, Pydantic v2, HTTPX (async + `SafeHttpFetcher`), BeautifulSoup4, `pypdf`, `firebase-admin`, Uvicorn, Pytest.
-- **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL), 21 collections, 14 compound indexes, deny-by-default client rules, FastAPI-enforced session Bearer token ownership & RBAC (`AccessContext`).
+- **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL), 22 collections (including `conversation_turns`), 15 compound indexes, deny-by-default client rules, FastAPI-enforced session Bearer token ownership & RBAC (`AccessContext`).
 - **AI & Speech Providers (Server-Only):**
   - **Sarvam AI:** `saaras:v4` (`/speech-to-text`), `bulbul:v4-flash` (`/text-to-speech`), `sarvam-105b` (`/v2/chat/completions`).
   - **Gemini (Optional/Fallback):** `gemini-2.5-flash` (`:generateContent`) structured reasoning fallback.
@@ -94,8 +95,8 @@ Copy-Item .env.example .env
 ```
 
 Key configuration variables:
-- **Runtime & CORS:** `APP_ENV=development`, `DEMO_MODE=true`, `DEFAULT_LOCALE=mr-IN`, `VOICE_ENABLED=true`, `OCR_ENABLED=false`, `FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
-- **Firestore (Emulator Mode):** `FIREBASE_PROJECT_ID=demo-jansetu-ai`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`
+- **Runtime & CORS:** `APP_ENV=development`, `DEMO_MODE=false`, `DEFAULT_LOCALE=mr-IN`, `VOICE_ENABLED=true`, `OCR_ENABLED=false`, `FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
+- **Firestore (Live Cloud Mode):** `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS=<path-to-local-service-account-json>` (never set `FIRESTORE_EMULATOR_HOST` in live runtime; fails closed on missing credentials, project-ID mismatch, or RPC failure)
 - **AI Credentials (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
 - **Frontend Public Config Only:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_DEFAULT_LOCALE=mr-IN`
 
@@ -119,38 +120,31 @@ npm install
 
 ---
 
-## Running & Demonstration Walkthrough (Isolated Emulator Demo)
+## Running the Application (Live Cloud Firestore Runtime)
 
-### Option A: Automated Full End-to-End Demo & Playwright Verification
+Start the FastAPI backend (reading live `.env` with `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS`, and `DEMO_MODE=false`) and Vite dev server:
 
-Runs Firestore Emulator (`demo-jansetu-ai`), seeds 40 isolated `e2e_*` demonstration records (never modifying production), launches Uvicorn + optimized Vite bundle, runs both E2E journeys in Chromium (including mid-session switching across regional scripts), and cleans up fixtures automatically:
+```powershell
+# Terminal 1 (Backend connected to live Cloud Firestore)
+cd backend; .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
+
+# Terminal 2 (Frontend probing GET /api/v1/health?probe=true)
+cd frontend; npm run dev
+```
+
+Verify live database connectivity safely (read-only probe, zero secret exposure):
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/health?probe=true"
+```
+
+## Isolated Emulator Testing (Never Touches Live Firestore)
+
+Automated regression and Playwright E2E suites remain strictly isolated via `FIRESTORE_EMULATOR_HOST` (`demo-jansetu-ai`) and `backend/tests/conftest.py`:
 
 ```powershell
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
-
-### Option B: Interactive Browser Walkthrough
-
-1. Start Firestore Emulator and seed isolated demo journeys (`e2e_pension_shravan` & `e2e_edu_shahu`):
-   ```powershell
-   firebase emulators:start --only firestore --project demo-jansetu-ai
-   ```
-   In another terminal (with `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`):
-   ```powershell
-   $env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8088"
-   backend\.venv\Scripts\python.exe scripts\seed_e2e_emulator.py --seed
-   ```
-2. Start FastAPI backend & Vite dev server:
-   ```powershell
-   # Terminal 1
-   cd backend; .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
-
-   # Terminal 2
-   cd frontend; npm run dev
-   ```
-3. Open `http://localhost:5173`:
-   - **Journey 1 (Marathi `mr-IN` Senior Citizen Pension):** Select `मराठी` → search senior pension on `/need` → confirm age (`68`) & income (`15000`) on `/eligibility` → inspect verified source/details & select on `/schemes` → view prerequisite blocker on `/apply` → resolve Tahsildar Income Certificate (`आपले सरकार उत्पन्न दाखला सेवा`) on `/documents` → return cleanly to `/apply` with unblocked tasks → review & record masked submission on `/review` → inspect `CITIZEN-REPORTED` timeline & switch to `English` mid-session on `/follow-up`.
-   - **Journey 2 (English `en-IN` Student Scholarship):** Search scholarship → trigger `FAIL` at `950000` income & correct answer to `450000` to unlock adaptive `Technical` stream question → select scholarship → satisfy alternative document (`Maharashtra Ration Card`) on `/documents` → query grounded Stage Copilot drawer → confirm mandatory task, submit, log self-reported correction, and verify session deletion (`Clear & Start New Session`).
 
 ---
 
@@ -180,8 +174,11 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.ven
 
 ## Production Deployment Configuration
 
-1. **Firebase Cloud Firestore Security Rules & Indexes:**
-   - Deploy `firestore.rules` (strictly `allow read, write: if false;` for direct clients) and `firestore.indexes.json` (`14` compound indexes) via Firebase CLI (`firebase deploy --only firestore`).
+1. **Firebase Cloud Firestore Security Rules & Indexes (`.firebaserc` defaults to `jansetu-ai-6bbcb`):**
+   - Deploy `firestore.rules` (strictly `allow read, write: if false;` for direct clients) and `firestore.indexes.json` (`15` compound indexes including `conversation_turns`) via Firebase CLI:
+     ```powershell
+     firebase deploy --only firestore:rules,firestore:indexes --project jansetu-ai-6bbcb
+     ```
    - Do **not** commit service-account JSON keys. On Cloud Run / GKE / managed VMs, prefer attached **Application Default Credentials (ADC)** with least-privilege Firestore IAM roles and `FIREBASE_PROJECT_ID` set; or mount an external secret at `GOOGLE_APPLICATION_CREDENTIALS`.
 2. **Backend Container (`backend/Dockerfile`):**
    - Configure server-only secrets from `.env.production.example` (`APP_ENV=production`, `DEMO_MODE=false`, `HTTPS` `FRONTEND_ORIGINS`, `SARVAM_API_KEY`, optional `GEMINI_API_KEY`).
@@ -195,14 +192,18 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.ven
 ## Running All Verification Suites
 
 ```powershell
-# Complete Backend + Firestore Emulator + Live AI/Speech + Security/Privacy Audit (80 tests)
-$env:RUN_LIVE_AI_TESTS='1'; $env:RUN_LIVE_SARVAM_TESTS='1'
-firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -s -v"
+# Isolated Backend + Firestore Emulator Regression Suite (blocks live DB via conftest.py)
+$env:RUN_LIVE_AI_TESTS='0'; $env:RUN_LIVE_SARVAM_TESTS='0'; $env:RUN_LIVE_FIRESTORE_TESTS='0'
+firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -v"
+
+# Opt-In Live Cloud Firestore Connection, CRUD/Transaction & Session Smoke Test (cleans own test docs)
+$env:RUN_LIVE_FIRESTORE_TESTS='1'
+backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests\integration\test_live_firestore_smoke.py -s -v
 
 # Frontend Typecheck, Vitest Unit/UI Suite & Optimized Production Build
-cd frontend; npm run typecheck; npm test; npm run build
+cd frontend; npm run typecheck; npx vitest run; npm run build
 
-# Playwright End-to-End Journeys (2 full citizen workflows across all 8 screens)
+# Playwright End-to-End Journeys (isolated in Firestore Emulator)
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
 

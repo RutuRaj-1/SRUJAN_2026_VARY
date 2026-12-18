@@ -7,7 +7,7 @@ export function getApiBaseUrl(): string {
 
 export async function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
   const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}/api/v1/health`, {
+  const response = await fetch(`${baseUrl}/api/v1/health?probe=true`, {
     method: "GET",
     headers: {
       Accept: "application/json",

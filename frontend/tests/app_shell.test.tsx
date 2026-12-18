@@ -14,13 +14,13 @@ const MOCK_HEALTH = {
   environment: "test",
   default_locale: "mr-IN",
   supported_locales: ["mr-IN", "hi-IN", "en-IN", "bn-IN", "te-IN", "ta-IN", "gu-IN"],
-  demo_mode: true,
+  demo_mode: false,
   dependencies: {
     firestore_configured: true,
-    firestore_emulator: true,
+    firestore_emulator: false,
     firestore_connected: true,
     firestore_state: "connected",
-    firestore_auth_mode: "emulator",
+    firestore_auth_mode: "service_account",
     sarvam_configured: false,
     gemini_configured: false,
   },
@@ -81,7 +81,7 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = typeof input === "string" ? input : input.toString();
       const method = (init?.method ?? "GET").toUpperCase();
-      if (url.endsWith("/api/v1/health")) {
+      if (url.includes("/api/v1/health")) {
         return makeJsonResponse(MOCK_HEALTH);
       }
       if (url.endsWith("/api/v1/sessions") && method === "POST") {
@@ -228,7 +228,7 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
 
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = String(input);
-      if (url.endsWith("/api/v1/health")) {
+      if (url.includes("/api/v1/health")) {
         return makeJsonResponse(MOCK_HEALTH);
       }
       if (url.includes("/api/v1/conversation/history")) {
@@ -285,7 +285,7 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
 
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-      if (String(input).endsWith("/api/v1/health")) {
+      if (String(input).includes("/api/v1/health")) {
         return makeJsonResponse(MOCK_HEALTH);
       }
       return makeJsonResponse({ message: "Unauthorized" }, 403);

@@ -39,16 +39,32 @@ export function HealthBadge({ health, loading, error, onRetry }: HealthBadgeProp
   }
 
   const fsState = health.dependencies.firestore_state;
+  const isConnected = fsState === "connected";
+  const isUnavailable = fsState === "unavailable" || fsState === "unconfigured";
+
+  const toneClasses = isConnected
+    ? "border-[#0D6862]/40 bg-[#A8E6DB]/60 text-[#0D6862] hover:bg-[#A8E6DB]/80"
+    : isUnavailable
+      ? "border-[#B91C1C]/35 bg-[#FEE2E2] text-[#B91C1C] hover:bg-[#FECACA]"
+      : "border-[#075A92]/35 bg-[#E3F2FD] text-[#075A92] hover:bg-[#BAE6FD]";
+
+  const dotClass = isConnected
+    ? "bg-[#0D6862]"
+    : isUnavailable
+      ? "bg-[#B91C1C]"
+      : "bg-[#075A92]";
+
+  const labelText = isConnected ? t("health.connected") : t(`health.states.${fsState}`);
 
   return (
     <button
       type="button"
       onClick={onRetry}
-      className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-sans font-semibold rounded-[10px] border border-[#0D6862]/40 bg-[#A8E6DB]/60 text-[#0D6862] shadow-sm hover:bg-[#A8E6DB]/80 whitespace-nowrap shrink-0"
+      className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-sans font-semibold rounded-[10px] border shadow-sm whitespace-nowrap shrink-0 ${toneClasses}`}
       title={`${t("health.firestore")}: ${t(`health.states.${fsState}`)}`}
     >
-      <span className="inline-block w-2 h-2 rounded-full bg-[#0D6862]" aria-hidden="true" />
-      <span>{t("health.connected")}</span>
+      <span className={`inline-block w-2 h-2 rounded-full ${dotClass}`} aria-hidden="true" />
+      <span>{labelText}</span>
       <span className="bg-[#1B365D] text-white px-2 py-0.5 rounded-[6px] text-[11px] font-mono">
         v{health.version}
       </span>

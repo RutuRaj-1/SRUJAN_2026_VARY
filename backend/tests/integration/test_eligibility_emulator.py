@@ -20,8 +20,10 @@ from app.security.boundary import AccessContext
 def test_eligibility_evaluate_and_invalidate_in_firestore_emulator() -> None:
     get_settings.cache_clear()
     settings = Settings(
+        _env_file=None,
         app_env="test",
         firebase_project_id=os.getenv("FIREBASE_PROJECT_ID", "demo-jansetu-ai"),
+        google_application_credentials=None,
         firestore_emulator_host=os.getenv("FIRESTORE_EMULATOR_HOST"),
     )
     app = create_app(settings)

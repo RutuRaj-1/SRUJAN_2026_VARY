@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     app_env: str = "development"
     log_level: str = "INFO"
-    demo_mode: bool = True
+    demo_mode: bool = False
 
     default_locale: str = "mr-IN"
     supported_locales: tuple[str, ...] = (
@@ -81,6 +81,17 @@ class Settings(BaseSettings):
             or self.google_application_credentials
             or self.firestore_emulator_host
         )
+
+    @property
+    def resolved_credentials_path(self) -> Path | None:
+        """Resolve GOOGLE_APPLICATION_CREDENTIALS relative to CWD or repo root without exposing it."""
+        if not self.google_application_credentials:
+            return None
+        candidate = Path(self.google_application_credentials)
+        if candidate.is_file() or candidate.is_absolute():
+            return candidate
+        root_relative = ROOT_ENV_PATH.parent / candidate
+        return root_relative if root_relative.is_file() else candidate
 
     @property
     def firestore_auth_mode(self) -> Literal["none", "emulator", "service_account", "adc"]:

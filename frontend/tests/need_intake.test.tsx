@@ -14,13 +14,13 @@ const MOCK_HEALTH = {
   environment: "test",
   default_locale: "mr-IN",
   supported_locales: ["mr-IN", "hi-IN", "en-IN", "bn-IN", "te-IN", "ta-IN", "gu-IN"],
-  demo_mode: true,
+  demo_mode: false,
   dependencies: {
     firestore_configured: true,
-    firestore_emulator: true,
+    firestore_emulator: false,
     firestore_connected: true,
     firestore_state: "connected",
-    firestore_auth_mode: "emulator",
+    firestore_auth_mode: "service_account",
     sarvam_configured: true,
     gemini_configured: true,
   },
@@ -156,7 +156,7 @@ describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () =
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_need_001") && method === "GET") {
         return jsonResp(sessionState);
       }
@@ -210,7 +210,6 @@ describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () =
           disclaimer: "Preliminary discovery match only — never an official eligibility approval.",
           client_message_id: String(body.client_message_id ?? "m1"),
           idempotent_replay: false,
-          // Deliberately inject DRAFT item to verify fail-closed frontend defense
           discovery_candidates: [WORKFLOW_READY_CANDIDATE, UNEXPECTED_DRAFT_ITEM],
           discovery_ambiguous: false,
           discovery_no_match: false,
@@ -370,7 +369,7 @@ describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () =
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_need_001")) {
         return jsonResp({
           id: "sess_need_001",

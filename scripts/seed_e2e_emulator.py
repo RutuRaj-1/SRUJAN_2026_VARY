@@ -556,10 +556,17 @@ def main() -> int:
     if not emulator_host:
         print("REFUSED: FIRESTORE_EMULATOR_HOST must be set for E2E seeding.", file=sys.stderr)
         return 2
+    project_id = os.getenv("FIREBASE_PROJECT_ID", "demo-jansetu-ai").strip() or "demo-jansetu-ai"
+    if project_id == "jansetu-ai-6bbcb":
+        print("REFUSED: Refusing to run E2E emulator seed against live project jansetu-ai-6bbcb.", file=sys.stderr)
+        return 2
 
     settings = Settings(
+        _env_file=None,
         app_env="test",
-        firebase_project_id=os.getenv("FIREBASE_PROJECT_ID", "demo-jansetu-ai"),
+        demo_mode=True,
+        firebase_project_id=project_id,
+        google_application_credentials=None,
         firestore_emulator_host=emulator_host,
     )
     mgr = FirestoreClientManager(settings)

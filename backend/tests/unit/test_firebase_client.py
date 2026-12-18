@@ -156,3 +156,36 @@ def test_probe_rpc_failure_transitions_to_unavailable(monkeypatch: pytest.Monkey
     assert status.auth_mode == "emulator"
     assert status.state == "unavailable"
     manager.reset()
+
+
+def test_service_account_project_mismatch_and_prod_emulator_fail_closed(
+    tmp_path: Path,
+) -> None:
+    cred_file = tmp_path / "sa-mismatch.json"
+    cred_file.write_text(
+        '{"type": "service_account", "project_id": "actual-firebase-proj", "private_key": "secret-key-text"}',
+        encoding="utf-8",
+    )
+
+    mismatch_settings = Settings(
+        _env_file=None,
+        firebase_project_id="different-proj",
+        google_application_credentials=str(cred_file),
+    )
+    mismatch_mgr = FirestoreClientManager(mismatch_settings)
+    assert mismatch_mgr.get_status().state == "unavailable"
+    with pytest.raises(FirestoreUnavailableError) as exc_info:
+        mismatch_mgr.get_client()
+    assert "secret-key-text" not in str(exc_info.value)
+    assert str(cred_file) not in str(exc_info.value)
+
+    prod_emulator_settings = Settings(
+        _env_file=None,
+        app_env="production",
+        firebase_project_id="actual-firebase-proj",
+        firestore_emulator_host="127.0.0.1:8088",
+    )
+    prod_mgr = FirestoreClientManager(prod_emulator_settings)
+    assert prod_mgr.get_status().state == "unavailable"
+    with pytest.raises(FirestoreUnavailableError):
+        prod_mgr.get_client()

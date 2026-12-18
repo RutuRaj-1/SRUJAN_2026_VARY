@@ -79,7 +79,7 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
   it("handles microphone permission denial gracefully while keeping text fallback active", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = String(input);
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_speech_001")) return jsonResp(ACTIVE_SESSION);
       return jsonResp({}, 404);
     });
@@ -132,7 +132,7 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
 
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = String(input);
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_speech_001")) return jsonResp(ACTIVE_SESSION);
       if (url.endsWith("/api/v1/speech/transcribe")) {
         return jsonResp({

@@ -71,7 +71,7 @@ FastAPI Gateway + Pydantic v2 + Security/CORS Middleware (backend/Dockerfile)
    └── /api/v1/application   -> ApplicationReadinessService + StatusEvent timeline
    │  Firebase Admin SDK (Service Account / ADC / Emulator; deny-by-default rules)
    ▼
-Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15 compound indexes)
+Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15 compound indexes, live runtime `jansetu-ai-6bbcb` with `DEMO_MODE=false`)
 ```
 
 ### Key Codebase Directories
