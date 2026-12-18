@@ -562,5 +562,38 @@
     "prereqPlaceholderBody": "Automated prerequisite issuance plans (e.g. Aaple Sarkar, UIDAI, Udyam) for missing/expired items activate in the upcoming step.",
     "backToApply": "← Back to Application Guidance",
     "proceedReview": "Proceed to Readiness Review →"
+  },
+  "depGraph": {
+    "heading": "INTELLIGENT DOCUMENT DEPENDENCY & OBSTACLE RESOLUTION",
+    "subHeading": "Topologically ordered acquisition steps starting from missing prerequisites and shortest alternative paths.",
+    "graphTitle": "Interactive Document & Service Dependency Graph",
+    "filterAll": "All Nodes ({{count}})",
+    "filterRecommended": "Recommended Path",
+    "status": {
+      "resolved": "RESOLVED",
+      "available": "READY NOW",
+      "missing": "MISSING",
+      "blocked": "BLOCKED BY PREREQ"
+    },
+    "timingBeforeSubmission": "REQUIRED BEFORE SUBMISSION",
+    "timingDuringApp": "GENERATED DURING APPLICATION",
+    "cyclesWarning": "Circular prerequisite dependency detected and broken cleanly: {{cycle}}",
+    "alternativesHeading": "Shortest Verified Alternative Paths",
+    "recommendedAlt": "RECOMMENDED PATH ({{steps}} step(s))",
+    "tasksHeading": "Prioritized Acquisition & Correction Checklist ({{count}} pending · {{skipped}} completed skipped)",
+    "noPendingTasks": "Zero document obstacles remain! All mandatory/applicable groups are resolved.",
+    "stepBadge": "STEP {{order}}",
+    "unblocksLabel": "Unblocks: {{targets}}",
+    "prereqsLabel": "Requires First",
+    "authorityLabel": "Issuing Authority",
+    "portalLabel": "Official Service Portal",
+    "offlineLabel": "Offline / Assisted Counter",
+    "feeLabel": "Fee",
+    "timelineLabel": "Processing Timeline",
+    "procedureLabel": "Verified Application Procedure",
+    "feeTimelineUnavailable": "Unavailable in verified records — check portal",
+    "unavailableServiceWarn": "No verified online prerequisite service record is linked in the catalogue; verify directly with the issuing authority.",
+    "markResolvedBtn": "Mark Acquired / Available",
+    "openPortalBtn": "Open Official Portal ↗"
   }
 }

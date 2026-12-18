@@ -1,4 +1,5 @@
 import { getApiBaseUrl } from "./health";
+import type { DependencyResolutionResponse } from "../types/dependencyGraph";
 import type {
   DocumentCheckSubmitRequest,
   DocumentRequirementsResponse,
@@ -138,4 +139,44 @@ export async function extractDocumentOcrPreview(options: {
     throw await parseDocumentsError(response);
   }
   return (await response.json()) as OcrExtractionPreviewResponse;
+}
+
+export async function fetchDocumentDependencyResolution(options: {
+  sessionId: string;
+  guestToken: string;
+  schemeId?: string | null;
+  locale: SupportedLocale;
+  signal?: AbortSignal;
+}): Promise<DependencyResolutionResponse> {
+  const qs = new URLSearchParams({ locale: options.locale });
+  if (options.schemeId) {
+    qs.set("scheme_id", options.schemeId);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/documents/resolution?${qs.toString()}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new DocumentsApiError(
+      0,
+      "Unable to reach document dependency resolution service. Please retry.",
+      true
+    );
+  }
+
+  if (!response.ok) {
+    throw await parseDocumentsError(response);
+  }
+  return (await response.json()) as DependencyResolutionResponse;
 }

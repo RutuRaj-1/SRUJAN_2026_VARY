@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 
 import {
   DocumentsApiError,
+  fetchDocumentDependencyResolution,
   fetchDocumentRequirements,
   submitDocumentCheck,
 } from "../../api/documents";
 import { AudioPlayer } from "../../components/AudioPlayer/AudioPlayer";
+import { DependencyResolutionView } from "../../components/DocumentChecklist/DependencyResolutionView";
 import { DocumentChecklist } from "../../components/DocumentChecklist/DocumentChecklist";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
@@ -16,6 +18,7 @@ import { LoadingState } from "../../components/ui/LoadingState";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 import { useSession } from "../../state/SessionContext";
+import type { DependencyResolutionResponse } from "../../types/dependencyGraph";
 import type {
   DocumentCheckSubmitRequest,
   DocumentRequirementsResponse,
@@ -35,6 +38,9 @@ export function DocumentResolutionPage() {
   } = useSession();
 
   const [reqs, setReqs] = useState<DocumentRequirementsResponse | null>(null);
+  const [resolution, setResolution] = useState<DependencyResolutionResponse | null>(
+    null
+  );
   const [loading, setLoading] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -51,26 +57,45 @@ export function DocumentResolutionPage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
-  const loadRequirements = useCallback(async () => {
+  const loadRequirementsAndResolution = useCallback(async () => {
     if (!session || !guestToken) return;
     setLoading(true);
     setErrorMsg(null);
     try {
-      const data = await fetchDocumentRequirements({
-        sessionId: session.id,
-        guestToken,
-        schemeId: session.selected_scheme_id ?? undefined,
-        locale,
-      });
-      setReqs(data);
+      const [reqResult, resResult] = await Promise.allSettled([
+        fetchDocumentRequirements({
+          sessionId: session.id,
+          guestToken,
+          schemeId: session.selected_scheme_id ?? undefined,
+          locale,
+        }),
+        fetchDocumentDependencyResolution({
+          sessionId: session.id,
+          guestToken,
+          schemeId: session.selected_scheme_id ?? undefined,
+          locale,
+        }),
+      ]);
+
+      if (reqResult.status === "rejected") {
+        throw reqResult.reason;
+      }
+      setReqs(reqResult.value);
+
+      if (resResult.status === "fulfilled") {
+        setResolution(resResult.value);
+      } else {
+        setResolution(null);
+      }
     } catch (err) {
-      if (err instanceof DocumentsApiError) {
-        setErrorMsg(err.status === 404 ? null : err.message);
+      if (err instanceof DocumentsApiError && err.status === 404) {
+        setErrorMsg(null);
+        setReqs(null);
+        setResolution(null);
+      } else if (err instanceof DocumentsApiError) {
+        setErrorMsg(err.message);
       } else {
         setErrorMsg(t("session.errors.unavailable"));
-      }
-      if (err instanceof DocumentsApiError && err.status === 404) {
-        setReqs(null);
       }
     } finally {
       setLoading(false);
@@ -81,22 +106,41 @@ export function DocumentResolutionPage() {
     if (initializing) return;
     if (!session || !guestToken) {
       setReqs(null);
+      setResolution(null);
       return;
     }
-    void loadRequirements();
-  }, [guestToken, initializing, loadRequirements, session?.id, locale]);
+    void loadRequirementsAndResolution();
+  }, [guestToken, initializing, loadRequirementsAndResolution, session?.id, locale]);
 
   const handleSubmitCheck = async (payload: DocumentCheckSubmitRequest) => {
     if (!session || !guestToken) return;
     setSubmitting(true);
     setErrorMsg(null);
     try {
-      const updated = await submitDocumentCheck({
+      const updatedReqs = await submitDocumentCheck({
         sessionId: session.id,
         guestToken,
         payload,
       });
-      setReqs(updated);
+      setReqs(updatedReqs);
+      try {
+        const updatedResolution = await fetchDocumentDependencyResolution({
+          sessionId: session.id,
+          guestToken,
+          schemeId: updatedReqs.scheme_id,
+          locale,
+        });
+        setResolution(updatedResolution);
+      } catch (resErr) {
+        if (!(resErr instanceof DocumentsApiError && resErr.status === 404)) {
+          setErrorMsg(
+            resErr instanceof DocumentsApiError
+              ? resErr.message
+              : t("session.errors.unavailable")
+          );
+        }
+        setResolution(null);
+      }
     } catch (err) {
       if (err instanceof DocumentsApiError) {
         setErrorMsg(err.message);
@@ -176,7 +220,7 @@ export function DocumentResolutionPage() {
       {errorMsg ? (
         <ErrorBanner
           message={errorMsg}
-          onRetry={() => void loadRequirements()}
+          onRetry={() => void loadRequirementsAndResolution()}
           retryLabel={t("common.retry")}
         />
       ) : null}
@@ -199,7 +243,6 @@ export function DocumentResolutionPage() {
 
       {reqs && session && guestToken ? (
         <>
-          {/* Group-Based Readiness Bar */}
           <Card variant="surface" padding="md" className="border-3 border-black space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -238,7 +281,6 @@ export function DocumentResolutionPage() {
             </p>
           </Card>
 
-          {/* Spoken Missing/Incomplete Document Readiness Summary */}
           <Card variant="cream" padding="md" className="space-y-2">
             <p className="font-mono text-xs font-black uppercase tracking-wider text-black">
               ■ {t("docChecklist.voiceSummaryHeading")}
@@ -262,15 +304,14 @@ export function DocumentResolutionPage() {
             onSubmitCheck={handleSubmitCheck}
           />
 
-          {/* Prerequisite Obstacle Resolution Queued Next (Prompt 20) */}
-          <Card variant="cream" padding="sm" className="space-y-1">
-            <p className="font-mono text-xs font-bold uppercase text-black">
-              ■ {t("docChecklist.prereqPlaceholderTitle")}
-            </p>
-            <p className="font-sans text-xs text-[#222222]">
-              {t("docChecklist.prereqPlaceholderBody")}
-            </p>
-          </Card>
+          {resolution ? (
+            <DependencyResolutionView
+              resolution={resolution}
+              locale={locale}
+              submitting={submitting}
+              onResolveDocument={handleSubmitCheck}
+            />
+          ) : null}
 
           <p className="font-mono text-xs text-[#555555] bg-[#E8E5DA] border-2 border-black p-3">
             ■ {reqs.disclaimer}

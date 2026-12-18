@@ -23,6 +23,7 @@ from app.exceptions import (
 )
 from app.repositories.firebase_client import FirestoreClientManager
 from app.repositories.firestore import FirestoreRepository
+from app.schemas.dependency_graph import DependencyResolutionResponse
 from app.schemas.document_checks import (
     DocumentCheckSubmitRequest,
     DocumentRequirementsResponse,
@@ -30,6 +31,7 @@ from app.schemas.document_checks import (
 )
 from app.schemas.enums import SupportedLocale
 from app.security.boundary import validate_identifier
+from app.services.dependency_graph import DependencyResolutionService
 from app.services.document_checks import DocumentReadinessService
 from app.services.rate_limit import SessionRateLimiter
 from app.services.session_service import GuestSessionService
@@ -44,6 +46,15 @@ def get_document_readiness_service(
     """Resolve Firestore-backed document readiness & local OCR service."""
     manager: FirestoreClientManager = request.app.state.firestore_manager
     return DocumentReadinessService(FirestoreRepository(manager), settings)
+
+
+def get_dependency_resolution_service(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+) -> DependencyResolutionService:
+    """Resolve directed dependency graph traversal & prerequisite resolution service."""
+    manager: FirestoreClientManager = request.app.state.firestore_manager
+    return DependencyResolutionService(FirestoreRepository(manager), settings)
 
 
 @router.get(
@@ -170,4 +181,46 @@ async def extract_document_ocr_preview(
     except ValueError as exc:
         raise HTTPException(
             status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, detail=str(exc)
+        ) from exc
+
+
+@router.get(
+    "/documents/resolution",
+    response_model=DependencyResolutionResponse,
+    summary="Compute directed prerequisite dependency graph, cycles, shortest paths, and ordered resolution plan",
+)
+async def get_document_dependency_resolution(
+    scheme_id: str | None = None,
+    locale: SupportedLocale | None = None,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    resolution_service: DependencyResolutionService = Depends(
+        get_dependency_resolution_service
+    ),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> DependencyResolutionResponse:
+    """Verify session/scheme gates and compute topological acquisition plan for unmet docs."""
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
+    )
+    try:
+        return resolution_service.resolve_dependencies(
+            session_doc=verified_session,
+            context=scoped_context,
+            scheme_id=scheme_id,
+            locale=locale or verified_session.locale,
+        )
+    except RepositoryAccessError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except DocumentNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Dependency resolution datastore is currently unavailable.",
         ) from exc
