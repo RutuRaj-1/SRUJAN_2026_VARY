@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "815b674ff6c2fe6868dba2338c941138d0f87e8a0f6c0287498b2aea50d9de9f",
+  "source_version": {
+    "id": "moe_pm_usp_csss__v1",
+    "source_id": "moe_pm_usp_csss",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+    "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+    "document_title": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+    "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68",
+    "canonical_slug": "pm-usp-central-sector-scheme-of-scholarship-for-college-and-university-students-csss-c6af14",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "merit-cum-means",
+      "ug-pg",
+      "nsp-otr",
+      "80th-percentile",
+      "fresh-renewal"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+    "scheme_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68",
+    "revision": 1,
+    "official_name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+    "aliases": {
+      "en-IN": [
+        "PM-USP CSSS",
+        "Central Sector College University Scholarship"
+      ],
+      "hi-IN": [
+        "पीएम-यूएसपी कॉलेज और विश्वविद्यालय छात्रवृत्ति योजना (CSSS)"
+      ],
+      "mr-IN": [
+        "PM-USP महाविद्यालय व विद्यापीठ विद्यार्थी केंद्रीय क्षेत्र शिष्यवृत्ती (CSSS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_merit_scholarship",
+      "amount_inr": 20000.0,
+      "amount_description": {
+        "mr-IN": "पदवी स्तरावर पहिल्या 3 वर्षांसाठी ₹12,000 प्रति वर्ष आणि पदव्युत्तर किंवा तांत्रिक/व्यावसायिक अभ्यासक्रमाच्या 4थ्या व 5व्या वर्षासाठी ₹20,000 प्रति वर्ष.",
+        "hi-IN": "स्नातक स्तर के प्रथम 3 वर्षों हेतु ₹12,000 प्रति वर्ष तथा स्नातकोत्तर या 4थे/5वें वर्ष हेतु ₹20,000 प्रति वर्ष।",
+        "en-IN": "INR 12,000 per annum at graduation level (first 3 years) and INR 20,000 per annum at post-graduation level or 4th/5th year of professional/integrated courses."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+    "source_version_ids": [
+      "moe_pm_usp_csss__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1__mr_IN",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "locale": "mr-IN",
+      "title": "PM-USP महाविद्यालय व विद्यापीठ विद्यार्थी केंद्रीय क्षेत्र शिष्यवृत्ती (CSSS)",
+      "summary": "इयत्ता 12 वी मध्ये 80 व्या पर्सेंटाइलपेक्षा जास्त गुण व कौटुंबिक उत्पन्न <= ₹4.5 लाख असलेल्या नियमित महाविद्यालय/विद्यापीठ विद्यार्थ्यांसाठी NSP वर आधारित शिष्यवृत्ती.",
+      "eligibility_overview": "12 वी बोर्डात 80व्या पर्सेंटाइलपेक्षा जास्त गुण, कौटुंबिक उत्पन्न <= ₹4.5 लाख, नियमित पदवी/पदव्युत्तर प्रवेश (गॅप वर्ष/डिप्लोमा/दूरस्थ अभ्यासक्रम अपात्र), नूतनीकरणासाठी 50% गुण व 75% उपस्थिती.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1__hi_IN",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "locale": "hi-IN",
+      "title": "पीएम-यूएसपी कॉलेज और विश्वविद्यालय छात्रवृत्ति योजना (CSSS)",
+      "summary": "कक्षा 12 में 80वें पर्सेंटाइल से अधिक अंक व <= ₹4.5 लाख आय वाले नियमित कॉलेज/विश्वविद्यालय छात्रों हेतु NSP छात्रवृत्ति।",
+      "eligibility_overview": "कक्षा 12 में 80वां पर्सेंटाइल+, आय <= ₹4.5 लाख, नियमित डिग्री (गैप वर्ष/पत्राचार/डिप्लोमा अपात्र), नवीनीकरण हेतु 50% अंक व 75% उपस्थिति।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1__en_IN",
+      "scheme_version_id": "education_pm_usp_central_sector_scheme_of_scholarship_for__5ffc3d68__v1",
+      "locale": "en-IN",
+      "title": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+      "summary": "Merit-cum-means Central Sector scholarship on NSP (requiring One Time Registration) for above-80th-percentile Class XII graduates pursuing regular college/university degrees with family income up to INR 4.5 lakh.",
+      "eligibility_overview": "Fresh: above 80th percentile in Class XII stream, no gap year after Class XII, regular degree (correspondence/distance/diploma ineligible), family income <= INR 4,50,000; Renewal: consecutive NSP renewal with >=50% marks and >=75% attendance; incompatible with any other scholarship or fee reimbursement.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_pm_usp_csss__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Academic merit (Fresh): Above the 80th percentile of successful candidates in the relevant stream of a recognized Class XII board examination.",
+      "Course & institution eligibility: Regular full-time UG/PG course in a recognized college/university; correspondence, distance mode, and diploma courses are excluded.",
+      "No gap year (Fresh): Students who took a gap year after Class XII are ineligible; Renewal requires >=50% annual/semester marks and >=75% attendance without break.",
+      "Annual family income from all sources must not exceed INR 4,50,000.",
+      "Compatibility restriction: Cannot simultaneously receive any other central or state scholarship or fee reimbursement scheme."
+    ],
+    "required_documents": [
+      "NSP One Time Registration (OTR) ID generated using Aadhaar/EID",
+      "Class XII Board Marksheet showing above-80th-percentile eligibility (Fresh)",
+      "Competent Authority Family Annual Income Certificate (<= INR 4,50,000)",
+      "Regular College/University Admission & Bonafide Verification",
+      "Previous Year Examination Marksheet (>=50%) & >=75% Attendance Certification (Renewal)",
+      "Aadhaar-seeded active Savings Bank Account for DBT"
+    ],
+    "application_steps_text": [
+      "Complete One Time Registration (OTR) via Aadhaar/face-auth on scholarships.gov.in (NSP AY 2026-27 student deadline: December 31, 2026).",
+      "Select PM-USP Central Sector Scheme under Fresh (Class XII year of passing) or Renewal (consecutive year) before closing date.",
+      "Upload required certificates and submit for Institute Nodal Officer (INO) verification by January 15, 2027 (SNO/DNO verification by January 31, 2027)."
+    ],
+    "raw_deadline_text": "2026-12-31",
+    "candidate_application_links": [
+      "https://scholarships.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "moe_pm_usp_csss",
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "moe_pm_usp_csss",
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "INR 12,000 per annum at graduation level (first 3 years) and INR 20,000 per annum at post-graduation level or 4th/5th year of professional/integrated courses."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "moe_pm_usp_csss",
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "Academic merit (Fresh): Above the 80th percentile of successful candidates in the relevant stream of a recognized Class XII board examination.; Course & institution eligibility: Regular full-time UG/PG course in a recognized college/university; correspondence, distance mode, and diploma courses are excluded.; No gap year (Fresh): Students who took a gap year after Class XII are ineligible; Renewal requires >=50% annual/semester marks and >=75% attendance without break.; Annual family income from"
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "moe_pm_usp_csss",
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "NSP One Time Registration (OTR) ID generated using Aadhaar/EID; Class XII Board Marksheet showing above-80th-percentile eligibility (Fresh); Competent Authority Family Annual Income Certificate (<= INR 4,50,000); Regular College/University Admission & Bonafide Verification; Previous Year Examination Marksheet (>=50%) & >=75% Attendance Certification (Renewal); Aadhaar-seeded active Savings Bank Account for DBT"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "moe_pm_usp_csss",
+      "source_version_id": "moe_pm_usp_csss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "evidence_locator": "National Scholarship Portal (scholarships.gov.in) — PM-USP CSSS AY 2026-27 Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "Complete One Time Registration (OTR) via Aadhaar/face-auth on scholarships.gov.in (NSP AY 2026-27 student deadline: December 31, 2026).; Select PM-USP Central Sector Scheme under Fresh (Class XII year of passing) or Renewal (consecutive year) before closing date.; Upload required certificates and submit for Institute Nodal Officer (INO) verification by January 15, 2027 (SNO/DNO verification by January 31, 2027)."
+    }
+  }
+}

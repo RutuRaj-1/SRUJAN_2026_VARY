@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "a72a5620044f6d8225d8a0782ac91057c06f7cf4f4aa85ae4b48c806b0429cf0",
+  "source_version": {
+    "id": "aicte_saksham_pwd__v1",
+    "source_id": "aicte_saksham_pwd",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+    "publisher": "All India Council for Technical Education (AICTE), Ministry of Education, Government of India",
+    "document_title": "AICTE Saksham Scholarship Scheme for Specially-Abled Students",
+    "evidence_locator": "National Scholarship Portal / AICTE (aicte.gov.in) — Saksham Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10",
+    "canonical_slug": "aicte-saksham-scholarship-scheme-for-specially-abled-students-e6e230",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "aicte-technical",
+      "pwd-udid",
+      "degree-diploma",
+      "lateral-entry",
+      "nsp-otr"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1",
+    "scheme_id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10",
+    "revision": 1,
+    "official_name": "AICTE Saksham Scholarship Scheme for Specially-Abled Students",
+    "aliases": {
+      "en-IN": [
+        "AICTE Saksham Scholarship",
+        "AICTE Differently Abled Technical Scholarship"
+      ],
+      "hi-IN": [
+        "एआईसीटीई सक्षम दिव्यांग छात्रवृत्ति योजना (AICTE Saksham)"
+      ],
+      "mr-IN": [
+        "AICTE सक्षम दिव्यांग तांत्रिक शिक्षण शिष्यवृत्ती योजना"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_technical_disability_scholarship",
+      "amount_inr": 50000.0,
+      "amount_description": {
+        "mr-IN": "पदवी (कमाल 4 वर्षे) किंवा डिप्लोमा (कमाल 3 वर्षे) अभ्यासक्रमासाठी ₹50,000 प्रति वर्ष एकरकमी शैक्षणिक सहाय्य.",
+        "hi-IN": "डिग्री (अधिकतम 4 वर्ष) या डिप्लोमा (अधिकतम 3 वर्ष) हेतु ₹50,000 प्रति वर्ष एकमुश्त वित्तीय सहायता।",
+        "en-IN": "INR 50,000 per annum lump sum (up to 4 years for degree, 3 years for diploma) towards tuition fees, laptop, books, stationery, equipment, and software."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "All India Council for Technical Education (AICTE), Ministry of Education, Government of India",
+    "source_version_ids": [
+      "aicte_saksham_pwd__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1__mr_IN",
+      "scheme_version_id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1",
+      "locale": "mr-IN",
+      "title": "AICTE सक्षम दिव्यांग तांत्रिक शिक्षण शिष्यवृत्ती योजना",
+      "summary": "AICTE मान्यताप्राप्त तांत्रिक पदवी किंवा डिप्लोमा अभ्यासक्रमाच्या पहिल्या वर्षी (किंवा लॅटरल एंट्री दुसऱ्या वर्षी) प्रवेशित >=40% दिव्यांग विद्यार्थ्यांसाठी ₹50,000 वार्षिक शिष्यवृत्ती.",
+      "eligibility_overview": ">=40% दिव्यांगत्व (UDID/सक्षम प्रमाणपत्र), कौटुंबिक उत्पन्न <= ₹8.00 लाख, AICTE मान्यताप्राप्त पदवी/डिप्लोमा प्रथम वर्ष किंवा थेट द्वितीय वर्ष, इतर शिष्यवृत्ती नाही.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "aicte_saksham_pwd__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1__hi_IN",
+      "scheme_version_id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1",
+      "locale": "hi-IN",
+      "title": "एआईसीटीई सक्षम दिव्यांग छात्रवृत्ति योजना (AICTE Saksham)",
+      "summary": "AICTE अनुमोदित तकनीकी डिग्री/डिप्लोमा में >=40% दिव्यांगता व <= ₹8 लाख आय वाले विद्यार्थियों हेतु ₹50,000 प्रति वर्ष छात्रवृत्ति।",
+      "eligibility_overview": ">=40% दिव्यांगता (UDID), पारिवारिक आय <= ₹8.00 लाख, AICTE अनुमोदित डिग्री/डिप्लोमा प्रथम वर्ष या लैटरल एंट्री द्वितीय वर्ष।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "aicte_saksham_pwd__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1__en_IN",
+      "scheme_version_id": "education_aicte_saksham_scholarship_scheme_for_specially_a_cdd4af10__v1",
+      "locale": "en-IN",
+      "title": "AICTE Saksham Scholarship Scheme for Specially-Abled Students",
+      "summary": "AICTE technical education scholarship on NSP providing INR 50,000/year to specially-abled students (>=40% benchmark disability) admitted to 1st year (or 2nd-year lateral entry) of AICTE-approved technical degree/diploma programmes with family income <= INR 8,00,000.",
+      "eligibility_overview": ">=40% benchmark disability; family income <= INR 8,00,000 in preceding financial year; admitted to 1st year or 2nd-year lateral entry in AICTE-approved institution; Fresh on NSP + Renewal on annual promotion; cannot combine with other tuition scholarships.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "aicte_saksham_pwd__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Specially-abled student with benchmark disability of not less than 40% (valid Disability / UDID certificate).",
+      "Admitted to 1st year of a technical Degree or Diploma course (or 2nd year via lateral entry) in an AICTE-approved institution.",
+      "Annual family income from all sources during the preceding financial year <= INR 8,00,000.",
+      "Fresh application on NSP (OTR mandatory) with annual Renewal subject to promotion; dual government scholarship restricted."
+    ],
+    "required_documents": [
+      "NSP One Time Registration (OTR) ID",
+      "UDID Card / Competent Medical Authority Disability Certificate (>=40%)",
+      "Competent Authority Family Annual Income Certificate (<= INR 8,00,000)",
+      "10th/12th/ITI/Diploma Marksheet & AICTE Institution Admission/Bonafide Proof",
+      "Aadhaar-seeded Bank Account"
+    ],
+    "application_steps_text": [
+      "Verify AICTE institution approval and obtain >=40% UDID/Disability Certificate and Income Certificate.",
+      "Register OTR and submit AICTE Saksham Fresh/Renewal claim on scholarships.gov.in by December 31.",
+      "Complete Institute Nodal Officer (INO) verification by January 15 and State/AICTE scrutiny."
+    ],
+    "raw_deadline_text": "2026-12-31",
+    "candidate_application_links": [
+      "https://scholarships.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "aicte_saksham_pwd",
+      "source_version_id": "aicte_saksham_pwd__v1",
+      "source_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "evidence_locator": "National Scholarship Portal / AICTE (aicte.gov.in) — Saksham Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "AICTE Saksham Scholarship Scheme for Specially-Abled Students"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "aicte_saksham_pwd",
+      "source_version_id": "aicte_saksham_pwd__v1",
+      "source_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "evidence_locator": "National Scholarship Portal / AICTE (aicte.gov.in) — Saksham Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "INR 50,000 per annum lump sum (up to 4 years for degree, 3 years for diploma) towards tuition fees, laptop, books, stationery, equipment, and software."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "aicte_saksham_pwd",
+      "source_version_id": "aicte_saksham_pwd__v1",
+      "source_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "evidence_locator": "National Scholarship Portal / AICTE (aicte.gov.in) — Saksham Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "Specially-abled student with benchmark disability of not less than 40% (valid Disability / UDID certificate).; Admitted to 1st year of a technical Degree or Diploma course (or 2nd year via lateral entry) in an AICTE-approved institution.; Annual family income from all sources during the preceding financial year <= INR 8,00,000.; Fresh application on NSP (OTR mandatory) with annual Renewal subject to promotion; dual government scholarship restricted."
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "aicte_saksham_pwd",
+      "source_version_id": "aicte_saksham_pwd__v1",
+      "source_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "evidence_locator": "National Scholarship Portal / AICTE (aicte.gov.in) — Saksham Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "NSP One Time Registration (OTR) ID; UDID Card / Competent Medical Authority Disability Certificate (>=40%); Competent Authority Family Annual Income Certificate (<= INR 8,00,000); 10th/12th/ITI/Diploma Marksheet & AICTE Institution Admission/Bonafide Proof; Aadhaar-seeded Bank Account"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "aicte_saksham_pwd",
+      "source_version_id": "aicte_saksham_pwd__v1",
+      "source_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "evidence_locator": "National Scholarship Portal / AICTE (aicte.gov.in) — Saksham Scholarship Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "Verify AICTE institution approval and obtain >=40% UDID/Disability Certificate and Income Certificate.; Register OTR and submit AICTE Saksham Fresh/Renewal claim on scholarships.gov.in by December 31.; Complete Institute Nodal Officer (INO) verification by January 15 and State/AICTE scrutiny."
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "source_versions": [
+    {
+      "id": "aaple_sarkar_edu_certs__v1",
+      "source_id": "aaple_sarkar_mh",
+      "version": 1,
+      "url": "https://aaplesarkar.mahaonline.gov.in/",
+      "publisher": "Government of Maharashtra — Aaple Sarkar Service Portal",
+      "document_title": "Aaple Sarkar Domicile & Tahsildar Income Certificate Services",
+      "evidence_locator": "Aaple Sarkar Revenue Services Catalog [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "51ca8d7b79d7f98e6251e073ee2fcc970d944dc78090c22bca7893cb1957f85c",
+      "retrieved_at": "2026-12-18T09:55:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "uidai_nsp_otr_service__v1",
+      "source_id": "nsp_otr_uidai",
+      "version": 1,
+      "url": "https://scholarships.gov.in/",
+      "publisher": "National Scholarship Portal (NIC / MeitY) & UIDAI",
+      "document_title": "NSP One Time Registration (OTR) & Aadhaar Seeding Requirements",
+      "evidence_locator": "scholarships.gov.in OTR FAQ [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "3466ab8df614dc9f8ef58604d2f808cf496b0f388e3c0004a69e948afb55094d",
+      "retrieved_at": "2026-12-18T09:55:00Z",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "approval_state": "DRAFT",
+      "supersedes_id": null,
+      "is_synthetic": false
+    }
+  ],
+  "document_types": [
+    {
+      "id": "doc_edu_mh_domicile",
+      "code": "mh_domicile_certificate",
+      "labels": {
+        "mr-IN": "महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र",
+        "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+        "en-IN": "Maharashtra Domicile Certificate"
+      },
+      "issuer": "Revenue Authority (Tahsildar/SDO), Government of Maharashtra",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1",
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_income_cert",
+      "code": "tahsildar_income_certificate",
+      "labels": {
+        "mr-IN": "सक्षम अधिकाऱ्याचा वार्षिक उत्पन्न दाखला",
+        "hi-IN": "सक्षम प्राधिकारी वार्षिक आय प्रमाणपत्र",
+        "en-IN": "Competent Authority Annual Family Income Certificate"
+      },
+      "issuer": "Tahsildar / Revenue Competent Authority",
+      "validity_days": 365,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1",
+        "mh_rcsm_ebc_tuition__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_nsp_otr_id",
+      "code": "nsp_otr_aadhaar_id",
+      "labels": {
+        "mr-IN": "NSP वन-टाईम रजिस्ट्रेशन (OTR) क्रमांक",
+        "hi-IN": "NSP वन-टाइम रजिस्ट्रेशन (OTR) आईडी",
+        "en-IN": "NSP One Time Registration (OTR) ID"
+      },
+      "issuer": "National Scholarship Portal (via Aadhaar FaceAuth)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_nsp_otr_service__v1",
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "doc_edu_aadhaar_seeded_bank",
+      "code": "aadhaar_seeded_bank_account",
+      "labels": {
+        "mr-IN": "आधार-सीडेड बँक खाते पासबुक",
+        "hi-IN": "आधार-सीडेड बैंक खाता पासबुक",
+        "en-IN": "Aadhaar-Seeded Savings Bank Account Passbook"
+      },
+      "issuer": "Scheduled Bank Branch (NPCI Mapper)",
+      "validity_days": null,
+      "metadata_fields": [],
+      "source_version_ids": [
+        "uidai_nsp_otr_service__v1",
+        "moe_pm_usp_csss__v1"
+      ],
+      "is_synthetic": false
+    }
+  ],
+  "prerequisite_services": [
+    {
+      "id": "svc_aaple_sarkar_domicile",
+      "title": {
+        "mr-IN": "आपले सरकार महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र सेवा",
+        "hi-IN": "आपले सरकार महाराष्ट्र अधिवास (Domicile) प्रमाणपत्र सेवा",
+        "en-IN": "Aaple Sarkar Maharashtra Domicile Certificate Issuance"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Tahsildar / Sub-Divisional Officer (Revenue Dept, Govt of Maharashtra)",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "जवळचे महा-ई-सेवा केंद्र किंवा सेतू सुविधा केंद्र",
+        "hi-IN": "निकटतम महा-ई-सेवा केंद्र या सेतु सुविधा केंद्र",
+        "en-IN": "Nearest Maha-e-Seva Kendra or Setu Suvidha Kendra"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "महाराष्ट्र लोकसेवा हक्क कायद्यानुसार सामान्यतः 15 कामकाजाचे दिवस (तपशील अधिकृत पोर्टलवर पहा)",
+        "hi-IN": "महाराष्ट्र लोक सेवा अधिकार अधिनियम के अंतर्गत सामान्यतः 15 कार्य दिवस",
+        "en-IN": "Standard statutory service window typically up to 15 working days (verify on portal)"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_aaple_sarkar_income",
+      "title": {
+        "mr-IN": "आपले सरकार तहसीलदार वार्षिक उत्पन्न प्रमाणपत्र सेवा",
+        "hi-IN": "आपले सरकार तहसीलदार वार्षिक आय प्रमाणपत्र सेवा",
+        "en-IN": "Aaple Sarkar Tahsildar Family Income Certificate Issuance"
+      },
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "issuer": "Tahsildar (Revenue Department, Government of Maharashtra)",
+      "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+      "offline_channel": {
+        "mr-IN": "तहसील कार्यालय / महा-ई-सेवा केंद्र",
+        "hi-IN": "तहसील कार्यालय / महा-ई-सेवा केंद्र",
+        "en-IN": "Tehsil Office or Maha-e-Seva Kendra"
+      },
+      "known_fee_inr": null,
+      "known_timeline_text": {
+        "mr-IN": "महाराष्ट्र लोकसेवा हक्क कायद्यानुसार सामान्यतः 15 कामकाजाचे दिवस",
+        "hi-IN": "सामान्यतः 15 कार्य दिवस",
+        "en-IN": "Typically 15 working days under Maharashtra Right to Public Services Act"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "aaple_sarkar_edu_certs__v1"
+      ],
+      "is_synthetic": false
+    },
+    {
+      "id": "svc_nsp_otr_registration",
+      "title": {
+        "mr-IN": "NSP वन-टाईम रजिस्ट्रेशन (OTR) व आधार-सीडिंग",
+        "hi-IN": "NSP वन-टाइम रजिस्ट्रेशन (OTR) एवं आधार-सीडिंग",
+        "en-IN": "NSP One Time Registration (OTR) & Aadhaar Face-Auth"
+      },
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "issuer": "National Scholarship Portal (NIC) / Bank Branch (for Aadhaar-NPCI Seeding)",
+      "official_url": "https://scholarships.gov.in/",
+      "offline_channel": {
+        "mr-IN": "बँक शाखा (खात्याशी आधार लिंक करण्यासाठी) किंवा आधार सेवा केंद्र",
+        "hi-IN": "बैंक शाखा (आधार-एनपीसीआई सीडिंग हेतु) या आधार सेवा केंद्र",
+        "en-IN": "Bank branch for Aadhaar-NPCI account seeding or nearest CSC/Institute desk"
+      },
+      "known_fee_inr": 0.0,
+      "known_timeline_text": {
+        "mr-IN": "OTR प्रक्रिया पोर्टलवर तात्काळ/काही मिनिटांत पूर्ण होते",
+        "hi-IN": "OTR ऑनलाइन तुरंत उत्पन्न होता है",
+        "en-IN": "Digital OTR generation on NSP app/portal completes immediately after eKYC/face-auth"
+      },
+      "active_version": 1,
+      "source_version_ids": [
+        "uidai_nsp_otr_service__v1"
+      ],
+      "is_synthetic": false
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "record_state": "DRAFT",
+  "is_synthetic": false,
+  "content_hash": "8953eee7ea632e14cdfa41a722a0d34ec6eee416752d46c91a897220ba249106",
+  "source_version": {
+    "id": "moe_nmmss__v1",
+    "source_id": "moe_nmmss",
+    "version": 1,
+    "url": "https://scholarships.gov.in/#moe_nmmss",
+    "publisher": "Department of School Education & Literacy, Ministry of Education, Government of India",
+    "document_title": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+    "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+    "retrieved_at": "2026-12-18T09:55:00Z",
+    "reviewed_at": null,
+    "reviewer_id": null,
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "approval_state": "DRAFT",
+    "supersedes_id": null,
+    "is_synthetic": false
+  },
+  "scheme": {
+    "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e",
+    "canonical_slug": "national-means-cum-merit-scholarship-scheme-nmmss-354669",
+    "primary_domain_id": "education",
+    "secondary_tags": [
+      "school-class-9-to-12",
+      "merit-test",
+      "low-income",
+      "nsp-otr",
+      "fresh-renewal"
+    ],
+    "beneficiary_type": "student",
+    "active_version_id": null,
+    "is_synthetic": false
+  },
+  "scheme_version": {
+    "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+    "scheme_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e",
+    "revision": 1,
+    "official_name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "aliases": {
+      "en-IN": [
+        "NMMSS School Scholarship",
+        "National Means cum Merit Scholarship"
+      ],
+      "hi-IN": [
+        "राष्ट्रीय आय एवं योग्यता आधारित छात्रवृत्ति योजना (NMMSS)"
+      ],
+      "mr-IN": [
+        "राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना (NMMS / NMMSS)"
+      ]
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_codes": [],
+      "district_codes": []
+    },
+    "beneficiary_type": "student",
+    "coverage_status": "DRAFT",
+    "coverage_level": "incomplete",
+    "application_channel": "official_portal",
+    "official_url": "https://scholarships.gov.in/",
+    "benefit": {
+      "benefit_type": "annual_school_scholarship",
+      "amount_inr": 12000.0,
+      "amount_description": {
+        "mr-IN": "इयत्ता 9 वी ते 12 वी मधील निवड झालेल्या विद्यार्थ्यांना ₹12,000 प्रति वर्ष (₹1,000 प्रति माह) शिष्यवृत्ती.",
+        "hi-IN": "कक्षा 9 से 12 तक चयनित विद्यार्थियों को ₹12,000 प्रति वर्ष (₹1,000 प्रति माह) छात्रवृत्ति।",
+        "en-IN": "INR 12,000 per annum (INR 1,000 per month) disbursed directly to selected students across Classes IX to XII."
+      },
+      "recurring": true
+    },
+    "effective_from": "2026-06-01",
+    "effective_to": "2027-03-31",
+    "application_deadline": "2026-12-31",
+    "processing_time_text": {},
+    "issuing_authority": "Department of School Education & Literacy, Ministry of Education, Government of India",
+    "source_version_ids": [
+      "moe_nmmss__v1"
+    ],
+    "published_at": null,
+    "is_immutable": false,
+    "is_synthetic": false
+  },
+  "localizations": [
+    {
+      "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1__mr_IN",
+      "scheme_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+      "locale": "mr-IN",
+      "title": "राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना (NMMS / NMMSS)",
+      "summary": "शासकीय/अनुदानित/स्थानिक स्वराज्य संस्था शाळांमधील इयत्ता 8 वी नंतर शिक्षण गळती रोखण्यासाठी इयत्ता 9 वी ते 12 वी साठी ₹12,000 वार्षिक शिष्यवृत्ती.",
+      "eligibility_overview": "पालकांचे वार्षिक उत्पन्न <= ₹3,50,000, इयत्ता 7 वी मध्ये >=55% (SC/ST 50%), शासकीय/अनुदानित शाळा (KVS/JNV/निवासी शाळा अपात्र), राज्यस्तरीय NMMS परीक्षा उत्तीर्ण.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_nmmss__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1__hi_IN",
+      "scheme_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+      "locale": "hi-IN",
+      "title": "राष्ट्रीय आय एवं योग्यता आधारित छात्रवृत्ति योजना (NMMSS)",
+      "summary": "सरकारी/सहायता प्राप्त विद्यालयों में कक्षा 9 से 12 के विद्यार्थियों हेतु ₹12,000 प्रति वर्ष की छात्रवृत्ति योजना।",
+      "eligibility_overview": "पारिवारिक आय <= ₹3,50,000, कक्षा 7 में >=55% (SC/ST 50%), सरकारी/सहायता प्राप्त विद्यालय, राज्य स्तरीय चयन परीक्षा।",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_nmmss__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    },
+    {
+      "id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1__en_IN",
+      "scheme_version_id": "education_national_means_cum_merit_scholarship_scheme_nmms_6cc3c29e__v1",
+      "locale": "en-IN",
+      "title": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "summary": "MoE school-level merit scholarship via NSP (Class IX–XII) to arrest Class VIII dropouts for students in recognized government, government-aided, and local body schools with parental income <= INR 3,50,000.",
+      "eligibility_overview": "Parental income <= INR 3,50,000; >=55% in Class VII (5% relaxation for SC/ST) for state selection test; must study as regular student in Govt/Govt-aided/Local body school (unaided/KVS/JNV excluded); annual renewal in X–XII requires promotion and merit marks.",
+      "important_notes": [
+        "Verify active Academic Year (AY 2026-27) notifications on MahaDBT / NSP before submission; Fresh vs. Renewal rules differ.",
+        "Official portal guidance only; institution & department verification determines final sanction."
+      ],
+      "source_version_ids": [
+        "moe_nmmss__v1"
+      ],
+      "reviewed_at": null,
+      "is_synthetic": false
+    }
+  ],
+  "extracted_sections": {
+    "eligibility_conditions": [
+      "Total parental/family annual income from all sources must not exceed INR 3,50,000.",
+      "Must have secured at least 55% marks in Class VII (5% relaxation for SC/ST) to appear in the state NMMS selection examination in Class VIII.",
+      "Must study as a regular student in a Government, Government-aided, or Local Body school from Class IX to XII (Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, Sainik Schools, and private unaided schools are excluded).",
+      "Selected students claim Fresh in Class IX on NSP (OTR mandatory) and apply Renewal in Classes X–XII subject to qualifying marks/promotion."
+    ],
+    "required_documents": [
+      "NSP One Time Registration (OTR) & State NMMS Selection Merit Roll Number",
+      "Competent Authority Family Annual Income Certificate (<= INR 3,50,000)",
+      "Class VII / VIII / Previous Annual Exam Marksheet & School Bonafide",
+      "Caste Certificate (if SC/ST relaxation claimed)",
+      "Aadhaar-seeded Bank Account in student's name"
+    ],
+    "application_steps_text": [
+      "Appear for and qualify the State/UT NMMS examination conducted in Class VIII (e.g., MSCE Pune in Maharashtra).",
+      "Generate NSP OTR at scholarships.gov.in and file Fresh claim in Class IX before December 31.",
+      "Obtain School/Head-of-Institution and District Education Officer verification; apply Renewal annually through Class XII."
+    ],
+    "raw_deadline_text": "2026-12-31",
+    "candidate_application_links": [
+      "https://scholarships.gov.in/"
+    ]
+  },
+  "field_evidence": {
+    "official_name": {
+      "field_name": "official_name",
+      "source_id": "moe_nmmss",
+      "source_version_id": "moe_nmmss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_nmmss",
+      "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "National Means-cum-Merit Scholarship Scheme (NMMSS)"
+    },
+    "benefits_text": {
+      "field_name": "benefits_text",
+      "source_id": "moe_nmmss",
+      "source_version_id": "moe_nmmss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_nmmss",
+      "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "INR 12,000 per annum (INR 1,000 per month) disbursed directly to selected students across Classes IX to XII."
+    },
+    "eligibility_conditions": {
+      "field_name": "eligibility_conditions",
+      "source_id": "moe_nmmss",
+      "source_version_id": "moe_nmmss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_nmmss",
+      "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "Total parental/family annual income from all sources must not exceed INR 3,50,000.; Must have secured at least 55% marks in Class VII (5% relaxation for SC/ST) to appear in the state NMMS selection examination in Class VIII.; Must study as a regular student in a Government, Government-aided, or Local Body school from Class IX to XII (Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, Sainik Schools, and private unaided schools are excluded).; Selected students claim Fresh in Class IX on NSP (OTR "
+    },
+    "required_documents": {
+      "field_name": "required_documents",
+      "source_id": "moe_nmmss",
+      "source_version_id": "moe_nmmss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_nmmss",
+      "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "NSP One Time Registration (OTR) & State NMMS Selection Merit Roll Number; Competent Authority Family Annual Income Certificate (<= INR 3,50,000); Class VII / VIII / Previous Annual Exam Marksheet & School Bonafide; Caste Certificate (if SC/ST relaxation claimed); Aadhaar-seeded Bank Account in student's name"
+    },
+    "application_steps_text": {
+      "field_name": "application_steps_text",
+      "source_id": "moe_nmmss",
+      "source_version_id": "moe_nmmss__v1",
+      "source_url": "https://scholarships.gov.in/#moe_nmmss",
+      "evidence_locator": "National Scholarship Portal / DSEL MoE — NMMSS Guidelines [curated_payload_checksum; live_http_snapshot_pending]",
+      "checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "extracted_at": "2026-12-18T09:55:00Z",
+      "snippet": "Appear for and qualify the State/UT NMMS examination conducted in Class VIII (e.g., MSCE Pune in Maharashtra).; Generate NSP OTR at scholarships.gov.in and file Fresh claim in Class IX before December 31.; Obtain School/Head-of-Institution and District Education Officer verification; apply Renewal annually through Class XII."
+    }
+  }
+}

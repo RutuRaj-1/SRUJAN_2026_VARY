@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "project": "jansetu-ai",
-  "description": "Authoritative source manifest for controlled scheme ingestion (social_welfare + energy_ev + finance_banking populated).",
+  "description": "Authoritative source manifest for controlled scheme ingestion (social_welfare + energy_ev + finance_banking + education populated).",
   "allowed_host_suffixes": [
     ".gov.in",
     ".nic.in"
@@ -13,6 +13,7 @@
     "mahaurja.com",
     "mudra.org.in",
     "npstrust.org.in",
+    "pmvidyalaxmi.co.in",
     "rbi.org.in",
     "standupmitra.in",
     "www.eeslindia.org",
@@ -22,6 +23,7 @@
     "www.msme.gov.in",
     "www.mudra.org.in",
     "www.npstrust.org.in",
+    "www.pmvidyalaxmi.co.in",
     "www.rbi.org.in",
     "www.standupmitra.in"
   ],
@@ -1966,6 +1968,670 @@
       "source_version": 1,
       "last_retrieved_at": "2026-12-18T09:45:00Z",
       "content_checksum": "72a81677042c9a0f74fa5869b713f7e3b4a58af13dbc43b190f35bc6348647aa",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_rcsm_ebc_tuition",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_rcsm_ebc_tuition",
+      "issuing_authority": "Directorate of Higher Education / Directorate of Technical Education, Government of Maharashtra",
+      "document_title": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "7a626a8957b1a415b1e9d6edd1f64f0675d7c51af8ffc8163ed5dbdcf9c386dc",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_pm_usp_csss",
+      "canonical_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+      "document_title": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_dte_panjabrao_hostel",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_dte_panjabrao_hostel",
+      "issuing_authority": "Directorate of Technical Education / Higher Education, Government of Maharashtra",
+      "document_title": "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojana (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "ed198ee9a97b17b915e8b889d9820899afde7f670e85837fed19c09b23f96cf4",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_sjsa_post_matric_sc",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_sjsa_post_matric_sc",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Government of India Post-Matric Scholarship for SC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "1326069466c843cac6d2993b4d9c5e65e53e0a0a2f0f5b4f3aa6f737872ed140",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_sjsa_sc_freeship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_sjsa_sc_freeship",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Post-Matric Tuition Fee and Examination Fee (Freeship) for SC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "91e870788a994007dd4e41a7d66f443e384a97681c8864bf5e0553d5f7d882b0",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tdd_post_matric_st",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_tdd_post_matric_st",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Post-Matric Scholarship Scheme (Government of India) for ST Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "59db2e09ef1b8b4d23d19ed6a41a61fbd16582573ef5cc57488f84c7dab759d4",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tdd_st_freeship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_tdd_st_freeship",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Tuition Fee & Exam Fee for Tribal Students (Freeship, Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "88d60b417ee92b2003d1876007bb7929df51f95abde6d72738ac8f3b15937077",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_obc_vjnt_post_matric_scholarship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_obc_vjnt_post_matric_scholarship",
+      "issuing_authority": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+      "document_title": "Post-Matric Scholarship to OBC / VJNT / SBC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "e976f433adcf623ed3ac06732cbadd4550fcafaea313ff173d6f0e8e828b3621",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_obc_vjnt_tuition_freeship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_obc_vjnt_tuition_freeship",
+      "issuing_authority": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+      "document_title": "Tuition Fees and Examination Fees (Freeship) to OBC / VJNT / SBC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "109cbd2a19e3218b608c4e942a8b616679cfdee4b7d190f46e506257bb1b4c2c",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_sjsa_swadhar_yojana",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#mh_sjsa_swadhar_yojana",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "f68d924e3a5cd305273cb5b233751cd0627ae2923ae9811448ff371ae1465e1a",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tdd_swayam_yojana",
+      "canonical_url": "https://tribal.maharashtra.gov.in/#mh_tdd_swayam_yojana",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Pandit Dindayal Upadhyay Swayam Yojana (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "8082adc8911a10165eb8e1c2c3f5442ffc65fa08ec1d3127eb14f104c427f00e",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_minority_higher_prof",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_minority_higher_prof",
+      "issuing_authority": "Minority Development Department, Government of Maharashtra",
+      "document_title": "Scholarship for Students of Minority Communities Pursuing Higher and Professional Courses (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "3138c6f6ba4aed78f5abe8e32d256af60da1e622d3b376e7dbc3c1d31f78de50",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_dhe_eklavya_pg",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_dhe_eklavya_pg",
+      "issuing_authority": "Directorate of Higher Education (DHE), Government of Maharashtra",
+      "document_title": "Eklavya Scholarship Scheme (Maharashtra DHE)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "e3cfb6d1e4339dcb4cd83fe06453631a2edbe377e8ba8fedeb728440563fe081",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_pm_vidyalaxmi",
+      "canonical_url": "https://pmvidyalaxmi.co.in/#moe_pm_vidyalaxmi",
+      "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+      "document_title": "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "52dfd463748c0a09df8fade9eb71761dbc9ae72d9e1c0da8be2103fe150cae16",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_csis_education_loan",
+      "canonical_url": "https://www.education.gov.in/#moe_csis_education_loan",
+      "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+      "document_title": "Central Sector Interest Subsidy Scheme (CSIS) for Education Loans",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "bank",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "f28b4bcb788b1fffb370c29ef250db6d6df64bb4517e48c24b5acb152159a075",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_nmmss",
+      "canonical_url": "https://scholarships.gov.in/#moe_nmmss",
+      "issuing_authority": "Department of School Education & Literacy, Ministry of Education, Government of India",
+      "document_title": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msje_pm_yasasvi",
+      "canonical_url": "https://scholarships.gov.in/#msje_pm_yasasvi",
+      "issuing_authority": "Ministry of Social Justice & Empowerment, Government of India",
+      "document_title": "PM YASASVI (PM Young Achievers Scholarship Award Scheme for Vibrant India)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "8e28503373ad8ee3aa49cdf03590bf7b7d9f999291229484a5d9f702ef31d021",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msje_top_class_sc",
+      "canonical_url": "https://scholarships.gov.in/#msje_top_class_sc",
+      "issuing_authority": "Ministry of Social Justice & Empowerment, Government of India",
+      "document_title": "Central Sector Scholarship of Top Class Education for SC Students",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "6a7b881eee90ff84d37a46075881175f46667f3a42438f49fde3207b6543f849",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mota_nfs_st_higher_edu",
+      "canonical_url": "https://scholarships.gov.in/#mota_nfs_st_higher_edu",
+      "issuing_authority": "Ministry of Tribal Affairs (MoTA), Government of India",
+      "document_title": "National Fellowship and Scholarship for Higher Education of ST Students",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "606767a9784bcc0040ab8f9aca2167bb6865e70f514a95acaebec9ed1021e2c1",
+      "reviewer_id": null,
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "aicte_saksham_pwd",
+      "canonical_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "issuing_authority": "All India Council for Technical Education (AICTE), Ministry of Education, Government of India",
+      "document_title": "AICTE Saksham Scholarship Scheme for Specially-Abled Students",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
       "reviewer_id": null,
       "language": "en-IN",
       "license_terms": "Public government portal",
