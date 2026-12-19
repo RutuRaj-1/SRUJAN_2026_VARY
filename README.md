@@ -138,6 +138,7 @@ Across India, government welfare programmes exist at massive scale—yet **disco
 ```
 
 ### Key Architectural & Safety Guarantees
+
 1. **Zero-Hallucination Eligibility:** LLMs assist with multilingual intent extraction and explanations, while all eligibility outcomes (`PASS`, `FAIL`, `UNKNOWN`), document readiness, and task dependencies are computed deterministically in pure Python. Missing answers stay `UNKNOWN`—never rejected.
 2. **Deny-by-Default Database Boundary:** `firestore.rules` enforces `allow read, write: if false;` on all direct client SDK access. Every read/write flows through FastAPI with constant-time SHA-256 session Bearer token verification (`AccessContext`).
 3. **Ephemeral Media & PII Protection:** Voice recordings are processed strictly in memory (`persisted_recording=False`), unmasked 12-digit Aadhaar numbers and banking PIN/OTP patterns are rejected (`422`), and `DELETE /api/v1/sessions/{id}` cascades across all session-owned subcollections.
@@ -208,6 +209,7 @@ Across India, government welfare programmes exist at massive scale—yet **disco
 ## Local Setup & Execution
 
 ### Prerequisites
+
 - **Node.js** 20+ and **npm**
 - **Python** 3.11+ (tested on Python 3.14)
 - **Firebase CLI** (`npm install -g firebase-tools`) + **Java JDK/JRE** (for local Firestore Emulator)
@@ -221,6 +223,7 @@ Copy-Item .env.example .env
 ```
 
 Set your local values in `.env`:
+
 - **Firestore Emulator (Local Development):** `FIREBASE_PROJECT_ID=demo-jansetu-ai`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`, `DEMO_MODE=true`
 - **Live Cloud Firestore (Production Runtime):** `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS=<path-to-service-account-json>`, `DEMO_MODE=false` (never set `FIRESTORE_EMULATOR_HOST`)
 - **AI & Speech Providers (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
@@ -281,4 +284,4 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -
 | Member | Role | Institution |
 | :--- | :--- | :--- |
 | **Ruturaj Bhome** | Team Leader | VIT, Pune |
-| **Akhilesh Dhumal** | GHRCEM, Pune |
+| **Akhilesh Dhumal** | Developer | GHRCEM, Pune |
