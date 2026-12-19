@@ -27,6 +27,9 @@ if (-not $tunnelUrl) {
 }
 
 Write-Output "Rebuilding & restarting isolated app servers while preserving HTTPS tunnel: $tunnelUrl"
+$rebuildLock = Join-Path $stateDir "rebuilding.lock"
+Set-Content -Path $rebuildLock -Value (Get-Date).ToUniversalTime().ToString("o") -Encoding UTF8
+try {
 
 foreach ($prop in @("vite_pid", "uvicorn_pid")) {
   $val = $state.$prop
@@ -97,3 +100,6 @@ Write-Output "Rebuild complete! HTTPS URL preserved: $tunnelUrl"
 Write-Output "Health check: $($healthRes.Content)"
 Write-Output "Service worker Cache-Control: $($swRes.Headers['Cache-Control'])"
 Write-Output "Installed PWA users will receive the 'Update App Safely' prompt on next open/refresh."
+} finally {
+  Remove-Item $rebuildLock -Force -ErrorAction SilentlyContinue
+}

@@ -134,7 +134,7 @@ function Start-CloudflareQuickTunnel {
 
   $candidateUrl = $null
   $registered = $false
-  for ($i = 0; $i -lt 50; $i++) {
+  for ($i = 0; $i -lt 90; $i++) {
     if (Test-Path $cfErrLog) {
       $cfText = Get-Content -Raw $cfErrLog -ErrorAction SilentlyContinue
       if (-not $candidateUrl -and ($cfText -match "https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com")) {
@@ -156,9 +156,9 @@ function Start-CloudflareQuickTunnel {
   }
   $cfHost = ([System.Uri]$candidateUrl).Host
   $dnsOk = $false
-  for ($d = 0; $d -lt 15; $d++) {
+  for ($d = 0; $d -lt 45; $d++) {
     try {
-      $doh = Invoke-RestMethod -Uri "https://cloudflare-dns.com/dns-query?name=$cfHost&type=A" -Headers @{ Accept = "application/dns-json" } -TimeoutSec 3
+      $doh = Invoke-RestMethod -Uri "https://cloudflare-dns.com/dns-query?name=$cfHost&type=A" -Headers @{ Accept = "application/dns-json" } -TimeoutSec 4
       if ($doh.Status -eq 0 -and $doh.Answer -and $doh.Answer.Count -gt 0) {
         $dnsOk = $true
         break
@@ -175,7 +175,7 @@ function Start-CloudflareQuickTunnel {
 
 function Start-LocalhostRunTunnel {
   $p = Start-Process -FilePath "ssh.exe" `
-    -ArgumentList "-n", "-o", "StrictHostKeyChecking=accept-new", "-o", "ServerAliveInterval=30", "-o", "ExitOnForwardFailure=yes", "-T", "-R", "80:127.0.0.1:$PreviewPort", "nokey@localhost.run" `
+    -ArgumentList "-n", "-o", "StrictHostKeyChecking=accept-new", "-o", "ServerAliveInterval=20", "-o", "ServerAliveCountMax=3", "-o", "TCPKeepAlive=yes", "-o", "ConnectTimeout=15", "-o", "ExitOnForwardFailure=yes", "-T", "-R", "80:127.0.0.1:$PreviewPort", "nokey@localhost.run" `
     -WorkingDirectory $root `
     -RedirectStandardOutput $lhrOutLog `
     -RedirectStandardError $lhrErrLog `
@@ -203,7 +203,7 @@ if ($TunnelProvider -eq "cloudflare" -or $TunnelProvider -eq "auto") {
     $tunnelUrl = $cfRes.url
     $activeProvider = $cfRes.provider
   } elseif ($TunnelProvider -eq "auto") {
-    Write-Output "    Cloudflare Quick Tunnel DNS unavailable within 15s; switching to localhost.run HTTPS SSH tunnel..."
+    Write-Output "    Cloudflare Quick Tunnel DNS unavailable within 45s; switching to localhost.run HTTPS SSH tunnel..."
   }
 }
 
@@ -271,6 +271,12 @@ if (-not $localReady) {
   throw "Local isolated backend/preview failed to listen. Check $uvErrLog and $viteErrLog"
 }
 
+$monitorProc = Start-Process -FilePath "powershell.exe" `
+  -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $PSScriptRoot "tunnel_monitor.ps1") `
+  -WorkingDirectory $root `
+  -WindowStyle Hidden `
+  -PassThru
+
 @{
   mode = "emulator"
   persistent_data_dir = $emulatorDataDir
@@ -278,6 +284,7 @@ if (-not $localReady) {
   tunnel_url = $tunnelUrl
   preview_port = $PreviewPort
   api_port = $ApiPort
+  monitor_pid = $monitorProc.Id
   tunnel_pid = $tunnelProc.Id
   emulator_pid = if ($emuProc) { $emuProc.Id } else { $null }
   uvicorn_pid = $uvProc.Id
@@ -337,8 +344,8 @@ if (-not $verified) {
 }
 
 if ($KeepAlive) {
-  Write-Output "KEEPALIVE_ACTIVE: Tunnel remains open until stopped."
-  while ($tunnelProc -and -not $tunnelProc.HasExited) {
+  Write-Output "KEEPALIVE_ACTIVE: Tunnel watchdog (PID=$($monitorProc.Id)) remains open until stopped."
+  while ($monitorProc -and -not $monitorProc.HasExited) {
     Start-Sleep -Seconds 5
   }
 }

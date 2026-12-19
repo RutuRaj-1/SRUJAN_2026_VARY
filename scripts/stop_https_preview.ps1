@@ -29,7 +29,7 @@ try {
 if (Test-Path $pidFile) {
   try {
     $state = Get-Content -Raw $pidFile | ConvertFrom-Json
-    foreach ($prop in @("tunnel_pid", "cloudflared_pid", "vite_pid", "uvicorn_pid", "emulator_pid")) {
+    foreach ($prop in @("monitor_pid", "tunnel_pid", "cloudflared_pid", "vite_pid", "uvicorn_pid", "emulator_pid")) {
       $val = $state.$prop
       if ($val) {
         Stop-ProcessTreeById ([int]$val)

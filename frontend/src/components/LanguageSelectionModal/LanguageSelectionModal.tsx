@@ -185,31 +185,60 @@ export function LanguageSelectionModal({
         className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[16px] bg-white border border-[#CAD9E4] shadow-xl p-4 sm:p-7 space-y-4 sm:space-y-5 text-[#1B365D]"
       >
         {/* Top Welcome Badge & Controls */}
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#CAD9E4] pb-4">
-          <div className="space-y-1.5 min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge tone="active" size="sm">
+        <div className="space-y-3 border-b border-[#CAD9E4] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+              <StatusBadge tone="active" size="sm" className="!whitespace-normal text-left max-w-full">
                 {t("languageModal.badge")}
               </StatusBadge>
-              <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#475569] bg-[#F5F9FC] border border-[#CAD9E4] rounded-full px-2.5 py-0.5">
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isRotationActive ? "bg-[#0D6862] animate-pulse" : "bg-[#475569]"
-                  }`}
-                  aria-hidden="true"
-                />
-                {hasSelected
-                  ? t("languageModal.rotationStopped")
-                  : prefersReducedMotion || userPaused
-                    ? t("languageModal.rotationPaused")
-                    : t("languageModal.rotatingNote")}
-              </span>
             </div>
+
+            <div className="flex items-center gap-2 shrink-0 ml-auto">
+              {!hasSelected && !prefersReducedMotion ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  aria-pressed={userPaused}
+                  onClick={() => setUserPaused((prev) => !prev)}
+                  className="!border-[#0D6862]/35 !text-[#0D6862] hover:!bg-[#A8E6DB]/35 !min-h-[44px]"
+                >
+                  {userPaused
+                    ? `▶ ${t("languageModal.resumeRotation")}`
+                    : `❚❚ ${t("languageModal.pauseRotation")}`}
+                </Button>
+              ) : null}
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t("languageModal.closeAriaLabel")}
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] hover:bg-[#E3F2FD] hover:border-[#075A92] flex items-center justify-center font-sans font-bold text-base shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#475569] bg-[#F5F9FC] border border-[#CAD9E4] rounded-full px-3 py-1 max-w-full">
+              <span
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  isRotationActive ? "bg-[#0D6862] animate-pulse" : "bg-[#475569]"
+                }`}
+                aria-hidden="true"
+              />
+              <span className="break-words">{hasSelected
+                ? t("languageModal.rotationStopped")
+                : prefersReducedMotion || userPaused
+                  ? t("languageModal.rotationPaused")
+                  : t("languageModal.rotatingNote")}</span>
+            </span>
 
             <h2
               id={titleId}
               lang={activeHeadingLocale}
-              className="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1B365D] leading-tight min-h-[2.4rem] transition-opacity duration-200"
+              className="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1B365D] leading-tight min-h-[2.4rem] transition-opacity duration-200 break-words"
             >
               {rotatingHeadingText}
             </h2>
@@ -217,32 +246,6 @@ export function LanguageSelectionModal({
             <p id={descId} className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed">
               {t("languageModal.subtitle")}
             </p>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {!hasSelected && !prefersReducedMotion ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-pressed={userPaused}
-                onClick={() => setUserPaused((prev) => !prev)}
-                className="!border-[#0D6862]/35 !text-[#0D6862] hover:!bg-[#A8E6DB]/35"
-              >
-                {userPaused
-                  ? `▶ ${t("languageModal.resumeRotation")}`
-                  : `❚❚ ${t("languageModal.pauseRotation")}`}
-              </Button>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={t("languageModal.closeAriaLabel")}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] hover:bg-[#E3F2FD] hover:border-[#075A92] flex items-center justify-center font-sans font-bold text-base shrink-0"
-            >
-              ✕
-            </button>
           </div>
         </div>
 
