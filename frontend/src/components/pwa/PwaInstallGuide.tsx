@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
 
+import { getApiBaseUrl } from "../../api/health";
 import { usePwa } from "../../state/PwaContext";
 import type { PwaLifecycleState } from "../../state/usePwaLifecycle";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
+import { SmartphoneIcon } from "../ui/CivicIcons";
 import { StatusBadge } from "../ui/StatusBadge";
 
 interface PwaInstallGuideProps {
@@ -50,39 +52,71 @@ export function PwaInstallGuide({ pwa: pwaProp, appUrl, compact = false }: PwaIn
   const contextPwa = usePwa();
   const pwa = pwaProp ?? contextPwa;
   const [qrSvg, setQrSvg] = useState<string | null>(null);
+  const [directoryQrUrl, setDirectoryQrUrl] = useState<string | null>(null);
 
-  const verifiedHttpsUrl = resolveVerifiedHttpsAppUrl(appUrl);
+  const directHttpsUrl = resolveVerifiedHttpsAppUrl(appUrl);
+  const verifiedHttpsUrl = directHttpsUrl ?? directoryQrUrl;
 
   useEffect(() => {
-    if (!verifiedHttpsUrl) {
-      setQrSvg(null);
-      return;
+    if (directHttpsUrl) {
+      let cancelled = false;
+      void QRCode.toString(directHttpsUrl, {
+        type: "svg",
+        margin: 2,
+        width: 176,
+        color: {
+          dark: "#1B365D",
+          light: "#FFFFFF",
+        },
+      })
+        .then((svgMarkup) => {
+          if (!cancelled) {
+            setQrSvg(svgMarkup);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setQrSvg(null);
+          }
+        });
+
+      return () => {
+        cancelled = true;
+      };
     }
+
     let cancelled = false;
-    void QRCode.toString(verifiedHttpsUrl, {
-      type: "svg",
-      margin: 2,
-      width: 176,
-      color: {
-        dark: "#1B365D",
-        light: "#FFFFFF",
-      },
+    const controller = new AbortController();
+    void fetch(`${getApiBaseUrl()}/api/v1/health/qr`, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
     })
-      .then((svgMarkup) => {
-        if (!cancelled) {
-          setQrSvg(svgMarkup);
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as { available?: boolean; url?: string | null; svg?: string | null };
+      })
+      .then((payload) => {
+        if (cancelled || !payload || !payload.available || !payload.svg) {
+          return;
+        }
+        setQrSvg(payload.svg);
+        if (payload.url) {
+          setDirectoryQrUrl(payload.url);
         }
       })
       .catch(() => {
         if (!cancelled) {
           setQrSvg(null);
+          setDirectoryQrUrl(null);
         }
       });
 
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [verifiedHttpsUrl]);
+  }, [directHttpsUrl]);
 
   return (
     <Card
@@ -93,8 +127,9 @@ export function PwaInstallGuide({ pwa: pwaProp, appUrl, compact = false }: PwaIn
         className={`flex flex-col ${compact ? "" : "sm:flex-row sm:items-center"} justify-between gap-3 border-b border-[#CAD9E4] pb-3 min-w-0`}
       >
         <div className="space-y-1 min-w-0">
-          <h3 className={`font-sans ${compact ? "text-base" : "text-lg sm:text-xl"} font-bold text-[#1B365D] break-words`}>
-            📱 {t("pwa.installSectionTitle")}
+          <h3 className={`font-sans ${compact ? "text-base" : "text-lg sm:text-xl"} font-semibold text-[#1B365D] break-words inline-flex items-center gap-2`}>
+            <SmartphoneIcon className="w-4 h-4 text-[#075A92] shrink-0" />
+            <span>{t("pwa.installSectionTitle")}</span>
           </h3>
           <p className="font-sans text-xs sm:text-sm text-[#475569] leading-relaxed break-words">
             {t("pwa.installSectionSubtitle")}
@@ -146,16 +181,18 @@ export function PwaInstallGuide({ pwa: pwaProp, appUrl, compact = false }: PwaIn
             {t("pwa.qrTitle")}
           </p>
 
-          {verifiedHttpsUrl && qrSvg ? (
+          {qrSvg ? (
             <>
               <div
-                className="bg-white p-2 rounded-[10px] border border-[#CAD9E4] shadow-sm inline-block max-w-full"
+                className="bg-white p-2 rounded-[10px] border border-[#CAD9E4] shadow-sm inline-block max-w-full [&>svg]:w-44 [&>svg]:h-44 [&>svg]:max-w-full"
                 aria-label={t("pwa.qrTitle")}
                 dangerouslySetInnerHTML={{ __html: qrSvg }}
               />
-              <p className="font-mono text-xs text-[#075A92] break-all">
-                {verifiedHttpsUrl}
-              </p>
+              {verifiedHttpsUrl ? (
+                <p className="font-mono text-xs text-[#075A92] break-all">
+                  {verifiedHttpsUrl}
+                </p>
+              ) : null}
               <p className="font-sans text-xs text-[#475569] break-words">
                 {t("pwa.qrSubtitle")}
               </p>

@@ -487,7 +487,7 @@ export function SchemeDetailPage() {
 
             {availableDomains.length > 1 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-[#475569]">
+                <span className="font-sans text-xs sm:text-sm font-medium text-[#475569]">
                   {t("shortlistScreen.domainFilterLabel")}:
                 </span>
                 <Button

@@ -359,9 +359,9 @@ export function ApplicationGuidePage() {
 
           {/* Eligibility Fail Alert */}
           {planData.eligibility_summary.overall_result === "FAIL" ? (
-            <Card variant="cream" padding="md" className="border-red-800 space-y-2">
-              <h3 className="font-mono text-sm font-black uppercase text-[#991B1B]">
-                ! {t("applyPlanner.eligBlockedBannerTitle")}
+            <Card variant="cream" padding="md" className="border-[#B91C1C]/35 space-y-2">
+              <h3 className="font-sans text-sm sm:text-base font-semibold text-[#B91C1C]">
+                {t("applyPlanner.eligBlockedBannerTitle")}
               </h3>
               <p className="font-sans text-sm text-[#1B365D]">
                 {t("applyPlanner.eligBlockedBannerBody")}

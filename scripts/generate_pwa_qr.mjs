@@ -34,6 +34,7 @@ if (
 mkdirSync(outDir, { recursive: true });
 const pngPath = path.join(outDir, "jansetu-pwa-qr.png");
 const svgPath = path.join(outDir, "jansetu-pwa-qr.svg");
+const metaPath = path.join(outDir, "jansetu-pwa-qr.json");
 
 await QRCode.toFile(pngPath, parsed.origin, {
   width: 512,
@@ -47,4 +48,9 @@ const svg = await QRCode.toString(parsed.origin, {
   color: { dark: "#1B365D", light: "#FFFFFF" },
 });
 writeFileSync(svgPath, svg, "utf8");
-console.log(`Generated QR codes for ${parsed.origin}:\n- ${pngPath}\n- ${svgPath}`);
+writeFileSync(
+  metaPath,
+  JSON.stringify({ url: parsed.origin, generated_at_utc: new Date().toISOString() }, null, 2),
+  "utf8"
+);
+console.log(`Generated QR codes for ${parsed.origin}:\n- ${pngPath}\n- ${svgPath}\n- ${metaPath}`);

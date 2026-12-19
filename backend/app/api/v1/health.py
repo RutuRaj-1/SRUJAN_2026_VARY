@@ -1,6 +1,8 @@
 """Health check endpoint."""
 
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 from fastapi import APIRouter, Depends, Query, Request
 
 from app.config import Settings, get_settings
@@ -8,6 +10,7 @@ from app.repositories.firebase_client import FirestoreClientManager
 from app.schemas.health import DependencyReadiness, HealthResponse
 
 router = APIRouter()
+_QR_DIR = Path(__file__).resolve().parents[4] / "data" / "qr"
 
 
 def get_firestore_manager(request: Request) -> FirestoreClientManager:
@@ -48,3 +51,25 @@ async def get_health(
         timestamp_utc=datetime.now(timezone.utc).isoformat(),
         request_id=request_id,
     )
+
+
+@router.get("/health/qr", summary="Serve generated PWA installation QR from data/qr directory")
+async def get_pwa_qr() -> dict[str, str | bool | None]:
+    """Return the locally generated HTTPS PWA QR SVG and URL from data/qr if present."""
+    svg_path = _QR_DIR / "jansetu-pwa-qr.svg"
+    meta_path = _QR_DIR / "jansetu-pwa-qr.json"
+    if not svg_path.is_file():
+        return {"available": False, "url": None, "svg": None}
+
+    svg_markup = svg_path.read_text(encoding="utf-8")
+    url_val: str | None = None
+    if meta_path.is_file():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            raw_url = meta.get("url")
+            if isinstance(raw_url, str) and raw_url.startswith("https://"):
+                url_val = raw_url
+        except Exception:
+            url_val = None
+
+    return {"available": True, "url": url_val, "svg": svg_markup}

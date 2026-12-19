@@ -293,7 +293,7 @@
     }
   },
   "footer": {
-    "disclaimerTitle": "INFORMATIONAL CIVIC GUIDANCE ONLY",
+    "disclaimerTitle": "Informational civic guidance only",
     "disclaimerBody": "JANSETU AI is an informational eligibility & application preparation copilot. It is not an official government portal, never guarantees approval, and never collects bank PINs or OTPs.",
     "architectureTag": "Soft Civic Minimalism · Firestore Session Scoping"
   },
@@ -416,7 +416,7 @@
     "noMatchBody": "We did not fabricate any schemes for this query. Try adding clearer keywords, selecting one of the 5 domain cards, or switching residency scope.",
     "retrySearch": "Retry Search",
     "candidatesHeading": "Retrieved Reviewed Candidate Schemes",
-    "candidatesCount": "{{count}} candidate(s) retrieved",
+    "candidatesCount": "{{count}} potentially matching scheme(s) found",
     "workflowReadyCount": "{{count}} workflow-ready for eligibility check",
     "fallbackNotice": "Primary AI reasoning fell back cleanly to {{provider}}. Results come strictly from reviewed Firestore records.",
     "contextHeading": "Extracted Context & Session Persistence",

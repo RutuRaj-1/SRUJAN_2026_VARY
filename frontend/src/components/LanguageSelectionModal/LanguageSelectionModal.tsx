@@ -224,7 +224,7 @@ export function LanguageSelectionModal({
             <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#475569] bg-[#F5F9FC] border border-[#CAD9E4] rounded-full px-3 py-1 max-w-full">
               <span
                 className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                  isRotationActive ? "bg-[#0D6862] animate-pulse" : "bg-[#475569]"
+                  isRotationActive ? "bg-[#0D6862]" : "bg-[#475569]"
                 }`}
                 aria-hidden="true"
               />
@@ -238,7 +238,7 @@ export function LanguageSelectionModal({
             <h2
               id={titleId}
               lang={activeHeadingLocale}
-              className="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1B365D] leading-tight min-h-[2.4rem] transition-opacity duration-200 break-words"
+              className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-[#1B365D] leading-tight min-h-[2.4rem] transition-opacity duration-200 break-words"
             >
               {rotatingHeadingText}
             </h2>

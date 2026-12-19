@@ -144,22 +144,24 @@ export function NeedIntakePage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
+  const sessionId = session?.id ?? null;
+
   useEffect(() => {
-    if (!session || !guestToken) return;
-    const loadKey = `${session.id}::${locale}`;
+    if (!sessionId || !guestToken) return;
+    const loadKey = `${sessionId}::${locale}`;
     if (hydratedSessionRef.current === loadKey) return;
     hydratedSessionRef.current = loadKey;
 
     const controller = new AbortController();
     setHistoryLoading(true);
     void fetchConversationHistory({
-      sessionId: session.id,
+      sessionId,
       guestToken,
       locale,
       signal: controller.signal,
     })
       .then((res) => {
-        if (res.turns && res.turns.length > 0) {
+        if (!controller.signal.aborted && res.turns && res.turns.length > 0) {
           setTurns(res.turns.map(mapPersistedTurn));
         }
       })
@@ -167,13 +169,14 @@ export function NeedIntakePage() {
         // Optional offline fallback: keep composer ready
       })
       .finally(() => {
-        if (!controller.signal.aborted) {
-          setHistoryLoading(false);
+        if (controller.signal.aborted && hydratedSessionRef.current === loadKey) {
+          hydratedSessionRef.current = null;
         }
+        setHistoryLoading(false);
       });
 
     return () => controller.abort();
-  }, [guestToken, locale, session]);
+  }, [guestToken, locale, sessionId]);
 
   const handleVoiceModeChange = (nextMode: VoiceInteractionMode) => {
     setVoiceMode(nextMode);
@@ -664,7 +667,7 @@ export function NeedIntakePage() {
               <p className="font-sans text-xs font-semibold text-[#475569]">
                 {t("civicUi.examplesHeading")}
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {FEATURED_EXAMPLE_DOMAINS.map((slug) => (
                   <button
                     key={slug}
@@ -673,16 +676,16 @@ export function NeedIntakePage() {
                       setSelectedDomain(slug);
                       setComposerText(t(`domains.${slug}.exampleQuery`));
                     }}
-                    className={`min-h-[52px] text-left px-4 py-3 rounded-[14px] border font-sans text-sm leading-snug transition-colors ${
+                    className={`min-h-[52px] text-left p-3.5 sm:p-4 rounded-[14px] border font-sans text-sm leading-snug transition-colors ${
                       selectedDomain === slug
-                        ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D] font-semibold"
-                        : "bg-[#F5F9FC] border-[#CAD9E4] text-[#1B365D] hover:bg-[#E3F2FD]/70"
+                        ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D] font-medium"
+                        : "bg-[#F5F9FC] border-[#CAD9E4]/80 text-[#1B365D] hover:bg-[#E3F2FD]/60"
                     }`}
                   >
-                    <span className="block text-xs font-semibold text-[#075A92] mb-0.5">
+                    <span className="block text-xs font-medium text-[#075A92] mb-1">
                       {t(`domains.${slug}.label`)}
                     </span>
-                    <span className="block text-[#1B365D]">
+                    <span className="block text-[#475569]">
                       “{t(`domains.${slug}.exampleQuery`)}”
                     </span>
                   </button>

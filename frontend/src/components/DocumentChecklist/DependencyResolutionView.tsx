@@ -69,10 +69,10 @@ export function DependencyResolutionView({
 
   return (
     <section aria-labelledby="dep-graph-heading" className="space-y-6">
-      <div className="border-t-3 border-[#CAD9E4] pt-6 space-y-2">
+      <div className="border-t border-[#CAD9E4] pt-6 space-y-2">
         <h2
           id="dep-graph-heading"
-          className="font-mono text-base sm:text-xl font-black uppercase tracking-wider text-[#1B365D]"
+          className="font-sans text-lg sm:text-xl font-semibold text-[#1B365D]"
         >
           {t("depGraph.heading")}
         </h2>
@@ -310,8 +310,8 @@ export function DependencyResolutionView({
                           : t("depGraph.timingBeforeSubmission")}
                       </StatusBadge>
                     </div>
-                    <span className="font-mono text-xs font-bold uppercase text-[#475569]">
-                      {task.action_relation}
+                    <span className="font-sans text-xs font-medium text-[#475569]">
+                      {task.action_relation.replace(/_/g, " ").toLowerCase()}
                     </span>
                   </div>
 

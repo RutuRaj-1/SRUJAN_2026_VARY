@@ -307,7 +307,7 @@ export function ReadinessReviewPage() {
 
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
+                <h3 className="font-sans text-sm font-semibold text-[#1B365D]">
                   {t("readinessScreen.tasksPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -341,7 +341,7 @@ export function ReadinessReviewPage() {
 
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
+                <h3 className="font-sans text-sm font-semibold text-[#1B365D]">
                   {t("readinessScreen.freshnessPanelTitle")}
                 </h3>
                 <StatusBadge

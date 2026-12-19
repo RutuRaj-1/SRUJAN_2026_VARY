@@ -317,8 +317,8 @@ export function ConversationLayout({
         </div>
       ) : null}
 
-      {/* Unified Slim Sticky Bottom Composer Bar (Text + Mic Dictation + Voice Conversation + Conditional Send) */}
-      <div className="sticky bottom-0 z-30 -mx-3 sm:-mx-6 px-3 sm:px-6 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-white border-t border-[#CAD9E4] shadow-[0_-2px_10px_rgba(27,54,93,0.05)]">
+      {/* Unified Slim Sticky Bottom Composer Bar on mobile; seamless 800px reading-lane card on desktop */}
+      <div className="sticky bottom-0 z-30 -mx-3 sm:mx-0 px-3 sm:px-0 pt-2 sm:pt-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:pb-1 bg-white sm:bg-transparent border-t sm:border-t-0 border-[#CAD9E4] shadow-[0_-2px_10px_rgba(27,54,93,0.05)] sm:shadow-none">
         <form
           onSubmit={handleSubmitTurn}
           className="bg-[#F5F9FC] border border-[#CAD9E4] focus-within:border-[#075A92] focus-within:bg-white rounded-[16px] p-2 sm:p-3 space-y-2 transition-colors shadow-[0_2px_10px_rgba(27,54,93,0.06)]"

@@ -15,6 +15,7 @@ import { LanguageSelectionModal } from "../LanguageSelectionModal/LanguageSelect
 import { PwaInstallGuide } from "../pwa/PwaInstallGuide";
 import { PwaStatusBar } from "../pwa/PwaStatusBar";
 import { Button } from "../ui/Button";
+import { GlobeIcon } from "../ui/CivicIcons";
 import { DisclaimerBanner } from "../ui/DisclaimerBanner";
 import { ErrorBanner } from "../ui/ErrorBanner";
 import { ProgressIndicator } from "../ui/ProgressIndicator";
@@ -170,7 +171,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               aria-label={t("languageModal.reopenAriaLabel")}
               className="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-[12px] border border-[#CAD9E4] bg-[#F5F9FC] hover:bg-[#E3F2FD] text-[#1B365D] font-sans text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 min-w-0 transition-colors"
             >
-              <span aria-hidden="true">🌐</span>
+              <GlobeIcon className="w-4 h-4 text-[#075A92] shrink-0" />
               <span className="max-w-[72px] sm:max-w-none truncate">{t(`locales.${locale}`)}</span>
             </button>
 
