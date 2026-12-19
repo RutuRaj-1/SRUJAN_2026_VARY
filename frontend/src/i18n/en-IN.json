@@ -466,7 +466,11 @@
     "validationEmpty": "Please select or enter an answer before confirming, or click \"I Don't Know (Skip)\".",
     "validationNumber": "Please enter a valid number within allowed bounds.",
     "validationInteger": "Please enter a whole number without decimals.",
-    "validationDate": "Please enter a valid date in YYYY-MM-DD format."
+    "validationDate": "Please enter a valid date in YYYY-MM-DD format.",
+    "categoryBadge": "{{category}}",
+    "conditionalFollowupBadge": "Follow-up question",
+    "dropdownPlaceholder": "-- Select an option --",
+    "confirmContinue": "Confirm & Continue"
   },
   "eligibilityScreen": {
     "badge": "STAGE 02 // ADAPTIVE ELIGIBILITY",
@@ -500,7 +504,20 @@
     "satisfiedConditionsCount": "{{count}} met rule(s)",
     "proceedSchemesComplete": "Proceed to Scheme Details →",
     "proceedSchemesSkip": "Skip Remaining & View Schemes →",
-    "backToNeed": "← Back to Need Identification"
+    "backToNeed": "← Back to Need Identification",
+    "adaptiveProgressSummary": "{{answered}} details confirmed · {{remaining}} remaining right now",
+    "adaptiveProgressNote": "Questions adapt dynamically based on your answers.",
+    "discoveryOnlyHeading": "{{count}} Information-Only Scheme(s)",
+    "discoveryOnlyBadge": "Not Auto-Assessed",
+    "discoveryOnlyNote": "These schemes provide official discovery information without automated rule workflows, so they are never marked Eligible automatically.",
+    "categories": {
+      "personal": "Personal Details",
+      "residence": "Residence & Domicile",
+      "income": "Income & Household",
+      "social_family": "Social Category & Family",
+      "education": "Education & Academics",
+      "employment_domain": "Employment & Scheme Details"
+    }
   },
   "shortlistScreen": {
     "badge": "STAGE 03 // PERSONALIZED SHORTLIST",

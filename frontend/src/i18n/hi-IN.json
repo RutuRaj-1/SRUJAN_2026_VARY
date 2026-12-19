@@ -466,7 +466,11 @@
     "validationEmpty": "कृपया उत्तर चुनें या दर्ज करें, या 'मुझे नहीं पता (छोड़ें)' दबाएं।",
     "validationNumber": "कृपया मान्य सीमा के भीतर एक वैध संख्या दर्ज करें।",
     "validationInteger": "कृपया दशमलव के बिना पूर्ण संख्या दर्ज करें।",
-    "validationDate": "कृपया YYYY-MM-DD प्रारूप में वैध दिनांक दर्ज करें।"
+    "validationDate": "कृपया YYYY-MM-DD प्रारूप में वैध दिनांक दर्ज करें।",
+    "categoryBadge": "{{category}}",
+    "conditionalFollowupBadge": "अनुवर्ती प्रश्न",
+    "dropdownPlaceholder": "-- एक विकल्प चुनें --",
+    "confirmContinue": "पुष्टि करें और आगे बढ़ें"
   },
   "eligibilityScreen": {
     "badge": "चरण 02 // अनुकूल पात्रता जांच",
@@ -500,7 +504,20 @@
     "satisfiedConditionsCount": "{{count}} पूर्ण शर्त",
     "proceedSchemesComplete": "योजना विवरण पर आगे बढ़ें →",
     "proceedSchemesSkip": "शेष छोड़कर योजनाएं देखें →",
-    "backToNeed": "← आवश्यकता पहचान पर लौटें"
+    "backToNeed": "← आवश्यकता पहचान पर लौटें",
+    "adaptiveProgressSummary": "{{answered}} विवरण पुष्ट · अभी {{remaining}} शेष",
+    "adaptiveProgressNote": "आपके उत्तरों के अनुसार प्रश्न स्वतः बदलते हैं।",
+    "discoveryOnlyHeading": "{{count}} केवल जानकारी वाली योजना(एँ)",
+    "discoveryOnlyBadge": "स्वतः आकलित नहीं",
+    "discoveryOnlyNote": "इन योजनाओं के लिए केवल आधिकारिक जानकारी उपलब्ध है, स्वचालित नियम-जाँच नहीं; इसलिए इन्हें स्वतः पात्र नहीं माना जाता।",
+    "categories": {
+      "personal": "व्यक्तिगत विवरण",
+      "residence": "निवास और डोमिसाइल",
+      "income": "आय और परिवार",
+      "social_family": "सामाजिक श्रेणी और परिवार",
+      "education": "शिक्षा और शैक्षणिक विवरण",
+      "employment_domain": "रोज़गार और योजना विवरण"
+    }
   },
   "shortlistScreen": {
     "badge": "चरण 03 // वैयक्तिकृत योजना सूची",

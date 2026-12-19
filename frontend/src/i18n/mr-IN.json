@@ -466,7 +466,11 @@
     "validationEmpty": "कृपया उत्तर निवडा किंवा लिहा, किंवा 'मला माहीत नाही (वगळा)' दाबा.",
     "validationNumber": "कृपया मर्यादेत वैध अंक प्रविष्ट करा.",
     "validationInteger": "कृपया दशांशशिवाय पूर्ण अंक प्रविष्ट करा.",
-    "validationDate": "कृपया YYYY-MM-DD स्वरूपात वैध दिनांक टाका."
+    "validationDate": "कृपया YYYY-MM-DD स्वरूपात वैध दिनांक टाका.",
+    "categoryBadge": "{{category}}",
+    "conditionalFollowupBadge": "पुढील पूरक प्रश्न",
+    "dropdownPlaceholder": "-- पर्याय निवडा --",
+    "confirmContinue": "पुष्टी करा आणि पुढे जा"
   },
   "eligibilityScreen": {
     "badge": "टप्पा ०२ // अनुकूल पात्रता तपासणी",
@@ -500,7 +504,20 @@
     "satisfiedConditionsCount": "{{count}} पूर्ण अट(टी)",
     "proceedSchemesComplete": "योजना तपशिलाकडे पुढे जा →",
     "proceedSchemesSkip": "बाकी वगळून योजना पहा →",
-    "backToNeed": "← गरज ओळखीकडे परत जा"
+    "backToNeed": "← गरज ओळखीकडे परत जा",
+    "adaptiveProgressSummary": "{{answered}} तपशील पुष्ट · सध्या {{remaining}} शिल्लक",
+    "adaptiveProgressNote": "तुमच्या उत्तरांनुसार प्रश्न आपोआप बदलतात.",
+    "discoveryOnlyHeading": "{{count}} केवळ माहितीसाठी योजना",
+    "discoveryOnlyBadge": "स्वयंपात्रता तपासणी नाही",
+    "discoveryOnlyNote": "या योजनांसाठी केवळ अधिकृत माहिती उपलब्ध आहे; स्वयंचलित नियम तपासणी नसल्याने त्या आपोआप पात्र ठरवल्या जात नाहीत.",
+    "categories": {
+      "personal": "वैयक्तिक माहिती",
+      "residence": "निवास आणि अधिवास",
+      "income": "उत्पन्न आणि कुटुंब",
+      "social_family": "सामाजिक प्रवर्ग आणि कुटुंब",
+      "education": "शिक्षण आणि शैक्षणिक माहिती",
+      "employment_domain": "रोजगार आणि योजना तपशील"
+    }
   },
   "shortlistScreen": {
     "badge": "टप्पा ०३ // वैयक्तिकृत योजना यादी",

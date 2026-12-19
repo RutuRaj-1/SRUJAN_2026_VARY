@@ -252,9 +252,17 @@ export function EligibilityPage() {
 
   const activeQuestion = qState?.questions[activeIndex] ?? null;
   const answeredCount = qState?.answered_facts.length ?? 0;
-  const totalCount = answeredCount + (qState?.questions.length ?? 0);
-  const progressPercent =
-    totalCount > 0 ? Math.round((answeredCount / totalCount) * 100) : 100;
+  const remainingCount = qState?.questions.length ?? 0;
+  const skippedCount = qState?.skipped_fact_keys.length ?? 0;
+  const totalObserved = Math.max(1, answeredCount + remainingCount + skippedCount);
+  const confirmedShare = Math.round((answeredCount / totalObserved) * 100);
+  const skippedShare = Math.round((skippedCount / totalObserved) * 100);
+  const lastAnsweredFact =
+    qState && qState.answered_facts.length > 0
+      ? [...qState.answered_facts].sort((a, b) =>
+          b.updated_at.localeCompare(a.updated_at)
+        )[0]
+      : null;
 
   return (
     <div className="space-y-6">
@@ -336,88 +344,133 @@ export function EligibilityPage() {
         </Card>
       ) : null}
 
-      {qState && qState.evaluation.assessments.length > 0 ? (
+      {qState && (qState.evaluation.assessments.length > 0 || qState.evaluation.skipped_candidates.length > 0) ? (
         <>
-          {/* Compact Progress & Live Summary Pill Strip */}
-          <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[14px] p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-sans text-xs sm:text-sm font-semibold text-[#1B365D]">
-                {t("eligibilityScreen.progressHeading")} · {answeredCount} / {Math.max(1, totalCount)} ({progressPercent}%)
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <StatusBadge tone="active" size="sm">
-                  {t("eligibilityScreen.eligibleCountLabel")}: {qState.summary_counts.eligible}
-                </StatusBadge>
-                <StatusBadge tone="prototype" size="sm">
-                  {t("eligibilityScreen.potentialCountLabel")}: {qState.summary_counts.potentially_eligible}
-                </StatusBadge>
-                {qState.summary_counts.unmet > 0 ? (
-                  <StatusBadge tone="error" size="sm">
-                    {t("eligibilityScreen.unmetCountLabel")}: {qState.summary_counts.unmet}
-                  </StatusBadge>
-                ) : null}
+          {/* Honest Adaptive Progress & Live Summary Strip */}
+          {qState.evaluation.assessments.length > 0 ? (
+            <>
+              <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[14px] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <span className="block font-sans text-xs sm:text-sm font-semibold text-[#1B365D]">
+                      {t("eligibilityScreen.adaptiveProgressSummary", {
+                        answered: answeredCount,
+                        remaining: remainingCount,
+                      })}
+                    </span>
+                    <span className="block font-sans text-xs text-[#475569]">
+                      {t("eligibilityScreen.adaptiveProgressNote")}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <StatusBadge tone="active" size="sm">
+                      {t("eligibilityScreen.eligibleCountLabel")}: {qState.summary_counts.eligible}
+                    </StatusBadge>
+                    <StatusBadge tone="prototype" size="sm">
+                      {t("eligibilityScreen.potentialCountLabel")}: {qState.summary_counts.potentially_eligible}
+                    </StatusBadge>
+                    {qState.summary_counts.unmet > 0 ? (
+                      <StatusBadge tone="error" size="sm">
+                        {t("eligibilityScreen.unmetCountLabel")}: {qState.summary_counts.unmet}
+                      </StatusBadge>
+                    ) : null}
+                  </div>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={confirmedShare}
+                  aria-label={t("eligibilityScreen.progressHeading")}
+                  className="w-full h-2.5 rounded-full bg-white border border-[#CAD9E4] overflow-hidden flex"
+                >
+                  {confirmedShare > 0 ? (
+                    <div
+                      className="h-full bg-[#0D6862] transition-all duration-200"
+                      style={{ width: `${confirmedShare}%` }}
+                    />
+                  ) : null}
+                  {skippedShare > 0 ? (
+                    <div
+                      className="h-full bg-[#94CAF0] transition-all duration-200"
+                      style={{ width: `${skippedShare}%` }}
+                    />
+                  ) : null}
+                </div>
               </div>
-            </div>
-            <div
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progressPercent}
-              aria-label={t("eligibilityScreen.progressHeading")}
-              className="w-full h-2 rounded-full bg-white border border-[#CAD9E4] overflow-hidden"
-            >
-              <div
-                className="h-full bg-[#0D6862] transition-all duration-200 rounded-full"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </div>
 
-          {/* Primary Single Question Focus (or Completion Summary) */}
-          {editingFact && editQuestionModel ? (
-            <QuestionCard
-              question={editQuestionModel}
-              locale={locale}
-              questionIndex={0}
-              totalQuestions={1}
-              isSubmitting={submitting}
-              isEditing
-              initialValue={editingFact.value}
-              onConfirm={handleConfirmAnswer}
-              onCancelEdit={() => setEditingFact(null)}
-            />
-          ) : activeQuestion ? (
-            <QuestionCard
-              question={activeQuestion}
-              locale={locale}
-              questionIndex={activeIndex}
-              totalQuestions={qState.questions.length}
-              isSubmitting={submitting}
-              autoPlayVoice={Boolean(session?.voice_output_enabled)}
-              onConfirm={handleConfirmAnswer}
-              onSkip={handleSkipQuestion}
-              onPrev={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
-              onNext={() =>
-                setActiveIndex((prev) =>
-                  Math.min(qState.questions.length - 1, prev + 1)
-                )
-              }
-              hasPrev={activeIndex > 0}
-              hasNext={activeIndex < qState.questions.length - 1}
-            />
-          ) : (
-            <Card variant="cream" padding="md" className="rounded-[14px] space-y-2 border border-[#94CAF0]">
-              <StatusBadge tone="active" size="sm">
-                {t("eligibilityScreen.allResolvedBadge")}
-              </StatusBadge>
-              <h2 className="font-sans text-lg font-bold text-[#1B365D]">
-                {t("eligibilityScreen.completedTitle")}
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-[#475569]">
-                {t("eligibilityScreen.completedBody")}
+              {/* Primary Single Question Focus (or Completion Summary) */}
+              {editingFact && editQuestionModel ? (
+                <QuestionCard
+                  question={editQuestionModel}
+                  locale={locale}
+                  questionIndex={0}
+                  totalQuestions={1}
+                  isSubmitting={submitting}
+                  isEditing
+                  initialValue={editingFact.value}
+                  onConfirm={handleConfirmAnswer}
+                  onCancelEdit={() => setEditingFact(null)}
+                />
+              ) : activeQuestion ? (
+                <QuestionCard
+                  question={activeQuestion}
+                  locale={locale}
+                  questionIndex={activeIndex}
+                  totalQuestions={qState.questions.length}
+                  isSubmitting={submitting}
+                  autoPlayVoice={Boolean(session?.voice_output_enabled)}
+                  onConfirm={handleConfirmAnswer}
+                  onSkip={handleSkipQuestion}
+                  onPrev={() => {
+                    if (activeIndex > 0) {
+                      setActiveIndex((prev) => Math.max(0, prev - 1));
+                    } else if (lastAnsweredFact) {
+                      setEditingFact(lastAnsweredFact);
+                    }
+                  }}
+                  onNext={() =>
+                    setActiveIndex((prev) =>
+                      Math.min(qState.questions.length - 1, prev + 1)
+                    )
+                  }
+                  hasPrev={activeIndex > 0 || Boolean(lastAnsweredFact)}
+                  hasNext={activeIndex < qState.questions.length - 1}
+                />
+              ) : (
+                <Card variant="cream" padding="md" className="rounded-[14px] space-y-2 border border-[#94CAF0]">
+                  <StatusBadge tone="active" size="sm">
+                    {t("eligibilityScreen.allResolvedBadge")}
+                  </StatusBadge>
+                  <h2 className="font-sans text-lg font-bold text-[#1B365D]">
+                    {t("eligibilityScreen.completedTitle")}
+                  </h2>
+                  <p className="font-sans text-sm sm:text-base text-[#475569]">
+                    {t("eligibilityScreen.completedBody")}
+                  </p>
+                </Card>
+              )}
+            </>
+          ) : null}
+
+          {/* Discovery-Only Schemes Notice (Never Falsely Declared Eligible) */}
+          {qState.evaluation.skipped_candidates.length > 0 ? (
+            <Card variant="surface" padding="md" className="rounded-[14px] border border-[#CAD9E4] space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-sans text-sm font-bold text-[#1B365D]">
+                  {t("eligibilityScreen.discoveryOnlyHeading", {
+                    count: qState.evaluation.skipped_candidates.length,
+                  })}
+                </h2>
+                <StatusBadge tone="neutral" size="sm">
+                  {t("eligibilityScreen.discoveryOnlyBadge")}
+                </StatusBadge>
+              </div>
+              <p className="font-sans text-xs sm:text-sm text-[#475569] leading-relaxed">
+                {t("eligibilityScreen.discoveryOnlyNote")}
               </p>
             </Card>
-          )}
+          ) : null}
 
           {/* Progressive Disclosure: Saved Answers & Per-Scheme Preliminary Status */}
           <details className="group bg-[#F5F9FC] border border-[#CAD9E4] rounded-[14px] p-4">

@@ -17,6 +17,23 @@ export type QuestionInputKind =
   | "date"
   | "text";
 
+export type QuestionCategory =
+  | "personal"
+  | "residence"
+  | "income"
+  | "social_family"
+  | "education"
+  | "employment_domain";
+
+export type QuestionUiControl =
+  | "cards"
+  | "radio"
+  | "select"
+  | "boolean"
+  | "numeric"
+  | "date"
+  | "text";
+
 export interface ConditionEvaluationDetail {
   rule_id: string;
   field_key: string;
@@ -92,6 +109,8 @@ export interface PrioritizedQuestionItem {
   fact_key: string;
   value_type: FactValueType;
   input_kind: QuestionInputKind;
+  category?: QuestionCategory;
+  ui_control?: QuestionUiControl;
   units?: string | null;
   sensitivity: SensitivityLevel;
   prompt: string;
@@ -105,6 +124,7 @@ export interface PrioritizedQuestionItem {
   scheme_ids: string[];
   is_contradictory: boolean;
   is_skipped: boolean;
+  is_conditional_followup?: boolean;
   source_version_ids: string[];
 }
 
@@ -119,6 +139,7 @@ export interface AnsweredFactItem {
   confirmed_at?: string | null;
   updated_at: string;
   prompt?: string | null;
+  category?: QuestionCategory;
   input_kind: QuestionInputKind;
   options: QuestionOption[];
   min_value?: number | null;

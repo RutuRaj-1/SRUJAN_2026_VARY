@@ -32,8 +32,18 @@ from app.services.eligibility import (
     _build_confirmed_snapshot,
     evaluate_expression,
 )
+from app.services.question_bank import (
+    PRIMARY_TO_CANONICAL_ALIASES,
+    enrich_question_metadata,
+    get_question_bank_entry,
+    resolve_canonical_primary_key,
+)
 
 _UNMASKED_AADHAAR_RE = re.compile(r"\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b")
+_SENSITIVE_CREDENTIAL_RE = re.compile(
+    r"\b(?:otp|pin|cvv|ifsc|upi|password)\s*[:=#]?\s*\d{4,}\b",
+    re.IGNORECASE,
+)
 _SENSITIVITY_ORDER: dict[SensitivityLevel, int] = {"low": 0, "medium": 1, "high": 2}
 _QUESTIONNAIRE_DISCLAIMER = (
     "Adaptive questions determine preliminary rule matching only and exclude unconfirmed AI guesses. "
@@ -59,49 +69,67 @@ def _extract_active_unknown_keys(
     expr: RuleExpression,
     snapshot: Any,
     source_lookup: dict[str, SchemeSourceReference],
-) -> set[str]:
-    """Traverse RuleExpression AST and return ONLY field_keys on unresolved live branches.
+    in_conditional_branch: bool = False,
+) -> dict[str, bool]:
+    """Traverse RuleExpression AST and return {field_key: is_conditional_followup} for live branches.
 
     Dead OR branches (where another branch already PASSed) and dead AND branches
-    (where a sibling requirement already FAILed) return empty set so irrelevant questions
+    (where a sibling requirement already FAILed) return empty dict so irrelevant questions
     are skipped automatically.
     """
     if isinstance(expr, ComparisonRuleNode):
         outcome = evaluate_expression(expr, snapshot, source_lookup)
-        return {expr.field_key} if outcome.result == "UNKNOWN" else set()
+        return {expr.field_key: in_conditional_branch} if outcome.result == "UNKNOWN" else {}
 
     assert isinstance(expr, LogicalRuleNode)
 
     if expr.op == "NOT":
-        return _extract_active_unknown_keys(expr.children[0], snapshot, source_lookup)
+        return _extract_active_unknown_keys(
+            expr.children[0], snapshot, source_lookup, in_conditional_branch=in_conditional_branch
+        )
 
     child_outcomes = [evaluate_expression(ch, snapshot, source_lookup) for ch in expr.children]
 
     if expr.op == "AND":
         # If any mandatory child already failed, no remaining questions inside this AND matter
         if any(co.result == "FAIL" for co in child_outcomes):
-            return set()
-        needed: set[str] = set()
+            return {}
+        has_passed_gate = any(co.result == "PASS" for co in child_outcomes)
+        needed: dict[str, bool] = {}
         for ch, co in zip(expr.children, child_outcomes):
             if co.result == "UNKNOWN":
-                needed.update(_extract_active_unknown_keys(ch, snapshot, source_lookup))
+                sub = _extract_active_unknown_keys(
+                    ch,
+                    snapshot,
+                    source_lookup,
+                    in_conditional_branch=in_conditional_branch or has_passed_gate,
+                )
+                for k, cond in sub.items():
+                    needed[k] = needed.get(k, cond) and cond
         return needed
 
     # expr.op == "OR"
     # If any alternative already passed, sibling conditional branches are unnecessary
     if any(co.result == "PASS" for co in child_outcomes):
-        return set()
-    needed_or: set[str] = set()
+        return {}
+    needed_or: dict[str, bool] = {}
     for ch, co in zip(expr.children, child_outcomes):
         if co.result == "UNKNOWN":
-            needed_or.update(_extract_active_unknown_keys(ch, snapshot, source_lookup))
+            sub = _extract_active_unknown_keys(
+                ch, snapshot, source_lookup, in_conditional_branch=in_conditional_branch
+            )
+            for k, cond in sub.items():
+                needed_or[k] = needed_or.get(k, cond) and cond
     return needed_or
 
 
 def _coerce_and_validate_answer(field: QuestionFieldDoc, raw_value: FactScalar) -> FactScalar:
     """Strictly validate citizen-submitted answer against canonical QuestionFieldDoc constraints."""
-    if isinstance(raw_value, str) and _UNMASKED_AADHAAR_RE.search(raw_value):
-        raise ValueError("Do not submit 12-digit unmasked Aadhaar numbers.")
+    if isinstance(raw_value, str):
+        if _UNMASKED_AADHAAR_RE.search(raw_value):
+            raise ValueError("Do not submit 12-digit unmasked Aadhaar numbers.")
+        if _SENSITIVE_CREDENTIAL_RE.search(raw_value):
+            raise ValueError("Do not submit banking PINs, OTPs, or financial credentials.")
 
     if field.options:
         if isinstance(raw_value, bool):
@@ -232,21 +260,34 @@ class AdaptiveQuestionnaireService:
         )
         snapshot = _build_confirmed_snapshot(raw_facts)
 
-        # Count how many active UNKNOWN assessments each unresolved fact_key can help resolve
+        # Count how many active UNKNOWN assessments each unresolved canonical fact_key can help resolve
         field_to_schemes: dict[str, set[str]] = {}
+        conditional_flags: dict[str, bool] = {}
         for assessment in evaluation.assessments:
             if assessment.overall_status != "UNKNOWN":
                 continue
             for rule_doc in rules_by_sv.get(assessment.scheme_version_id, []):
-                needed_keys = _extract_active_unknown_keys(
+                needed_map = _extract_active_unknown_keys(
                     rule_doc.expression,
                     snapshot,
                     approved_sources,
                 )
-                for fkey in needed_keys:
-                    field_to_schemes.setdefault(fkey, set()).add(assessment.scheme_id)
+                for fkey, is_cond in needed_map.items():
+                    canonical_key = resolve_canonical_primary_key(fkey)
+                    target_key = canonical_key if canonical_key in fields_by_key else fkey
+                    field_to_schemes.setdefault(target_key, set()).add(assessment.scheme_id)
+                    if target_key not in conditional_flags:
+                        conditional_flags[target_key] = is_cond
+                    else:
+                        conditional_flags[target_key] = conditional_flags[target_key] and is_cond
 
         skipped_set = set(session_doc.skipped_fact_keys)
+        # Treat alias skip symmetrically so skipping state_of_residence also skips residency_state
+        for primary_key, aliases in PRIMARY_TO_CANONICAL_ALIASES.items():
+            if any(a in skipped_set for a in aliases):
+                skipped_set.update(aliases)
+                skipped_set.add(primary_key)
+
         contradictory_set = set(evaluation.contradictory_fact_keys)
 
         prioritized: list[PrioritizedQuestionItem] = []
@@ -262,47 +303,71 @@ class AdaptiveQuestionnaireService:
             if is_skipped:
                 continue
 
+            category, ui_control, merged_prompts, merged_help, merged_options = enrich_question_metadata(
+                fdoc, active_locale
+            )
             prioritized.append(
                 PrioritizedQuestionItem(
                     fact_key=fdoc.fact_key,
                     value_type=fdoc.value_type,
                     input_kind=_resolve_input_kind(fdoc),
+                    category=category,
+                    ui_control=ui_control,
                     units=fdoc.units,
                     sensitivity=fdoc.sensitivity,
-                    prompt=fdoc.prompts.get(active_locale) or fdoc.prompts["en-IN"],
+                    prompt=merged_prompts.get(active_locale) or merged_prompts["en-IN"],
                     help_text=(
-                        fdoc.help_text.get(active_locale)
-                        or fdoc.help_text.get("en-IN")
+                        merged_help.get(active_locale)
+                        or merged_help.get("en-IN")
                         or None
                     ),
-                    prompts=fdoc.prompts,
-                    help_texts=fdoc.help_text,
-                    options=fdoc.options,
+                    prompts=merged_prompts,
+                    help_texts=merged_help,
+                    options=merged_options,
                     min_value=fdoc.min_value,
                     max_value=fdoc.max_value,
                     schemes_resolved_count=len(scheme_id_set),
                     scheme_ids=sorted(scheme_id_set),
                     is_contradictory=is_contradictory,
                     is_skipped=False,
+                    is_conditional_followup=conditional_flags.get(fkey, False),
                     source_version_ids=fdoc.source_version_ids,
                 )
             )
 
-        # Prioritize contradictions first, then shared coverage count descending
+        # Prioritize contradictions first, then primary shared coverage count descending
         prioritized.sort(
             key=lambda q: (
                 0 if q.is_contradictory else 1,
                 -q.schemes_resolved_count,
                 _SENSITIVITY_ORDER.get(q.sensitivity, 1),
+                1 if q.is_conditional_followup else 0,
                 q.fact_key,
             )
         )
 
-        # Build confirmed answered facts list (editable/correctable by citizen)
+        # Build confirmed answered facts list (only real persisted FactDocs, avoiding alias duplicates)
         answered_items: list[AnsweredFactItem] = []
         for fkey in sorted(snapshot.confirmed_by_key):
             fobj = snapshot.confirmed_by_key[fkey]
+            if fobj.fact_key != fkey:
+                continue
             fdoc = fields_by_key.get(fkey)
+            entry = get_question_bank_entry(fkey)
+            if fdoc:
+                category, _, merged_prompts, _, merged_options = enrich_question_metadata(
+                    fdoc, active_locale
+                )
+                prompt_text: str | None = merged_prompts.get(active_locale) or merged_prompts.get("en-IN")
+                opts = merged_options
+            else:
+                category = entry.category if entry else "personal"
+                prompt_text = (
+                    (entry.prompts.get(active_locale) or entry.prompts.get("en-IN"))
+                    if entry
+                    else None
+                )
+                opts = []
             answered_items.append(
                 AnsweredFactItem(
                     fact_id=fobj.id,
@@ -314,9 +379,10 @@ class AdaptiveQuestionnaireService:
                     confirmed=True,
                     confirmed_at=fobj.confirmed_at,
                     updated_at=fobj.updated_at,
-                    prompt=(fdoc.prompts.get(active_locale) or fdoc.prompts["en-IN"]) if fdoc else None,
+                    prompt=prompt_text,
+                    category=category,
                     input_kind=_resolve_input_kind(fdoc) if fdoc else "text",
-                    options=fdoc.options if fdoc else [],
+                    options=opts,
                     min_value=fdoc.min_value if fdoc else None,
                     max_value=fdoc.max_value if fdoc else None,
                 )

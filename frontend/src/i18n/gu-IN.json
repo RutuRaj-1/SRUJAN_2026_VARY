@@ -466,7 +466,11 @@
     "validationEmpty": "પુષ્ટિ કરતા પહેલા કૃપા કરીને જવાબ પસંદ કરો અથવા દાખલ કરો, અથવા \"મને ખબર નથી (છોડો)\" પર ક્લિક કરો.",
     "validationNumber": "કૃપા કરીને માન્ય સીમામાં માન્ય સંખ્યા દાખલ કરો.",
     "validationInteger": "કૃપા કરીને દશાંશ વિનાનો પૂર્ણાંક દાખલ કરો.",
-    "validationDate": "કૃપા કરીને YYYY-MM-DD ફોર્મેટમાં માન્ય તારીખ દાખલ કરો."
+    "validationDate": "કૃપા કરીને YYYY-MM-DD ફોર્મેટમાં માન્ય તારીખ દાખલ કરો.",
+    "categoryBadge": "{{category}}",
+    "conditionalFollowupBadge": "અનુગામી પ્રશ્ન",
+    "dropdownPlaceholder": "-- વિકલ્પ પસંદ કરો --",
+    "confirmContinue": "પુષ્ટિ કરો અને આગળ વધો"
   },
   "eligibilityScreen": {
     "badge": "સ્ટેજ 02 // એડેપ્ટિવ એલિજિબિલિટી",
@@ -500,7 +504,20 @@
     "satisfiedConditionsCount": "{{count}} પૂર્ણ નિયમ(ઓ)",
     "proceedSchemesComplete": "યોજના વિગતો પર આગળ વધો →",
     "proceedSchemesSkip": "બાકીના છોડી દો અને યોજનાઓ જુઓ →",
-    "backToNeed": "← જરૂરિયાત ઓળખ પર પાછા જાઓ"
+    "backToNeed": "← જરૂરિયાત ઓળખ પર પાછા જાઓ",
+    "adaptiveProgressSummary": "{{answered}} વિગતો પુષ્ટ · હાલમાં {{remaining}} બાકી",
+    "adaptiveProgressNote": "તમારા જવાબોના આધારે પ્રશ્નો આપમેળે બદલાય છે.",
+    "discoveryOnlyHeading": "{{count}} માત્ર માહિતી માટેની યોજના(ઓ)",
+    "discoveryOnlyBadge": "સ્વયં મૂલ્યાંકન નથી",
+    "discoveryOnlyNote": "આ યોજનાઓ માટે સ્વચાલિત નિયમ તપાસ ઉપલબ્ધ નથી, તેથી તે આપમેળે પાત્ર જાહેર કરવામાં આવતી નથી.",
+    "categories": {
+      "personal": "વ્યક્તિગત વિગતો",
+      "residence": "રહેઠાણ અને ડોમિસાઇલ",
+      "income": "આવક અને કુટુંબ",
+      "social_family": "સામાજિક શ્રેણી અને કુટુંબ",
+      "education": "શિક્ષણ વિગતો",
+      "employment_domain": "રોજગાર અને યોજના વિગતો"
+    }
   },
   "shortlistScreen": {
     "badge": "તબક્કો 03 // વ્યક્તિગત કરેલી શોર્ટલિસ્ટ",

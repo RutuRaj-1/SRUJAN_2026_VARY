@@ -413,7 +413,7 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
     expect(answerCalls).toBe(0); // Strictly unconfirmed until explicit Confirm button click!
 
     const confirmBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("Confirm & Save Answer")
+      b.textContent?.includes("Confirm & Continue")
     );
     await act(async () => {
       confirmBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));

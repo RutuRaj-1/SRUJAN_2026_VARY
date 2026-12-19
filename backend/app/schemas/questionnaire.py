@@ -10,6 +10,23 @@ from app.schemas.enums import FactProvenance, FactValueType, SensitivityLevel, S
 from app.security.boundary import validate_identifier
 
 FactScalar = Union[str, int, float, bool]
+QuestionCategory = Literal[
+    "personal",
+    "residence",
+    "income",
+    "social_family",
+    "education",
+    "employment_domain",
+]
+QuestionUiControl = Literal[
+    "cards",
+    "radio",
+    "select",
+    "boolean",
+    "numeric",
+    "date",
+    "text",
+]
 
 
 class EligibilitySummaryCounts(BaseModel):
@@ -31,6 +48,8 @@ class PrioritizedQuestionItem(BaseModel):
     fact_key: str
     value_type: FactValueType
     input_kind: Literal["multiple_choice", "boolean", "numeric", "date", "text"]
+    category: QuestionCategory = "personal"
+    ui_control: QuestionUiControl = "text"
     units: str | None = None
     sensitivity: SensitivityLevel
     prompt: str
@@ -44,6 +63,7 @@ class PrioritizedQuestionItem(BaseModel):
     scheme_ids: list[str] = Field(default_factory=list)
     is_contradictory: bool = False
     is_skipped: bool = False
+    is_conditional_followup: bool = False
     source_version_ids: list[str] = Field(default_factory=list)
 
 
@@ -62,6 +82,7 @@ class AnsweredFactItem(BaseModel):
     confirmed_at: datetime | None = None
     updated_at: datetime
     prompt: str | None = None
+    category: QuestionCategory = "personal"
     input_kind: Literal["multiple_choice", "boolean", "numeric", "date", "text"] = "text"
     options: list[QuestionOption] = Field(default_factory=list)
     min_value: float | None = None

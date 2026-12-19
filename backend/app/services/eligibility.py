@@ -139,6 +139,18 @@ def _build_confirmed_snapshot(raw_facts: list[dict[str, Any]]) -> _ConfirmedFact
     fingerprint_raw = json.dumps(fingerprint_items, sort_keys=True, separators=(",", ":"))
     facts_fingerprint = hashlib.sha256(fingerprint_raw.encode("utf-8")).hexdigest()
 
+    # Reuse semantically identical canonical facts (e.g. state_of_residence <-> residency_state)
+    # without duplicating Firestore FactDocs or masking explicit contradictions.
+    _ALIAS_PAIRS = (
+        ("state_of_residence", "residency_state"),
+        ("family_annual_income_inr", "family_income_inr"),
+    )
+    for key_a, key_b in _ALIAS_PAIRS:
+        if key_a in confirmed_by_key and key_b not in confirmed_by_key and key_b not in contradictory_keys:
+            confirmed_by_key[key_b] = confirmed_by_key[key_a]
+        elif key_b in confirmed_by_key and key_a not in confirmed_by_key and key_a not in contradictory_keys:
+            confirmed_by_key[key_a] = confirmed_by_key[key_b]
+
     return _ConfirmedFactSnapshot(
         confirmed_by_key=confirmed_by_key,
         contradictory_keys=contradictory_keys,

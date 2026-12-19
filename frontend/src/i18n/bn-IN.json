@@ -466,7 +466,11 @@
     "validationEmpty": "নিশ্চিত করার আগে অনুগ্রহ করে একটি উত্তর নির্বাচন করুন বা লিখুন, অথবা \"জানি না (বাদ দিন)\"-এ ক্লিক করুন।",
     "validationNumber": "অনুগ্রহ করে অনুমোদিত সীমার মধ্যে একটি বৈধ নম্বর লিখুন।",
     "validationInteger": "অনুগ্রহ করে দশমিক ছাড়া একটি পূর্ণসংখ্যা লিখুন।",
-    "validationDate": "অনুগ্রহ করে YYYY-MM-DD বিন্যাসে একটি বৈধ তারিখ লিখুন।"
+    "validationDate": "অনুগ্রহ করে YYYY-MM-DD বিন্যাসে একটি বৈধ তারিখ লিখুন।",
+    "categoryBadge": "{{category}}",
+    "conditionalFollowupBadge": "অনুবর্তী প্রশ্ন",
+    "dropdownPlaceholder": "-- একটি বিকল্প বেছে নিন --",
+    "confirmContinue": "নিশ্চিত করুন ও এগিয়ে যান"
   },
   "eligibilityScreen": {
     "badge": "STAGE 02 // ADAPTIVE ELIGIBILITY",
@@ -500,7 +504,20 @@
     "satisfiedConditionsCount": "{{count}}টি নিয়ম পূরণ হয়েছে",
     "proceedSchemesComplete": "স্কিম বিবরণে এগিয়ে যান →",
     "proceedSchemesSkip": "বাকি স্কিপ করে স্কিম দেখুন →",
-    "backToNeed": "← Need Identification-এ ফিরে যান"
+    "backToNeed": "← Need Identification-এ ফিরে যান",
+    "adaptiveProgressSummary": "{{answered}}টি তথ্য নিশ্চিত · এখন {{remaining}}টি বাকি",
+    "adaptiveProgressNote": "আপনার উত্তরের ভিত্তিতে প্রশ্নগুলো স্বয়ংক্রিয়ভাবে পরিবর্তিত হয়।",
+    "discoveryOnlyHeading": "{{count}}টি কেবল তথ্যমূলক প্রকল্প",
+    "discoveryOnlyBadge": "স্বয়ংক্রিয় মূল্যায়ন নয়",
+    "discoveryOnlyNote": "এই প্রকল্পগুলোতে স্বয়ংক্রিয় নিয়ম যাচাইয়ের ব্যবস্থা নেই, তাই এগুলো স্বয়ংক্রিয়ভাবে যোগ্য হিসেবে দেখানো হয় না।",
+    "categories": {
+      "personal": "ব্যক্তিগত তথ্য",
+      "residence": "বাসস্থান ও ডোমিসাইল",
+      "income": "আয় ও পরিবার",
+      "social_family": "সামাজিক বিভাগ ও পরিবার",
+      "education": "শিক্ষাগত তথ্য",
+      "employment_domain": "কর্মসংস্থান ও প্রকল্পের তথ্য"
+    }
   },
   "shortlistScreen": {
     "badge": "পর্যায় 03 // ব্যক্তিগতকৃত সংক্ষিপ্ত তালিকা",

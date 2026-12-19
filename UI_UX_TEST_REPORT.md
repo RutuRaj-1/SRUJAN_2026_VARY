@@ -62,3 +62,14 @@ Executed against the rebuilt production preview (`http://127.0.0.1:4175`) via he
 - **PWA Production Build (`npm run build` / `scripts\rebuild_https_preview.ps1`):** `vite build` succeeded (`1.73s` on preview rebuild), `PWA v2.0.0` (`41` precached entries, `1182.86 KiB`).
 - **HTTPS Preview & Health Check:** `https://busy-fields-modules-conducted.trycloudflare.com/api/v1/health` returned `HTTP 200` (`firestore_connected: true`, `firestore_auth_mode: "emulator"`, `sarvam_configured: true`, `gemini_configured: true`) while preserving the active Cloudflare tunnel and persistent `.emulator_data` Firestore Emulator.
 - **Note on Full Journey E2E (`scripts/run_e2e_emulator.ps1`):** Not re-run during this polish pass to avoid disrupting the running persistent emulator on port `8088` and the active Cloudflare tunnel; `2/2` full Playwright E2E journeys previously passed in `Post-34`.
+
+---
+
+## 5. Guided Eligibility Profiling Verification (`Post-36`)
+
+- **Backend Unit Suite (`pytest backend/tests/`):** `76 passed, 22 skipped` (live/emulator integration tests skipped without overriding persistent `8088`), including `test_question_bank_canonical_aliases_and_7_locale_enrichment` verifying 47-key `QUESTION_BANK`, `state_of_residence` ↔ `residency_state` deduplication without duplicate `FactDoc`s, `bn-IN` 7-locale enrichment, `select`/`cards` control selection, and banking PIN/OTP rejection (`422`).
+- **Frontend Verification:** `npm run typecheck` (`0` errors), `npx vitest run` (`16` test files, `27` passed), `vite build` (`1.17s`, `PWA v2.0.0`, `41` precached entries / `1195.03 KiB`).
+- **Live `/eligibility` Playwright Check (`http://127.0.0.1:4175`):** Passed (`ELIGIBILITY_UI_CHECK_PASSED`, `0px` overflow on `375x812` and `1280x800`, adaptive progress summary verified, answer confirmation + `"I Don't Know (Skip)"` + mid-session Hindi switching preserving confirmed count verified, guest session cleaned up).
+- **Screenshots:**
+  - `C:\Users\bhome\.gemini\antigravity\brain\1773e26e-4bd1-4055-b926-dd116a20eb19\audit_screenshots\eligibility_redesigned_375x812.png`
+  - `C:\Users\bhome\.gemini\antigravity\brain\1773e26e-4bd1-4055-b926-dd116a20eb19\audit_screenshots\eligibility_redesigned_1280x800.png`

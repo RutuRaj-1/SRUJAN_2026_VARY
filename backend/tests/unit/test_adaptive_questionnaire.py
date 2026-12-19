@@ -648,3 +648,138 @@ def test_validation_guards_contradiction_resolution_and_idk_skip() -> None:
     assert "family_annual_income_inr" in skipped.json()["skipped_fact_keys"]
     assert skipped.json()["summary_counts"]["unmet"] == 0
     assert skipped.json()["summary_counts"]["potentially_eligible"] == 2
+
+
+def test_question_bank_canonical_aliases_and_7_locale_enrichment() -> None:
+    """Confirming state_of_residence satisfies residency_state without duplicate FactDocs,
+    enriches all 7 locales, assigns select/cards UI controls, and rejects PIN/OTP inputs.
+    """
+    from app.services.question_bank import QUESTION_BANK
+
+    assert len(QUESTION_BANK) >= 45
+    assert "applicant_age_years" in QUESTION_BANK
+    assert "marital_category" in QUESTION_BANK
+
+    client, repo, _sid, token, _other = _make_q_client()
+    # Add `state_of_residence` + `marital_category` (6 options -> select) and update sch_b rule
+    repo.docs["fields"]["state_of_residence"] = {
+        "fact_key": "state_of_residence",
+        "value_type": "enum",
+        "sensitivity": "low",
+        "prompts": {
+            "mr-IN": "राज्य?",
+            "hi-IN": "राज्य?",
+            "en-IN": "State of residence?",
+        },
+        "help_text": {},
+        "options": [
+            {"value": "MH", "labels": {"mr-IN": "महाराष्ट्र", "hi-IN": "महाराष्ट्र", "en-IN": "Maharashtra"}},
+            {"value": "OTHER", "labels": {"mr-IN": "इतर", "hi-IN": "अन्य", "en-IN": "Other State"}},
+        ],
+        "source_version_ids": ["src_q__v1"],
+        "is_synthetic": False,
+    }
+    repo.docs["fields"]["marital_category"] = {
+        "fact_key": "marital_category",
+        "value_type": "enum",
+        "sensitivity": "low",
+        "prompts": {
+            "mr-IN": "वैवाहिक स्थिती?",
+            "hi-IN": "वैवाहिक स्थिति?",
+            "en-IN": "Marital status?",
+        },
+        "help_text": {},
+        "options": [
+            {"value": v, "labels": {"mr-IN": v, "hi-IN": v, "en-IN": v}}
+            for v in (
+                "married",
+                "widowed",
+                "divorced",
+                "abandoned_destitute",
+                "single_unmarried_allowed",
+                "second_unmarried_ineligible",
+            )
+        ],
+        "source_version_ids": ["src_q__v1"],
+        "is_synthetic": False,
+    }
+    repo.docs["eligibility_rules"]["r_sch_b"] = {
+        "scheme_version_id": "sch_b__v1",
+        "coverage_level": "complete",
+        "source_version_id": "src_q__v1",
+        "reason_code": "SCH_B_ELIGIBLE",
+        "is_synthetic": False,
+        "expression": {
+            "node_type": "logical",
+            "op": "AND",
+            "children": [
+                {
+                    "node_type": "comparison",
+                    "rule_id": "rb_state",
+                    "field_key": "state_of_residence",
+                    "op": "EQ",
+                    "value": "MH",
+                    "source_version_id": "src_q__v1",
+                    "reason_code": "MH_ONLY",
+                },
+                {
+                    "node_type": "comparison",
+                    "rule_id": "rb_marital",
+                    "field_key": "marital_category",
+                    "op": "IN",
+                    "value": ["married", "widowed"],
+                    "source_version_id": "src_q__v1",
+                    "reason_code": "MARITAL_OK",
+                },
+            ],
+        },
+    }
+
+    headers = {"Authorization": f"Bearer {token}", "X-Session-Id": _sid}
+
+    q1 = client.get("/api/v1/eligibility/questions?locale=bn-IN", headers=headers).json()
+    q_map = {q["fact_key"]: q for q in q1["questions"]}
+    # residency_state collapses into canonical state_of_residence (count=2, not asked twice!)
+    assert "state_of_residence" in q_map
+    assert "residency_state" not in q_map
+    assert q_map["state_of_residence"]["schemes_resolved_count"] == 2
+    assert q_map["state_of_residence"]["category"] == "residence"
+    assert q_map["state_of_residence"]["ui_control"] == "cards"
+    assert q_map["marital_category"]["ui_control"] == "select"
+    # 7-locale enrichment provides native Bengali help text & option labels when DB doc lacks bn-IN
+    assert q_map["state_of_residence"]["help_text"] is not None
+    assert "মহারাষ্ট্র" in [o["labels"].get("bn-IN") for o in q_map["state_of_residence"]["options"]]
+
+    # Confirming state_of_residence = MH resolves BOTH sch_a (residency_state) and sch_b (state_of_residence)
+    ans = client.post(
+        "/api/v1/eligibility/answers",
+        headers=headers,
+        json={
+            "fact_key": "state_of_residence",
+            "action": "confirm",
+            "value": "MH",
+            "provenance": "user_mcq",
+            "explicit_confirmation": True,
+            "locale": "bn-IN",
+        },
+    )
+    assert ans.status_code == 200
+    ans_data = ans.json()
+    assert len(ans_data["answered_facts"]) == 1  # No duplicate FactDocs!
+    rem_keys = {q["fact_key"] for q in ans_data["questions"]}
+    assert "residency_state" not in rem_keys
+    assert "state_of_residence" not in rem_keys
+
+    # Reject banking PIN / OTP strings
+    pin_resp = client.post(
+        "/api/v1/eligibility/answers",
+        headers=headers,
+        json={
+            "fact_key": "course_stream_note",
+            "action": "confirm",
+            "value": "PIN: 4321",
+            "provenance": "user_text",
+            "explicit_confirmation": True,
+        },
+    )
+    assert pin_resp.status_code == 422

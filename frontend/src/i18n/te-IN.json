@@ -466,7 +466,11 @@
     "validationEmpty": "నిర్ధారించే ముందు ఒక సమాధానాన్ని ఎంచుకోండి లేదా నమోదు చేయండి, లేదా \"నాకు తెలియదు (వదిలేయండి)\" పై క్లిక్ చేయండి.",
     "validationNumber": "అనుమతించబడిన పరిమితుల్లో సరైన సంఖ్యను నమోదు చేయండి.",
     "validationInteger": "దశాంశాలు లేకుండా పూర్ణాంకాన్ని నమోదు చేయండి.",
-    "validationDate": "YYYY-MM-DD ఫార్మాట్‌లో సరైన తేదీని నమోదు చేయండి."
+    "validationDate": "YYYY-MM-DD ఫార్మాట్‌లో సరైన తేదీని నమోదు చేయండి.",
+    "categoryBadge": "{{category}}",
+    "conditionalFollowupBadge": "తదుపరి ప్రశ్న",
+    "dropdownPlaceholder": "-- ఒక ఎంపికను ఎంచుకోండి --",
+    "confirmContinue": "నిర్ధారించి కొనసాగండి"
   },
   "eligibilityScreen": {
     "badge": "STAGE 02 // అడాప్టివ్ ఎలిజిబిలిటీ",
@@ -500,7 +504,20 @@
     "satisfiedConditionsCount": "{{count}} నెరవేర్చిన నియమం(లు)",
     "proceedSchemesComplete": "పథ వివరాలకు వెళ్లండి →",
     "proceedSchemesSkip": "మిగిలిన వాటిని దాటవేసి & పథకాలను చూడండి →",
-    "backToNeed": "← Need Identificationకి తిరిగి వెళ్లండి"
+    "backToNeed": "← Need Identificationకి తిరిగి వెళ్లండి",
+    "adaptiveProgressSummary": "{{answered}} వివరాలు నిర్ధారించబడ్డాయి · ప్రస్తుతం {{remaining}} మిగిలి ఉన్నాయి",
+    "adaptiveProgressNote": "మీ సమాధానాల ఆధారంగా ప్రశ్నలు డైనమిక్‌గా మారుతాయి.",
+    "discoveryOnlyHeading": "{{count}} సమాచారం-మాత్రమే పథకం(లు)",
+    "discoveryOnlyBadge": "ఆటో-అంచనా లేదు",
+    "discoveryOnlyNote": "ఈ పథకాలకు ఆటోమేటెడ్ నియమాల తనిఖీ లేదు, కాబట్టి వీటిని స్వయంచాలకంగా అర్హత కలిగినవిగా చూపము.",
+    "categories": {
+      "personal": "వ్యక్తిగత వివరాలు",
+      "residence": "నివాసం & డొమిసైల్",
+      "income": "ఆదాయం & కుటుంబం",
+      "social_family": "సామాజిక వర్గం & కుటుంబం",
+      "education": "విద్య వివరాలు",
+      "employment_domain": "ఉపాధి & పథకం వివరాలు"
+    }
   },
   "shortlistScreen": {
     "badge": "స్టేజ్ 03 // వ్యక్తిగతీకరించిన షార్ట్‌లిస్ట్",

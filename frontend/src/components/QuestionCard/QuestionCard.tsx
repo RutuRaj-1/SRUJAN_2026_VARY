@@ -211,11 +211,25 @@ export function QuestionCard({
           <StatusBadge tone="neutral" size="sm">
             {isEditing
               ? t("questionCard.editingPreviousBadge")
-              : t("questionCard.questionIndex", {
-                  current: questionIndex + 1,
-                  total: Math.max(1, totalQuestions),
+              : t("questionCard.categoryBadge", {
+                  category: t(
+                    `eligibilityScreen.categories.${question.category ?? "personal"}`
+                  ),
                 })}
           </StatusBadge>
+          {!isEditing && totalQuestions > 1 ? (
+            <StatusBadge tone="neutral" size="sm">
+              {t("questionCard.questionIndex", {
+                current: questionIndex + 1,
+                total: Math.max(1, totalQuestions),
+              })}
+            </StatusBadge>
+          ) : null}
+          {question.is_conditional_followup ? (
+            <StatusBadge tone="prototype" size="sm">
+              {t("questionCard.conditionalFollowupBadge")}
+            </StatusBadge>
+          ) : null}
           <StatusBadge tone="active" size="sm">
             {t("questionCard.resolvesSchemes", {
               count: question.schemes_resolved_count,
@@ -292,50 +306,85 @@ export function QuestionCard({
       {/* Typed Answer Input Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         {question.input_kind === "multiple_choice" ? (
-          <fieldset className="space-y-2.5" disabled={isSubmitting}>
-            <legend className="font-sans text-sm font-semibold text-[#475569]">
-              {t("questionCard.selectOptionPrompt")}
-            </legend>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
-              {question.options.map((opt) => {
-                const isSelected = selectedChoice === opt.value;
-                const optLabel = opt.labels[locale] || opt.labels["en-IN"] || opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    onClick={() => {
-                      setSelectedChoice(opt.value);
-                      if (provenance !== "user_voice_confirmed") {
-                        setProvenance("user_mcq");
-                      }
-                    }}
-                    className={`text-left p-4 rounded-[12px] transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                      isSelected
-                        ? "bg-[#E3F2FD] text-[#1B365D] border-2 border-[#075A92] shadow-sm ring-2 ring-[#94CAF0]/40"
-                        : "bg-white text-[#1B365D] border border-[#CAD9E4] hover:border-[#94CAF0] hover:bg-[#F5F9FC] shadow-sm"
-                    }`}
-                  >
-                    <span className="font-sans text-base font-semibold leading-snug">
+          question.ui_control === "select" || question.options.length >= 5 ? (
+            <div className="space-y-2">
+              <label
+                htmlFor={inputId}
+                className="block font-sans text-sm font-semibold text-[#1B365D]"
+              >
+                {t("questionCard.selectOptionPrompt")}
+              </label>
+              <select
+                id={inputId}
+                disabled={isSubmitting}
+                value={selectedChoice}
+                onChange={(e) => {
+                  setSelectedChoice(e.target.value);
+                  if (provenance !== "user_voice_confirmed") {
+                    setProvenance("user_mcq");
+                  }
+                }}
+                className="w-full min-h-[52px] px-3.5 py-2.5 text-base font-medium border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] focus:bg-white focus:border-[#075A92] focus:outline-none focus:ring-2 focus:ring-[#94CAF0]/50 rounded-[12px] font-sans"
+              >
+                <option value="">{t("questionCard.dropdownPlaceholder")}</option>
+                {question.options.map((opt) => {
+                  const optLabel =
+                    opt.labels[locale] || opt.labels["en-IN"] || opt.value;
+                  return (
+                    <option key={opt.value} value={opt.value}>
                       {optLabel}
-                    </span>
-                    <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isSelected
-                          ? "bg-[#0D6862] text-white"
-                          : "border border-[#CAD9E4] bg-[#F5F9FC] text-[#475569]"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {isSelected ? "✓" : ""}
-                    </span>
-                  </button>
-                );
-              })}
+                    </option>
+                  );
+                })}
+              </select>
             </div>
-          </fieldset>
+          ) : (
+            <fieldset className="space-y-2.5" disabled={isSubmitting}>
+              <legend className="font-sans text-sm font-semibold text-[#475569]">
+                {t("questionCard.selectOptionPrompt")}
+              </legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
+                {question.options.map((opt) => {
+                  const isSelected = selectedChoice === opt.value;
+                  const optLabel =
+                    opt.labels[locale] || opt.labels["en-IN"] || opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => {
+                        setSelectedChoice(opt.value);
+                        if (provenance !== "user_voice_confirmed") {
+                          setProvenance("user_mcq");
+                        }
+                      }}
+                      className={`text-left min-h-[56px] p-4 rounded-[12px] transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                        isSelected
+                          ? "bg-[#E3F2FD] text-[#1B365D] border-2 border-[#075A92] shadow-sm ring-2 ring-[#94CAF0]/40"
+                          : "bg-white text-[#1B365D] border border-[#CAD9E4] hover:border-[#94CAF0] hover:bg-[#F5F9FC] shadow-sm"
+                      }`}
+                    >
+                      <span className="font-sans text-base font-semibold leading-snug">
+                        {optLabel}
+                      </span>
+                      <span
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                          isSelected
+                            ? "bg-[#0D6862] text-white"
+                            : "border border-[#CAD9E4] bg-[#F5F9FC] text-[#475569]"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {isSelected ? "✓" : ""}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )
         ) : question.input_kind === "boolean" ? (
           <div className="grid grid-cols-2 gap-3">
             {[
@@ -406,6 +455,13 @@ export function QuestionCard({
                   ? "date"
                   : "text"
               }
+              inputMode={
+                question.input_kind === "numeric"
+                  ? question.value_type === "integer"
+                    ? "numeric"
+                    : "decimal"
+                  : undefined
+              }
               step={
                 question.input_kind === "numeric"
                   ? question.value_type === "integer"
@@ -440,8 +496,21 @@ export function QuestionCard({
                   ? t("questionCard.numericPlaceholder")
                   : t("questionCard.textPlaceholder")
               }
-              className="w-full px-3.5 py-2.5 text-base border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] focus:bg-white rounded-[12px] font-sans"
+              className="w-full min-h-[52px] px-3.5 py-2.5 text-base border border-[#CAD9E4] bg-[#F5F9FC] text-[#1B365D] focus:bg-white focus:border-[#075A92] focus:outline-none focus:ring-2 focus:ring-[#94CAF0]/50 rounded-[12px] font-sans"
             />
+            {question.input_kind === "numeric" &&
+            question.units === "INR" &&
+            textOrNumeric.trim() !== "" &&
+            Number.isFinite(Number(textOrNumeric)) &&
+            Number(textOrNumeric) >= 0 ? (
+              <p className="font-sans text-xs font-medium text-[#0D6862]">
+                {new Intl.NumberFormat("en-IN", {
+                  style: "currency",
+                  currency: "INR",
+                  maximumFractionDigits: 0,
+                }).format(Number(textOrNumeric))}
+              </p>
+            ) : null}
           </div>
         )}
 
@@ -492,7 +561,7 @@ export function QuestionCard({
             ) : null}
 
             <Button type="submit" variant="primary" size="md" isLoading={isSubmitting}>
-              ✓ {isEditing ? t("questionCard.updateAnswer") : t("questionCard.confirmAnswer")}
+              ✓ {isEditing ? t("questionCard.updateAnswer") : t("questionCard.confirmContinue")}
             </Button>
           </div>
         </div>
