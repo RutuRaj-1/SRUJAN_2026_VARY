@@ -36,7 +36,7 @@ Scan the QR code below on **Android** or **iOS** or open the verified HTTPS prev
 
 | Verified HTTPS Preview URL | Scan to Open on Smartphone |
 | :--- | :---: |
-| **Live Web & PWA Origin:**<br>[https://busy-fields-modules-conducted.trycloudflare.com](https://busy-fields-modules-conducted.trycloudflare.com)<br><br>**Android Installation (Chrome / Edge):**<br>Open the HTTPS link → tap **Install App** (or Browser Menu `⋮` → **Install app**).<br><br>**iOS Installation (Safari):**<br>Open the HTTPS link in Safari → tap **Share** (`□↑`) → **Add to Home Screen**. | <img src="data/qr/jansetu-pwa-qr.png" alt="JANSETU AI PWA QR Code" width="180" /> |
+| **Live Web & PWA Origin:**<br>[https://busy-fields-modules-conducted.trycloudflare.com](https://busy-fields-modules-conducted.trycloudflare.com)<br><br>**Android Installation (Chrome / Edge):**<br>Open the HTTPS link → tap **Install App** (or Browser Menu `⋮` → **Install app**).<br><br>**iOS Installation (Safari):**<br>Open the HTTPS link in Safari → tap **Share** (`□↑`) → **Add to Home Screen**. | <img src="docs/screenshots/pwa-qr.png" alt="JANSETU AI PWA QR Code" width="180" /> |
 
 > **Privacy-Safe PWA Caching:** Only static application shell assets are precached by Workbox (`vite-plugin-pwa`). All `/api/*` requests—including citizen facts, conversation turns, voice audio, and uploaded documents—stay strictly `NetworkOnly` and are never cached offline.
 
@@ -281,7 +281,7 @@ firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -
 
 ## Team — VARY (`SRJ-0054`)
 
-| Member | Role | Institution |
+| Member | Role 
 | :--- | :--- | :--- |
-| **Ruturaj Bhome** | Team Leader | VIT, Pune |
-| **Akhilesh Dhumal** | Developer | GHRCEM, Pune |
+| **Ruturaj Bhome** | Team Leader |
+| **Akhilesh Dhumal** | Developer | 
