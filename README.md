@@ -1,257 +1,284 @@
+<div align="center">
+
 # JANSETU AI
 
-**From Voice to Entitlements** — Multilingual, source-grounded citizen-to-entitlement intelligence platform for Indian government welfare, energy/EV, banking/finance, education, and women-empowerment schemes (SRUJAN 2026 — Problem Statement PS28).
+### *From Spoken Need to Actionable Government Service — Don't Just Discover Benefits. Access Them.*
 
-JANSETU AI pairs multilingual voice and text interactions across **7 supported Indian languages** — **Marathi (`mr-IN`)**, **Hindi (`hi-IN`)**, **English (`en-IN`)**, **Bengali (`bn-IN`)**, **Telugu (`te-IN`)**, **Tamil (`ta-IN`)**, and **Gujarati (`gu-IN`)** — with a **deterministic policy engine** in FastAPI backed by **Firebase Cloud Firestore** (`allow read, write: if false;` on client SDKs):
-> Note: `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` UI/scheme fallback text uses verified machine translations clearly labelled in-app as awaiting native-speaker review; canonical eligibility rules, INR figures, and official portal URLs remain invariant across all 7 languages.
-- Adaptive candidate-deduplicating questionnaires with confirmed-fact reuse and explicit voice confirmation gates.
-- Deterministic Kleene K3 tri-state eligibility evaluation (`PASS` / `FAIL` / `UNKNOWN`) separated from document readiness and LLM opinions.
-- Conditional document-group verification & recursive prerequisite dependency graph resolution (e.g., Aaple Sarkar Income/Domicile, UIDAI, Udyam, NSP OTR, ICDS MCP).
-- Version-locked application preparation roadmap (`PlanDoc`/`PlanTaskDoc`), safe new-tab official portal handoffs (`noopener noreferrer`), pre-submission readiness verification, and self-reported status timelines clearly separated from authorized government integrations.
+**SRUJAN 2026 — Problem Statement PS28 · Team VARY (`SRJ-0054`)**
 
----
+<p>
+  <img src="https://img.shields.io/badge/React-19-075A92?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-1B365D?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-0D6862?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Vite-PWA-075A92?style=for-the-badge&logo=vite&logoColor=white" alt="Vite PWA" />
+  <img src="https://img.shields.io/badge/FastAPI-Python_3.11+-0D6862?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Firebase-Cloud_Firestore-1B365D?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase Cloud Firestore" />
+  <img src="https://img.shields.io/badge/Sarvam_AI-STT%20%7C%20TTS%20%7C%20LLM-075A92?style=for-the-badge" alt="Sarvam AI" />
+  <img src="https://img.shields.io/badge/Google_Gemini-2.5_Flash-1B365D?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini 2.5 Flash" />
+</p>
 
-## Project & Release Status
+<p>
+  <img src="https://img.shields.io/badge/Languages-7_Indian_Locales-0D6862?style=flat-square" alt="7 Languages" />
+  <img src="https://img.shields.io/badge/Catalogue-100_Reviewed_Schemes-075A92?style=flat-square" alt="100 Schemes" />
+  <img src="https://img.shields.io/badge/Workflows-10_End--to--End_Bundles-1B365D?style=flat-square" alt="10 Workflows" />
+  <img src="https://img.shields.io/badge/Architecture-Zero--Hallucination_Deterministic_Rules-0D6862?style=flat-square" alt="Deterministic Engine" />
+</p>
 
-| Dimension | Status | Details |
-|---|---|---|
-| **Software Implementation (`Prompts 01–25` + Unified Voice-First UI)** | **Complete** | React/TS/Tailwind unified `/` & `/need` workspace, horizontal 7-step navigation (`Steps 1–7`), rotating 7-language welcome modal, dual Voice Dictation / Voice Conversation modes, FastAPI API v1 (`/api/v1/*`), Firestore repository/security boundary, Sarvam STT/TTS/LLM, Gemini fallback, rule/doc/graph/planner/orchestrator engines, and security/E2E verification. See [BUILD_STATUS.md](BUILD_STATUS.md). |
-| **Live Cloud Firestore Connection** | **Connected (`jansetu-ai-6bbcb`)** | Live runtime uses `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb` + server-side `GOOGLE_APPLICATION_CREDENTIALS` (`DEMO_MODE=false`, no `FIRESTORE_EMULATOR_HOST`) with fail-closed project-ID validation and deny-by-default rules (`allow read, write: if false;`). |
-| **Automated Test & E2E Isolation** | **Isolated** | Unit, security/privacy, and Playwright E2E regression tests stay strictly isolated in memory or via local Firestore Emulator (`demo-jansetu-ai`) guarded by `backend/tests/conftest.py`. |
-| **Published Live Catalogue (`jansetu-ai-6bbcb`)** | **Published (`100` / `100`)** | All `100` curated schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `20` per domain, `0` remaining `DRAFT`) promoted with human sign-off (`reviewer_human_owner`) into `data/reviewed/` and transactionally imported (`987` docs across `14` collections, `0` synthetic docs). CLI rules/indexes deploy (`401` needing `firebase login --reauth`) and Spark 50k/day read cap (`429`) remain open operational items in [RELEASE_READINESS.md](RELEASE_READINESS.md). |
+[**Launch Live HTTPS PWA Preview**](https://busy-fields-modules-conducted.trycloudflare.com) · [**Technical Architecture (`Project.md`)**](Project.md) · [**Design System (`Design.md`)**](Design.md) · [**Test & Security Reports (`FINAL_TEST_REPORT.md`)**](FINAL_TEST_REPORT.md)
 
----
-
-## Architecture & Tech Stack
-
-- **Frontend (`frontend/`):** React 19, TypeScript (`strict`), Vite 6 (route-level `React.lazy` code splitting + per-locale `manualChunks`, `vite-plugin-pwa` standalone PWA manifest, `#075A92` theme, static-only Workbox cache + `NetworkOnly` `/api/*` isolation, safe update & offline banners, verified-HTTPS QR generator via `qrcode`), Tailwind CSS v4 (Soft Civic Minimalism with `Noto Sans` regional typography across `320px–430px` smartphone & desktop viewports), React Router, `i18next` (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), Playwright E2E, Vitest.
-- **Backend (`backend/`):** Python 3.11+ (tested on 3.14), FastAPI, Pydantic v2, HTTPX (async + `SafeHttpFetcher`), BeautifulSoup4, `pypdf`, `firebase-admin`, Uvicorn, Pytest.
-- **Database (`firebase.json`, `firestore.rules`, `firestore.indexes.json`):** Firebase Cloud Firestore (NoSQL), 22 collections (including `conversation_turns`), 15 compound indexes, deny-by-default client rules, FastAPI-enforced session Bearer token ownership & RBAC (`AccessContext`).
-- **AI & Speech Providers (Server-Only):**
-  - **Sarvam AI:** `saaras:v4` (`/speech-to-text`), `bulbul:v4-flash` (`/text-to-speech`), `sarvam-105b` (`/v2/chat/completions`).
-  - **Gemini (Optional/Fallback):** `gemini-2.5-flash` (`:generateContent`) structured reasoning fallback.
-- **Complete Technical Overview:** See [Project.md](Project.md).
+</div>
 
 ---
 
-## Repository Layout
+## Live PWA Access & Smartphone QR Onboarding
+
+Scan the QR code below on **Android** or **iOS** or open the verified HTTPS preview directly in Chrome, Edge, or Safari to install **JANSETU AI** as a standalone mobile Progressive Web App (`Add to Home Screen` / `Install App`).
+
+| Verified HTTPS Preview URL | Scan to Open on Smartphone |
+| :--- | :---: |
+| **Live Web & PWA Origin:**<br>[https://busy-fields-modules-conducted.trycloudflare.com](https://busy-fields-modules-conducted.trycloudflare.com)<br><br>**Android Installation (Chrome / Edge):**<br>Open the HTTPS link → tap **Install App** (or Browser Menu `⋮` → **Install app**).<br><br>**iOS Installation (Safari):**<br>Open the HTTPS link in Safari → tap **Share** (`□↑`) → **Add to Home Screen**. | <img src="data/qr/jansetu-pwa-qr.png" alt="JANSETU AI PWA QR Code" width="180" /> |
+
+> **Privacy-Safe PWA Caching:** Only static application shell assets are precached by Workbox (`vite-plugin-pwa`). All `/api/*` requests—including citizen facts, conversation turns, voice audio, and uploaded documents—stay strictly `NetworkOnly` and are never cached offline.
+
+---
+
+## The Problem & Potential Impact in India
+
+Across India, government welfare programmes exist at massive scale—yet **discovering a scheme name is not the same as accessing its benefits**. Research compiled in our project study ([Srujan_Team_VARY.pptx.pdf](Srujan_Team_VARY.pptx.pdf)) highlights the systemic gap JANSETU AI is built to close:
+
+| National Scale Indicator | Observed Reality in India | How JANSETU AI Addresses It |
+| :--- | :--- | :--- |
+| **Linguistic & Digital Access** | `1,600+` languages and dialects; `910 million` active internet users, yet only **`11.4%`** access the internet for government services due to digital & language barriers. | **Voice-First across 7 Languages:** Citizens speak naturally in Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati without knowing scheme names or English forms. |
+| **Service Fragmentation** | `14,000+` government services and `5,000+` schemes scattered across portals; citizens depend heavily on `5.01 lakh` CSCs. | **Single Guided 7-Stage Copilot:** Unifies discovery, eligibility screening, document gap resolution, and official portal preparation in one mobile-first flow. |
+| **Direct Citizen Outflow** | `₹10–₹120` official CSC fees + `₹50+` travel per visit (plus risk of overcharging) and **`₹150+/day` in lost daily wages** for rural workers travelling to towns. | **Pre-Portal Readiness:** Resolves missing prerequisite certificates and disqualifying errors *before* the citizen visits a CSC or portal, reducing wasted trips. |
+| **Unclaimed & Unspent Value** | **`₹73,241+ crore`** locked in unclaimed bank deposits, insurance, and mutual funds (early 2026); **`~₹1 lakh crore`** unspent in state SNA welfare accounts (Feb 2025). | **Actionable Entitlement Matching:** Converts passive awareness into completed, verified application plans with transparent document checklists. |
+| **Digital Literacy & Grievances** | Nasscom Foundation Endline Study (`15` aspirational districts, `12` states): `23.9%` Novice digital proficiency (`28.1%` in agriculture). May 2026 grievance snapshot: `35%` dissatisfied (`4,822` of `13,799` cases) and `2,13,190` pending grievances. | **Zero-Jargon Explainability:** Deterministic `PASS` / `FAIL` / `UNKNOWN` rule checks, plain-language obstacle guidance, and grievance-channel visibility. |
+
+### Market Positioning — Why JANSETU AI Stands Out
+
+| Capability | National Discovery Portals (`myScheme`) | State Delivery Portals (`MahaDBT`) | **JANSETU AI** |
+| :--- | :--- | :--- | :--- |
+| **Primary Focus** | National scheme directory | State benefit disbursement | **End-to-end guided citizen readiness** |
+| **Voice Assistance** | Hindi + English text/chat focus | Not established | **Dual-mode Voice Dictation & Voice Conversation across 7 Indian languages** |
+| **Eligibility Logic** | Static profile questionnaire | Portal-specific rule checks | **Adaptive deduplicated questionnaire + deterministic Kleene K3 (`PASS`/`FAIL`/`UNKNOWN`) engine** |
+| **Document Support** | Static list of required documents | Upload-time errors | **Conditional document groups + recursive prerequisite dependency graph** |
+| **Application Journey** | External portal redirect | Direct portal submission | **Step-by-step version-locked roadmap, readiness review & follow-up timeline** |
+
+---
+
+## Website Showcase
+
+### 1. Voice-First Conversational Workspace & 7-Language Onboarding
+
+| Desktop Conversational Workspace (`1280×800`) | Mobile Workspace (`375×812`) | 7-Language Welcome Modal (`375×812`) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home-desktop.png" alt="JANSETU AI Desktop Workspace" width="460" /> | <img src="docs/screenshots/home-mobile.png" alt="JANSETU AI Mobile Workspace" width="210" /> | <img src="docs/screenshots/language-modal-mobile.png" alt="7-Language Welcome Modal" width="210" /> |
+
+### 2. Grounded Discovery & Guided Profiling (`/eligibility`)
+
+| Grounded Discovery & Playback (`375×812`) | Guided Eligibility Profiling — Desktop (`1280×800`) | Guided Eligibility Profiling — Mobile (`375×812`) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/discovery-results-mobile.png" alt="Discovery Results with Voice Playback" width="210" /> | <img src="docs/screenshots/eligibility-desktop.png" alt="Guided Eligibility Desktop" width="460" /> | <img src="docs/screenshots/eligibility-mobile.png" alt="Guided Eligibility Mobile" width="210" /> |
+
+### 3. Shortlist Comparison, Document Dependency Resolution & Application Guide
+
+| Personalized Shortlist (`/schemes`) | Document Checklist & Dependency Graph (`/documents`) | Application Roadmap (`/apply`) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/schemes-mobile.png" alt="Scheme Shortlist Mobile" width="230" /> | <img src="docs/screenshots/documents-mobile.png" alt="Document Dependency Resolution Mobile" width="230" /> | <img src="docs/screenshots/apply-mobile.png" alt="Application Roadmap Mobile" width="230" /> |
+
+---
+
+## Seven-Stage Citizen Journey
+
+| Stage | Route | Screen Component | Core Capability |
+| :--- | :--- | :--- | :--- |
+| **Welcome** | Modal Overlay | `LanguageSelectionModal` | Rotating 7-language native-script selector (`English`, `हिन्दी`, `मराठी`, `বাংলা`, `తెలుగు`, `தமிழ்`, `ગુજરાતી`) with pause & reduced-motion support. |
+| **Stage 1** | `/` & `/need` | `NeedIntakePage` | Unified voice-first workspace: inline privacy consent, **Dictate** & **Voice Talk** modes, persisted chat history, and grounded `SchemeCard` retrieval. |
+| **Stage 2** | `/eligibility` | `EligibilityPage` | Guided profiling backed by a 47-key reusable question bank, selectable cards/dropdowns/numeric inputs, `Skip / I Don't Know`, answer editing, and live tri-state screening. |
+| **Stage 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`Preliminary Match`, `Needs More Info`, `Criteria Not Met`), up to 3-scheme side-by-side comparison, `SourceStatus`, `EvidenceLink`, and spoken summaries. |
+| **Stage 4** | `/apply` | `ApplicationGuidePage` | Ordered, version-locked `PlanDoc` / `PlanTaskDoc` checklist, prerequisite deep-links to `/documents`, and safe new-tab official portal handoffs (`noopener noreferrer`). |
+| **Stage 5** | `/documents` | `DocumentResolutionPage` | Conditional document group evaluation, optional in-memory local upload extraction confirmation, and recursive `DependencyResolutionView` shortest-path ordering. |
+| **Stage 6** | `/review` | `ReadinessReviewPage` | Consolidated pre-submission readiness gate (`ready` / `action_required` / `unable_to_assess`), masked acknowledgement references, and explicit submission confirmation. |
+| **Stage 7** | `/follow-up` | `FollowUpPage` | Submission timestamp, masked reference tracking, official grievance channels, and citizen-reported status timeline clearly separated from official integrations. |
+
+> **Multilingual Coverage Note:** `mr-IN`, `hi-IN`, and `en-IN` use full verified localization; `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` include complete localized UI and 7-language question enrichment with explicit in-app machine-translation notices awaiting native-speaker review. Canonical rule thresholds, INR limits, and official portal URLs never change across languages.
+
+---
+
+## Tech Stack & System Architecture
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  CITIZEN CLIENT (Mobile-First Installable PWA)                               │
+│  React 19 · TypeScript (Strict) · Vite 6 · Tailwind CSS v4 · i18next (7 loc) │
+│  VoiceRecorder (Web Audio/MediaRecorder) · AudioPlayer · Civic Minimalism    │
+└───────────────────────────────────────┬──────────────────────────────────────┘
+                                        │ HTTPS REST (/api/v1/*) + Bearer Token
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  FASTAPI GATEWAY & DETERMINISTIC CORE (Python 3.11+ · Pydantic v2 · Uvicorn) │
+│  ├── /sessions     Guest token ownership, locale/stage sync, cascade delete  │
+│  ├── /speech       Sarvam AI STT (saaras:v4) & TTS (bulbul:v4-flash)         │
+│  ├── /discovery    Sarvam-105b / Gemini 2.5 Flash intent + Firestore ranking │
+│  ├── /eligibility  Kleene K3 AST Evaluator + 47-key Question Bank & Aliases  │
+│  ├── /schemes      Shortlist ranking + verified SchemeDetails & EvidenceLink │
+│  ├── /documents    Conditional doc-groups + DependencyGraph topological sort │
+│  ├── /plans        Version-locked PlanDoc/PlanTaskDoc + optimistic revision  │
+│  ├── /conversation GroundingService + stage-aware ConversationalOrchestrator │
+│  └── /application  Pre-submission readiness + masked StatusEvent timeline    │
+└───────────────────┬───────────────────────────────────────┬──────────────────┘
+                    │ Firebase Admin SDK                    │ Server-Only Keys
+                    ▼                                       ▼
+┌────────────────────────────────────────┐  ┌──────────────────────────────────┐
+│  FIREBASE CLOUD FIRESTORE (NoSQL)      │  │  AI & SPEECH PROVIDERS           │
+│  · 22 collections · 15 compound indexes│  │  · Sarvam AI (Primary STT/TTS/LLM│
+│  · Deny-by-default client rules        │  │  · Google Gemini 2.5 Flash (Fallb│
+│  · Immutable reviewed scheme versions  │  │  · Never exposed to browser client │
+└────────────────────────────────────────┘  └──────────────────────────────────┘
+```
+
+### Key Architectural & Safety Guarantees
+1. **Zero-Hallucination Eligibility:** LLMs assist with multilingual intent extraction and explanations, while all eligibility outcomes (`PASS`, `FAIL`, `UNKNOWN`), document readiness, and task dependencies are computed deterministically in pure Python. Missing answers stay `UNKNOWN`—never rejected.
+2. **Deny-by-Default Database Boundary:** `firestore.rules` enforces `allow read, write: if false;` on all direct client SDK access. Every read/write flows through FastAPI with constant-time SHA-256 session Bearer token verification (`AccessContext`).
+3. **Ephemeral Media & PII Protection:** Voice recordings are processed strictly in memory (`persisted_recording=False`), unmasked 12-digit Aadhaar numbers and banking PIN/OTP patterns are rejected (`422`), and `DELETE /api/v1/sessions/{id}` cascades across all session-owned subcollections.
+4. **Publication Gates:** Citizen-facing endpoints only surface `REVIEWED_DISCOVERY` and `WORKFLOW_READY` schemes—strictly excluding `DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records.
+
+---
+
+## Complete Codebase Summary
 
 ```text
 .
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/         # health, sessions, speech, discovery, eligibility, schemes, documents, plans, conversation, application
-│   │   ├── ingestion/      # SafeHttpFetcher (allowlist/robots/CAPTCHA), extractors, normalizer, validator, publisher
-│   │   ├── repositories/   # Lazy Firebase Admin SDK client, FirestoreRepository, ValidatedFirestoreStore
-│   │   ├── schemas/        # Strict Pydantic v2 contracts
-│   │   ├── security/       # AccessContext, identifier checks, authorization boundaries
-│   │   ├── services/       # Eligibility, questionnaire, retrieval, dependency graph, planner, orchestrator, grounding, speech, readiness
-│   │   ├── config.py       # Env-driven Settings (server secrets isolated via SecretStr)
-│   │   └── main.py         # FastAPI app, CORS allowlist, X-Request-ID & security headers
-│   ├── tests/              # 80 unit, emulator CRUD, live AI/speech & security/privacy tests
-│   ├── Dockerfile          # Non-root production container with /api/v1/health check
-│   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── pages/          # 8 lazy-loaded citizen screens (/ .. /follow-up)
-│   │   ├── components/     # AppLayout, ConversationLayout, StageAssistantPanel, VoiceRecorder, AudioPlayer, SchemeCard, QuestionCard, DocumentChecklist, DependencyResolutionView, TaskChecklist, EvidenceLink, SourceStatus
-│   │   ├── api/, state/, i18n/, types/, utils/
-│   └── tests/              # 14 Vitest suites (21 tests)
+│   │   ├── api/                 # Typed REST clients (session, speech, discovery, eligibility, schemes, documents, plans, conversation, application)
+│   │   ├── components/
+│   │   │   ├── ui/              # Button, Card, StatusBadge, ErrorBanner, LoadingState, PageHeader, CivicIcons, ConversationLayout
+│   │   │   ├── layout/          # AppLayout (single-row header, 7-step horizontal nav, drawer menu)
+│   │   │   ├── LanguageSelectionModal/  # Rotating 7-language native-script modal
+│   │   │   ├── VoiceRecorder/   # Ephemeral microphone capture + editable transcript confirmation
+│   │   │   ├── AudioPlayer/     # Sarvam TTS spoken playback controls
+│   │   │   ├── QuestionCard/    # Selectable cards, dropdowns, boolean cards, numeric + INR preview
+│   │   │   ├── SchemeCard/      # Shortlist cards, comparison modal, SourceStatus, EvidenceLink
+│   │   │   ├── DocumentChecklist/       # Conditional doc groups + DependencyResolutionView graph
+│   │   │   ├── TaskChecklist/   # Version-locked application roadmap checklist
+│   │   │   ├── StageAssistant/  # Cross-stage grounded copilot drawer
+│   │   │   └── pwa/             # Network banner, safe-update prompt, QR install guide
+│   │   ├── pages/               # 8 lazy-loaded screens (NeedIntake, Eligibility, SchemeDetail, ApplicationGuide, DocumentResolution, ReadinessReview, FollowUp)
+│   │   ├── i18n/                # Complete 7-locale dictionaries (en-IN, hi-IN, mr-IN, bn-IN, te-IN, ta-IN, gu-IN)
+│   │   ├── state/               # SessionContext (guest session persistence, locale sync)
+│   │   └── utils/               # Regional-script voiceAnswerParser, safeUrl external-link sanitizer
+│   └── tests/                   # 16 Vitest UI/unit test suites (27 tests)
+├── backend/
+│   ├── app/
+│   │   ├── api/v1/              # 10 FastAPI routers (health, sessions, speech, discovery, eligibility, schemes, documents, plans, conversation, application)
+│   │   ├── services/            # question_bank, questionnaire, eligibility, retrieval, scheme_details, document_checks, dependency_graph, planner, orchestrator, grounding, speech, llm, application_readiness, session_service
+│   │   ├── ingestion/           # SafeHttpFetcher (allowlist/robots/CAPTCHA guard), HTML/PDF extractors, normalizer, validator, publisher
+│   │   ├── repositories/        # Lazy Firebase Admin SDK manager, FirestoreRepository, ValidatedFirestoreStore
+│   │   ├── schemas/             # Strict Pydantic v2 contracts (ConfigDict(extra="forbid"))
+│   │   ├── security/            # AccessContext, Bearer token verification, rate limiting, PII masking
+│   │   ├── config.py            # Env-driven Settings with SecretStr isolation & fail-closed checks
+│   │   └── main.py              # FastAPI app, CORS, X-Request-ID & security headers
+│   └── tests/                   # Unit & emulator/live integration test suites
 ├── data/
-│   ├── drafts/             # 100 validated DRAFT schemes (20 per domain across 5 domains)
-│   ├── reviewed/           # Human-approved records eligible for production Firestore import
-│   ├── workflows/          # 10 curated end-to-end application workflow bundles
-│   ├── document_services/  # Verified prerequisite services (Aaple Sarkar, UIDAI, Udyam, NSP, ICDS)
-│   ├── fixtures/           # Synthetic validation fixtures (strictly isolated)
-│   ├── sources/manifest.json
-│   ├── CATALOGUE_REPORT.md
-│   ├── SOURCE_VERIFICATION_REPORT.md
-│   └── HUMAN_REVIEW_CHECKLIST.md
-├── e2e/tests/journeys.spec.ts
-├── scripts/                # validate_catalogue.py, import_catalogue.py, verify_live_sources.py, generate_catalogue_report.py, generate_review_checklist.py, seed_e2e_emulator.py, run_e2e_emulator.ps1
-├── .env.example & .env.production.example
-├── frontend/.env.production.example
-├── vercel.json
-├── Project.md
-├── FINAL_TEST_REPORT.md
-├── RELEASE_READINESS.md
-└── BUILD_STATUS.md
+│   ├── reviewed/                # 100 human-approved schemes (20 per domain: 90 REVIEWED_DISCOVERY + 10 WORKFLOW_READY)
+│   ├── workflows/               # 10 complete end-to-end eligibility + document + step workflow bundles
+│   ├── document_services/       # Verified prerequisite authorities (Aaple Sarkar, UIDAI, Udyam, NSP, ICDS)
+│   ├── sources/manifest.json    # Official allowlisted government portal registry
+│   ├── qr/                      # Verified HTTPS QR assets (jansetu-pwa-qr.png / .svg / .json)
+│   └── fixtures/                # Strictly isolated synthetic test fixtures
+├── docs/screenshots/            # Verified mobile & desktop application screenshots
+├── scripts/                     # HTTPS preview lifecycle, catalogue validation/import, E2E runner & QR generator
+└── e2e/                         # Playwright real-browser end-to-end test suite
 ```
+
+### Curated 100-Scheme Catalogue Coverage
+
+| Domain | Reviewed Schemes | Deep `WORKFLOW_READY` Workflows Included |
+| :--- | :---: | :--- |
+| **Social Welfare (`social_welfare`)** | 20 | Shravan Bal Seva Rajya Nivruttivetan Yojana, Sanjay Gandhi Niradhar Anudan Yojana |
+| **Energy & EV (`energy_ev`)** | 20 | PM Surya Ghar: Muft Bijli Yojana, PM E-DRIVE Scheme |
+| **Finance & Banking (`finance_banking`)** | 20 | Pradhan Mantri Jan Dhan Yojana (PMJDY), Pradhan Mantri MUDRA Yojana (PMMY) |
+| **Education (`education`)** | 20 | MahaDBT Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti, PM-USP Central Sector Scholarship |
+| **Women Empowerment (`women_empowerment`)** | 20 | Mukhyamantri Majhi Ladki Bahin Yojana, Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0) |
+| **Total Verified Catalogue** | **100** | **10 Complete End-to-End Workflows + 90 Reviewed Discovery Schemes** |
 
 ---
 
-## Prerequisites & Local Installation
+## Local Setup & Execution
 
-- **Node.js** 20+ & **npm**
-- **Python** 3.11+ (verified on Python 3.14)
+### Prerequisites
+- **Node.js** 20+ and **npm**
+- **Python** 3.11+ (tested on Python 3.14)
 - **Firebase CLI** (`npm install -g firebase-tools`) + **Java JDK/JRE** (for local Firestore Emulator)
 
-### 1. Environment Setup (No Hardcoded Secrets)
+### 1. Environment Configuration (No Hardcoded Secrets)
 
-Copy `.env.example` to `.env` in the repository root and configure values locally:
+Copy `.env.example` to `.env` in the repository root:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Key configuration variables:
-- **Runtime & CORS:** `APP_ENV=development`, `DEMO_MODE=false`, `DEFAULT_LOCALE=mr-IN`, `VOICE_ENABLED=true`, `OCR_ENABLED=false`, `FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
-- **Firestore (Live Cloud Mode):** `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS=<path-to-local-service-account-json>` (never set `FIRESTORE_EMULATOR_HOST` in live runtime; fails closed on missing credentials, project-ID mismatch, or RPC failure)
-- **AI Credentials (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
-- **Frontend Public Config Only:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_PUBLIC_APP_URL=` (optional verified HTTPS URL for QR generation), `VITE_DEFAULT_LOCALE=mr-IN`
+Set your local values in `.env`:
+- **Firestore Emulator (Local Development):** `FIREBASE_PROJECT_ID=demo-jansetu-ai`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`, `DEMO_MODE=true`
+- **Live Cloud Firestore (Production Runtime):** `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS=<path-to-service-account-json>`, `DEMO_MODE=false` (never set `FIRESTORE_EMULATOR_HOST`)
+- **AI & Speech Providers (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
+- **Frontend Public Config:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_DEFAULT_LOCALE=mr-IN`
 
-> Never commit `.env`, `.env.local`, service account JSONs, or put server keys in `VITE_*` variables. `.gitignore` blocks credential patterns automatically.
+> Never commit `.env`, service-account JSON keys, or place server API keys in `VITE_*` variables.
 
-### 2. Backend Installation
+### 2. Install Dependencies
 
 ```powershell
+# Backend
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-```
 
-### 3. Frontend Installation
-
-```powershell
-cd frontend
+# Frontend
+cd ..\frontend
 npm install
 ```
 
----
-
-## Running the Application (Live Cloud Firestore Runtime)
-
-Start the FastAPI backend (reading live `.env` with `FIREBASE_PROJECT_ID=jansetu-ai-6bbcb`, `GOOGLE_APPLICATION_CREDENTIALS`, and `DEMO_MODE=false`) and Vite dev server:
+### 3. Run Development Servers or HTTPS Smartphone Preview
 
 ```powershell
-# Terminal 1 (Backend connected to live Cloud Firestore)
+# Option A: Standard local development
 cd backend; .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
-
-# Terminal 2 (Frontend probing GET /api/v1/health?probe=true)
 cd frontend; npm run dev
+
+# Option B: Mobile-ready HTTPS preview with persistent Firestore Emulator & QR generation
+powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1 -TunnelProvider auto -KeepAlive
+
+# Rebuild app after edits while preserving the active HTTPS URL & emulator data
+powershell -ExecutionPolicy Bypass -File scripts\rebuild_https_preview.ps1
+
+# Stop preview servers cleanly
+powershell -ExecutionPolicy Bypass -File scripts\stop_https_preview.ps1
 ```
 
-Verify live database connectivity safely (read-only probe, zero secret exposure):
+### 4. Verification & Catalogue Scripts
 
 ```powershell
-Invoke-RestMethod "http://127.0.0.1:8000/api/v1/health?probe=true"
-```
+# Backend unit tests (isolated in-memory)
+backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -v
 
-## Temporary HTTPS Smartphone Testing Environment (Live Firestore or Isolated Emulator)
-
-Use these dedicated scripts to test the installable PWA, microphone recording (`getUserMedia`), and QR onboarding on physical Android/iOS devices:
-
-- **Default Live Mode (`jansetu-ai-6bbcb`):** Vite Production Preview (`127.0.0.1:4175` with same-origin `/api` proxy) → FastAPI (`127.0.0.1:8010`, `DEMO_MODE=false`) → **Live Cloud Firestore (`jansetu-ai-6bbcb`, `100` published schemes)** ← HTTPS Reverse Tunnel (`cloudflare` or `localhost.run` `ssh.exe` fallback).
-- **Isolated Emulator Mode (`-IsolatedEmulator`):** Pass `-IsolatedEmulator` to isolate FastAPI against Firestore Emulator (`demo-jansetu-ai` on `127.0.0.1:8088`, `DEMO_MODE=true`, synthetic `e2e_*` fixtures).
-- **Exact Windows PowerShell Commands:**
-  ```powershell
-  # 1. Start live-Firestore HTTPS preview + Vite preview + FastAPI + QR code
-  powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1
-
-  # 1b. Or start in isolated synthetic emulator mode (without touching live Firestore)
-  powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1 -IsolatedEmulator
-
-  # 2. Rebuild frontend/backend after laptop edits WITHOUT losing your installed tunnel URL
-  powershell -ExecutionPolicy Bypass -File scripts\rebuild_https_preview.ps1
-
-  # 3. Stop all preview processes cleanly (leaves ports 5173/8000 dev servers untouched)
-  powershell -ExecutionPolicy Bypass -File scripts\stop_https_preview.ps1
-
-  # 4. Restart cleanly from scratch (new ephemeral HTTPS URL + updated QR code)
-  powershell -ExecutionPolicy Bypass -File scripts\stop_https_preview.ps1 ; powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1
-  ```
-- **How Laptop Code Changes Reflect in an Installed PWA:** Because `/sw.js` and `/index.html` are served with `Cache-Control: no-cache, no-store, must-revalidate` and VitePWA uses `registerType: "prompt"`, running `scripts\rebuild_https_preview.ps1` preserves your active `localhost.run` / Cloudflare URL; reopening or refreshing the installed smartphone PWA triggers the **Update App Safely** banner while preserving active guest session credentials and saved answers. *(Note: unauthenticated free `nokey@localhost.run` subdomains rotate periodically; register a free SSH key with `localhost.run` or use an authenticated tunnel for multi-hour sessions.)*
-
----
-
-## Isolated Emulator Testing (Never Touches Live Firestore)
-
-Automated regression and Playwright E2E suites remain strictly isolated via `FIRESTORE_EMULATOR_HOST` (`demo-jansetu-ai`) and `backend/tests/conftest.py`:
-
-```powershell
-firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
-```
-
----
-
-## Catalogue Validation, Review & Transactional Publishing
-
-All `100` curated schemes have been promoted with human approval (`reviewer_human_owner`) into `data/reviewed/` (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `0` remaining `DRAFT`) and published into live Cloud Firestore (`jansetu-ai-6bbcb`):
-
-```powershell
-# 1. Validate schemas, manifest allowlists, cross-domain uniqueness & synthetic isolation
-backend\.venv\Scripts\python.exe scripts\validate_catalogue.py
-
-# 2. Attempt polite, non-bypassing live HTTP verification on pending snapshot URLs
-backend\.venv\Scripts\python.exe scripts\verify_live_sources.py
-
-# 3. Preview planned Firestore writes (zero writes)
-backend\.venv\Scripts\python.exe scripts\import_catalogue.py --dry-run
-
-# 4. Regenerate human review checklist & consolidated report
-backend\.venv\Scripts\python.exe scripts\generate_review_checklist.py
-backend\.venv\Scripts\python.exe scripts\generate_catalogue_report.py
-
-# 5. Execute idempotent transactional import into live Firestore (or emulator via firebase emulators:exec)
-backend\.venv\Scripts\python.exe scripts\import_catalogue.py --execute --stats --check-freshness --role reviewer --operator-id reviewer_human_owner
-```
-
----
-
-## Production Deployment Configuration (HTTPS + PWA)
-
-1. **Firebase Cloud Firestore & Firebase Hosting (`firebase.json` & `.firebaserc` -> `jansetu-ai-6bbcb`):**
-   - `firebase.json` configures Firestore rules (`allow read, write: if false;`), `15` compound indexes (`firestore.indexes.json`), and Firebase Hosting (`frontend/dist`) with SPA rewrites, `no-cache, no-store` headers on `/sw.js`, `/registerSW.js`, and `/index.html`, `Permissions-Policy: microphone=(self)`, and `X-Frame-Options: DENY`.
-   - Deploy rules/indexes (and optionally the built PWA once `VITE_API_BASE_URL` points to your live HTTPS backend):
-     ```powershell
-     firebase login --reauth
-     firebase deploy --only firestore:rules,firestore:indexes --project jansetu-ai-6bbcb
-     firebase deploy --only hosting --project jansetu-ai-6bbcb
-     ```
-   - Do **not** commit service-account JSON keys. On Cloud Run / GKE / managed VMs, prefer attached **Application Default Credentials (ADC)** with least-privilege Firestore IAM roles and `FIREBASE_PROJECT_ID` set; or mount an external secret at `GOOGLE_APPLICATION_CREDENTIALS`.
-2. **Backend HTTPS Container (`backend/Dockerfile`):**
-   - Configure server-only secrets from `.env.production.example` (`APP_ENV=production`, `DEMO_MODE=false`, explicit `https://` `FRONTEND_ORIGINS` — enforced fail-closed by `Settings`, `SARVAM_API_KEY`, optional `GEMINI_API_KEY`).
-   - Expose port `8000` behind TLS termination (`--proxy-headers`); built-in `HEALTHCHECK` probes `GET /api/v1/health`. Swagger UI (`/docs`) disables automatically when `APP_ENV=production`.
-3. **Frontend PWA Hosting (`vercel.json` / Firebase Hosting & `frontend/.env.production.example`):**
-   - Set `VITE_API_BASE_URL` to your HTTPS backend origin, `VITE_PUBLIC_APP_URL` to your HTTPS frontend origin, and `VITE_DEFAULT_LOCALE=mr-IN`, then run `cd frontend; npm run build`.
-   - `vercel.json` and `firebase.json` configure SPA routing (`/(.*) -> /index.html`), non-cached service-worker scripts (`/sw.js`, `/registerSW.js`), and strict security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: microphone=(self)`).
-4. **Smartphone QR Code Generation (Verified HTTPS Only):**
-   ```powershell
-   node scripts/generate_pwa_qr.mjs https://<your-verified-deployed-domain>
-   ```
-
----
-
-## Running All Verification Suites
-
-```powershell
-# Isolated Backend + Firestore Emulator Regression Suite (blocks live DB via conftest.py)
-$env:RUN_LIVE_AI_TESTS='0'; $env:RUN_LIVE_SARVAM_TESTS='0'; $env:RUN_LIVE_FIRESTORE_TESTS='0'
-firebase emulators:exec --only firestore --project demo-jansetu-ai "backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -v"
-
-# Opt-In Live Cloud Firestore Connection, CRUD/Transaction & Session Smoke Test (cleans own test docs)
-$env:RUN_LIVE_FIRESTORE_TESTS='1'
-backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests\integration\test_live_firestore_smoke.py -s -v
-
-# Frontend Typecheck, Vitest Unit/UI Suite & Optimized Production Build
+# Frontend TypeScript check, Vitest suite & PWA production build
 cd frontend; npm run typecheck; npx vitest run; npm run build
 
-# Playwright End-to-End Journeys (isolated in Firestore Emulator)
+# Validate all 100 reviewed scheme bundles & dry-run Firestore import
+backend\.venv\Scripts\python.exe scripts\validate_catalogue.py
+backend\.venv\Scripts\python.exe scripts\import_catalogue.py --dry-run
+
+# Full Playwright E2E suite in isolated Firestore Emulator
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
 
----
+## Team — VARY (`SRJ-0054`)
 
-## Documentation Index
-
-- Complete architecture & project specification: [Project.md](Project.md)
-- Canonical requirements & 25-prompt roadmap: [context.md](context.md)
-- Tactile Modern Brutalism UI specification: [Design.md](Design.md)
-- Final observed test metrics & benchmarks: [FINAL_TEST_REPORT.md](FINAL_TEST_REPORT.md)
-- Exhaustive QA plan, test cases, RTM, defect register, regression, performance & security reports: [TEST_PLAN.md](TEST_PLAN.md), [TEST_CASES.md](TEST_CASES.md), [REQUIREMENTS_TRACEABILITY_MATRIX.md](REQUIREMENTS_TRACEABILITY_MATRIX.md), [DEFECT_REGISTER.md](DEFECT_REGISTER.md), [REGRESSION_REPORT.md](REGRESSION_REPORT.md), [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md), [SECURITY_AUDIT.md](SECURITY_AUDIT.md)
-- Catalogue coverage, NFR audit & release gates: [RELEASE_READINESS.md](RELEASE_READINESS.md)
-- Catalogue statistics, URL probe & human review checklist: [data/CATALOGUE_REPORT.md](data/CATALOGUE_REPORT.md), [data/SOURCE_VERIFICATION_REPORT.md](data/SOURCE_VERIFICATION_REPORT.md), [data/HUMAN_REVIEW_CHECKLIST.md](data/HUMAN_REVIEW_CHECKLIST.md)
-- Prompt-by-prompt build log: [BUILD_STATUS.md](BUILD_STATUS.md)
-- Persistent emulator migration & Firestore read optimization audit: [FIRESTORE_USAGE_AUDIT.md](FIRESTORE_USAGE_AUDIT.md)
-- Smartphone physical-device PWA testing checklist: [PHYSICAL_DEVICE_CHECKLIST.md](PHYSICAL_DEVICE_CHECKLIST.md)
+| Member | Role | Institution |
+| :--- | :--- | :--- |
+| **Ruturaj Bhome** | Team Leader | VIT, Pune |
+| **Akhilesh Dhumal** | GHRCEM, Pune |
