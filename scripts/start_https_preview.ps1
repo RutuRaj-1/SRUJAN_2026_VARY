@@ -3,7 +3,7 @@ param(
   [string]$TunnelProvider = "auto",
   [int]$PreviewPort = 4175,
   [int]$ApiPort = 8010,
-  [switch]$IsolatedEmulator,
+  [switch]$SyntheticTestFixtures,
   [switch]$SkipSeed,
   [switch]$KeepAlive
 )
@@ -13,6 +13,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $pyExe = Join-Path $root "backend\.venv\Scripts\python.exe"
 $backendDir = Join-Path $root "backend"
 $frontendDir = Join-Path $root "frontend"
+$emulatorDataDir = Join-Path $root ".emulator_data"
 $stateDir = Join-Path $env:TEMP "jansetu-https-preview"
 $pidFile = Join-Path $stateDir "pids.json"
 
@@ -41,20 +42,13 @@ if ((Test-TcpPort $PreviewPort) -or (Test-TcpPort $ApiPort)) {
 }
 
 $emuProc = $null
-if ($IsolatedEmulator) {
-  # Isolate backend runtime strictly to Firestore Emulator + synthetic e2e_* fixtures (never live Firestore).
-  # Single whitespace overrides .env in pydantic-settings cleanly and normalizes to None.
-  $env:APP_ENV = "test"
-  $env:DEMO_MODE = "true"
-  $env:FIREBASE_PROJECT_ID = "demo-jansetu-ai"
-  $env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8088"
-  $env:GOOGLE_APPLICATION_CREDENTIALS = " "
-} else {
-  # Live Cloud Firestore mode (jansetu-ai-6bbcb via backend .env + Secret key.json, never emulator or demo seeds).
-  $env:APP_ENV = "development"
-  $env:DEMO_MODE = "false"
-  $env:FIRESTORE_EMULATOR_HOST = " "
-}
+# Persistent Firestore Emulator mode (demo-jansetu-ai on 127.0.0.1:8088, UI on http://127.0.0.1:4000).
+# Single whitespace overrides .env in pydantic-settings cleanly and normalizes to None (never live Firestore).
+$env:APP_ENV = "development"
+$env:DEMO_MODE = "true"
+$env:FIREBASE_PROJECT_ID = "demo-jansetu-ai"
+$env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8088"
+$env:GOOGLE_APPLICATION_CREDENTIALS = " "
 $env:PREVIEW_PORT = "$PreviewPort"
 $env:PREVIEW_API_TARGET = "http://127.0.0.1:$ApiPort"
 
@@ -70,39 +64,51 @@ $viteOutLog = Join-Path $stateDir "vite.out.log"
 $viteErrLog = Join-Path $stateDir "vite.err.log"
 Remove-Item $emuOutLog, $emuErrLog, $cfOutLog, $cfErrLog, $lhrOutLog, $lhrErrLog, $uvOutLog, $uvErrLog, $viteOutLog, $viteErrLog -Force -ErrorAction SilentlyContinue
 
-if ($IsolatedEmulator) {
-  Write-Output "1/5 Starting isolated Firestore Emulator (demo-jansetu-ai on 127.0.0.1:8088)..."
-  $emuProc = Start-Process -FilePath "cmd.exe" `
-    -ArgumentList "/c", "firebase emulators:start --only firestore --project demo-jansetu-ai" `
-    -WorkingDirectory $root `
-    -RedirectStandardOutput $emuOutLog `
-    -RedirectStandardError $emuErrLog `
-    -WindowStyle Hidden `
-    -PassThru
+New-Item -ItemType Directory -Path $emulatorDataDir -Force | Out-Null
+$hasExportMetadata = Test-Path (Join-Path $emulatorDataDir "firestore_export\firestore_export.overall_export_metadata")
+$emuArgs = "firebase emulators:start --only firestore --project demo-jansetu-ai --export-on-exit .emulator_data"
+if ($hasExportMetadata) {
+  $emuArgs = "firebase emulators:start --only firestore --project demo-jansetu-ai --import .emulator_data --export-on-exit .emulator_data"
+}
 
-  $emuReady = $false
-  for ($i = 0; $i -lt 60; $i++) {
-    if (Test-TcpPort 8088) {
-      $emuReady = $true
-      break
-    }
-    Start-Sleep -Milliseconds 500
-  }
-  if (-not $emuReady) {
-    & (Join-Path $PSScriptRoot "stop_https_preview.ps1") | Out-Null
-    throw "Firestore Emulator failed to listen on 127.0.0.1:8088. Check $emuErrLog"
-  }
+Write-Output "1/5 Starting persistent Firestore Emulator (demo-jansetu-ai on 127.0.0.1:8088, UI http://127.0.0.1:4000)..."
+$emuProc = Start-Process -FilePath "cmd.exe" `
+  -ArgumentList "/c", $emuArgs `
+  -WorkingDirectory $root `
+  -RedirectStandardOutput $emuOutLog `
+  -RedirectStandardError $emuErrLog `
+  -WindowStyle Hidden `
+  -PassThru
 
-  if (-not $SkipSeed) {
+$emuReady = $false
+for ($i = 0; $i -lt 60; $i++) {
+  if (Test-TcpPort 8088) {
+    $emuReady = $true
+    break
+  }
+  Start-Sleep -Milliseconds 500
+}
+if (-not $emuReady) {
+  & (Join-Path $PSScriptRoot "stop_https_preview.ps1") | Out-Null
+  throw "Firestore Emulator failed to listen on 127.0.0.1:8088. Check $emuErrLog"
+}
+
+if (-not $SkipSeed) {
+  if ($SyntheticTestFixtures) {
     Write-Output "2/5 Seeding isolated synthetic e2e_* fixtures into Firestore Emulator..."
     & $pyExe (Join-Path $root "scripts\seed_e2e_emulator.py")
     if ($LASTEXITCODE -ne 0) {
       & (Join-Path $PSScriptRoot "stop_https_preview.ps1") | Out-Null
       throw "seed_e2e_emulator.py failed with exit code $LASTEXITCODE"
     }
+  } else {
+    Write-Output "2/5 Ensuring all 100 approved schemes from data/reviewed/ are loaded (idempotent)..."
+    & $pyExe (Join-Path $root "scripts\ensure_emulator_catalogue.py")
+    if ($LASTEXITCODE -ne 0) {
+      & (Join-Path $PSScriptRoot "stop_https_preview.ps1") | Out-Null
+      throw "ensure_emulator_catalogue.py failed with exit code $LASTEXITCODE"
+    }
   }
-} else {
-  Write-Output "1-2/5 Connecting to LIVE Cloud Firestore (jansetu-ai-6bbcb, DEMO_MODE=false)..."
 }
 
 Write-Output "3/5 Opening HTTPS preview tunnel (-> http://127.0.0.1:$PreviewPort)..."
@@ -266,7 +272,8 @@ if (-not $localReady) {
 }
 
 @{
-  mode = if ($IsolatedEmulator) { "emulator" } else { "live" }
+  mode = "emulator"
+  persistent_data_dir = $emulatorDataDir
   tunnel_provider = $activeProvider
   tunnel_url = $tunnelUrl
   preview_port = $PreviewPort
@@ -278,7 +285,7 @@ if (-not $localReady) {
   started_at_utc = (Get-Date).ToUniversalTime().ToString("o")
 } | ConvertTo-Json | Set-Content -Path $pidFile -Encoding UTF8
 
-# End-to-end HTTPS probe through the public tunnel URL with fail-closed backend mode assertion
+# End-to-end HTTPS probe through the public tunnel URL with fail-closed emulator assertion
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $verified = $false
 $lastProbeErr = $null
@@ -289,22 +296,12 @@ for ($attempt = 0; $attempt -lt 15; $attempt++) {
     $swRes = Invoke-WebRequest -Uri "$tunnelUrl/sw.js" -UseBasicParsing -TimeoutSec 10
     $healthRes = Invoke-WebRequest -Uri "$tunnelUrl/api/v1/health?probe=true" -UseBasicParsing -TimeoutSec 10
     $healthObj = $healthRes.Content | ConvertFrom-Json
-    if ($IsolatedEmulator) {
-      if (
-        -not $healthObj.demo_mode -or
-        -not $healthObj.dependencies.firestore_emulator -or
-        $healthObj.dependencies.firestore_auth_mode -ne "emulator"
-      ) {
-        throw "Isolation check failed: preview health did not report demo_mode+emulator! ($($healthRes.Content))"
-      }
-    } else {
-      if (
-        $healthObj.demo_mode -or
-        $healthObj.dependencies.firestore_emulator -or
-        -not $healthObj.dependencies.firestore_connected
-      ) {
-        throw "Isolation check failed: preview health did not report live connected Cloud Firestore! ($($healthRes.Content))"
-      }
+    if (
+      -not $healthObj.demo_mode -or
+      -not $healthObj.dependencies.firestore_emulator -or
+      $healthObj.dependencies.firestore_auth_mode -ne "emulator"
+    ) {
+      throw "Isolation check failed: preview health did not report demo_mode+emulator! ($($healthRes.Content))"
     }
     if (
       $htmlRes.StatusCode -eq 200 -and

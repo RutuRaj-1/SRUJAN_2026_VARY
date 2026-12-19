@@ -66,7 +66,7 @@ describe("Prompt 22 Stage-Aware Grounded Copilot across Journey Routes", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_conv_001") && method === "GET") {
         return jsonResp({
           id: "sess_conv_001",
@@ -173,7 +173,7 @@ describe("Prompt 22 Stage-Aware Grounded Copilot across Journey Routes", () => {
     });
 
     const submitBtn = Array.from(container.querySelectorAll('button[type="submit"]')).find((b) =>
-      b.textContent?.includes("Preview Turn")
+      b.textContent?.includes("Send")
     );
     await act(async () => {
       submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -196,12 +196,20 @@ describe("Prompt 22 Stage-Aware Grounded Copilot across Journey Routes", () => {
     expect(confirmedDoc).toBe(true);
     expect(container.textContent).toContain("Action confirmed and applied");
 
-    // 4. Switch language to Marathi cleanly preserving drawer turns
-    const mrBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.trim() === "मराठी"
+    // 4. Switch language to Marathi cleanly via header language modal preserving drawer turns
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const mrBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find((b) =>
+      b.textContent?.includes("मराठी")
     );
     await act(async () => {
       mrBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeBtn?.click();
     });
     expect(container.textContent).toContain("सहायक लपवा");
   });

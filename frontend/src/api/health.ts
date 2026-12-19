@@ -5,9 +5,10 @@ export function getApiBaseUrl(): string {
   return configured ? configured.replace(/\/+$/, "") : "";
 }
 
-export async function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
+export async function fetchHealth(signal?: AbortSignal, probe = false): Promise<HealthResponse> {
   const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}/api/v1/health?probe=true`, {
+  const suffix = probe ? "?probe=true" : "";
+  const response = await fetch(`${baseUrl}/api/v1/health${suffix}`, {
     method: "GET",
     headers: {
       Accept: "application/json",

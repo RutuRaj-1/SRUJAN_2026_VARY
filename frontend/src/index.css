@@ -3,38 +3,35 @@
 :root {
   color-scheme: light;
 
-  /* Brand */
+  /* Civic Conversational Minimalism Core Palette */
   --color-primary: #075A92;
   --color-brand-navy: #1B365D;
   --color-secondary: #0D6862;
 
-  /* Surfaces */
-  --color-background: #F5F9FC;
+  --color-background: #FFFFFF;
   --color-surface: #FFFFFF;
+  --color-surface-secondary: #F5F9FC;
   --color-surface-highlight: #E3F2FD;
   --color-border: #CAD9E4;
 
-  /* Text */
   --color-text-primary: #1B365D;
   --color-text-secondary: #475569;
 
-  /* Accent colours */
   --color-sky: #94CAF0;
   --color-mint: #A8E6DB;
   --color-yellow: #FFF4B5;
 
-  /* Semantic states */
   --color-success: #0D6862;
   --color-warning: #785300;
   --color-error: #B91C1C;
 
-  /* Elevation */
-  --shadow-soft: 0 2px 8px rgba(27, 54, 93, 0.06);
-  --shadow-panel: 0 6px 20px rgba(27, 54, 93, 0.08);
+  /* Subtle Elevation */
+  --shadow-soft: 0 1px 3px rgba(27, 54, 93, 0.06), 0 1px 2px rgba(27, 54, 93, 0.04);
+  --shadow-panel: 0 8px 28px rgba(27, 54, 93, 0.08);
   --shadow-focus: 0 0 0 3px rgba(148, 202, 240, 0.55);
 
-  /* Geometry */
-  --radius-button: 10px;
+  /* 12-16px Unified Geometry */
+  --radius-button: 12px;
   --radius-card: 12px;
   --radius-panel: 16px;
 }
@@ -44,8 +41,9 @@
   --color-brand-navy: #1B365D;
   --color-secondary: #0D6862;
 
-  --color-background: #F5F9FC;
+  --color-background: #FFFFFF;
   --color-surface: #FFFFFF;
+  --color-surface-secondary: #F5F9FC;
   --color-surface-highlight: #E3F2FD;
   --color-border: #CAD9E4;
 
@@ -64,7 +62,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --radius-sm: 8px;
-  --radius-md: 10px;
+  --radius-md: 12px;
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 16px;
@@ -74,6 +72,7 @@
 @layer base {
   html {
     font-size: 16px;
+    scroll-behavior: smooth;
   }
 
   @media (min-width: 768px) {
@@ -88,17 +87,21 @@
     font-family: "Space Grotesk", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
     font-size: 1rem;
     line-height: 1.65;
-    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
     -webkit-tap-highlight-color: rgba(7, 90, 146, 0.14);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  button, a, [role="button"], [role="radio"] {
+  button, a, [role="button"], [role="radio"], summary {
     touch-action: manipulation;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
@@ -117,12 +120,11 @@
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-surface-highlight);
-    border-left: 1px solid var(--color-border);
+    background: var(--color-surface-secondary);
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-border);
@@ -139,16 +141,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-button);
     box-shadow: var(--shadow-soft);
     transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .btn-civic:hover:not(:disabled) {
-    box-shadow: 0 4px 12px rgba(7, 90, 146, 0.12);
-  }
-  .btn-civic:active:not(:disabled) {
-    box-shadow: 0 1px 3px rgba(27, 54, 93, 0.08);
+    box-shadow: 0 3px 10px rgba(7, 90, 146, 0.12);
   }
 
   .card-civic {
@@ -156,6 +156,7 @@
     border-radius: var(--radius-card);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-soft);
+    min-width: 0;
   }
 
   .panel-civic {
@@ -163,21 +164,31 @@
     border-radius: var(--radius-panel);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-panel);
+    min-width: 0;
+  }
+
+  .surface-secondary {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface-secondary);
+    min-width: 0;
   }
 
   .voice-surface {
     border: 1px solid rgba(13, 104, 98, 0.28);
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-panel);
     background-color: #F2FAF8;
-    box-shadow: var(--shadow-soft);
+    min-width: 0;
   }
 
-  .tech-label {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    letter-spacing: 0.01em;
-    font-weight: 600;
-    color: var(--color-text-secondary);
+  .app-shell-viewport {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 }
 

@@ -14,7 +14,6 @@ import {
   subscribeSpeechEvents,
 } from "../../utils/speechCoordination";
 import { Button } from "../ui/Button";
-import { Card } from "../ui/Card";
 
 export type VoiceInteractionMode = "dictation" | "conversation";
 
@@ -32,6 +31,7 @@ interface VoiceRecorderProps {
   voiceMode?: VoiceInteractionMode;
   onVoiceModeChange?: (mode: VoiceInteractionMode) => void;
   showModeSelector?: boolean;
+  compactComposer?: boolean;
   onConfirmTranscript: (editedTranscript: string) => void;
   onConversationTranscript?: (transcript: string) => Promise<void> | void;
   onBeforeStartRecording?: () => Promise<{ sessionId: string; guestToken: string } | null>;
@@ -59,6 +59,7 @@ export function VoiceRecorder({
   voiceMode = "dictation",
   onVoiceModeChange,
   showModeSelector = false,
+  compactComposer = false,
   onConfirmTranscript,
   onConversationTranscript,
   onBeforeStartRecording,
@@ -199,125 +200,139 @@ export function VoiceRecorder({
     setPhase("idle");
   }, [cleanupMedia]);
 
-  const startRecording = useCallback(async () => {
-    notifyMicrophoneStarting();
+  const startRecording = useCallback(
+    async (modeOverride?: VoiceInteractionMode) => {
+      if (modeOverride) {
+        voiceModeRef.current = modeOverride;
+        onVoiceModeChange?.(modeOverride);
+      }
+      notifyMicrophoneStarting();
 
-    if (!session || !guestToken) {
-      if (onBeforeStartRecording) {
-        const minted = await onBeforeStartRecording();
-        if (!minted) {
+      if (!session || !guestToken) {
+        if (onBeforeStartRecording) {
+          const minted = await onBeforeStartRecording();
+          if (!minted) {
+            return;
+          }
+          activeAuthRef.current = minted;
+        } else {
+          setErrorMessage(t("speech.sessionRequiredHint"));
+          setPhase("error");
           return;
         }
-        activeAuthRef.current = minted;
       } else {
-        setErrorMessage(t("speech.sessionRequiredHint"));
+        activeAuthRef.current = { sessionId: session.id, guestToken };
+      }
+
+      if (typeof window !== "undefined" && window.isSecureContext === false) {
+        setErrorMessage(t("speech.errors.unsupportedBrowser"));
         setPhase("error");
         return;
       }
-    } else {
-      activeAuthRef.current = { sessionId: session.id, guestToken };
-    }
 
-    if (
-      typeof window !== "undefined" &&
-      window.isSecureContext === false
-    ) {
-      setErrorMessage(t("speech.errors.unsupportedBrowser"));
-      setPhase("error");
-      return;
-    }
-
-    if (
-      typeof navigator === "undefined" ||
-      !navigator.mediaDevices ||
-      typeof navigator.mediaDevices.getUserMedia !== "function" ||
-      typeof MediaRecorder === "undefined"
-    ) {
-      setErrorMessage(t("speech.errors.unsupportedBrowser"));
-      setPhase("error");
-      return;
-    }
-
-    setErrorMessage(null);
-    setDraftTranscript("");
-    lastBlobRef.current = null;
-    canceledRef.current = false;
-    setPhase("requesting_mic");
-
-    try {
-      let stream: MediaStream;
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-          },
-        });
-      } catch (constraintErr) {
-        if (
-          constraintErr instanceof DOMException &&
-          constraintErr.name === "OverconstrainedError"
-        ) {
-          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        } else {
-          throw constraintErr;
-        }
+      if (
+        typeof navigator === "undefined" ||
+        !navigator.mediaDevices ||
+        typeof navigator.mediaDevices.getUserMedia !== "function" ||
+        typeof MediaRecorder === "undefined"
+      ) {
+        setErrorMessage(t("speech.errors.unsupportedBrowser"));
+        setPhase("error");
+        return;
       }
-      streamRef.current = stream;
 
-      const mimeType = chooseSupportedRecorderMime();
-      const recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
+      setErrorMessage(null);
+      setDraftTranscript("");
+      lastBlobRef.current = null;
+      canceledRef.current = false;
+      setPhase("requesting_mic");
 
-      chunksRef.current = [];
-      recorder.ondataavailable = (ev: BlobEvent) => {
-        if (ev.data && ev.data.size > 0) {
-          chunksRef.current.push(ev.data);
-        }
-      };
-
-      recorder.onstop = () => {
-        const wasCanceled = canceledRef.current;
-        const resolvedMime = recorder.mimeType || mimeType || "audio/webm";
-        const recordedBlob = new Blob(chunksRef.current, { type: resolvedMime });
-        chunksRef.current = [];
-        cleanupMedia();
-
-        if (wasCanceled) {
-          return;
-        }
-        const ext = resolvedMime.includes("ogg")
-          ? "ogg"
-          : resolvedMime.includes("aac")
-            ? "aac"
-            : resolvedMime.includes("mp4")
-              ? "m4a"
-              : "webm";
-        void uploadBlobForTranscription(recordedBlob, `voice-clip.${ext}`);
-      };
-
-      mediaRecorderRef.current = recorder;
-      recorder.start();
-      setElapsedSeconds(0);
-      setPhase("recording");
-
-      timerRef.current = window.setInterval(() => {
-        setElapsedSeconds((prev) => {
-          const next = prev + 1;
-          if (next >= MAX_RECORDING_SECONDS) {
-            stopRecording();
+      try {
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+        } catch (constraintErr) {
+          if (
+            constraintErr instanceof DOMException &&
+            constraintErr.name === "OverconstrainedError"
+          ) {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          } else {
+            throw constraintErr;
           }
-          return next;
-        });
-      }, 1000);
-    } catch (err) {
-      cleanupMedia();
-      setErrorMessage(mapSpeechError(err));
-      setPhase("error");
-    }
-  }, [cleanupMedia, guestToken, mapSpeechError, session, stopRecording, t, uploadBlobForTranscription]);
+        }
+        streamRef.current = stream;
+
+        const mimeType = chooseSupportedRecorderMime();
+        const recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType })
+          : new MediaRecorder(stream);
+
+        chunksRef.current = [];
+        recorder.ondataavailable = (ev: BlobEvent) => {
+          if (ev.data && ev.data.size > 0) {
+            chunksRef.current.push(ev.data);
+          }
+        };
+
+        recorder.onstop = () => {
+          const wasCanceled = canceledRef.current;
+          const resolvedMime = recorder.mimeType || mimeType || "audio/webm";
+          const recordedBlob = new Blob(chunksRef.current, { type: resolvedMime });
+          chunksRef.current = [];
+          cleanupMedia();
+
+          if (wasCanceled) {
+            return;
+          }
+          const ext = resolvedMime.includes("ogg")
+            ? "ogg"
+            : resolvedMime.includes("aac")
+              ? "aac"
+              : resolvedMime.includes("mp4")
+                ? "m4a"
+                : "webm";
+          void uploadBlobForTranscription(recordedBlob, `voice-clip.${ext}`);
+        };
+
+        mediaRecorderRef.current = recorder;
+        recorder.start();
+        setElapsedSeconds(0);
+        setPhase("recording");
+
+        timerRef.current = window.setInterval(() => {
+          setElapsedSeconds((prev) => {
+            const next = prev + 1;
+            if (next >= MAX_RECORDING_SECONDS) {
+              stopRecording();
+            }
+            return next;
+          });
+        }, 1000);
+      } catch (err) {
+        cleanupMedia();
+        setErrorMessage(mapSpeechError(err));
+        setPhase("error");
+      }
+    },
+    [
+      cleanupMedia,
+      guestToken,
+      mapSpeechError,
+      onBeforeStartRecording,
+      onVoiceModeChange,
+      session,
+      stopRecording,
+      t,
+      uploadBlobForTranscription,
+    ]
+  );
 
   const handleRetry = useCallback(() => {
     const cached = lastBlobRef.current;
@@ -346,155 +361,72 @@ export function VoiceRecorder({
   const noSession = (!session || !guestToken) && !allowWithoutSession;
   const blocked = disabled || noSession;
 
-  return (
-    <Card
-      variant="flat"
-      padding="sm"
-      className="rounded-[16px] border border-[#0D6862]/30 bg-[#F2FAF8] shadow-sm space-y-3"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span
-            className={`w-3 h-3 rounded-full ${
-              phase === "recording"
-                ? "bg-[#B91C1C] animate-pulse"
-                : ttsSpeaking || phase === "transcribing"
-                  ? "bg-[#075A92] animate-pulse"
-                  : "bg-[#0D6862]"
-            }`}
-            aria-hidden="true"
-          />
-          <span className="font-sans text-sm font-semibold text-[#1B365D]">
-            {t("speech.voiceInputHeading")} ({t(`locales.native.${locale}`)})
-          </span>
-          {ttsSpeaking ? (
-            <span
-              role="status"
-              className="px-2.5 py-0.5 rounded-full bg-[#E3F2FD] border border-[#94CAF0] font-sans text-xs font-semibold text-[#075A92]"
-            >
-              {t("speech.speakingStatus")}
-            </span>
-          ) : null}
-        </div>
-
-        <span className="font-sans text-xs text-[#475569]">
-          {t("speech.ephemeralNotice")}
-        </span>
-      </div>
-
-      {showModeSelector && onVoiceModeChange ? (
+  const statusOverlay = (
+    <>
+      {ttsSpeaking && phase === "idle" ? (
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white border border-[#CAD9E4] rounded-[12px] p-2"
-          role="radiogroup"
-          aria-label={t("speech.modes.groupLabel")}
+          role="status"
+          aria-live="polite"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E3F2FD] border border-[#94CAF0] text-xs font-sans font-semibold text-[#075A92]"
         >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={voiceMode === "dictation"}
-            onClick={() => onVoiceModeChange("dictation")}
-            className={`min-h-[52px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
-              voiceMode === "dictation"
-                ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D] shadow-sm"
-                : "bg-white border-transparent text-[#475569] hover:bg-[#F5F9FC]"
-            }`}
-          >
-            <span className="block font-sans text-xs sm:text-sm font-bold text-[#1B365D]">
-              ✎ {t("speech.modes.dictationLabel")}
-            </span>
-            <span className="block font-sans text-xs text-[#475569]">
-              {t("speech.modes.dictationHint")}
-            </span>
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={voiceMode === "conversation"}
-            onClick={() => onVoiceModeChange("conversation")}
-            className={`min-h-[52px] text-left px-3 py-2 rounded-[10px] border transition-colors ${
-              voiceMode === "conversation"
-                ? "bg-[#A8E6DB]/45 border-[#0D6862] text-[#1B365D] shadow-sm"
-                : "bg-white border-transparent text-[#475569] hover:bg-[#F5F9FC]"
-            }`}
-          >
-            <span className="block font-sans text-xs sm:text-sm font-bold text-[#0D6862]">
-              🎙 {t("speech.modes.conversationLabel")}
-            </span>
-            <span className="block font-sans text-xs text-[#475569]">
-              {t("speech.modes.conversationHint")}
-            </span>
-          </button>
+          <span className="w-2 h-2 rounded-full bg-[#075A92] animate-pulse" aria-hidden="true" />
+          <span>{t("speech.speakingStatus")}</span>
         </div>
       ) : null}
 
-      {noSession ? (
-        <p className="font-sans text-sm text-[#1B365D] bg-white border border-[#CAD9E4] rounded-[10px] p-3">
-          {t("speech.sessionRequiredHint")}
-        </p>
-      ) : null}
-
-      <div className="flex flex-wrap items-center gap-2.5">
-        {phase === "idle" || phase === "requesting_mic" ? (
-          <Button
-            variant="secondary"
-            size="md"
-            disabled={blocked}
-            isLoading={phase === "requesting_mic"}
-            onClick={() => void startRecording()}
-            className="w-full sm:w-auto min-h-[48px] !bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
-          >
-            ● {t("speech.startRecording")}
-          </Button>
-        ) : null}
-
-        {phase === "recording" ? (
-          <>
-            <span
-              role="status"
-              aria-live="polite"
-              className="px-3 py-1.5 rounded-full border border-[#785300]/30 bg-[#FFF4B5] font-sans text-xs sm:text-sm font-semibold text-[#785300]"
-            >
-              {t("speech.recordingLive", {
-                seconds: elapsedSeconds,
-                max: MAX_RECORDING_SECONDS,
-              })}
-            </span>
+      {phase === "recording" ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="bg-[#F2FAF8] border border-[#0D6862]/35 rounded-[12px] p-3 flex flex-wrap items-center justify-between gap-2"
+        >
+          <span className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-[#0D6862]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#B91C1C] animate-pulse" aria-hidden="true" />
+            {t("civicUi.composerListening", {
+              seconds: elapsedSeconds,
+              max: MAX_RECORDING_SECONDS,
+            })}
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="secondary"
               size="sm"
               onClick={stopRecording}
-              className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
+              className="!min-h-[48px] !bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
             >
-              <span aria-hidden="true">■</span> {t("speech.stopAndTranscribe")}
+              ■ {t("speech.stopAndTranscribe")}
             </Button>
-            <Button variant="danger" size="sm" onClick={cancelRecording}>
+            <Button variant="danger" size="sm" onClick={cancelRecording} className="!min-h-[48px]">
               ✕ {t("speech.cancelRecording")}
             </Button>
-          </>
-        ) : null}
-
-        {phase === "transcribing" ? (
-          <div className="flex items-center gap-2" role="status" aria-live="polite">
-            <Button variant="secondary" size="sm" isLoading disabled>
-              {t("speech.transcribing")}
-            </Button>
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
+
+      {phase === "transcribing" ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-3 flex items-center gap-2.5 font-sans text-sm font-medium text-[#1B365D]"
+        >
+          <span className="w-2.5 h-2.5 rounded-full bg-[#075A92] animate-pulse" aria-hidden="true" />
+          <span>{t("speech.transcribing")}</span>
+        </div>
+      ) : null}
 
       {phase === "error" && errorMessage ? (
         <div
           role="alert"
-          className="bg-[#FEE2E2] border border-[#B91C1C]/35 rounded-[12px] p-3 space-y-2 shadow-sm"
+          className="bg-[#FEE2E2] border border-[#B91C1C]/35 rounded-[12px] p-3 space-y-2"
         >
-          <p className="font-sans text-sm font-semibold text-[#B91C1C]">
+          <p className="font-sans text-sm font-semibold text-[#B91C1C] wrap-anywhere">
             ! {errorMessage}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="danger" size="sm" onClick={handleRetry}>
+            <Button variant="danger" size="sm" onClick={handleRetry} className="!min-h-[48px]">
               {t("speech.retryTranscribe")}
             </Button>
-            <Button variant="outline" size="sm" onClick={handleDiscard}>
+            <Button variant="outline" size="sm" onClick={handleDiscard} className="!min-h-[48px]">
               {t("common.close")}
             </Button>
           </div>
@@ -505,23 +437,20 @@ export function VoiceRecorder({
         <div
           role="region"
           aria-label={t("speech.editTranscriptLabel")}
-          className="bg-white border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-2.5 shadow-sm"
+          className="bg-[#F5F9FC] border border-[#075A92]/40 rounded-[12px] p-3 space-y-2.5"
         >
           <label
             htmlFor={transcriptBoxId}
-            className="block font-sans text-sm font-semibold text-[#1B365D]"
+            className="block font-sans text-xs sm:text-sm font-semibold text-[#1B365D]"
           >
             {t("speech.editTranscriptLabel")}
           </label>
-          <p className="font-sans text-xs sm:text-sm text-[#475569]">
-            {t("speech.editTranscriptHint")}
-          </p>
           <textarea
             id={transcriptBoxId}
             rows={2}
             value={draftTranscript}
             onChange={(e) => setDraftTranscript(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-base border border-[#CAD9E4] bg-[#F5F9FC] focus:bg-white focus:border-[#0D6862] text-[#1B365D] rounded-[10px] font-sans"
+            className="w-full px-3.5 py-2.5 text-base border border-[#CAD9E4] bg-white focus:border-[#0D6862] text-[#1B365D] rounded-[12px] font-sans"
           />
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -529,16 +458,83 @@ export function VoiceRecorder({
               size="sm"
               disabled={!draftTranscript.trim()}
               onClick={handleConfirm}
-              className="!bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
+              className="!min-h-[48px] !bg-[#0D6862] !text-white !border-[#0D6862] hover:!bg-[#09534E]"
             >
               {t("speech.useTranscript")}
             </Button>
-            <Button variant="outline" size="sm" onClick={handleDiscard}>
+            <Button variant="outline" size="sm" onClick={handleDiscard} className="!min-h-[48px]">
               {t("speech.discardTranscript")}
             </Button>
           </div>
         </div>
       ) : null}
-    </Card>
+    </>
+  );
+
+  // Unified composer inline controls: Dictation mic button + Voice Conversation button
+  if (compactComposer) {
+    return (
+      <div className="space-y-2 min-w-0">
+        {statusOverlay}
+        {phase === "idle" || phase === "requesting_mic" ? (
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              disabled={blocked}
+              onClick={() => void startRecording("dictation")}
+              aria-label={t("speech.modes.dictationLabel")}
+              title={t("speech.modes.dictationHint")}
+              className="min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-3.5 py-2 rounded-[12px] border border-[#CAD9E4] bg-white hover:bg-[#E3F2FD] text-[#1B365D] font-sans text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+            >
+              <svg className="w-4 h-4 text-[#075A92] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3" />
+                <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" strokeLinecap="round" />
+              </svg>
+              <span>{t("civicUi.composerDictateBtn")}</span>
+            </button>
+
+            {showModeSelector && onConversationTranscript ? (
+              <button
+                type="button"
+                disabled={blocked}
+                onClick={() => void startRecording("conversation")}
+                aria-label={t("speech.modes.conversationLabel")}
+                title={t("speech.modes.conversationHint")}
+                className="min-h-[44px] sm:min-h-[48px] px-3 sm:px-4 py-2 rounded-[12px] border border-[#0D6862] bg-[#0D6862] hover:bg-[#09534E] text-white font-sans text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors disabled:opacity-45 disabled:cursor-not-allowed shadow-sm"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 4v16M7 8v8M17 8v8M3 11v2M21 11v2" strokeLinecap="round" />
+                </svg>
+                <span>{t("civicUi.composerConvoBtn")}</span>
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  // Standalone voice panel (used gracefully if rendered independently outside unified composer)
+  return (
+    <div className="bg-[#F2FAF8] border border-[#0D6862]/25 rounded-[14px] p-3.5 space-y-2.5">
+      {statusOverlay}
+      {phase === "idle" || phase === "requesting_mic" ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Button
+            variant="secondary"
+            size="md"
+            disabled={blocked}
+            isLoading={phase === "requesting_mic"}
+            onClick={() => void startRecording("dictation")}
+            className="min-h-[48px] !bg-[#0D6862] !text-white !border-[#0D6862]"
+          >
+            {t("speech.startRecording")}
+          </Button>
+          <span className="font-sans text-xs text-[#475569]">
+            {t("speech.ephemeralNotice")}
+          </span>
+        </div>
+      ) : null}
+    </div>
   );
 }

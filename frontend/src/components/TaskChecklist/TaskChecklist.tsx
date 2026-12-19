@@ -85,13 +85,15 @@ export function TaskChecklist({
             key={task.id}
             variant={isCurrent ? "surface" : isDone ? "cream" : "surface"}
             padding="md"
-            className={`space-y-3 ${isCurrent ? "border-l-[6px] border-l-[#0D6862]" : ""}`}
+            className={`space-y-3 rounded-[14px] ${
+              isCurrent ? "border-[#0D6862] ring-2 ring-[#A8E6DB]/60" : ""
+            }`}
           >
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-3 min-w-0">
               <div className="space-y-1.5 min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 bg-[#1B365D] text-white font-mono text-xs font-bold">
-                    #{String(task.order).padStart(2, "0")}
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1B365D] text-white font-sans text-xs font-bold">
+                    {task.order}
                   </span>
                   <StatusBadge tone={taskStatusTone(task.status)} size="sm">
                     {t(`applyPlanner.statuses.${task.status}`)}
@@ -101,22 +103,17 @@ export function TaskChecklist({
                       ? t("applyPlanner.mandatoryBadge")
                       : t("applyPlanner.optionalBadge")}
                   </StatusBadge>
-                  <span className="font-mono text-xs font-bold uppercase text-[#475569]">
+                  <span className="font-sans text-xs font-medium text-[#475569]">
                     {typeLabel}
                   </span>
-                  {isCurrent ? (
-                    <span className="px-2 py-0.5 bg-[#FFF4B5] border border-[#CAD9E4] font-mono text-xs font-black uppercase text-[#1B365D]">
-                      ACTIVE RESUME STEP
-                    </span>
-                  ) : null}
                 </div>
 
-                <h3 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+                <h3 className="font-sans text-base sm:text-lg font-bold text-[#1B365D] wrap-anywhere">
                   {task.localized_title}
                 </h3>
 
                 {depTitles.length > 0 ? (
-                  <p className="font-mono text-xs text-[#475569]">
+                  <p className="font-sans text-xs text-[#475569] wrap-anywhere">
                     {t("depGraph.prereqsLabel")}: {depTitles.join(" · ")}
                   </p>
                 ) : null}
@@ -127,6 +124,7 @@ export function TaskChecklist({
                 size="sm"
                 onClick={() => toggleExpand(task.id)}
                 aria-expanded={isExpanded}
+                className="shrink-0"
               >
                 {isExpanded ? t("applyPlanner.collapseBtn") : t("applyPlanner.expandBtn")}
               </Button>

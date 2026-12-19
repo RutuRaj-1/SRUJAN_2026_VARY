@@ -260,20 +260,21 @@ class DependencyResolutionService:
                     if mem.status == "CONFIRMED_PRESENT":
                         completed_count += 1
 
-        def is_doc_confirmed(doc_id: str) -> bool:
-            mem = member_by_doc.get(doc_id)
-            if mem is not None:
-                return mem.status == "CONFIRMED_PRESENT"
-            # Check session's persisted checks for upstream supporting docs outside main group
-            checks = self._repo.query(
+        session_confirmed_doc_ids: set[str] = {
+            c["document_type_id"]
+            for c in self._repo.query(
                 "document_checks",
                 context,
                 QueryOptions(filters=[QueryFilter(field="session_id", op="==", value=session_doc.id)]),
             )
-            return any(
-                c.get("document_type_id") == doc_id and c.get("status") == "CONFIRMED_PRESENT"
-                for c in checks
-            )
+            if isinstance(c.get("document_type_id"), str) and c.get("status") == "CONFIRMED_PRESENT"
+        }
+
+        def is_doc_confirmed(doc_id: str) -> bool:
+            mem = member_by_doc.get(doc_id)
+            if mem is not None:
+                return mem.status == "CONFIRMED_PRESENT"
+            return doc_id in session_confirmed_doc_ids
 
         def pick_service_edge_for_doc(doc_id: str) -> tuple[DependencyEdgeDoc | None, DependencyRelation | None]:
             mem = member_by_doc.get(doc_id)

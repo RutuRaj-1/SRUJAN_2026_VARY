@@ -43,17 +43,12 @@ foreach ($port in @($previewPort, $apiPort)) {
   }
 }
 
-if ($state.mode -eq "emulator") {
-  $env:APP_ENV = "test"
-  $env:DEMO_MODE = "true"
-  $env:FIREBASE_PROJECT_ID = "demo-jansetu-ai"
-  $env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8088"
-  $env:GOOGLE_APPLICATION_CREDENTIALS = " "
-} else {
-  $env:APP_ENV = "development"
-  $env:DEMO_MODE = "false"
-  $env:FIRESTORE_EMULATOR_HOST = " "
-}
+# Always keep rebuild strictly in persistent Firestore Emulator mode (never live Firestore).
+$env:APP_ENV = "development"
+$env:DEMO_MODE = "true"
+$env:FIREBASE_PROJECT_ID = "demo-jansetu-ai"
+$env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8088"
+$env:GOOGLE_APPLICATION_CREDENTIALS = " "
 $env:PREVIEW_PORT = "$previewPort"
 $env:PREVIEW_API_TARGET = "http://127.0.0.1:$apiPort"
 $env:FRONTEND_ORIGINS = "$tunnelUrl,http://127.0.0.1:$previewPort,http://localhost:$previewPort"

@@ -18,7 +18,6 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { ConversationLayout, type ConversationTurn } from "../ui/ConversationLayout";
 import { ErrorBanner } from "../ui/ErrorBanner";
-import { StatusBadge } from "../ui/StatusBadge";
 
 interface StageAssistantPanelProps {
   stage: WorkflowStage;
@@ -175,16 +174,12 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
   return (
     <section
       aria-label={t("copilot.badge")}
-      className="border-t-3 border-[#CAD9E4] pt-4 space-y-3"
+      className="border-t border-[#CAD9E4] pt-4 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#E3F2FD] border border-[#CAD9E4] p-3 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge tone="active" size="sm">
-            {t("copilot.badge")}
-          </StatusBadge>
-          <span className="font-mono text-xs font-bold text-[#1B365D]">
-            {t("copilot.modeIndicator", { stage })}
-          </span>
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F5F9FC] border border-[#CAD9E4] rounded-[14px] p-3.5">
+        <div className="min-w-0">
+          <p className="font-sans text-sm font-bold text-[#1B365D]">{t("copilot.title")}</p>
+          <p className="font-sans text-xs text-[#475569]">{t("copilot.subtitle")}</p>
         </div>
         <Button
           variant={open ? "outline" : "secondary"}
@@ -209,37 +204,30 @@ export function StageAssistantPanel({ stage }: StageAssistantPanelProps) {
           {confirmedNote ? (
             <div
               role="status"
-              className="bg-[#A8E6DB]/45 border border-[#0D6862]/30 rounded-[10px] p-3 font-sans text-sm font-semibold text-[#0D6862]"
+              className="bg-[#F2FAF8] border border-[#0D6862]/30 rounded-[12px] p-3 font-sans text-sm font-semibold text-[#0D6862]"
             >
               ✓ {confirmedNote}
             </div>
           ) : null}
 
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setComposerText(quickPrompt)}
+              className="min-h-[44px] text-left px-3.5 py-2 bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] font-sans text-xs sm:text-sm text-[#1B365D] hover:bg-[#E3F2FD] transition-colors"
+            >
+              “{quickPrompt}”
+            </button>
+          </div>
+
           <ConversationLayout
-            contextTitle={t("copilot.title")}
-            contextSubtitle={t("copilot.subtitle")}
-            initialPromptText={t("copilot.greeting")}
-            modeLabel={t("copilot.modeIndicator", { stage })}
+            hideRail
             composerPlaceholder={t("copilot.composerPlaceholder")}
             composerText={composerText}
             onComposerTextChange={setComposerText}
             turns={turns}
             isSubmitting={submitting}
             onSendMessage={handleSend}
-            extraRailContent={
-              <div className="space-y-1.5">
-                <p className="font-sans text-xs font-semibold text-[#475569]">
-                  {t("copilot.quickPromptsLabel")}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setComposerText(quickPrompt)}
-                  className="w-full text-left p-2.5 bg-white border border-[#CAD9E4] rounded-[10px] font-sans text-xs sm:text-sm text-[#1B365D] hover:bg-[#E3F2FD] hover:border-[#94CAF0] transition-colors"
-                >
-                  “{quickPrompt}”
-                </button>
-              </div>
-            }
           >
             {latestResponse ? (
               <div className="space-y-3">

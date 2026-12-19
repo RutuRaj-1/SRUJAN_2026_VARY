@@ -1,68 +1,40 @@
-# Soft Civic Minimalism UI/UX Design System & Architectural Blueprint
+# JANSETU AI — Civic Conversational Minimalism Design System
 
-**Design Philosophy:** **Soft Civic Minimalism** — calm light-sky canvases (`#F5F9FC`), crisp white cards (`#FFFFFF`), selected sky highlights (`#E3F2FD`), soft hairline borders (`#CAD9E4`), subtle diffused ambient elevation shadows, `10–16px` friendly rounded corners, approachable human-first typography (**Space Grotesk** + multi-script **Noto Sans**), and prominent accessible **Teal (`#0D6862`)** voice controls designed for Indian citizens across desktop, tablet, and mobile.
-
----
-
-## 1. Core Design Principles & Visual Identity
-
-1. **Calm Approachability Over Stark Rigidity:** Replace heavy black outlines, `0px` corners, and harsh offset shadows with `1px`–`1.5px` subtle borders (`#CAD9E4`), ambient slate-navy shadows, and generous whitespace (`p-4`/`p-6`) that lowers cognitive load for first-time citizens.
-2. **Smooth 10–16px Geometry:**
-   - **Buttons, Inputs, Badges & Language Chips (`10px` / `--radius-button`):** Friendly, legible interactive targets without pill bloat or harsh square edges.
-   - **Standard Cards & Callouts (`12px` / `--radius-card`):** Clean separation over the `#F5F9FC` canvas.
-   - **Elevated Panels, Drawers & Audio Consoles (`16px` / `--radius-panel`):** Soft hierarchy for primary workflows and copilot workspaces.
-3. **Human-First Multilingual Typography:**
-   - **Primary Sans (`font-sans`):** `'Space Grotesk'`, `'Noto Sans Devanagari'`, `'Noto Sans Bengali'`, `'Noto Sans Telugu'`, `'Noto Sans Tamil'`, `'Noto Sans Gujarati'`, `system-ui`, `sans-serif`. Used for headings, navigation, status pills, buttons, card titles, and descriptions in natural sentence/title case (avoiding jarring ALL-CAPS technical jargon).
-   - **Monospace (`font-mono`):** `'JetBrains Mono'` reserved strictly for reference codes, masked IDs (`XXXX-XXXX-9012`), rupee amounts, and version strings (`v1`).
-4. **Teal-Anchored Voice Accessibility (`#0D6862`):** Voice recording triggers, active playback consoles, spoken guidance panels, and audio status pills consistently use `#0D6862` accents with `#A8E6DB` soft mint highlights so citizens immediately recognize where to speak or listen.
-5. **High-Contrast WCAG Semantics:** Preserve clear AAA/AA text contrast (`#1B365D` primary navy on `#FFFFFF` / `#F5F9FC` / `#E3F2FD`, `#475569` secondary slate, `#785300` on `#FFF4B5` amber notices, `#0D6862` on `#A8E6DB` mint readiness badges, and `#B91C1C` on `#FEE2E2` alerts), pairing color with descriptive text labels and icons rather than color alone.
+**Design Philosophy:** **Civic Conversational Minimalism** — spacious pure white primary canvas (`#FFFFFF`), calm secondary light-sky wash (`#F5F9FC`), deep navy headings (`#1B365D`), Civic Blue primary actions (`#075A92`), Teal voice & positive readiness anchors (`#0D6862`), selected highlights (`#E3F2FD`), subtle hairline borders (`#CAD9E4`), an `8px` spatial rhythm, and `12–16px` rounded geometry designed for low cognitive load from `320px` smartphones up to `1920px` desktops.
 
 ---
 
-## 2. Design Tokens Reference
+## 1. Core Principles
 
-### 2.1 Color Palette (`frontend/src/index.css` `@theme` & `:root`)
+1. **Conversation First, Chrome Second:** Keep global chrome minimal — one compact single-row sticky header (brand, language picker button, menu trigger) plus a sleek single-line active step bar & expandable 7-step navigator. Never consume a third of a mobile viewport with stacked badges, raw session IDs, or API versions.
+2. **Low Cognitive Load via Progressive Disclosure:** Show one clear focus per step. Move platform background, 5-domain overviews, privacy details, PWA installation, and 7-step tutorials into a clean **How It Works** sheet/drawer rather than multi-thousand-pixel landing walls.
+3. **Calm `8px` Spatial Rhythm & Restrained Surfaces:** Use `#FFFFFF` as primary page background, `#F5F9FC` as subtle container surface (bubbles, composer tray, grouped options, drawers), hairline `1px` borders (`#CAD9E4`), soft shadows (`0 2px 10px rgba(27,54,93,0.06)`), and consistent `12px–16px` corner radii (`100%` avoiding stacked cards-inside-cards).
+4. **Voice-First Clarity (`#0D6862`):** Keep text input, **Mic Dictation** (STT -> editable text), and prominent **Voice Conversation** (two-way STT -> AI -> TTS) inside **one** unified bottom-anchored composer with explicit Listening, Processing, Speaking, Retry, and Cancel states and strict mutual exclusion between mic recording and speaker playback.
+5. **Multilingual Regional Typography (`7` Locales):** Primary sans-serif stack pairs `'Space Grotesk'` with regional Google Noto Sans fonts (`'Noto Sans Devanagari'`, `'Noto Sans Bengali'`, `'Noto Sans Telugu'`, `'Noto Sans Tamil'`, `'Noto Sans Gujarati'`) with generous line height (`1.6–1.7`) so Indic conjuncts and matras never clip.
 
-| CSS Token | Hex Value | Visual Role | Usage Guidelines |
+---
+
+## 2. Design Tokens Reference (`frontend/src/index.css`)
+
+| Role | Token | Value | Notes |
 |---|---|---|---|
-| `--color-brand-navy` | `#1B365D` | Brand Navy / Primary Ink | Headings, primary copy, dark utility pills, active nav focus text |
-| `--color-primary` | `#075A92` | Primary Civic Blue | Primary CTAs, active step completion, focus outlines (`2px`), active links |
-| `--color-secondary` | `#0D6862` | Secondary Voice & Success Teal | Voice recording/playback triggers, current step indicator, `PASS` / verified readiness |
-| `--color-background` | `#F5F9FC` | Soft Canvas | Global page canvas, sidebar background, subtle nested inset zones |
-| `--color-surface` | `#FFFFFF` | Card Surface | Scheme cards, question cards, checklists, form controls |
-| `--color-surface-highlight` | `#E3F2FD` | Selected / Interactive Highlight | Selected language/option cards, hover fills, neutral chips |
-| `--color-border` | `#CAD9E4` | Hairline Structural Border | Subtle card outlines, dividers, input edges (`1px`–`1.5px`) |
-| `--color-sky` | `#94CAF0` | Sky Accent | Active border focus ring accent, soft badge outlines |
-| `--color-mint` | `#A8E6DB` | Mint Accent | Verified ready badges, voice-listening surface highlight |
-| `--color-yellow` | `#FFF4B5` | Soft Warning / Notice Surface | Caution banners, unconfirmed OCR/voice drafts, machine-translation disclosure |
-| `--color-text-secondary` | `#475569` | Secondary Slate | Helper captions, breadcrumbs, secondary labels |
-| `--color-error` | `#B91C1C` | Accessible Alert Red | Validation errors, destructive confirmation, `FAIL` unmet rule callouts |
-
-### 2.2 Semantic Status & Pill States
-
-| Semantic State | Surface | Ink | Border |
-|---|---|---|---|
-| `active` / Ready / Eligible | `bg-[#A8E6DB]/45` | `text-[#0D6862]` | `border border-[#0D6862]/30` |
-| `prototype` / Draft Notice | `bg-[#FFF4B5]` | `text-[#785300]` | `border border-[#785300]/25` |
-| `warning` / Action Needed | `bg-[#FFF4B5]` | `text-[#785300]` | `border border-[#785300]/35` |
-| `error` / Unmet / Alert | `bg-[#FEE2E2]` | `text-[#B91C1C]` | `border border-[#B91C1C]/30` |
-| `not_configured` / Unavailable | `bg-[#F5F9FC]` | `text-[#475569]` | `border border-[#CAD9E4]` |
-| `neutral` | `bg-[#E3F2FD]` | `text-[#1B365D]` | `border border-[#CAD9E4]` |
-
-### 2.3 Elevation & Corners
-
-- `--radius-button: 10px` — buttons, form inputs, tabs, inline language pills, badges.
-- `--radius-card: 12px` — standard `Card`, `SchemeCard`, `QuestionCard`, `DocumentChecklist`, alerts.
-- `--radius-panel: 16px` — drawers, `AudioPlayer` / `VoiceRecorder` consoles, highlighted onboarding panels.
-- `--shadow-soft`: `0 2px 8px rgba(27, 54, 93, 0.06)` (cards & interactive controls).
-- `--shadow-panel`: `0 6px 20px rgba(27, 54, 93, 0.08)` (selected/active panels & drawers).
-- Respect `@media (prefers-reduced-motion: reduce)` by disabling transforms/pulse motion automatically.
+| **Primary Accent** | `--color-primary` | `#075A92` | Primary CTAs, focus rings, completed step progress, send button |
+| **Brand & Heading Ink** | `--color-brand-navy` | `#1B365D` | Headings, wordmark, high-contrast body text |
+| **Primary Canvas** | `--color-background` | `#FFFFFF` | Main viewport & uncluttered reading background |
+| **Secondary Surface** | `--color-surface-secondary` | `#F5F9FC` | Assistant message bubbles, composer dock, input wells, sheets |
+| **Positive / Voice Teal** | `--color-secondary` | `#0D6862` | Voice conversation trigger, listening/speaking states, `PASS` badges |
+| **Selected Surface** | `--color-surface-highlight` | `#E3F2FD` | Active language card, checked options, user message bubble accent |
+| **Hairline Border** | `--color-border` | `#CAD9E4` | Subtle `1px` card, divider, and input borders |
+| **Secondary Slate Ink** | `--color-text-secondary` | `#475569` | Captions, muted metadata, timestamps |
+| **Soft Amber Notice** | `--color-yellow` / `--color-warning` | `#FFF4B5` / `#785300` | Caution banners, unverified dates, machine-translation notices |
+| **Accessible Alert Red** | `--color-error` | `#B91C1C` | Validation errors, unmet mandatory criteria, destructive actions |
+| **Radius Scale** | `--radius-card` / `--radius-panel` | `12px` / `16px` | Consistent smooth rounding (`12px` controls/cards, `16px` panels/drawers) |
 
 ---
 
-## 3. Component & Journey Architecture Guidelines
+## 3. Layout & Responsive Architecture Rules
 
-- **Minimal Header & Horizontal Seven-Step Navigation (`AppLayout.tsx`, `ProgressIndicator.tsx`):** Clean sticky header without a permanent sidebar, housing brand identity, compact 7-locale switcher + `All languages` modal trigger (`LanguageSelectionModal`), session status/reset control, and `/api/v1/health` badge. Immediately below sits the horizontal 7-step navigation box (`01 Need` at `/` & `/need` through `07 Follow-up` at `/follow-up`) with capsule progress segments (`#075A92` completed, `#0D6862` current, `#FFFFFF` upcoming) and clear progression gates.
-- **Unified Voice-First Home & Need Workspace (`NeedIntakePage.tsx`):** Combines first-time consent/preferences, localized `"What is your problem today?"` greeting, dual-mode voice console (**Voice Dictation** editable transcript + **Voice Conversation** auto-speak without mic/speaker overlap), persisted Firestore conversation stream (`conversation_turns` with inline `SchemeCard`s, clarifying questions, and next actions), and five calm explanatory sections below (About, Five Domains, 7-Step Process, Voice Accessibility, Privacy).
-- **Voice Components (`VoiceRecorder.tsx`, `AudioPlayer.tsx`):** Rounded `12–16px` teal-accented cards (`border-[#0D6862]/25`), intuitive Record / Cancel / Stop & Transcribe / Play / Pause controls with `speechCoordination.ts` mutual exclusion between mic capture and TTS playback, and editable draft transcript box for dictation mode.
-- **Stage Workspaces (`/need` through `/follow-up`):** Soft `#FFFFFF` cards separated by subtle `#CAD9E4` hairlines and generous vertical rhythm, clear citizen-language labels (avoiding internal code/enum strings in primary headings), expandable scheme details, intuitive dependency order cards, and non-fabricated `CITIZEN-REPORTED` timeline badges.
+- **Mobile-First Breakpoints (`320px` -> `1920px`):** Root conversational workspace centers inside `max-w-[800px]` on tablet/desktop (`max-w-[960px]`–`1040px` only where side-by-side comparison tables or document/detail grids benefit). Never stretch paragraphs or chat inputs edge-to-edge on `1440px–1920px` screens.
+- **Single Primary Scroll Flow:** Establish one primary document scroll container per route with dynamic viewport sizing (`min-height: 100vh; min-height: 100dvh;`) and `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`. Never rely on global `overflow-x: hidden` to hide layout bugs; enforce `min-width: 0; min-height: 0;` and `overflow-wrap: anywhere` on URLs and scheme names.
+- **Touch Targets & Keyboard Resilience:** Every interactive composer action, answer option, modal tile, and header utility maintains at least `44px–48px` hit targets (`min-h-[48px]` inside the primary composer & choice buttons) with zero fixed-footer overlap when the virtual keyboard opens (`visualViewport` / `dvh` aware spacing).
+- **Accessible Semantics:** Visible `2px` focus rings (`#075A92`), `role="dialog"` focus traps, `prefers-reduced-motion` support, and clear separation between confirmed citizen facts, preliminary eligibility, document readiness, and self-reported follow-up status.

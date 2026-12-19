@@ -241,7 +241,7 @@ describe("Stage 3 /schemes Expandable Verified Scheme Details UI", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_det_001") && method === "GET") {
         return jsonResp({
           id: "sess_det_001",
@@ -329,12 +329,20 @@ describe("Stage 3 /schemes Expandable Verified Scheme Details UI", () => {
     const extLinks = Array.from(container.querySelectorAll('a[target="_blank"]'));
     expect(extLinks.every((a) => a.getAttribute("rel") === "noopener noreferrer")).toBe(true);
 
-    // Language switch automatically refreshes details in Marathi
-    const marathiBtn = Array.from(container.querySelectorAll("button")).find(
-      (b) => b.textContent?.trim() === "मराठी"
+    // Language switch via header language modal automatically refreshes details in Marathi
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const marathiBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (b) => b.textContent?.includes("मराठी")
     );
     await act(async () => {
       marathiBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(container.textContent).toContain("राजर्षी शाहू शुल्क शिष्यवृत्ती");
 

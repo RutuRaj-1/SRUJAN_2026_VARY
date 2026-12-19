@@ -182,8 +182,8 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
       setter?.call(composer, "Senior citizen pension help");
       composer.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    const submitBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("Find Matching Schemes")
+    const submitBtn = Array.from(container.querySelectorAll('button[type="submit"]')).find((b) =>
+      b.textContent?.includes("Send")
     );
     await act(async () => {
       submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -199,19 +199,30 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
     await act(async () => {
       checkboxes[0]?.click();
     });
+    const sendAfterConsent = Array.from(container.querySelectorAll('button[type="submit"]')).find((b) =>
+      b.textContent?.includes("Send")
+    );
     await act(async () => {
-      submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      sendAfterConsent?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     expect(postSessionCount).toBe(1);
     expect(container.textContent).toContain("Verified senior pension matches are ready.");
 
-    // Switch locale mid-journey to Hindi -> preserves confirmed_facts_count & calls PATCH
-    const hindiSwitch = Array.from(container.querySelectorAll("header button")).find(
-      (btn) => btn.textContent?.trim() === "हिन्दी"
+    // Switch locale mid-journey to Hindi via header language modal trigger -> preserves confirmed_facts_count & calls PATCH
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const hindiSwitch = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (btn) => btn.textContent?.includes("हिन्दी")
     );
     expect(hindiSwitch).toBeTruthy();
     await act(async () => {
       hindiSwitch?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label*="Close"]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("hi-IN");
     expect(createdSession.locale).toBe("hi-IN");
@@ -271,7 +282,8 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
     });
 
     expect(container.textContent).toContain("Welcome back");
-    expect(container.textContent).toContain("sess_resumed_999");
+    expect(container.textContent).toContain("Eligibility Assessment");
+    expect(container.textContent).not.toContain("sess_resumed_999");
 
     // Verify invalid 403 session token wipes credentials safely
     await act(async () => {
@@ -312,8 +324,8 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(makeJsonResponse(MOCK_HEALTH));
 
     const routes = [
-      { path: "/", expected: "Voice-First Government Scheme Assistant" },
-      { path: "/need", expected: "Voice-First Government Scheme Assistant" },
+      { path: "/", expected: "What government service or problem can we help you with today?" },
+      { path: "/need", expected: "What government service or problem can we help you with today?" },
       { path: "/eligibility", expected: "Stage 2" },
       { path: "/schemes", expected: "Stage 3" },
       { path: "/apply", expected: "Stage 4" },
@@ -355,6 +367,12 @@ describe("JANSETU AI Unified Voice-First App Shell", () => {
     });
     const nav = container.querySelector("nav");
     expect(nav).toBeTruthy();
+    const stepsToggle = Array.from(nav!.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Steps")
+    );
+    await act(async () => {
+      stepsToggle?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
     const disabledSteps = nav!.querySelectorAll('button[aria-disabled="true"]');
     expect(disabledSteps.length).toBe(6); // Steps 2..7 locked until Step 1 completes
   });

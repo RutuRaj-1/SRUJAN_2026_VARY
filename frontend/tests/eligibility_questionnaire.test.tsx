@@ -294,7 +294,7 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_elig_001") && method === "GET") {
         return jsonResp(sessionBase());
       }
@@ -420,6 +420,11 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
     });
     expect(answerCalls).toBe(1);
     expect(incomeConfirmed).toBe(200000);
+    // Expand saved answers drawer to verify persisted value & provenance badge
+    const reviewSummary = container.querySelector("details summary");
+    await act(async () => {
+      reviewSummary?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
     expect(container.textContent).toContain("200000 INR");
     expect(container.textContent).toContain("VOICE CONFIRMED");
 
@@ -443,18 +448,26 @@ describe("Stage 2 /eligibility Adaptive Questionnaire UI", () => {
     const numInput = container.querySelector('input[type="number"]') as HTMLInputElement;
     expect(numInput.value).toBe("200000");
 
-    // Language switch to Marathi preserves confirmed fact cleanly
+    // Language switch to Marathi via language modal preserves confirmed fact cleanly
     const cancelBtn = Array.from(container.querySelectorAll("button")).find((b) =>
       b.textContent?.includes("Cancel Edit")
     );
     await act(async () => {
       cancelBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
-    const marathiBtn = Array.from(container.querySelectorAll("button")).find(
-      (b) => b.textContent?.trim() === "मराठी"
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const marathiBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (b) => b.textContent?.includes("मराठी")
     );
     await act(async () => {
       marathiBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(container.textContent).toContain("200000 INR");
 

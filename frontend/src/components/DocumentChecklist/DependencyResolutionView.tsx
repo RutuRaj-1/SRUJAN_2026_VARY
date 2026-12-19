@@ -101,9 +101,9 @@ export function DependencyResolutionView({
         <AudioPlayer text={resolution.voice_summary_text} locale={locale} />
       </Card>
 
-      {/* Interactive Directed Dependency Graph Visualization */}
+      {/* Directed Dependency Graph (Interactive on Desktop, Ordered Vertical Cards on Mobile) */}
       {resolution.graph_nodes.length > 0 ? (
-        <Card variant="surface" padding="md" className="rounded-[12px] border border-[#CAD9E4] space-y-4">
+        <Card variant="surface" padding="md" className="rounded-[14px] border border-[#CAD9E4] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#CAD9E4]">
             <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
               {t("depGraph.graphTitle")}
@@ -126,8 +126,32 @@ export function DependencyResolutionView({
             </div>
           </div>
 
-          {/* Interactive Nodes Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          {/* Mobile: Ordered Step Sequence Instead of Graph Grid */}
+          <ol className="md:hidden space-y-2.5">
+            {visibleNodes.map((node, idx) => (
+              <li
+                key={`mob_${node.node_id}`}
+                className="flex items-start gap-3 p-3 rounded-[12px] border border-[#CAD9E4] bg-[#F5F9FC]"
+              >
+                <span className="w-6 h-6 rounded-full bg-white border border-[#CAD9E4] text-xs font-bold text-[#1B365D] flex items-center justify-center shrink-0">
+                  {idx + 1}
+                </span>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-sans text-sm font-bold text-[#1B365D] wrap-anywhere">
+                      {node.label}
+                    </span>
+                    <StatusBadge tone={nodeTone(node.status)} size="sm">
+                      {t(`depGraph.status.${node.status}`)}
+                    </StatusBadge>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {/* Tablet/Desktop Interactive Nodes Grid */}
+          <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-3 gap-3">
             {visibleNodes.map((node) => {
               const isSelected = selectedNodeId === node.node_id;
               return (
@@ -162,7 +186,7 @@ export function DependencyResolutionView({
                       {t(`depGraph.status.${node.status}`)}
                     </StatusBadge>
                   </div>
-                  <p className="font-sans text-sm font-bold leading-snug">
+                  <p className="font-sans text-sm font-bold leading-snug wrap-anywhere">
                     {node.label}
                   </p>
                   {node.node_type === "document_type" ? (
@@ -183,7 +207,7 @@ export function DependencyResolutionView({
 
           {/* Directed Edges List */}
           {visibleEdges.length > 0 ? (
-            <ul className="space-y-2 pt-3 border-t border-[#CAD9E4] font-sans text-xs sm:text-sm">
+            <ul className="hidden md:block space-y-2 pt-3 border-t border-[#CAD9E4] font-sans text-xs sm:text-sm">
               {visibleEdges.map((edge) => {
                 const fromLabel = nodesById.get(edge.from_node_id)?.label ?? edge.from_node_id;
                 const toLabel = nodesById.get(edge.to_node_id)?.label ?? edge.to_node_id;
@@ -199,7 +223,7 @@ export function DependencyResolutionView({
                     }`}
                   >
                     <span className="font-semibold">{fromLabel}</span>
-                    <span className="px-2 py-0.5 rounded-[6px] bg-[#E3F2FD] text-[#075A92] border border-[#CAD9E4] font-mono text-xs">
+                    <span className="px-2 py-0.5 rounded-[6px] bg-[#E3F2FD] text-[#075A92] border border-[#CAD9E4] font-sans text-xs font-semibold">
                       {edge.relation} →
                     </span>
                     <span className="font-semibold">{toLabel}</span>

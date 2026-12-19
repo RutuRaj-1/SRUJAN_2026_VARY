@@ -37,7 +37,7 @@ describe("fetchHealth", () => {
 
     const result = await fetchHealth();
     expect(fetchSpy).toHaveBeenCalledWith(
-      expect.stringMatching(/\/api\/v1\/health\?probe=true$/),
+      expect.stringMatching(/\/api\/v1\/health$/),
       expect.objectContaining({ method: "GET" })
     );
     expect(result.status).toBe("ok");

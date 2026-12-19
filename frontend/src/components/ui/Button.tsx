@@ -33,9 +33,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-[44px] text-sm px-3.5 py-2 gap-1.5",
-  md: "min-h-[46px] text-base px-5 py-2.5 gap-2",
-  lg: "min-h-[50px] text-lg px-6 py-3 gap-2.5",
+  sm: "min-h-[44px] text-sm px-4 py-2 gap-1.5",
+  md: "min-h-[48px] text-base px-5 py-2.5 gap-2",
+  lg: "min-h-[52px] text-base sm:text-lg px-6 py-3 gap-2.5",
 };
 
 export function Button({
@@ -55,7 +55,7 @@ export function Button({
       type={type}
       disabled={isDisabled}
       aria-busy={isLoading || undefined}
-      className={`inline-flex items-center justify-center font-sans font-semibold transition-all duration-150 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#94CAF0] focus:ring-offset-1 disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none select-none active:scale-[0.99] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-sans font-semibold transition-colors duration-150 rounded-[12px] min-w-0 focus:outline-none focus:ring-2 focus:ring-[#94CAF0] focus:ring-offset-1 disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none select-none active:scale-[0.99] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       {isLoading ? (

@@ -283,26 +283,23 @@ describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () =
       await vi.dynamicImportSettled();
     });
 
-    // Verify welcome prompt + all 5 domain cards + explanatory sections below workspace
-    expect(container.textContent).toContain("What is your problem today?");
-    expect(container.textContent).toContain("About JANSETU AI");
-    expect(container.textContent).toContain("7-Step Citizen Guidance Process");
-    expect(container.textContent).toContain("Voice Accessibility in 7 Languages");
-    expect(container.textContent).toContain("Privacy & Safety Practices");
+    // Verify conversation-first welcome prompt & featured example prompts on /, plus How It Works modal link
+    expect(container.textContent).toContain("What government service or problem can we help you with today?");
+    expect(container.textContent).toContain("How it works");
     expect(container.textContent).toContain("Social Welfare & Pensions");
     expect(container.textContent).toContain("Education & Scholarships");
 
-    // Click "Try Example Query" for Education domain (4th example button)
-    const exampleBtns = Array.from(container.querySelectorAll("button")).filter((b) =>
-      b.textContent?.includes("Try Example Query")
+    // Click an example prompt for Education domain (2nd featured example button)
+    const exampleBtn = Array.from(container.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Education & Scholarships")
     );
-    expect(exampleBtns.length).toBe(5);
+    expect(exampleBtn).toBeTruthy();
     await act(async () => {
-      exampleBtns[3]?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      exampleBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
 
-    const submitBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("Find Matching Schemes")
+    const submitBtn = Array.from(container.querySelectorAll('button[type="submit"]')).find((b) =>
+      b.textContent?.includes("Send")
     );
     await act(async () => {
       submitBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -514,7 +511,7 @@ describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () =
 
     // 2. Voice dictation -> editable transcript -> submit -> no-match reply
     const speakBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("बोलून नोंदवा")
+      b.textContent?.includes("बोलून लिहा")
     );
     await act(async () => {
       speakBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -531,21 +528,25 @@ describe("Unified / and /need Voice-First Workspace & Persisted Discovery", () =
     await act(async () => {
       useTranscriptBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
-    const submitVoiceSearchBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("योग्य योजना शोधा")
+    const submitVoiceSearchBtn = Array.from(container.querySelectorAll('button[type="submit"]')).find((b) =>
+      b.textContent?.includes("पाठवा")
     );
     await act(async () => {
       submitVoiceSearchBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     expect(container.textContent).toContain("जुळणारी पडताळणीकृत योजना आढळली नाही.");
 
-    // 3. Switch to Hindi cleanly
-    const hindiBtn = Array.from(container.querySelectorAll("header button")).find(
-      (btn) => btn.textContent?.trim() === "हिन्दी"
+    // 3. Switch to Hindi cleanly via language modal
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const hindiBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (btn) => btn.textContent?.includes("हिन्दी")
     );
     await act(async () => {
       hindiBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
-    expect(container.textContent).toContain("आज आपकी समस्या या आवश्यकता क्या है?");
+    expect(container.textContent).toContain("बोलकर लिखें");
   });
 });

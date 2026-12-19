@@ -180,7 +180,7 @@ describe("Stage 3 /schemes Personalized Shortlist UI", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_sl_001") && method === "GET") {
         return jsonResp({
           id: "sess_sl_001",
@@ -316,12 +316,20 @@ describe("Stage 3 /schemes Personalized Shortlist UI", () => {
     );
     expect(applyBtn?.disabled).toBe(false);
 
-    // Language switch to Marathi updates shortlist locally cleanly
-    const marathiBtn = Array.from(container.querySelectorAll("button")).find(
-      (b) => b.textContent?.trim() === "मराठी"
+    // Language switch to Marathi via header language modal updates shortlist locally cleanly
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const marathiBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (b) => b.textContent?.includes("मराठी")
     );
     await act(async () => {
       marathiBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(container.textContent).toContain("मराठी शिष्यवृत्ती १");
 

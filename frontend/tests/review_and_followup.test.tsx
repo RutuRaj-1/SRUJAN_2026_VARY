@@ -109,7 +109,7 @@ describe("Stage 6 /review & Stage 7 /follow-up UI", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_fin_001") && method === "GET") {
         return jsonResp({
           id: "sess_fin_001",
@@ -259,7 +259,7 @@ describe("Stage 6 /review & Stage 7 /follow-up UI", () => {
     });
 
     // Arrives at Stage 7 /follow-up timeline
-    expect(container.textContent).toContain("STAGE 07 // SUBMISSION & FOLLOW-UP TIMELINE");
+    expect(container.textContent).toContain("Stage 7 — Submission Guidance & Tracking");
     expect(container.textContent).toContain("MH2***3456");
     expect(container.textContent).toContain("CITIZEN-REPORTED");
     expect(container.textContent).toContain("30-45 days");
@@ -276,12 +276,20 @@ describe("Stage 6 /review & Stage 7 /follow-up UI", () => {
     expect(container.textContent).toContain("CORRECTION_REPORTED");
     expect(container.textContent).toContain("COR***9999");
 
-    // Switch to Marathi on /follow-up
-    const mrBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.trim() === "मराठी"
+    // Switch to Marathi on /follow-up via header language modal
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const mrBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find((b) =>
+      b.textContent?.includes("मराठी")
     );
     await act(async () => {
       mrBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(container.textContent).toContain("राजर्षी शाहू योजना");
   });

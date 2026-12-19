@@ -338,57 +338,25 @@ export function EligibilityPage() {
 
       {qState && qState.evaluation.assessments.length > 0 ? (
         <>
-          {/* Tri-State Preliminary Scoreboard */}
-          <section aria-labelledby="scoreboard-heading" className="space-y-3">
-            <h2
-              id="scoreboard-heading"
-              className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#1B365D]"
-            >
-              {t("eligibilityScreen.scoreboardHeading")}
-            </h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-emerald-200 border border-[#CAD9E4] p-4 shadow-sm">
-                <p className="font-mono text-xs font-bold uppercase text-[#1B365D]">
-                  {t("eligibilityScreen.eligibleCountLabel")}
-                </p>
-                <p className="font-mono text-2xl sm:text-3xl font-black text-[#1B365D] mt-1">
-                  {qState.summary_counts.eligible}
-                </p>
-              </div>
-              <div className="bg-[#FFF4B5] border border-[#CAD9E4] p-4 shadow-sm">
-                <p className="font-mono text-xs font-bold uppercase text-[#1B365D]">
-                  {t("eligibilityScreen.potentialCountLabel")}
-                </p>
-                <p className="font-mono text-2xl sm:text-3xl font-black text-[#1B365D] mt-1">
-                  {qState.summary_counts.potentially_eligible}
-                </p>
-              </div>
-              <div className="bg-red-100 border border-[#CAD9E4] p-4 shadow-sm">
-                <p className="font-mono text-xs font-bold uppercase text-[#991B1B]">
-                  {t("eligibilityScreen.unmetCountLabel")}
-                </p>
-                <p className="font-mono text-2xl sm:text-3xl font-black text-[#991B1B] mt-1">
-                  {qState.summary_counts.unmet}
-                </p>
-              </div>
-              <div className="bg-[#E3F2FD] border border-[#CAD9E4] p-4 shadow-sm">
-                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
-                  {t("eligibilityScreen.skippedGateLabel")}
-                </p>
-                <p className="font-mono text-2xl sm:text-3xl font-black text-[#1B365D] mt-1">
-                  {qState.summary_counts.skipped_gate}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Question Progress Bar */}
-          <div className="bg-white border border-[#CAD9E4] p-4 shadow-sm space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold uppercase">
-              <span>{t("eligibilityScreen.progressHeading")}</span>
-              <span>
-                {answeredCount} / {Math.max(1, totalCount)} ({progressPercent}%)
+          {/* Compact Progress & Live Summary Pill Strip */}
+          <div className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[14px] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-sans text-xs sm:text-sm font-semibold text-[#1B365D]">
+                {t("eligibilityScreen.progressHeading")} · {answeredCount} / {Math.max(1, totalCount)} ({progressPercent}%)
               </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <StatusBadge tone="active" size="sm">
+                  {t("eligibilityScreen.eligibleCountLabel")}: {qState.summary_counts.eligible}
+                </StatusBadge>
+                <StatusBadge tone="prototype" size="sm">
+                  {t("eligibilityScreen.potentialCountLabel")}: {qState.summary_counts.potentially_eligible}
+                </StatusBadge>
+                {qState.summary_counts.unmet > 0 ? (
+                  <StatusBadge tone="error" size="sm">
+                    {t("eligibilityScreen.unmetCountLabel")}: {qState.summary_counts.unmet}
+                  </StatusBadge>
+                ) : null}
+              </div>
             </div>
             <div
               role="progressbar"
@@ -396,16 +364,16 @@ export function EligibilityPage() {
               aria-valuemax={100}
               aria-valuenow={progressPercent}
               aria-label={t("eligibilityScreen.progressHeading")}
-              className="w-full h-3 bg-[#E3F2FD] border border-[#CAD9E4]"
+              className="w-full h-2 rounded-full bg-white border border-[#CAD9E4] overflow-hidden"
             >
               <div
-                className="h-full bg-[#0D6862] transition-all duration-200"
+                className="h-full bg-[#0D6862] transition-all duration-200 rounded-full"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
 
-          {/* Active Question or Edit Card or Completion Card */}
+          {/* Primary Single Question Focus (or Completion Summary) */}
           {editingFact && editQuestionModel ? (
             <QuestionCard
               question={editQuestionModel}
@@ -438,153 +406,142 @@ export function EligibilityPage() {
               hasNext={activeIndex < qState.questions.length - 1}
             />
           ) : (
-            <Card variant="cream" padding="md" className="rounded-[12px] space-y-3 border border-[#94CAF0]">
-              <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge tone="active" size="sm">
-                  {t("eligibilityScreen.allResolvedBadge")}
-                </StatusBadge>
-              </div>
-              <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
+            <Card variant="cream" padding="md" className="rounded-[14px] space-y-2 border border-[#94CAF0]">
+              <StatusBadge tone="active" size="sm">
+                {t("eligibilityScreen.allResolvedBadge")}
+              </StatusBadge>
+              <h2 className="font-sans text-lg font-bold text-[#1B365D]">
                 {t("eligibilityScreen.completedTitle")}
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#1B365D]">
+              <p className="font-sans text-sm sm:text-base text-[#475569]">
                 {t("eligibilityScreen.completedBody")}
               </p>
             </Card>
           )}
 
-          {/* Confirmed & Skipped Facts Review / Correction Panel */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <Card variant="surface" padding="md" className="rounded-[12px] space-y-3">
-              <h2 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-2">
-                {t("eligibilityScreen.answeredHeading")}
-              </h2>
+          {/* Progressive Disclosure: Saved Answers & Per-Scheme Preliminary Status */}
+          <details className="group bg-[#F5F9FC] border border-[#CAD9E4] rounded-[14px] p-4">
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-sans text-sm font-semibold text-[#075A92] min-h-[44px]">
+              <span>
+                {t("civicUi.reviewPastAnswersBtn", {
+                  count: qState.answered_facts.length + qState.skipped_fact_keys.length,
+                })}
+              </span>
+              <span aria-hidden="true" className="transition-transform group-open:rotate-180">
+                ▾
+              </span>
+            </summary>
 
-              {qState.answered_facts.length === 0 &&
-              qState.skipped_fact_keys.length === 0 ? (
-                <p className="font-sans text-sm text-[#475569]">
-                  {t("eligibilityScreen.answeredEmpty")}
-                </p>
-              ) : (
-                <ul className="space-y-2.5">
-                  {qState.answered_facts.map((fact) => (
-                    <li
-                      key={fact.fact_id}
-                      className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                    >
-                      <div className="space-y-1 min-w-0">
+            <div className="pt-4 mt-3 border-t border-[#CAD9E4] grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="space-y-3 min-w-0">
+                <h2 className="font-sans text-sm font-bold text-[#1B365D]">
+                  {t("eligibilityScreen.answeredHeading")}
+                </h2>
+
+                {qState.answered_facts.length === 0 &&
+                qState.skipped_fact_keys.length === 0 ? (
+                  <p className="font-sans text-sm text-[#475569]">
+                    {t("eligibilityScreen.answeredEmpty")}
+                  </p>
+                ) : (
+                  <ul className="space-y-2">
+                    {qState.answered_facts.map((fact) => (
+                      <li
+                        key={fact.fact_id}
+                        className="bg-white border border-[#CAD9E4] rounded-[12px] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      >
+                        <div className="space-y-0.5 min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-sans text-xs font-medium text-[#475569] wrap-anywhere">
+                              {fact.prompt || fact.fact_key}
+                            </span>
+                            <StatusBadge tone="active" size="sm">
+                              {fact.provenance === "user_voice_confirmed"
+                                ? t("eligibilityScreen.provenanceVoice")
+                                : t("eligibilityScreen.provenanceManual")}
+                            </StatusBadge>
+                          </div>
+                          <p className="font-sans text-sm font-bold text-[#0D6862]">
+                            {formatFactValue(
+                              fact,
+                              locale,
+                              t("questionCard.booleanYes"),
+                              t("questionCard.booleanNo")
+                            )}
+                          </p>
+                        </div>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={submitting}
+                          onClick={() => setEditingFact(fact)}
+                          className="shrink-0"
+                        >
+                          {t("eligibilityScreen.editAnswerBtn")}
+                        </Button>
+                      </li>
+                    ))}
+
+                    {qState.skipped_fact_keys.map((skippedKey) => (
+                      <li
+                        key={`skip_${skippedKey}`}
+                        className="bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3 flex flex-wrap items-center justify-between gap-2"
+                      >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold uppercase text-[#1B365D]">
-                            {fact.prompt || fact.fact_key}
+                          <span className="font-sans text-xs font-semibold text-[#1B365D]">
+                            {skippedKey}
                           </span>
-                          <StatusBadge tone="active" size="sm">
-                            {fact.provenance === "user_voice_confirmed"
-                              ? t("eligibilityScreen.provenanceVoice")
-                              : t("eligibilityScreen.provenanceManual")}
+                          <StatusBadge tone="prototype" size="sm">
+                            {t("eligibilityScreen.skippedTag")}
                           </StatusBadge>
                         </div>
-                        <p className="font-mono text-sm font-black text-[#0D6862]">
-                          {formatFactValue(
-                            fact,
-                            locale,
-                            t("questionCard.booleanYes"),
-                            t("questionCard.booleanNo")
-                          )}
-                        </p>
-                      </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        disabled={submitting}
-                        onClick={() => setEditingFact(fact)}
-                        className="shrink-0"
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={submitting}
+                          onClick={() => void handleUnskipQuestion(skippedKey)}
+                        >
+                          {t("eligibilityScreen.answerQuestionBtn")}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="space-y-3 min-w-0">
+                <h2 className="font-sans text-sm font-bold text-[#1B365D]">
+                  {t("eligibilityScreen.liveResultsHeading")}
+                </h2>
+                <ul className="space-y-2">
+                  {qState.evaluation.assessments.map((ev) => {
+                    const tone =
+                      ev.overall_status === "PASS"
+                        ? "active"
+                        : ev.overall_status === "FAIL"
+                        ? "error"
+                        : "prototype";
+                    return (
+                      <li
+                        key={ev.evaluation_id}
+                        className="bg-white border border-[#CAD9E4] rounded-[12px] p-3 flex flex-wrap items-center justify-between gap-2"
                       >
-                        {t("eligibilityScreen.editAnswerBtn")}
-                      </Button>
-                    </li>
-                  ))}
-
-                  {qState.skipped_fact_keys.map((skippedKey) => (
-                    <li
-                      key={`skip_${skippedKey}`}
-                      className="bg-[#E3F2FD] border border-[#CAD9E4] p-3 flex flex-wrap items-center justify-between gap-2"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold uppercase text-[#1B365D]">
-                          {skippedKey}
-                        </span>
-                        <StatusBadge tone="prototype" size="sm">
-                          {t("eligibilityScreen.skippedTag")}
-                        </StatusBadge>
-                      </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        disabled={submitting}
-                        onClick={() => void handleUnskipQuestion(skippedKey)}
-                      >
-                        {t("eligibilityScreen.answerQuestionBtn")}
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Card>
-
-            {/* Per-Scheme Live Deterministic Status */}
-            <Card variant="surface" padding="md" className="rounded-[12px] space-y-3">
-              <h2 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] border-b border-[#CAD9E4] pb-2">
-                {t("eligibilityScreen.liveResultsHeading")}
-              </h2>
-
-              <ul className="space-y-3">
-                {qState.evaluation.assessments.map((ev) => {
-                  const tone =
-                    ev.overall_status === "PASS"
-                      ? "active"
-                      : ev.overall_status === "FAIL"
-                      ? "error"
-                      : "prototype";
-                  return (
-                    <li
-                      key={ev.evaluation_id}
-                      className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[10px] p-3.5 space-y-2"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-sans text-sm font-bold text-[#1B365D]">
+                        <span className="font-sans text-sm font-semibold text-[#1B365D] wrap-anywhere min-w-0">
                           {ev.official_name}
                         </span>
                         <StatusBadge tone={tone} size="sm">
                           {t(`eligibilityScreen.status${ev.overall_status}`)}
                         </StatusBadge>
-                      </div>
-                      <div className="flex flex-wrap gap-2 font-sans text-xs font-medium">
-                        <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#CAD9E4]">
-                          {t("eligibilityScreen.satisfiedConditionsCount", {
-                            count: ev.satisfied_conditions.length,
-                          })}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#CAD9E4]">
-                          {t("eligibilityScreen.missingFieldsCount", {
-                            count: ev.missing_facts.length,
-                          })}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#CAD9E4]">
-                          {t("eligibilityScreen.failedConditionsCount", {
-                            count: ev.failed_conditions.length,
-                          })}
-                        </span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[10px] p-3">
-                ℹ {qState.disclaimer}
-              </p>
-            </Card>
-          </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="font-sans text-xs text-[#475569] leading-relaxed">
+                  ℹ {qState.disclaimer}
+                </p>
+              </div>
+            </div>
+          </details>
         </>
       ) : null}
 

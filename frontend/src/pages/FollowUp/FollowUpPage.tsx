@@ -206,13 +206,13 @@ export function FollowUpPage() {
       {statusData && session && guestToken ? (
         <>
           {/* Recorded Status & Masked Reference Summary */}
-          <Card variant="surface" padding="md" className="space-y-3">
+          <Card variant="surface" padding="md" className="space-y-3 rounded-[14px]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
-                  {statusData.scheme_title} · {statusData.scheme_version_id}
+              <div className="min-w-0">
+                <p className="font-sans text-xs font-medium text-[#475569] wrap-anywhere">
+                  {statusData.scheme_title}
                 </p>
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
+                <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {t("followUpScreen.statusHeading")}
                 </h2>
               </div>
@@ -230,22 +230,22 @@ export function FollowUpPage() {
               </StatusBadge>
             </div>
 
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs bg-[#F5F9FC] border border-[#CAD9E4] p-3">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-xs sm:text-sm bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-3.5">
               <div>
-                <dt className="font-bold uppercase text-[#475569]">
+                <dt className="font-semibold text-[#475569]">
                   {t("followUpScreen.submittedAtLabel")}
                 </dt>
-                <dd className="text-[#1B365D] font-bold mt-0.5">
+                <dd className="text-[#1B365D] font-semibold mt-0.5">
                   {statusData.submitted_at
                     ? new Date(statusData.submitted_at).toLocaleString()
                     : t("schemeDetails.unavailable")}
                 </dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#475569]">
+                <dt className="font-semibold text-[#475569]">
                   {t("followUpScreen.maskedRefLabel")}
                 </dt>
-                <dd className="text-[#0D6862] font-black mt-0.5">
+                <dd className="text-[#0D6862] font-bold mt-0.5 font-mono">
                   {statusData.masked_reference ?? t("schemeDetails.unavailable")}
                 </dd>
               </div>
@@ -380,7 +380,7 @@ export function FollowUpPage() {
                 <div>
                   <label
                     htmlFor="followup-event-type"
-                    className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
+                    className="block font-sans text-xs sm:text-sm font-semibold text-[#1B365D] mb-1"
                   >
                     {t("followUpScreen.eventTypeLabel")}
                   </label>
@@ -392,7 +392,7 @@ export function FollowUpPage() {
                       setEventType(val);
                       setNextStatus(val);
                     }}
-                    className="w-full px-3 py-2 border border-[#CAD9E4] bg-white font-mono text-xs font-bold"
+                    className="w-full min-h-[44px] px-3 py-2 border border-[#CAD9E4] rounded-[12px] bg-white font-sans text-sm font-medium text-[#1B365D]"
                   >
                     <option value="CORRECTION_REPORTED">
                       {t("followUpScreen.eventTypes.CORRECTION_REPORTED")}
@@ -406,7 +406,7 @@ export function FollowUpPage() {
                 <div>
                   <label
                     htmlFor="followup-next-status"
-                    className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
+                    className="block font-sans text-xs sm:text-sm font-semibold text-[#1B365D] mb-1"
                   >
                     {t("followUpScreen.nextStatusLabel")}
                   </label>
@@ -416,7 +416,7 @@ export function FollowUpPage() {
                     onChange={(e) =>
                       setNextStatus(e.target.value as StatusEventCreateRequest["status"])
                     }
-                    className="w-full px-3 py-2 border border-[#CAD9E4] bg-white font-mono text-xs font-bold"
+                    className="w-full min-h-[44px] px-3 py-2 border border-[#CAD9E4] rounded-[12px] bg-white font-sans text-sm font-medium text-[#1B365D]"
                   >
                     <option value="CORRECTION_REPORTED">
                       {t("followUpScreen.planStatuses.CORRECTION_REPORTED")}
@@ -434,7 +434,7 @@ export function FollowUpPage() {
               <div>
                 <label
                   htmlFor="followup-new-ref"
-                  className="block font-mono text-xs font-bold uppercase text-[#1B365D] mb-1"
+                  className="block font-sans text-xs sm:text-sm font-semibold text-[#1B365D] mb-1"
                 >
                   {t("followUpScreen.newRefLabel")}
                 </label>
@@ -443,7 +443,7 @@ export function FollowUpPage() {
                   type="text"
                   value={refInput}
                   onChange={(e) => setRefInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-[#CAD9E4] rounded-[10px] bg-white focus:border-[#075A92] font-mono text-sm"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-[#CAD9E4] rounded-[12px] bg-white focus:border-[#075A92] font-sans text-sm text-[#1B365D]"
                 />
               </div>
 

@@ -227,9 +227,6 @@ export function QuestionCard({
             </StatusBadge>
           ) : null}
         </div>
-        <span className="font-mono text-xs text-[#475569]">
-          {question.fact_key}
-        </span>
       </div>
 
       {/* Contradiction Alert */}
@@ -373,13 +370,10 @@ export function QuestionCard({
         ) : (
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label
-                htmlFor={inputId}
-                className="font-sans text-sm font-semibold text-[#1B365D]"
-              >
-                {question.fact_key}
-              </label>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
+                <span className="font-sans text-xs font-semibold text-[#475569]">
+                  {t("nav.progressLabel")}
+                </span>
+              <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-[#475569]">
                 {question.units ? (
                   <span>{t("questionCard.unitsLabel", { units: question.units })}</span>
                 ) : null}
@@ -400,6 +394,9 @@ export function QuestionCard({
               </div>
             </div>
 
+            <label htmlFor={inputId} className="sr-only">
+              {question.prompt}
+            </label>
             <input
               id={inputId}
               type={

@@ -178,7 +178,7 @@ describe("Seven-Language Localization & Regional Voice Parsing", () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = String(input);
       const method = init?.method ?? "GET";
-      if (url.endsWith("/api/v1/health")) return makeJsonResponse(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return makeJsonResponse(MOCK_HEALTH);
       if (url.endsWith("/api/v1/sessions") && method === "POST") {
         const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
         activeSession = { ...activeSession, locale: String(body.locale) };
@@ -205,35 +205,39 @@ describe("Seven-Language Localization & Regional Voice Parsing", () => {
       expect(container.textContent).toContain(label);
     }
 
-    // Start session in Bengali (বাংলা)
-    const bnBtn = Array.from(container.querySelectorAll("button")).find((b) =>
+    // Start session in Bengali (বাংলা) using inline consent + composer
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const bnBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find((b) =>
       b.textContent?.includes("বাংলা")
     );
     expect(bnBtn).toBeTruthy();
     await act(async () => {
       bnBtn!.click();
     });
-    const checkboxes = container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    const continueBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label*="Close"], [role="dialog"] button:last-of-type');
     await act(async () => {
-      checkboxes[0]?.click();
-      checkboxes[1]?.click();
-    });
-    const startBtn = container.querySelector<HTMLButtonElement>('button[type="submit"]');
-    await act(async () => {
-      startBtn?.click();
+      continueBtn?.click();
     });
 
-    // Should land on /need in bn-IN with machine translation notice banner
-    expect(container.textContent).toContain("মেশিন অনুবাদে");
-
-    // Switch through Telugu, Tamil, and Gujarati keeping confirmed_facts_count = 2
+    // Switch through Telugu, Tamil, and Gujarati keeping confirmed_facts_count = 2 via LanguageSelectionModal
     for (const pillLabel of ["తెలుగు", "தமிழ்", "ગુજરાતી"]) {
-      const pill = Array.from(container.querySelectorAll<HTMLButtonElement>("header button")).find(
+      const openModalBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+      await act(async () => {
+        openModalBtn?.click();
+      });
+      const pill = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find(
         (b) => b.textContent?.includes(pillLabel)
       );
       expect(pill).toBeTruthy();
       await act(async () => {
         pill!.click();
+      });
+      const closeModalBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+      await act(async () => {
+        closeModalBtn?.click();
       });
       expect(activeSession.confirmed_facts_count).toBe(2);
     }

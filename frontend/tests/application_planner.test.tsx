@@ -209,7 +209,7 @@ describe("Stage 4 /apply Personalized Application Planner UI", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_plan_001") && method === "GET") {
         return jsonResp({
           id: "sess_plan_001",
@@ -332,12 +332,20 @@ describe("Stage 4 /apply Personalized Application Planner UI", () => {
     );
     expect(reviewBtnAfter?.disabled).toBe(false);
 
-    // 4. Switch locale to Marathi -> localized labels appear cleanly
-    const mrBtn = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.trim() === "मराठी"
+    // 4. Switch locale to Marathi via header language modal -> localized labels appear cleanly
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const mrBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find((b) =>
+      b.textContent?.includes("मराठी")
     );
     await act(async () => {
       mrBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(container.textContent).toContain("राजर्षी शाहू शिक्षण शुल्क योजना");
   });

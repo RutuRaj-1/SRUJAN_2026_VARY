@@ -210,17 +210,17 @@ export function DocumentChecklist({
                 const noteVal = noteByDoc[docId] ?? mem.mismatch_notes[0] ?? "";
                 const isNotApplicable = grp.applicability === "not_applicable";
 
-                return (
+                    return (
                   <div
                     key={docId}
-                    className={`border border-[#CAD9E4] p-3.5 space-y-3 ${
-                      mem.group_satisfied_by_this ? "bg-emerald-50" : "bg-[#F5F9FC]"
+                    className={`border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-3 ${
+                      mem.group_satisfied_by_this ? "bg-[#F2FAF8]" : "bg-[#F5F9FC]"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                      <div className="space-y-1">
+                      <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
+                          <span className="font-sans text-sm sm:text-base font-bold text-[#1B365D] wrap-anywhere">
                             {mem.label}
                           </span>
                           {mem.is_preferred ? (
@@ -239,7 +239,7 @@ export function DocumentChecklist({
                             </StatusBadge>
                           ) : null}
                         </div>
-                        <p className="font-mono text-xs text-[#475569]">
+                        <p className="font-sans text-xs text-[#475569]">
                           {t("schemeDetails.issuerLabel")}: {mem.issuer}
                           {mem.validity_days
                             ? ` · ${t("schemeDetails.validityLabel", {
@@ -263,7 +263,7 @@ export function DocumentChecklist({
                           <div>
                             <label
                               htmlFor={`exp_${docId}`}
-                              className="block font-mono text-xs font-bold uppercase text-[#475569] mb-1"
+                              className="block font-sans text-xs font-semibold text-[#475569] mb-1"
                             >
                               {t("docChecklist.expiryLabel")}
                             </label>
@@ -278,14 +278,14 @@ export function DocumentChecklist({
                                   [docId]: e.target.value,
                                 }))
                               }
-                              className="w-full px-3 py-1.5 text-sm border border-[#CAD9E4] bg-white text-[#1B365D] rounded-[12px] font-mono"
+                              className="w-full min-h-[44px] px-3 py-2 text-sm border border-[#CAD9E4] bg-white text-[#1B365D] rounded-[12px] font-sans"
                             />
                           </div>
 
                           <div>
                             <label
                               htmlFor={`note_${docId}`}
-                              className="block font-mono text-xs font-bold uppercase text-[#475569] mb-1"
+                              className="block font-sans text-xs font-semibold text-[#475569] mb-1"
                             >
                               {t("docChecklist.flagIncompleteBtn")}
                             </label>
@@ -301,7 +301,7 @@ export function DocumentChecklist({
                                   [docId]: e.target.value,
                                 }))
                               }
-                              className="w-full px-3 py-1.5 text-sm border border-[#CAD9E4] bg-white text-[#1B365D] rounded-[12px] font-sans"
+                              className="w-full min-h-[44px] px-3 py-2 text-sm border border-[#CAD9E4] bg-white text-[#1B365D] rounded-[12px] font-sans"
                             />
                           </div>
                         </div>

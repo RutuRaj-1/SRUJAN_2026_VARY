@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -10,17 +10,14 @@ import {
 import { submitEligibilityAnswer } from "../../api/eligibility";
 import { selectShortlistedScheme } from "../../api/shortlist";
 import { Button } from "../../components/ui/Button";
-import { Card } from "../../components/ui/Card";
 import {
   ConversationLayout,
   type ConversationTurn,
 } from "../../components/ui/ConversationLayout";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { LoadingState } from "../../components/ui/LoadingState";
-import { PwaInstallGuide } from "../../components/pwa/PwaInstallGuide";
-import { StatusBadge } from "../../components/ui/StatusBadge";
 import type { VoiceInteractionMode } from "../../components/VoiceRecorder/VoiceRecorder";
-import { getStageByKey, JOURNEY_STAGES } from "../../state/routes";
+import { getStageByKey } from "../../state/routes";
 import { SESSION_STORAGE_KEY, useSession } from "../../state/SessionContext";
 import type {
   ConversationSuggestedAction,
@@ -29,11 +26,10 @@ import type {
 import type { DiscoveryCandidateItem } from "../../types/discovery";
 import type { DomainSlug } from "../../types/enums";
 
-const DOMAIN_SLUGS: readonly DomainSlug[] = [
+const FEATURED_EXAMPLE_DOMAINS: readonly DomainSlug[] = [
   "social_welfare",
-  "energy_ev",
-  "finance_banking",
   "education",
+  "energy_ev",
   "women_empowerment",
 ];
 
@@ -43,7 +39,6 @@ function mapPersistedTurn(item: PersistedConversationTurn): ConversationTurn {
     role: item.role,
     text: item.text,
     inputMode: item.input_mode,
-    badgeText: item.provider_used ? item.provider_used.toUpperCase() : undefined,
     schemeCards: item.discovery_candidates,
     clarifyingQuestions: item.clarifying_questions,
     suggestedActions: item.suggested_actions,
@@ -56,6 +51,7 @@ function mapPersistedTurn(item: PersistedConversationTurn): ConversationTurn {
 export function NeedIntakePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     session,
     guestToken,
@@ -65,7 +61,6 @@ export function NeedIntakePage() {
     startSession,
     syncSessionPreferences,
     refreshSession,
-    clearSession,
   } = useSession();
 
   const consentCheckboxId = useId();
@@ -88,6 +83,7 @@ export function NeedIntakePage() {
   const [searching, setSearching] = useState<boolean>(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [consentError, setConsentError] = useState<string | null>(null);
+  const [resumeDismissed, setResumeDismissed] = useState<boolean>(false);
   const [lastAttempt, setLastAttempt] = useState<{
     query: string;
     inputMode: "text" | "voice";
@@ -99,7 +95,16 @@ export function NeedIntakePage() {
   const hydratedSessionRef = useRef<string | null>(null);
   const syncedStageForSessionRef = useRef<string | null>(null);
 
-  // Sync voice/consent toggles cleanly when session hydrates or resets
+  // Allow How It Works modal to hand off an example prompt cleanly onto /
+  useEffect(() => {
+    const exampleDomain = searchParams.get("example") as DomainSlug | null;
+    if (exampleDomain && FEATURED_EXAMPLE_DOMAINS.concat(["finance_banking"]).includes(exampleDomain)) {
+      setSelectedDomain(exampleDomain);
+      setComposerText(t(`domains.${exampleDomain}.exampleQuery`));
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams, t]);
+
   useEffect(() => {
     if (session) {
       setConsentAccepted(session.consent_accepted);
@@ -122,12 +127,12 @@ export function NeedIntakePage() {
       setDefaultVoiceOutput(false);
       setSelectedCandidateId(null);
       setDisclaimerText(null);
+      setResumeDismissed(false);
       hydratedSessionRef.current = null;
       syncedStageForSessionRef.current = null;
     }
   }, [session]);
 
-  // Keep active_stage synced on arrival when citizen intentionally visits / or /need
   useEffect(() => {
     if (!session || !guestToken) return;
     if (
@@ -139,7 +144,6 @@ export function NeedIntakePage() {
     }
   }, [guestToken, session, syncSessionPreferences]);
 
-  // Restore persisted privacy-filtered conversation history on reload or locale change
   useEffect(() => {
     if (!session || !guestToken) return;
     const loadKey = `${session.id}::${locale}`;
@@ -160,7 +164,7 @@ export function NeedIntakePage() {
         }
       })
       .catch(() => {
-        // Optional empty or offline fallback: do not block composer
+        // Optional offline fallback: keep composer ready
       })
       .finally(() => {
         if (!controller.signal.aborted) {
@@ -333,9 +337,6 @@ export function NeedIntakePage() {
           setDisclaimerText(resp.discovery_disclaimer);
         }
 
-        // Compose cohesive localized response summarizing matches cleanly
-        const assistantText = resp.reply_text;
-
         setTurns((prev) => [
           ...prev,
           {
@@ -347,9 +348,8 @@ export function NeedIntakePage() {
           {
             id: `a_${clientMsgId}`,
             role: "assistant",
-            text: assistantText,
+            text: resp.reply_text,
             autoPlayVoice: shouldAutoSpeak,
-            badgeText: resp.provider_used.toUpperCase(),
             inputMode,
             schemeCards: verifiedList,
             clarifyingQuestions: resp.clarifying_questions,
@@ -407,18 +407,6 @@ export function NeedIntakePage() {
       volunteeredState,
     ]
   );
-
-  const handleUseExample = (slug: DomainSlug) => {
-    setSelectedDomain(slug);
-    setComposerText(t(`domains.${slug}.exampleQuery`));
-    try {
-      if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    } catch {
-      // Ignore in test environments like jsdom
-    }
-  };
 
   const handleSelectCandidate = (candidate: DiscoveryCandidateItem) => {
     setSelectedCandidateId(candidate.scheme_id);
@@ -500,183 +488,228 @@ export function NeedIntakePage() {
   const canProceedEligibility =
     workflowReadyCandidates.length > 0 || (session?.candidate_scheme_ids?.length ?? 0) > 0;
 
-  const showResumptionCard =
+  const showResumptionBanner =
+    !resumeDismissed &&
     Boolean(session) &&
     session!.active_stage !== "need_intake" &&
     session!.active_stage !== "locale" &&
     session!.active_stage !== "discovery";
 
   return (
-    <div className="space-y-8">
-      {/* Resumed Multi-Stage Session Card when returning to / mid-journey */}
-      {showResumptionCard && session ? (
-        <Card
-          variant="surface"
-          padding="lg"
-          className="rounded-[16px] border border-[#94CAF0] bg-[#E3F2FD]/45 space-y-3 max-w-[1380px] mx-auto"
+    <div className="space-y-4 min-w-0">
+      {/* Compact Dismissible Resume Notification (Zero Raw Session IDs) */}
+      {showResumptionBanner && session ? (
+        <div
+          role="status"
+          className="rounded-[14px] border border-[#94CAF0] bg-[#E3F2FD] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <StatusBadge tone="active" size="md">
-              {t("languageScreen.resumingBadge")}
-            </StatusBadge>
-            <span className="font-mono text-xs font-semibold text-[#475569]">
-              {t("session.sessionIdLabel")}: {session.id}
-            </span>
-          </div>
-          <div className="space-y-1">
-            <h2 className="font-sans text-lg sm:text-xl font-bold text-[#1B365D]">
-              {t("languageScreen.resumingTitle")}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-[#1B365D]">
-              {t("languageScreen.resumingSummary", {
-                id: session.id,
-                stage: t(`nav.stages.${getStageByKey(session.active_stage).i18nKey}.nav`),
-                facts: session.confirmed_facts_count,
-              })}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="primary" size="md" onClick={handleResumeSavedStage}>
-              {t("languageScreen.resumeButton")}
+          <p className="font-sans text-sm font-medium text-[#1B365D] min-w-0">
+            {t("languageScreen.resumingTitle")} —{" "}
+            <strong>{t(`nav.stages.${getStageByKey(session.active_stage).i18nKey}.nav`)}</strong>
+          </p>
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <Button variant="primary" size="sm" onClick={handleResumeSavedStage}>
+              {t("languageScreen.resumeButton")} →
             </Button>
             <Button
-              variant="outline"
-              size="md"
-              onClick={() => void clearSession()}
-              isLoading={syncing}
+              variant="ghost"
+              size="sm"
+              onClick={() => setResumeDismissed(true)}
             >
-              {t("languageScreen.startFreshButton")}
+              {t("civicUi.dismissResumeBtn")}
             </Button>
           </div>
-        </Card>
+        </div>
       ) : null}
 
-      {/* Prominent Unified Voice-First Conversational Workspace */}
-      <div className="space-y-3 max-w-[1380px] mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
-            <h1 className="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1B365D]">
-              {t("unifiedHome.heroTitle")}
-            </h1>
-            <p className="font-sans text-sm sm:text-base text-[#475569]">
-              {t("unifiedHome.heroSubtitle")}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge
-              tone={canProceedEligibility ? "active" : "neutral"}
-              size="md"
-            >
-              {t("needIntake.candidatesCount", { count: savedCandidateCount })}
-            </StatusBadge>
-            {canProceedEligibility ? (
-              <Button
-                variant="primary"
-                size="md"
-                isLoading={syncing}
-                onClick={() => void handleProceedToEligibility()}
-              >
-                {t("needIntake.proceedEligibility")}
-              </Button>
-            ) : null}
-          </div>
+      {/* Next-Stage Progression Strip (Surfaced Only When Verified Candidates Exist) */}
+      {canProceedEligibility ? (
+        <div className="rounded-[14px] border border-[#0D6862]/30 bg-[#F2FAF8] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-sans text-sm font-semibold text-[#0D6862]">
+            ✓ {t("needIntake.candidatesCount", { count: savedCandidateCount })}
+          </span>
+          <Button
+            variant="primary"
+            size="sm"
+            isLoading={syncing}
+            onClick={() => void handleProceedToEligibility()}
+          >
+            {t("needIntake.proceedEligibility")}
+          </Button>
         </div>
+      ) : null}
 
-        <ConversationLayout
-          hideRail
-          showVoiceModeSelector
-          allowRecorderWithoutSession
-          allowSubmitWithoutSession
-          contextTitle={t("nav.stages.need_intake.title")}
-          contextSubtitle={t("nav.stages.need_intake.description")}
-          initialPromptText={t("needIntake.assistantPrompt")}
-          modeLabel={t("needIntake.modeLabel")}
-          turns={turns}
-          composerText={composerText}
-          onComposerTextChange={setComposerText}
-          onSendMessage={(msg) => runUnifiedConversationTurn(msg, "text")}
-          onVoiceConversationSubmit={(transcript) =>
-            runUnifiedConversationTurn(transcript, "voice")
-          }
-          onBeforeStartRecording={handleBeforeStartRecording}
-          voiceMode={voiceMode}
-          onVoiceModeChange={handleVoiceModeChange}
-          submitLabel={t("needIntake.submitSearch")}
-          isSubmitting={searching}
-          selectedSchemeId={selectedCandidate?.scheme_id ?? null}
-          onSelectCandidate={handleSelectCandidate}
-          onClarificationPick={(q) => setComposerText(q)}
-          onSuggestedActionClick={(action) => void handleSuggestedAction(action)}
-          onNavigateRecommendation={(route) => navigate(route)}
-          composerFooterPre={
-            !session || !guestToken ? (
-              <div className="space-y-3">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <label
-                    htmlFor={consentCheckboxId}
-                    className="flex items-start gap-2.5 cursor-pointer flex-1"
-                  >
-                    <input
-                      id={consentCheckboxId}
-                      type="checkbox"
-                      checked={consentAccepted}
-                      onChange={(e) => {
-                        setConsentAccepted(e.target.checked);
-                        if (e.target.checked) setConsentError(null);
-                      }}
-                      className="mt-1 w-4 h-4 rounded accent-[#075A92] cursor-pointer shrink-0"
-                    />
-                    <span className="font-sans text-xs sm:text-sm font-medium text-[#1B365D]">
-                      {t("languageScreen.consentLabel")}{" "}
-                      <span className="text-[#B91C1C] font-semibold">
-                        ({t("common.required")})
-                      </span>
-                    </span>
-                  </label>
-
-                  <label
-                    htmlFor={voiceCheckboxId}
-                    className="flex items-center gap-2 cursor-pointer shrink-0 bg-[#F2FAF8] border border-[#0D6862]/25 rounded-[10px] px-3 py-1.5"
-                  >
-                    <input
-                      id={voiceCheckboxId}
-                      type="checkbox"
-                      checked={defaultVoiceOutput}
-                      onChange={(e) => handleDefaultVoiceToggle(e.target.checked)}
-                      className="w-4 h-4 rounded accent-[#0D6862] cursor-pointer"
-                    />
-                    <span className="font-sans text-xs font-semibold text-[#0D6862]">
-                      {t("languageScreen.voiceToggleLabel")}
-                    </span>
-                  </label>
-                </div>
-
-                {consentError ? (
-                  <ErrorBanner
-                    message={consentError}
-                    onDismiss={() => setConsentError(null)}
-                    dismissLabel={t("common.close")}
+      {/* Primary Conversation Workspace & Unified Composer */}
+      <ConversationLayout
+        hideRail
+        showVoiceModeSelector
+        allowRecorderWithoutSession
+        allowSubmitWithoutSession
+        turns={turns}
+        composerText={composerText}
+        onComposerTextChange={setComposerText}
+        onSendMessage={(msg) => runUnifiedConversationTurn(msg, "text")}
+        onVoiceConversationSubmit={(transcript) =>
+          runUnifiedConversationTurn(transcript, "voice")
+        }
+        onBeforeStartRecording={handleBeforeStartRecording}
+        voiceMode={voiceMode}
+        onVoiceModeChange={handleVoiceModeChange}
+        submitLabel={t("civicUi.composerSendBtn")}
+        isSubmitting={searching}
+        selectedSchemeId={selectedCandidate?.scheme_id ?? null}
+        onSelectCandidate={handleSelectCandidate}
+        onClarificationPick={(q) => setComposerText(q)}
+        onSuggestedActionClick={(action) => void handleSuggestedAction(action)}
+        onNavigateRecommendation={(route) => navigate(route)}
+        composerFooterPre={
+          !session || !guestToken ? (
+            <div className="space-y-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <label
+                  htmlFor={consentCheckboxId}
+                  className="flex items-start gap-2.5 cursor-pointer py-1.5 min-h-[44px] flex-1"
+                >
+                  <input
+                    id={consentCheckboxId}
+                    type="checkbox"
+                    checked={consentAccepted}
+                    onChange={(e) => {
+                      setConsentAccepted(e.target.checked);
+                      if (e.target.checked) setConsentError(null);
+                    }}
+                    className="mt-0.5 w-5 h-5 rounded accent-[#075A92] cursor-pointer shrink-0"
                   />
-                ) : null}
+                  <span className="font-sans text-xs sm:text-sm font-medium text-[#1B365D] leading-snug">
+                    {t("languageScreen.consentLabel")}{" "}
+                    <span className="text-[#B91C1C] font-semibold">
+                      ({t("common.required")})
+                    </span>
+                  </span>
+                </label>
+
+                <label
+                  htmlFor={voiceCheckboxId}
+                  className="flex items-center gap-2 cursor-pointer shrink-0 bg-[#F2FAF8] border border-[#0D6862]/25 rounded-[12px] px-3 py-2 min-h-[44px]"
+                >
+                  <input
+                    id={voiceCheckboxId}
+                    type="checkbox"
+                    checked={defaultVoiceOutput}
+                    onChange={(e) => handleDefaultVoiceToggle(e.target.checked)}
+                    className="w-4 h-4 rounded accent-[#0D6862] cursor-pointer"
+                  />
+                  <span className="font-sans text-xs font-semibold text-[#0D6862]">
+                    {t("languageScreen.voiceToggleLabel")}
+                  </span>
+                </label>
               </div>
-            ) : null
-          }
-        >
-          {historyLoading ? <LoadingState label={t("common.loading")} /> : null}
-          {session?.confirmed_need_query && turns.length === 0 && !historyLoading ? (
-            <Card variant="cream" padding="sm" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-1">
-                <p className="font-sans text-sm font-bold text-[#1B365D]">
-                  {t("needIntake.resumedBannerTitle")}
-                </p>
-                <p className="font-sans text-xs sm:text-sm text-[#1B365D]">
-                  {t("needIntake.resumedBannerBody", {
-                    query: session.confirmed_need_query,
-                    count: session.candidate_scheme_ids?.length ?? 0,
-                  })}
-                </p>
+
+              {consentError ? (
+                <ErrorBanner
+                  message={consentError}
+                  onDismiss={() => setConsentError(null)}
+                  dismissLabel={t("common.close")}
+                />
+              ) : null}
+            </div>
+          ) : null
+        }
+      >
+        {/* Spacious Conversation-First Welcome Screen (Shown Before First Message) */}
+        {turns.length === 0 && !historyLoading ? (
+          <div className="py-1 sm:py-3 space-y-4">
+            <div className="space-y-1.5 text-center sm:text-left">
+              <h1 className="font-sans text-xl sm:text-3xl font-bold tracking-tight text-[#1B365D] leading-snug">
+                {t("locales.samplePhrase." + locale)}
+              </h1>
+              <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed">
+                {t("unifiedHome.heroSubtitle")}
+              </p>
+            </div>
+
+            {/* Region Scope Toggle */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-sans text-xs font-semibold text-[#475569] mr-1">
+                {t("civicUi.residencyLabel")}:
+              </span>
+              <button
+                type="button"
+                aria-pressed={volunteeredState === null}
+                onClick={() => setVolunteeredState(null)}
+                className={`min-h-[44px] px-3.5 py-2 rounded-[12px] border font-sans text-xs sm:text-sm font-semibold transition-colors ${
+                  volunteeredState === null
+                    ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D]"
+                    : "bg-[#F5F9FC] border-[#CAD9E4] text-[#475569] hover:bg-[#E3F2FD]/60"
+                }`}
+              >
+                {t("civicUi.residencyAll")}
+              </button>
+              <button
+                type="button"
+                aria-pressed={volunteeredState === "MH"}
+                onClick={() => setVolunteeredState("MH")}
+                className={`min-h-[44px] px-3.5 py-2 rounded-[12px] border font-sans text-xs sm:text-sm font-semibold transition-colors ${
+                  volunteeredState === "MH"
+                    ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D]"
+                    : "bg-[#F5F9FC] border-[#CAD9E4] text-[#475569] hover:bg-[#E3F2FD]/60"
+                }`}
+              >
+                {t("civicUi.residencyMH")}
+              </button>
+            </div>
+
+            {/* Calm Example Prompts */}
+            <div className="space-y-2.5">
+              <p className="font-sans text-xs font-semibold text-[#475569]">
+                {t("civicUi.examplesHeading")}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {FEATURED_EXAMPLE_DOMAINS.map((slug) => (
+                  <button
+                    key={slug}
+                    type="button"
+                    onClick={() => {
+                      setSelectedDomain(slug);
+                      setComposerText(t(`domains.${slug}.exampleQuery`));
+                    }}
+                    className={`min-h-[52px] text-left px-4 py-3 rounded-[14px] border font-sans text-sm leading-snug transition-colors ${
+                      selectedDomain === slug
+                        ? "bg-[#E3F2FD] border-[#075A92] text-[#1B365D] font-semibold"
+                        : "bg-[#F5F9FC] border-[#CAD9E4] text-[#1B365D] hover:bg-[#E3F2FD]/70"
+                    }`}
+                  >
+                    <span className="block text-xs font-semibold text-[#075A92] mb-0.5">
+                      {t(`domains.${slug}.label`)}
+                    </span>
+                    <span className="block text-[#1B365D]">
+                      “{t(`domains.${slug}.exampleQuery`)}”
+                    </span>
+                  </button>
+                ))}
               </div>
+            </div>
+          </div>
+        ) : null}
+
+        {historyLoading ? <LoadingState label={t("common.loading")} /> : null}
+        {session?.confirmed_need_query && turns.length === 0 && !historyLoading && !resumeDismissed ? (
+          <div
+            role="status"
+            className="rounded-[14px] border border-[#94CAF0] bg-[#E3F2FD] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5"
+          >
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-sans text-sm font-bold text-[#1B365D]">
+                {t("needIntake.resumedBannerTitle")}
+              </p>
+              <p className="font-sans text-xs sm:text-sm text-[#1B365D] wrap-anywhere">
+                {t("needIntake.resumedBannerBody", {
+                  query: session.confirmed_need_query,
+                  count: session.candidate_scheme_ids?.length ?? 0,
+                })}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <Button
                 variant="secondary"
                 size="sm"
@@ -684,219 +717,44 @@ export function NeedIntakePage() {
                   void runUnifiedConversationTurn(session.confirmed_need_query!, "text")
                 }
                 isLoading={searching}
-                className="shrink-0"
               >
                 {t("needIntake.restoreSearchBtn")}
               </Button>
-            </Card>
-          ) : null}
-          {searching ? <LoadingState label={t("needIntake.searching")} /> : null}
-          {searchError ? (
-            <ErrorBanner
-              message={searchError}
-              onRetry={
-                lastAttempt
-                  ? () =>
-                      void runUnifiedConversationTurn(
-                        lastAttempt.query,
-                        lastAttempt.inputMode,
-                        lastAttempt.clientMessageId
-                      )
-                  : undefined
-              }
-              retryLabel={t("needIntake.retrySearch")}
-            />
-          ) : null}
-        </ConversationLayout>
-
-        {disclaimerText ? (
-          <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3">
-            ℹ {disclaimerText}
-          </p>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setResumeDismissed(true)}
+              >
+                {t("civicUi.dismissResumeBtn")}
+              </Button>
+            </div>
+          </div>
         ) : null}
-      </div>
+        {searching ? <LoadingState label={t("needIntake.searching")} /> : null}
 
-      {/* Explanatory Sections Below the Conversational Workspace (Requirement 8) */}
-      <div className="space-y-8 max-w-[1380px] mx-auto pt-4 border-t border-[#CAD9E4]">
-        {/* Section 1: About JANSETU AI */}
-        <section aria-labelledby="about-jansetu-heading">
-          <Card variant="surface" padding="lg" className="rounded-[16px] space-y-2.5">
-            <h2
-              id="about-jansetu-heading"
-              className="font-sans text-lg sm:text-xl font-bold text-[#1B365D]"
-            >
-              {t("unifiedHome.aboutHeading")}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed">
-              {t("unifiedHome.aboutBody")}
-            </p>
-          </Card>
-        </section>
+        {searchError ? (
+          <ErrorBanner
+            message={searchError}
+            onRetry={
+              lastAttempt
+                ? () =>
+                    void runUnifiedConversationTurn(
+                      lastAttempt.query,
+                      lastAttempt.inputMode,
+                      lastAttempt.clientMessageId
+                    )
+                : undefined
+            }
+            retryLabel={t("needIntake.retrySearch")}
+          />
+        ) : null}
+      </ConversationLayout>
 
-        {/* Section 2: Five Scheme Domains + State Filter */}
-        <section aria-labelledby="domains-heading" className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <h2
-                id="domains-heading"
-                className="font-sans text-lg sm:text-xl font-bold text-[#1B365D]"
-              >
-                {t("needIntake.domainsHeading")}
-              </h2>
-              <p className="font-sans text-sm text-[#475569]">
-                {t("needIntake.domainsSubheading")}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-sans text-xs font-semibold text-[#475569]">
-                {t("needIntake.stateToggleLabel")}:
-              </span>
-              <Button
-                size="sm"
-                variant={volunteeredState === null ? "primary" : "outline"}
-                onClick={() => setVolunteeredState(null)}
-              >
-                {t("needIntake.stateAny")}
-              </Button>
-              <Button
-                size="sm"
-                variant={volunteeredState === "MH" ? "primary" : "outline"}
-                onClick={() => setVolunteeredState("MH")}
-              >
-                {t("needIntake.stateMH")}
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
-            {DOMAIN_SLUGS.map((slug, index) => {
-              const isSelected = selectedDomain === slug;
-              return (
-                <Card
-                  key={slug}
-                  variant={isSelected ? "cream" : "surface"}
-                  padding="sm"
-                  className={`rounded-[12px] flex flex-col justify-between gap-3 ${
-                    isSelected
-                      ? "border-2 border-[#075A92] shadow-md ring-2 ring-[#94CAF0]/40"
-                      : ""
-                  }`}
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-[8px] bg-[#E3F2FD] text-[#075A92] border border-[#CAD9E4]">
-                        0{index + 1}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSelectedDomain((prev) => (prev === slug ? null : slug))
-                        }
-                        aria-pressed={isSelected}
-                        className="font-sans text-xs font-semibold underline text-[#075A92] hover:text-[#1B365D]"
-                      >
-                        {t(`domains.${slug}.shortLabel`)}
-                      </button>
-                    </div>
-                    <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D] leading-snug">
-                      {t(`domains.${slug}.label`)}
-                    </h3>
-                    <p className="font-sans text-xs text-[#475569] leading-relaxed">
-                      {t(`domains.${slug}.description`)}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-[#CAD9E4] space-y-2">
-                    <p className="font-sans text-xs italic text-[#1B365D] bg-[#F5F9FC] border border-[#CAD9E4] rounded-[8px] p-2">
-                      “{t(`domains.${slug}.exampleQuery`)}”
-                    </p>
-                    <Button
-                      variant={isSelected ? "primary" : "outline"}
-                      size="sm"
-                      onClick={() => handleUseExample(slug)}
-                      className="w-full"
-                    >
-                      {t("needIntake.useExampleBtn")}
-                    </Button>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Section 3: Seven-Step Citizen Process */}
-        <section aria-labelledby="seven-step-process-heading" className="space-y-3">
-          <div>
-            <h2
-              id="seven-step-process-heading"
-              className="font-sans text-lg sm:text-xl font-bold text-[#1B365D]"
-            >
-              {t("unifiedHome.processHeading")}
-            </h2>
-            <p className="font-sans text-sm text-[#475569]">
-              {t("unifiedHome.processSubheading")}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
-            {JOURNEY_STAGES.map((item) => (
-              <Card
-                key={item.stage}
-                variant="surface"
-                padding="sm"
-                className="rounded-[12px] space-y-1.5"
-              >
-                <span className="inline-block font-mono text-xs font-bold px-2 py-0.5 rounded-[6px] bg-[#E3F2FD] text-[#075A92] border border-[#CAD9E4]">
-                  {t(`nav.stages.${item.i18nKey}.code`)}
-                </span>
-                <h3 className="font-sans text-sm font-bold text-[#1B365D]">
-                  {t(`nav.stages.${item.i18nKey}.nav`)}
-                </h3>
-                <p className="font-sans text-xs text-[#475569] leading-relaxed">
-                  {t(`nav.stages.${item.i18nKey}.description`)}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 4 & 5: Voice Accessibility + Privacy Practices */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <section aria-labelledby="voice-accessibility-heading">
-            <Card variant="flat" padding="lg" className="rounded-[16px] border border-[#0D6862]/25 bg-[#F2FAF8] space-y-2.5 h-full">
-              <h2
-                id="voice-accessibility-heading"
-                className="font-sans text-lg font-bold text-[#0D6862]"
-              >
-                {t("unifiedHome.voiceHeading")}
-              </h2>
-              <p className="font-sans text-sm text-[#1B365D] leading-relaxed">
-                {t("unifiedHome.voiceBody")}
-              </p>
-            </Card>
-          </section>
-
-          <section aria-labelledby="privacy-practices-heading">
-            <Card variant="surface" padding="lg" className="rounded-[16px] space-y-2.5 h-full">
-              <h2
-                id="privacy-practices-heading"
-                className="font-sans text-lg font-bold text-[#1B365D]"
-              >
-                {t("unifiedHome.privacyHeading")}
-              </h2>
-              <p className="font-sans text-sm text-[#475569] leading-relaxed">
-                {t("unifiedHome.privacyBody")}
-              </p>
-            </Card>
-          </section>
-        </div>
-
-        {/* Mobile App Install Instructions & Verified HTTPS QR Code */}
-        <section aria-label={t("pwa.installSectionTitle")}>
-          <PwaInstallGuide />
-        </section>
-      </div>
+      {disclaimerText ? (
+        <p className="font-sans text-xs sm:text-sm text-[#475569] bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-3">
+          ℹ {disclaimerText}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -538,17 +538,61 @@ export function SchemeDetailPage() {
                 </Button>
               </div>
 
-              <div className="overflow-x-auto min-w-0">
+              {/* Stacked Mobile Cards (< md) */}
+              <div className="md:hidden space-y-3">
+                {compareItems.map((ci) => (
+                  <div
+                    key={ci.scheme_id}
+                    className="bg-[#F5F9FC] border border-[#CAD9E4] rounded-[12px] p-3.5 space-y-2"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-sans text-sm font-bold text-[#1B365D] wrap-anywhere">
+                        {ci.localized_title}
+                      </h3>
+                      <StatusBadge
+                        tone={
+                          ci.overall_status === "PASS"
+                            ? "active"
+                            : ci.overall_status === "FAIL"
+                            ? "error"
+                            : "prototype"
+                        }
+                        size="sm"
+                      >
+                        {t(`eligibilityScreen.status${ci.overall_status}`)}
+                      </StatusBadge>
+                    </div>
+                    <p className="font-sans text-xs text-[#1B365D]">
+                      <strong>{t("shortlistScreen.compareBenefit")}:</strong>{" "}
+                      {ci.benefit_summary.amount_inr
+                        ? `₹${ci.benefit_summary.amount_inr.toLocaleString("en-IN")} · `
+                        : ""}
+                      {ci.benefit_summary.amount_description[locale] ||
+                        ci.benefit_summary.amount_description["en-IN"] ||
+                        ci.benefit_summary.benefit_type}
+                    </p>
+                    <p className="font-sans text-xs text-[#475569]">
+                      <strong>{t("shortlistScreen.compareChannel")}:</strong> {ci.application_channel} ·{" "}
+                      {ci.jurisdiction.level === "central"
+                        ? t("schemeCard.jurisdictionCentral")
+                        : ci.jurisdiction.state_codes.join(", ")}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Wide Comparison Table (md+) */}
+              <div className="hidden md:block overflow-x-auto min-w-0">
                 <table className="w-full border-collapse text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-[#F5F9FC] border border-[#CAD9E4]">
-                      <th className="p-2.5 border-r-2 border-[#CAD9E4] font-mono uppercase">
+                      <th className="p-2.5 border-r border-[#CAD9E4] font-sans font-semibold text-[#475569]">
                         {t("shortlistScreen.compareFieldAttr")}
                       </th>
                       {compareItems.map((ci) => (
                         <th
                           key={ci.scheme_id}
-                          className="p-2.5 border-r-2 border-[#CAD9E4] font-sans font-bold min-w-[200px]"
+                          className="p-2.5 border-r border-[#CAD9E4] font-sans font-bold min-w-[180px]"
                         >
                           {ci.localized_title}
                         </th>
@@ -557,11 +601,11 @@ export function SchemeDetailPage() {
                   </thead>
                   <tbody>
                     <tr className="border border-[#CAD9E4]">
-                      <th className="p-2.5 border-r-2 border-[#CAD9E4] font-mono bg-[#F5F9FC]">
+                      <th className="p-2.5 border-r border-[#CAD9E4] font-sans font-semibold bg-[#F5F9FC]">
                         {t("shortlistScreen.compareEligibility")}
                       </th>
                       {compareItems.map((ci) => (
-                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-[#CAD9E4]">
+                        <td key={ci.scheme_id} className="p-2.5 border-r border-[#CAD9E4]">
                           <StatusBadge
                             tone={
                               ci.overall_status === "PASS"
@@ -578,14 +622,14 @@ export function SchemeDetailPage() {
                       ))}
                     </tr>
                     <tr className="border border-[#CAD9E4]">
-                      <th className="p-2.5 border-r-2 border-[#CAD9E4] font-mono bg-[#F5F9FC]">
+                      <th className="p-2.5 border-r border-[#CAD9E4] font-sans font-semibold bg-[#F5F9FC]">
                         {t("shortlistScreen.compareBenefit")}
                       </th>
                       {compareItems.map((ci) => (
-                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-[#CAD9E4] font-sans">
+                        <td key={ci.scheme_id} className="p-2.5 border-r border-[#CAD9E4] font-sans">
                           {ci.benefit_summary.amount_inr !== null &&
                           ci.benefit_summary.amount_inr !== undefined ? (
-                            <span className="font-mono font-bold text-[#0D6862] block">
+                            <span className="font-sans font-bold text-[#0D6862] block">
                               ₹{ci.benefit_summary.amount_inr.toLocaleString("en-IN")}
                             </span>
                           ) : null}
@@ -598,11 +642,11 @@ export function SchemeDetailPage() {
                       ))}
                     </tr>
                     <tr className="border border-[#CAD9E4]">
-                      <th className="p-2.5 border-r-2 border-[#CAD9E4] font-mono bg-[#F5F9FC]">
+                      <th className="p-2.5 border-r border-[#CAD9E4] font-sans font-semibold bg-[#F5F9FC]">
                         {t("shortlistScreen.compareJurisdiction")}
                       </th>
                       {compareItems.map((ci) => (
-                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-[#CAD9E4] font-mono">
+                        <td key={ci.scheme_id} className="p-2.5 border-r border-[#CAD9E4] font-sans">
                           {ci.jurisdiction.level === "central"
                             ? t("schemeCard.jurisdictionCentral")
                             : ci.jurisdiction.state_codes.join(", ")}
@@ -610,21 +654,21 @@ export function SchemeDetailPage() {
                       ))}
                     </tr>
                     <tr className="border border-[#CAD9E4]">
-                      <th className="p-2.5 border-r-2 border-[#CAD9E4] font-mono bg-[#F5F9FC]">
+                      <th className="p-2.5 border-r border-[#CAD9E4] font-sans font-semibold bg-[#F5F9FC]">
                         {t("shortlistScreen.compareChannel")}
                       </th>
                       {compareItems.map((ci) => (
-                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-[#CAD9E4] font-mono uppercase">
+                        <td key={ci.scheme_id} className="p-2.5 border-r border-[#CAD9E4] font-sans">
                           {ci.application_channel}
                         </td>
                       ))}
                     </tr>
                     <tr className="border border-[#CAD9E4]">
-                      <th className="p-2.5 border-r-2 border-[#CAD9E4] font-mono bg-[#F5F9FC]">
+                      <th className="p-2.5 border-r border-[#CAD9E4] font-sans font-semibold bg-[#F5F9FC]">
                         {t("shortlistScreen.compareDocs")}
                       </th>
                       {compareItems.map((ci) => (
-                        <td key={ci.scheme_id} className="p-2.5 border-r-2 border-[#CAD9E4]">
+                        <td key={ci.scheme_id} className="p-2.5 border-r border-[#CAD9E4]">
                           {ci.document_requirements.length > 0 ? (
                             <ul className="space-y-1 list-disc pl-4">
                               {ci.document_requirements.map((dg) => (
@@ -635,7 +679,7 @@ export function SchemeDetailPage() {
                               ))}
                             </ul>
                           ) : (
-                            <span className="font-mono text-xs text-[#475569]">
+                            <span className="font-sans text-xs text-[#475569]">
                               {t("shortlistScreen.noDocGroupsPublished")}
                             </span>
                           )}
@@ -683,159 +727,128 @@ export function SchemeDetailPage() {
                             key={item.scheme_version_id}
                             variant="surface"
                             padding="md"
-                            className={`rounded-[12px] flex flex-col justify-between gap-4 ${
+                            className={`rounded-[14px] flex flex-col justify-between gap-3.5 ${
                               isSelected
-                                ? "border-2 border-[#075A92] bg-[#E3F2FD]/35 shadow-md ring-2 ring-[#94CAF0]/40"
+                                ? "border-[#075A92] bg-[#E3F2FD]/45 ring-2 ring-[#94CAF0]/40"
                                 : ""
                             }`}
                           >
-                            <div className="space-y-3">
-                              {/* Top Badges */}
-                              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CAD9E4]">
-                                <div className="flex flex-wrap items-center gap-2">
+                            <div className="space-y-3 min-w-0">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-1.5">
                                   <StatusBadge tone={badgeTone} size="sm">
                                     {t(`eligibilityScreen.status${item.overall_status}`)}
                                   </StatusBadge>
-                                  <StatusBadge tone="neutral" size="sm">
-                                    {t(`domains.${item.primary_domain_id}.shortLabel`)}
-                                  </StatusBadge>
-                                </div>
-                                <div className="flex items-center gap-2 font-mono text-xs">
-                                  <span className="px-2 py-0.5 bg-[#E3F2FD] border border-[#CAD9E4] font-bold">
+                                  <span className="px-2.5 py-1 rounded-[10px] bg-[#F5F9FC] border border-[#CAD9E4] text-xs font-medium text-[#475569]">
                                     {item.jurisdiction.level === "central"
                                       ? t("schemeCard.jurisdictionCentral")
                                       : item.jurisdiction.state_codes.join(", ")}
                                   </span>
-                                  <span className="font-bold text-[#475569]">
-                                    {t("shortlistScreen.rankScore", {
-                                      score: item.relevance_score,
-                                    })}
-                                  </span>
                                 </div>
-                              </div>
-
-                              {/* Title */}
-                              <div>
-                                <h3 className="font-sans text-lg sm:text-xl font-bold text-[#1B365D] leading-snug">
-                                  {item.localized_title}
-                                </h3>
-                                <p className="font-mono text-xs text-[#475569]">
-                                  {item.scheme_version_id} ·{" "}
-                                  {t("schemeCard.revisionLabel", { rev: item.revision })}
-                                </p>
-                              </div>
-
-                              {/* Benefit Summary */}
-                              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-3 space-y-1">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <span className="font-mono text-xs font-bold uppercase text-[#1B365D]">
-                                    {t("schemeCard.benefitHeading")}
+                                {item.benefit_summary.amount_inr !== null &&
+                                item.benefit_summary.amount_inr !== undefined ? (
+                                  <span className="font-sans text-sm font-bold px-2.5 py-1 rounded-[10px] bg-[#F2FAF8] border border-[#0D6862]/25 text-[#0D6862]">
+                                    ₹{item.benefit_summary.amount_inr.toLocaleString("en-IN")}
                                   </span>
-                                  {item.benefit_summary.amount_inr !== null &&
-                                  item.benefit_summary.amount_inr !== undefined ? (
-                                    <span className="font-mono text-xs font-black px-2 py-0.5 bg-white border border-[#CAD9E4] text-[#0D6862]">
-                                      ₹{item.benefit_summary.amount_inr.toLocaleString("en-IN")}
-                                    </span>
+                                ) : null}
+                              </div>
+
+                              <h3 className="font-sans text-base sm:text-lg font-bold text-[#1B365D] leading-snug wrap-anywhere">
+                                {item.localized_title}
+                              </h3>
+
+                              <p className="font-sans text-sm text-[#1B365D] leading-relaxed">
+                                {item.localized_summary}
+                              </p>
+
+                              {/* Expandable Conditions, Document Requirements & Official Sources */}
+                              <details className="group rounded-[12px] border border-[#CAD9E4] bg-[#F5F9FC] px-3.5 py-2.5">
+                                <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-sans text-xs sm:text-sm font-semibold text-[#075A92] min-h-[36px]">
+                                  <span>{t("civicUi.moreSchemeDetails")}</span>
+                                  <span aria-hidden="true" className="text-xs transition-transform group-open:rotate-180">
+                                    ▾
+                                  </span>
+                                </summary>
+
+                                <div className="pt-3 mt-2 border-t border-[#CAD9E4] space-y-3 text-xs font-sans">
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5 space-y-1">
+                                      <p className="font-bold text-[#0D6862]">
+                                        {t("shortlistScreen.satisfiedHeading")} ({item.satisfied_conditions.length})
+                                      </p>
+                                      <ul className="space-y-0.5 text-[#1B365D]">
+                                        {item.satisfied_conditions.slice(0, 4).map((c) => (
+                                          <li key={`${c.rule_id}_${c.field_key}`}>✓ {c.reason_code}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5 space-y-1">
+                                      <p className="font-bold text-[#785300]">
+                                        {t("shortlistScreen.missingHeading")} ({item.missing_facts.length})
+                                      </p>
+                                      <ul className="space-y-0.5 text-[#1B365D]">
+                                        {item.missing_facts.slice(0, 4).map((m) => (
+                                          <li key={m.field_key}>? {m.field_key}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5 space-y-1">
+                                      <p className="font-bold text-[#B91C1C]">
+                                        {t("shortlistScreen.unmetHeading")} ({item.failed_conditions.length})
+                                      </p>
+                                      <ul className="space-y-0.5 text-[#B91C1C]">
+                                        {item.failed_conditions.slice(0, 4).map((f) => (
+                                          <li key={`${f.rule_id}_${f.field_key}`}>× {f.reason_code}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  </div>
+
+                                  {item.document_requirements.length > 0 ? (
+                                    <div className="bg-white border border-[#CAD9E4] rounded-[10px] p-2.5 space-y-1">
+                                      <p className="font-semibold text-[#475569]">
+                                        {t("shortlistScreen.docsSummaryHeading")}
+                                      </p>
+                                      <ul className="space-y-1 text-[#1B365D]">
+                                        {item.document_requirements.map((dg) => (
+                                          <li key={dg.group_id}>
+                                            ✓ {dg.title}: {dg.document_labels.join(" / ")}
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ) : null}
+
+                                  {item.source_references.length > 0 ? (
+                                    <ul className="space-y-1">
+                                      {item.source_references.map((src) => (
+                                        <li
+                                          key={src.source_version_id}
+                                          className="flex flex-wrap items-center justify-between gap-2"
+                                        >
+                                          <span className="font-medium text-[#475569]">
+                                            {src.publisher}
+                                          </span>
+                                          {src.source_url ? (
+                                            <a
+                                              href={src.source_url}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="font-semibold underline text-[#075A92] hover:text-[#1B365D]"
+                                            >
+                                              {t("schemeCard.officialSourceLink")} ↗
+                                            </a>
+                                          ) : null}
+                                        </li>
+                                      ))}
+                                    </ul>
                                   ) : null}
                                 </div>
-                                <p className="font-sans text-sm text-[#1B365D]">
-                                  {item.localized_summary}
-                                </p>
-                              </div>
-
-                              {/* Conditions Breakdown */}
-                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                                <div className="bg-emerald-50 border border-[#CAD9E4] p-2 space-y-1">
-                                  <p className="font-mono font-bold uppercase text-[#1B365D]">
-                                    {t("shortlistScreen.satisfiedHeading")} (
-                                    {item.satisfied_conditions.length})
-                                  </p>
-                                  <ul className="space-y-0.5 font-mono text-xs">
-                                    {item.satisfied_conditions.slice(0, 4).map((c) => (
-                                      <li key={`${c.rule_id}_${c.field_key}`}>
-                                        ✓ {c.reason_code}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                                <div className="bg-amber-50 border border-[#CAD9E4] p-2 space-y-1">
-                                  <p className="font-mono font-bold uppercase text-[#1B365D]">
-                                    {t("shortlistScreen.missingHeading")} (
-                                    {item.missing_facts.length})
-                                  </p>
-                                  <ul className="space-y-0.5 font-mono text-xs">
-                                    {item.missing_facts.slice(0, 4).map((m) => (
-                                      <li key={m.field_key}>? {m.field_key}</li>
-                                    ))}
-                                  </ul>
-                                </div>
-                                <div className="bg-red-50 border border-[#CAD9E4] p-2 space-y-1">
-                                  <p className="font-mono font-bold uppercase text-[#991B1B]">
-                                    {t("shortlistScreen.unmetHeading")} (
-                                    {item.failed_conditions.length})
-                                  </p>
-                                  <ul className="space-y-0.5 font-mono text-xs text-[#991B1B]">
-                                    {item.failed_conditions.slice(0, 4).map((f) => (
-                                      <li key={`${f.rule_id}_${f.field_key}`}>
-                                        × {f.reason_code}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              </div>
-
-                              {/* Published Doc Requirements Preview */}
-                              <div className="bg-white border border-[#CAD9E4] p-2.5 text-xs space-y-1">
-                                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
-                                  {t("shortlistScreen.docsSummaryHeading")}
-                                </p>
-                                {item.document_requirements.length > 0 ? (
-                                  <ul className="space-y-1 font-sans">
-                                    {item.document_requirements.map((dg) => (
-                                      <li key={dg.group_id}>
-                                        ✓ {dg.title}: {dg.document_labels.join(" / ")}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                ) : (
-                                  <p className="font-sans text-xs text-[#475569]">
-                                    {t("shortlistScreen.noDocGroupsPublished")}
-                                  </p>
-                                )}
-                              </div>
-
-                              {/* Official Evidence References */}
-                              <div className="bg-[#E3F2FD]/65 border border-[#CAD9E4] rounded-[12px] p-3 space-y-1 text-xs">
-                                <p className="font-sans text-xs font-semibold text-[#1B365D]">
-                                  {t("schemeCard.sourcesHeading")}
-                                </p>
-                                <ul className="space-y-1">
-                                  {item.source_references.map((src) => (
-                                    <li
-                                      key={src.source_version_id}
-                                      className="flex flex-wrap items-center justify-between gap-2"
-                                    >
-                                      <span className="font-sans font-medium text-[#1B365D]">
-                                        {src.publisher} ({src.source_version_id})
-                                      </span>
-                                      {src.source_url ? (
-                                        <a
-                                          href={src.source_url}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="font-sans font-semibold underline text-[#075A92] hover:text-[#1B365D]"
-                                        >
-                                          {t("schemeCard.officialSourceLink")} ↗
-                                        </a>
-                                      ) : null}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
+                              </details>
                             </div>
 
                             {/* Card Footer Actions */}
-                            <div className="pt-3 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
+                            <div className="pt-2.5 border-t border-[#CAD9E4] flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap gap-2">
                                 <Button
                                   size="sm"

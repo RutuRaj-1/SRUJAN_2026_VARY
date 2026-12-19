@@ -250,7 +250,7 @@ export function DocumentResolutionPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="font-sans text-xs sm:text-sm font-semibold text-[#475569]">
-                  {reqs.scheme_title} · {reqs.scheme_version_id}
+                  {reqs.scheme_title}
                 </p>
                 <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {t("docChecklist.readinessHeading")}

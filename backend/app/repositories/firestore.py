@@ -1,5 +1,9 @@
 """Reusable Cloud Firestore repository implementation with authorization checks."""
 
+from collections import OrderedDict
+import copy
+import threading
+import time
 from typing import Any, Callable, TypeVar
 
 from google.api_core.exceptions import AlreadyExists, GoogleAPICallError, NotFound
@@ -22,6 +26,7 @@ from app.repositories.errors import (
 )
 from app.repositories.firebase_client import FirestoreClientManager
 from app.security.boundary import (
+    CATALOGUE_COLLECTIONS,
     CITIZEN_SCOPED_COLLECTIONS,
     AccessContext,
     authorize_collection_access,
@@ -29,14 +34,165 @@ from app.security.boundary import (
 )
 
 MAX_FIRESTORE_BATCH_SIZE = 500
+CATALOGUE_CACHE_TTL_SECONDS = 300.0
+CATALOGUE_CACHE_MAX_ENTRIES = 128
 ResultT = TypeVar("ResultT")
+
+
+class FirestoreUsageMetrics:
+    """Thread-safe counters for Firestore document reads, queries, writes, and cache activity."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.reset()
+
+    def reset(self) -> None:
+        with self._lock:
+            self.doc_reads = 0
+            self.query_calls = 0
+            self.query_docs_returned = 0
+            self.writes = 0
+            self.cache_hits = 0
+            self.cache_misses = 0
+            self.cache_invalidations = 0
+            self.reads_by_collection: dict[str, int] = {}
+            self.queries_by_collection: dict[str, int] = {}
+            self.writes_by_collection: dict[str, int] = {}
+
+    def record_read(self, collection: str, count: int = 1) -> None:
+        with self._lock:
+            self.doc_reads += count
+            self.reads_by_collection[collection] = self.reads_by_collection.get(collection, 0) + count
+
+    def record_query(self, collection: str, docs_returned: int) -> None:
+        with self._lock:
+            self.query_calls += 1
+            self.query_docs_returned += docs_returned
+            self.queries_by_collection[collection] = self.queries_by_collection.get(collection, 0) + 1
+            self.reads_by_collection[collection] = self.reads_by_collection.get(collection, 0) + docs_returned
+
+    def record_write(self, collection: str, count: int = 1) -> None:
+        with self._lock:
+            self.writes += count
+            self.writes_by_collection[collection] = self.writes_by_collection.get(collection, 0) + count
+
+    def record_cache_hit(self) -> None:
+        with self._lock:
+            self.cache_hits += 1
+
+    def record_cache_miss(self) -> None:
+        with self._lock:
+            self.cache_misses += 1
+
+    def record_cache_invalidation(self) -> None:
+        with self._lock:
+            self.cache_invalidations += 1
+
+    def snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            return {
+                "doc_reads": self.doc_reads,
+                "query_calls": self.query_calls,
+                "query_docs_returned": self.query_docs_returned,
+                "writes": self.writes,
+                "cache_hits": self.cache_hits,
+                "cache_misses": self.cache_misses,
+                "cache_invalidations": self.cache_invalidations,
+                "reads_by_collection": dict(self.reads_by_collection),
+                "queries_by_collection": dict(self.queries_by_collection),
+                "writes_by_collection": dict(self.writes_by_collection),
+            }
+
+
+class _PublicCatalogueCache:
+    """Bounded LRU+TTL cache strictly for immutable public catalogue collections."""
+
+    def __init__(
+        self,
+        *,
+        ttl_seconds: float = CATALOGUE_CACHE_TTL_SECONDS,
+        max_entries: int = CATALOGUE_CACHE_MAX_ENTRIES,
+    ) -> None:
+        self._ttl_seconds = ttl_seconds
+        self._max_entries = max_entries
+        self._lock = threading.Lock()
+        self._entries: OrderedDict[tuple[Any, ...], tuple[str, float, Any]] = OrderedDict()
+
+    def get(self, key: tuple[Any, ...]) -> tuple[bool, Any]:
+        if self._ttl_seconds <= 0:
+            return False, None
+        now = time.monotonic()
+        with self._lock:
+            entry = self._entries.get(key)
+            if entry is None:
+                return False, None
+            _col, expires_at, payload = entry
+            if now >= expires_at:
+                del self._entries[key]
+                return False, None
+            self._entries.move_to_end(key)
+            return True, copy.deepcopy(payload)
+
+    def set(self, collection: str, key: tuple[Any, ...], payload: Any) -> None:
+        if self._ttl_seconds <= 0 or collection not in CATALOGUE_COLLECTIONS:
+            return
+        expires_at = time.monotonic() + self._ttl_seconds
+        with self._lock:
+            self._entries[key] = (collection, expires_at, copy.deepcopy(payload))
+            self._entries.move_to_end(key)
+            while len(self._entries) > self._max_entries:
+                self._entries.popitem(last=False)
+
+    def invalidate(self, collection: str | None = None) -> int:
+        with self._lock:
+            if collection is None:
+                count = len(self._entries)
+                self._entries.clear()
+                return count
+            keys_to_drop = [k for k, (col, _, _) in self._entries.items() if col == collection]
+            for k in keys_to_drop:
+                del self._entries[k]
+            return len(keys_to_drop)
 
 
 class FirestoreRepository(DocumentRepository):
     """Server-side Firestore repository routing all DB access through Admin SDK."""
 
-    def __init__(self, client_manager: FirestoreClientManager) -> None:
+    def __init__(
+        self,
+        client_manager: FirestoreClientManager,
+        *,
+        catalogue_cache_ttl_seconds: float | None = None,
+        catalogue_cache_max_entries: int = CATALOGUE_CACHE_MAX_ENTRIES,
+    ) -> None:
         self._client_manager = client_manager
+        if not hasattr(client_manager, "_shared_metrics"):
+            client_manager._shared_metrics = FirestoreUsageMetrics()  # type: ignore[attr-defined]
+        if not hasattr(client_manager, "_shared_catalogue_cache"):
+            client_manager._shared_catalogue_cache = _PublicCatalogueCache(  # type: ignore[attr-defined]
+                ttl_seconds=(
+                    CATALOGUE_CACHE_TTL_SECONDS
+                    if catalogue_cache_ttl_seconds is None
+                    else catalogue_cache_ttl_seconds
+                ),
+                max_entries=catalogue_cache_max_entries,
+            )
+        elif catalogue_cache_ttl_seconds is not None:
+            client_manager._shared_catalogue_cache._ttl_seconds = catalogue_cache_ttl_seconds  # type: ignore[attr-defined]
+        self.metrics: FirestoreUsageMetrics = client_manager._shared_metrics  # type: ignore[attr-defined]
+        self._catalogue_cache: _PublicCatalogueCache = client_manager._shared_catalogue_cache  # type: ignore[attr-defined]
+
+    def invalidate_catalogue_cache(self, collection: str | None = None) -> int:
+        """Invalidate cached public catalogue entries (never affects citizen-scoped records)."""
+        dropped = self._catalogue_cache.invalidate(collection)
+        if dropped > 0:
+            self.metrics.record_cache_invalidation()
+        return dropped
+
+    @staticmethod
+    def _query_cache_key(collection: str, options: QueryOptions) -> tuple[Any, ...]:
+        filters_key = tuple((f.field, f.op, repr(f.value)) for f in options.filters)
+        return ("query", collection, filters_key, options.order_by, options.descending, options.limit)
 
     def _get_client(self) -> Any:
         return self._client_manager.get_client()
@@ -117,6 +273,9 @@ class FirestoreRepository(DocumentRepository):
             raise FirestoreUnavailableError("Firestore create operation failed.") from exc
 
         self._client_manager.mark_connected()
+        self.metrics.record_write(collection)
+        if collection in CATALOGUE_COLLECTIONS:
+            self.invalidate_catalogue_cache(collection)
         return {"id": doc_id, **payload}
 
     def get(
@@ -129,6 +288,14 @@ class FirestoreRepository(DocumentRepository):
         validate_identifier(doc_id, "document")
         authorize_collection_access(context=context, collection=collection, operation="read")
 
+        cache_key = ("doc", collection, doc_id)
+        if collection in CATALOGUE_COLLECTIONS:
+            hit, cached_val = self._catalogue_cache.get(cache_key)
+            if hit:
+                self.metrics.record_cache_hit()
+                return cached_val
+            self.metrics.record_cache_miss()
+
         client = self._get_client()
         try:
             snapshot = client.collection(collection).document(doc_id).get()
@@ -137,12 +304,18 @@ class FirestoreRepository(DocumentRepository):
             raise FirestoreUnavailableError("Firestore read operation failed.") from exc
 
         self._client_manager.mark_connected()
+        self.metrics.record_read(collection)
         if not snapshot.exists:
+            if collection in CATALOGUE_COLLECTIONS:
+                self._catalogue_cache.set(collection, cache_key, None)
             return None
 
         data = snapshot.to_dict() or {}
         self._enforce_citizen_record_scope(collection, doc_id, data, context, "read")
-        return {"id": snapshot.id, **data}
+        record = {"id": snapshot.id, **data}
+        if collection in CATALOGUE_COLLECTIONS:
+            self._catalogue_cache.set(collection, cache_key, record)
+        return record
 
     def update(
         self,
@@ -187,6 +360,10 @@ class FirestoreRepository(DocumentRepository):
             raise FirestoreUnavailableError("Firestore update operation failed.") from exc
 
         self._client_manager.mark_connected()
+        self.metrics.record_write(collection)
+        self.metrics.record_read(collection)
+        if collection in CATALOGUE_COLLECTIONS:
+            self.invalidate_catalogue_cache(collection)
         updated_data = updated_snapshot.to_dict() or {}
         return {"id": updated_snapshot.id, **updated_data}
 
@@ -204,6 +381,7 @@ class FirestoreRepository(DocumentRepository):
         doc_ref = client.collection(collection).document(doc_id)
         try:
             existing = doc_ref.get()
+            self.metrics.record_read(collection)
             if not existing.exists:
                 self._client_manager.mark_connected()
                 return False
@@ -211,11 +389,14 @@ class FirestoreRepository(DocumentRepository):
                 collection, doc_id, existing.to_dict() or {}, context, "write"
             )
             doc_ref.delete()
+            self.metrics.record_write(collection)
         except GoogleAPICallError as exc:
             self._client_manager.mark_unavailable()
             raise FirestoreUnavailableError("Firestore delete operation failed.") from exc
 
         self._client_manager.mark_connected()
+        if collection in CATALOGUE_COLLECTIONS:
+            self.invalidate_catalogue_cache(collection)
         return True
 
     def query(
@@ -229,6 +410,15 @@ class FirestoreRepository(DocumentRepository):
 
         resolved = options or QueryOptions()
         filters = list(resolved.filters)
+
+        is_cacheable_catalogue_query = collection in CATALOGUE_COLLECTIONS
+        cache_key = self._query_cache_key(collection, resolved)
+        if is_cacheable_catalogue_query:
+            hit, cached_rows = self._catalogue_cache.get(cache_key)
+            if hit:
+                self.metrics.record_cache_hit()
+                return cached_rows
+            self.metrics.record_cache_miss()
 
         if collection in CITIZEN_SCOPED_COLLECTIONS and context.actor_role == "citizen":
             # Enforce session scoping in citizen queries so cross-session documents are never returned.
@@ -258,6 +448,7 @@ class FirestoreRepository(DocumentRepository):
             raise FirestoreUnavailableError("Firestore query operation failed.") from exc
 
         self._client_manager.mark_connected()
+        self.metrics.record_query(collection, len(snapshots))
         results: list[dict[str, Any]] = []
         for snap in snapshots:
             data = snap.to_dict() or {}
@@ -272,6 +463,8 @@ class FirestoreRepository(DocumentRepository):
             ):
                 continue
             results.append({"id": snap.id, **data})
+        if is_cacheable_catalogue_query:
+            self._catalogue_cache.set(collection, cache_key, results)
         return results
 
     def batch_write(
@@ -347,6 +540,10 @@ class FirestoreRepository(DocumentRepository):
             raise FirestoreUnavailableError("Firestore batch write failed.") from exc
 
         self._client_manager.mark_connected()
+        for op in operations:
+            self.metrics.record_write(op.collection)
+            if op.collection in CATALOGUE_COLLECTIONS:
+                self.invalidate_catalogue_cache(op.collection)
         return len(operations)
 
     def run_transaction(
@@ -385,6 +582,9 @@ class FirestoreRepository(DocumentRepository):
             raise FirestoreUnavailableError("Firestore transaction failed.") from exc
 
         self._client_manager.mark_connected()
+        # Conservatively invalidate any catalogue cache entries after a transaction commits
+        if context.actor_role in ("editor", "reviewer", "admin", "system"):
+            self.invalidate_catalogue_cache()
         return result
 
 

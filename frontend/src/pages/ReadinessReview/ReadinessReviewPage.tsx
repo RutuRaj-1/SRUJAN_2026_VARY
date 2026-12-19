@@ -201,14 +201,14 @@ export function ReadinessReviewPage() {
       {readiness && session && guestToken ? (
         <>
           {/* Spoken Readiness Summary */}
-          <Card variant="cream" padding="md" className="rounded-[12px] space-y-2">
+          <Card variant="cream" padding="md" className="rounded-[14px] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-sans text-sm font-bold text-[#1B365D]">
                 {t("readinessScreen.voiceSummaryHeading")}
               </p>
               {readiness.scheme_title ? (
-                <span className="font-mono text-xs font-bold text-[#0D6862]">
-                  {readiness.scheme_title} · {readiness.scheme_version_id}
+                <span className="font-sans text-xs font-semibold text-[#0D6862] wrap-anywhere">
+                  {readiness.scheme_title}
                 </span>
               ) : null}
             </div>
@@ -224,28 +224,24 @@ export function ReadinessReviewPage() {
 
           {/* Corrective Issues List (preserves all progress cleanly) */}
           {readiness.issues.length > 0 ? (
-            <Card variant="surface" padding="md" className="border-red-800 space-y-3">
-              <h2 className="font-mono text-sm font-black uppercase text-[#991B1B]">
+            <Card variant="surface" padding="md" className="border-[#B91C1C]/40 space-y-3 rounded-[14px]">
+              <h2 className="font-sans text-base font-bold text-[#B91C1C]">
                 ! {t("readinessScreen.issuesHeading")}
               </h2>
               <div className="space-y-2">
                 {readiness.issues.map((issue) => (
                   <div
                     key={issue.issue_id}
-                    className="bg-[#FFF4B5] border border-[#CAD9E4] p-3 flex flex-wrap items-center justify-between gap-2"
+                    className="bg-[#FFF4B5] border border-[#785300]/25 rounded-[12px] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                   >
-                    <div className="min-w-0">
-                      <span className="font-mono text-xs font-black uppercase bg-white border border-[#CAD9E4] px-1.5 py-0.5 mr-2">
-                        {issue.category}
-                      </span>
-                      <span className="font-sans text-sm font-medium text-[#1B365D]">
-                        {issue.message}
-                      </span>
-                    </div>
+                    <p className="font-sans text-sm font-medium text-[#1B365D] min-w-0 wrap-anywhere">
+                      {issue.message}
+                    </p>
                     <Button
                       variant="secondary"
                       size="sm"
                       onClick={() => navigate(issue.recommended_route)}
+                      className="w-full sm:w-auto shrink-0"
                     >
                       {issue.recommended_action_label}
                     </Button>
@@ -255,11 +251,11 @@ export function ReadinessReviewPage() {
             </Card>
           ) : null}
 
-          {/* Four Consolidated Verification Panels */}
+          {/* Consolidated Requirements Overview */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
+                <h3 className="font-sans text-sm font-bold text-[#1B365D]">
                   {t("readinessScreen.eligibilityPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -276,18 +272,18 @@ export function ReadinessReviewPage() {
                 </StatusBadge>
               </div>
               {readiness.missing_eligibility_fields.length > 0 ? (
-                <p className="font-mono text-xs text-[#991B1B]">
+                <p className="font-sans text-xs text-[#B91C1C] wrap-anywhere">
                   Missing: {readiness.missing_eligibility_fields.join(", ")}
                 </p>
               ) : null}
               <Button variant="outline" size="sm" onClick={() => navigate("/eligibility")}>
-                Edit Eligibility (/eligibility)
+                {t("shortlistScreen.backToEligibility")}
               </Button>
             </Card>
 
             <Card variant="surface" padding="md" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-mono text-xs font-black uppercase text-[#1B365D]">
+                <h3 className="font-sans text-sm font-bold text-[#1B365D]">
                   {t("readinessScreen.docsPanelTitle")}
                 </h3>
                 <StatusBadge
@@ -299,11 +295,13 @@ export function ReadinessReviewPage() {
                     : "N/A"}
                 </StatusBadge>
               </div>
-              <p className="font-mono text-xs text-[#475569]">
-                Unresolved Prerequisites: {readiness.unresolved_prerequisite_count}
+              <p className="font-sans text-xs text-[#475569]">
+                {t("applyPlanner.prereqBannerTitle", {
+                  count: readiness.unresolved_prerequisite_count,
+                })}
               </p>
               <Button variant="outline" size="sm" onClick={() => navigate("/documents")}>
-                Update Documents (/documents)
+                {t("readinessScreen.backToDocs")}
               </Button>
             </Card>
 

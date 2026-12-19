@@ -251,7 +251,7 @@ describe("Stage 5 /documents Dependency Graph & Prioritized Resolution UI", () =
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) return jsonResp(MOCK_HEALTH);
+      if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_dg_001") && method === "GET") {
         return jsonResp({
           id: "sess_dg_001",
@@ -335,12 +335,20 @@ describe("Stage 5 /documents Dependency Graph & Prioritized Resolution UI", () =
     expect(domicileResolved).toBe(true);
     expect(container.textContent).toContain("Zero document obstacles remain!");
 
-    // Language switch to Marathi updates dependency view heading cleanly
-    const marathiBtn = Array.from(container.querySelectorAll("button")).find(
-      (b) => b.textContent?.trim() === "मराठी"
+    // Language switch to Marathi via header language modal updates dependency view heading cleanly
+    const langBtn = container.querySelector<HTMLButtonElement>('header button[aria-label]');
+    await act(async () => {
+      langBtn?.click();
+    });
+    const marathiBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (b) => b.textContent?.includes("मराठी")
     );
     await act(async () => {
       marathiBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    const closeLangBtn = container.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label]');
+    await act(async () => {
+      closeLangBtn?.click();
     });
     expect(container.textContent).toContain("बुद्धिमान कागदपत्र अवलंबित्व व अडचण निवारण");
   });

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import threading
+import time
 from typing import Any, Literal
 
 import firebase_admin
@@ -48,6 +49,8 @@ class FirestoreClientManager:
         self._app: firebase_admin.App | None = None
         self._client: Any | None = None
         self._last_state: FirestoreConnectionState | None = None
+        self._last_verified_at: float | None = None
+        self._probe_cache_ttl_seconds: float = 30.0
         self._app_name = f"jansetu-firestore-{id(self)}"
 
     @property
@@ -99,6 +102,13 @@ class FirestoreClientManager:
             self._last_state = "unavailable"
             return False
 
+        if (
+            (self._settings.demo_mode or self._settings.firebase_project_id == "demo-jansetu-ai")
+            and not self._settings.firestore_emulator_host
+        ):
+            self._last_state = "unavailable"
+            return False
+
         if self._settings.firestore_auth_mode == "service_account":
             try:
                 self._validate_service_account_file()
@@ -116,6 +126,14 @@ class FirestoreClientManager:
         if self._settings.app_env == "production" and self._settings.firestore_emulator_host:
             raise FirestoreUnavailableError(
                 "FIRESTORE_EMULATOR_HOST is forbidden when APP_ENV=production."
+            )
+
+        if (
+            (self._settings.demo_mode or self._settings.firebase_project_id == "demo-jansetu-ai")
+            and not self._settings.firestore_emulator_host
+        ):
+            raise FirestoreUnavailableError(
+                "Emulator mode requires FIRESTORE_EMULATOR_HOST; refusing fallback to live Cloud Firestore."
             )
 
         if os.getenv("PYTEST_BLOCK_REAL_FIRESTORE_PROJECT") and self._settings.firestore_auth_mode != "emulator":
@@ -219,6 +237,19 @@ class FirestoreClientManager:
                 state="unavailable",
             )
 
+        with self._lock:
+            if (
+                self._last_state == "connected"
+                and self._last_verified_at is not None
+                and (time.monotonic() - self._last_verified_at) < self._probe_cache_ttl_seconds
+            ):
+                return FirestoreHealthStatus(
+                    configured=True,
+                    emulator=emulator,
+                    auth_mode=auth_mode,
+                    state="connected",
+                )
+
         try:
             client = self.get_client()
             client.collection("_jansetu_health").limit(1).get(
@@ -227,6 +258,7 @@ class FirestoreClientManager:
         except (FirestoreNotConfiguredError, FirestoreUnavailableError, Exception):
             with self._lock:
                 self._last_state = "unavailable"
+                self._last_verified_at = None
             return FirestoreHealthStatus(
                 configured=True,
                 emulator=emulator,
@@ -236,6 +268,7 @@ class FirestoreClientManager:
 
         with self._lock:
             self._last_state = "connected"
+            self._last_verified_at = time.monotonic()
         return FirestoreHealthStatus(
             configured=True,
             emulator=emulator,
@@ -278,11 +311,13 @@ class FirestoreClientManager:
         """Record that a repository operation succeeded against Firestore."""
         with self._lock:
             self._last_state = "connected"
+            self._last_verified_at = time.monotonic()
 
     def mark_unavailable(self) -> None:
         """Record that a repository operation failed due to Firestore unavailability."""
         with self._lock:
             self._last_state = "unavailable"
+            self._last_verified_at = None
 
     def reset(self) -> None:
         """Release any initialized Firebase Admin app and reset cached state."""
@@ -297,3 +332,6 @@ class FirestoreClientManager:
             self._app = None
             self._client = None
             self._last_state = None
+            self._last_verified_at = None
+            if hasattr(self, "_shared_catalogue_cache"):
+                self._shared_catalogue_cache.invalidate()

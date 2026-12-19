@@ -279,20 +279,19 @@ export function ApplicationGuidePage() {
             </div>
           ) : null}
 
-          {/* Roadmap Progress Summary */}
-          <Card variant="surface" padding="md" className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="font-mono text-xs font-bold uppercase text-[#475569]">
-                  {planData.scheme_title} · {planData.scheme_version_id} ·{" "}
-                  {planData.application_channel}
+          {/* Roadmap Progress Summary + Active Action Spotlight */}
+          <Card variant="surface" padding="md" className="space-y-3 rounded-[14px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+              <div className="min-w-0">
+                <p className="font-sans text-xs font-medium text-[#475569] wrap-anywhere">
+                  {planData.scheme_title}
                 </p>
-                <h2 className="font-mono text-sm sm:text-base font-black uppercase text-[#1B365D]">
+                <h2 className="font-sans text-base sm:text-lg font-bold text-[#1B365D]">
                   {t("applyPlanner.progressHeading")}
                 </h2>
               </div>
-              <div className="text-right space-y-0.5">
-                <p className="font-mono text-sm font-black text-[#0D6862]">
+              <div className="text-left sm:text-right space-y-0.5 shrink-0">
+                <p className="font-sans text-sm font-bold text-[#0D6862]">
                   {t("applyPlanner.mandatorySummary", {
                     completed: planData.mandatory_completed,
                     total: planData.mandatory_total,
@@ -300,7 +299,7 @@ export function ApplicationGuidePage() {
                   })}
                 </p>
                 {planData.optional_total > 0 ? (
-                  <p className="font-mono text-xs text-[#475569]">
+                  <p className="font-sans text-xs text-[#475569]">
                     {t("applyPlanner.optionalSummary", {
                       completed: planData.optional_completed,
                       total: planData.optional_total,
@@ -316,55 +315,45 @@ export function ApplicationGuidePage() {
               aria-valuemax={100}
               aria-valuenow={mandatoryPercent}
               aria-label={t("applyPlanner.progressHeading")}
-              className="w-full h-3.5 bg-[#E3F2FD] border border-[#CAD9E4]"
+              className="w-full h-2.5 rounded-full bg-[#F5F9FC] border border-[#CAD9E4] overflow-hidden"
             >
               <div
-                className="h-full bg-[#0D6862] transition-all duration-200"
+                className="h-full bg-[#0D6862] transition-all duration-200 rounded-full"
                 style={{ width: `${mandatoryPercent}%` }}
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2.5 flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-[#475569]">
-                  {t("applyPlanner.eligStatusLabel")}
-                </span>
-                <StatusBadge
-                  tone={
-                    planData.eligibility_summary.overall_result === "PASS"
-                      ? "active"
-                      : planData.eligibility_summary.overall_result === "FAIL"
-                        ? "error"
-                        : "prototype"
-                  }
-                  size="sm"
-                >
-                  {planData.eligibility_summary.overall_result ?? "UNKNOWN"}
-                </StatusBadge>
-              </div>
-              <div className="bg-[#F5F9FC] border border-[#CAD9E4] p-2.5 flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase text-[#475569]">
-                  {t("applyPlanner.docReadinessLabel")}
-                </span>
-                <StatusBadge
-                  tone={planData.readiness_summary.overall_ready ? "active" : "prototype"}
-                  size="sm"
-                >
-                  {Math.round(planData.readiness_summary.readiness_percent)}% (
-                  {planData.readiness_summary.satisfied_groups_count}/
-                  {planData.readiness_summary.applicable_groups_total})
-                </StatusBadge>
-              </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <StatusBadge
+                tone={
+                  planData.eligibility_summary.overall_result === "PASS"
+                    ? "active"
+                    : planData.eligibility_summary.overall_result === "FAIL"
+                      ? "error"
+                      : "prototype"
+                }
+                size="sm"
+              >
+                {t("applyPlanner.eligStatusLabel")}: {planData.eligibility_summary.overall_result ?? "UNKNOWN"}
+              </StatusBadge>
+              <StatusBadge
+                tone={planData.readiness_summary.overall_ready ? "active" : "prototype"}
+                size="sm"
+              >
+                {t("applyPlanner.docReadinessLabel")}: {Math.round(planData.readiness_summary.readiness_percent)}% (
+                {planData.readiness_summary.satisfied_groups_count}/
+                {planData.readiness_summary.applicable_groups_total})
+              </StatusBadge>
             </div>
 
             {activeTask ? (
-              <p className="font-mono text-xs font-bold text-[#1B365D] bg-[#E3F2FD] border border-[#CAD9E4] p-2">
+              <div className="rounded-[12px] bg-[#E3F2FD] border border-[#94CAF0] p-3 font-sans text-sm font-semibold text-[#1B365D] wrap-anywhere">
                 ▶{" "}
                 {t("applyPlanner.resumeBanner", {
                   order: activeTask.order,
                   title: activeTask.localized_title,
                 })}
-              </p>
+              </div>
             ) : null}
           </Card>
 
@@ -385,9 +374,8 @@ export function ApplicationGuidePage() {
 
           {/* Unresolved Prerequisites Alert -> Route to /documents */}
           {planData.unresolved_prerequisite_count > 0 ? (
-            <Card variant="cream" padding="md" className="space-y-2">
-              <h3 className="font-mono text-sm font-black uppercase text-[#1B365D]">
-                ■{" "}
+            <Card variant="cream" padding="md" className="rounded-[14px] space-y-2">
+              <h3 className="font-sans text-sm sm:text-base font-bold text-[#1B365D]">
                 {t("applyPlanner.prereqBannerTitle", {
                   count: planData.unresolved_prerequisite_count,
                 })}

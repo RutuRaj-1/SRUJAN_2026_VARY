@@ -33,6 +33,7 @@ coverage/
 
 # Firebase / Emulators
 .firebase/
+.emulator_data/
 firestore-debug.log
 ui-debug.log
 firebase-debug.log

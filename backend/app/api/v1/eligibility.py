@@ -39,7 +39,11 @@ def get_eligibility_rate_limiter(request: Request) -> SessionRateLimiter:
     """Resolve app-scoped per-session eligibility evaluation rate limiter."""
     limiter = getattr(request.app.state, "eligibility_rate_limiter", None)
     if limiter is None:
-        limiter = SessionRateLimiter(max_requests=30, window_seconds=60.0)
+        limiter = SessionRateLimiter(
+            max_requests=90,
+            window_seconds=60.0,
+            message="Session request rate limit exceeded. Please retry shortly.",
+        )
         request.app.state.eligibility_rate_limiter = limiter
     return limiter
 

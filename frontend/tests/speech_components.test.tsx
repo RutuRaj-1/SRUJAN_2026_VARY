@@ -106,7 +106,7 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
     });
 
     const recordBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
-      btn.textContent?.includes("Speak (Record)")
+      btn.textContent?.includes("Dictate")
     );
     expect(recordBtn).toBeTruthy();
 
@@ -119,9 +119,7 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
     );
 
     // Text fallback composer remains fully usable
-    const composer = container.querySelector(
-      'textarea[placeholder*="What government service"]'
-    ) as HTMLTextAreaElement;
+    const composer = container.querySelector("textarea") as HTMLTextAreaElement;
     expect(composer).toBeTruthy();
     expect(composer.disabled).toBe(false);
   });
@@ -134,6 +132,36 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
       const url = String(input);
       if (url.includes("/api/v1/health")) return jsonResp(MOCK_HEALTH);
       if (url.includes("/api/v1/sessions/sess_speech_001")) return jsonResp(ACTIVE_SESSION);
+      if (url.includes("/api/v1/conversation/history")) {
+        return jsonResp({
+          session_id: "sess_speech_001",
+          turns: [],
+          total_count: 0,
+          max_persisted_turns: 40,
+        });
+      }
+      if (url.endsWith("/api/v1/conversation/message")) {
+        return jsonResp({
+          session_id: "sess_speech_001",
+          stage: "need_intake",
+          locale: "en-IN",
+          reply_text: "Spoken scholarship guidance ready.",
+          source_references: [],
+          suggested_actions: [],
+          clarifying_questions: [],
+          navigation_recommendation: null,
+          refusal_reason: null,
+          provider_used: "sarvam",
+          fallback_used: false,
+          grounded: true,
+          disclaimer: "Informational only.",
+          discovery_candidates: [],
+          discovery_ambiguous: false,
+          discovery_no_match: false,
+          discovery_catalogue_empty: false,
+          inferred_facts: [],
+        });
+      }
       if (url.endsWith("/api/v1/speech/transcribe")) {
         return jsonResp({
           transcript: "Need Maharashtra scholarship",
@@ -221,7 +249,7 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
 
     // 1. Start and Cancel recording -> tracks stop cleanly, NO /transcribe call
     const startBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
-      btn.textContent?.includes("Speak (Record)")
+      btn.textContent?.includes("Dictate")
     );
     await act(async () => {
       startBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -240,7 +268,7 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
 
     // 2. Start and Stop & Transcribe -> editable transcript box appears
     const startBtn2 = Array.from(container.querySelectorAll("button")).find((btn) =>
-      btn.textContent?.includes("Speak (Record)")
+      btn.textContent?.includes("Dictate")
     );
     await act(async () => {
       startBtn2?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -265,11 +293,18 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
     });
 
     const mainComposer = container.querySelector(
-      'textarea[placeholder*="What government service"]'
+      'textarea[placeholder*="scholarships"]'
     ) as HTMLTextAreaElement;
     expect(mainComposer.value).toBe("Need Maharashtra scholarship");
 
-    // 3. Test AudioPlayer Play + Pause
+    const sendBtn = Array.from(container.querySelectorAll('button[type="submit"]')).find((btn) =>
+      btn.textContent?.includes("Send")
+    );
+    await act(async () => {
+      sendBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    // 3. Test AudioPlayer Play + Pause on assistant reply
     const listenBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
       btn.textContent?.includes("Listen")
     );
@@ -297,41 +332,10 @@ describe("VoiceRecorder, AudioPlayer, and ConversationLayout integration", () =>
       listenAgain?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
 
-    const convRadio = container.querySelector<HTMLButtonElement>(
-      '[role="radio"]:nth-of-type(2)'
-    );
-    expect(convRadio?.textContent).toContain("Voice Conversation");
-    await act(async () => {
-      convRadio?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    });
-
-    // Mock /api/v1/conversation/message for Voice Conversation auto-submit
-    fetchSpy.mockImplementationOnce(async () =>
-      jsonResp({
-        session_id: "sess_speech_001",
-        stage: "need_intake",
-        locale: "en-IN",
-        reply_text: "Spoken scholarship guidance ready.",
-        source_references: [],
-        suggested_actions: [],
-        clarifying_questions: [],
-        navigation_recommendation: null,
-        refusal_reason: null,
-        provider_used: "sarvam",
-        fallback_used: false,
-        grounded: true,
-        disclaimer: "Informational only.",
-        discovery_candidates: [],
-        discovery_ambiguous: false,
-        discovery_no_match: false,
-        discovery_catalogue_empty: false,
-        inferred_facts: [],
-      })
-    );
-
     const recordConvBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
-      btn.textContent?.includes("Speak (Record)")
+      btn.textContent?.includes("Voice Talk")
     );
+    expect(recordConvBtn).toBeTruthy();
     await act(async () => {
       recordConvBtn?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
